@@ -1,0 +1,1 @@
+[out:json][timeout:30];(way["natural"="water"](-33.95,151.1,-33.75,151.35);relation["natural"="water"](-33.95,151.1,-33.75,151.35););out body geom;

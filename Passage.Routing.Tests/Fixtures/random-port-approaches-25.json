@@ -1,0 +1,303 @@
+{
+  "source": "Passage audit catalogue and frozen NGA World Port Index directory, coordinates cross-checked against WorldPorts20261002.sql",
+  "selection": "25 random directory references, seed 20261218; baseline controls frozen. For Penang, Stockholm and Ushuaia, use separately reproduced marine-side controls. Corrected Canaveral seed coordinate, with the original offshore partner.",
+  "ports": [
+    {
+      "unlocode": "IDBOA",
+      "name": "Benoa",
+      "country": "Indonesia",
+      "latitude": -8.75,
+      "longitude": 115.216667,
+      "offshore": {
+        "latitude": -9.089375,
+        "longitude": 115.60424999999998,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "ARBUE",
+      "name": "Buenos Aires",
+      "country": "Argentina",
+      "latitude": -34.6,
+      "longitude": -58.366667,
+      "offshore": {
+        "latitude": -34.29475,
+        "longitude": -58.20024999999998,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "USTPA",
+      "name": "Tampa",
+      "country": "United States",
+      "latitude": 27.916667,
+      "longitude": -82.45,
+      "offshore": {
+        "latitude": 27.93625,
+        "longitude": -83.00725,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "MYPEN",
+      "name": "Pulau Pinang",
+      "country": "Malaysia",
+      "latitude": 5.416667,
+      "longitude": 100.35,
+      "offshore": {
+        "latitude": 5.4,
+        "longitude": 99.97
+      }
+    },
+    {
+      "unlocode": "FRNCE",
+      "name": "Nice",
+      "country": "France",
+      "latitude": 43.7,
+      "longitude": 7.283333,
+      "offshore": {
+        "latitude": 43.4825,
+        "longitude": 7.514374999999973,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "GBBEL",
+      "name": "Belfast",
+      "country": "United Kingdom",
+      "latitude": 54.616667,
+      "longitude": -5.9,
+      "offshore": {
+        "latitude": 54.6845,
+        "longitude": -5.446000000000026,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "AUKGC",
+      "name": "Kingscote",
+      "country": "Australia",
+      "latitude": -35.633333,
+      "longitude": 137.633333,
+      "offshore": {
+        "latitude": -35.7,
+        "longitude": 138,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "USKWH",
+      "name": "Kawaihae",
+      "country": "United States",
+      "latitude": 20.033333,
+      "longitude": -155.833333,
+      "offshore": {
+        "latitude": 20,
+        "longitude": -155,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "GBDVR",
+      "name": "Dover Harbor",
+      "country": "United Kingdom",
+      "latitude": 51.116667,
+      "longitude": 1.333333,
+      "offshore": {
+        "latitude": 51.325874999999996,
+        "longitude": 1.6056250000000318,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "ITVCE",
+      "name": "Porto Di Lido-Venezia",
+      "country": "Italy",
+      "latitude": 45.416667,
+      "longitude": 12.433333,
+      "offshore": {
+        "latitude": 45.153,
+        "longitude": 12.600000000000023,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "PTLIS",
+      "name": "Lisboa",
+      "country": "Portugal",
+      "latitude": 38.7,
+      "longitude": -9.166667,
+      "offshore": {
+        "latitude": 38.4855,
+        "longitude": -8.932999999999993,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "JPHKD",
+      "name": "Hakodate Ko",
+      "country": "Japan",
+      "latitude": 41.783333,
+      "longitude": 140.716667,
+      "offshore": {
+        "latitude": 41.9,
+        "longitude": 141.25,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "SESTO",
+      "name": "Stockholm",
+      "country": "Sweden",
+      "latitude": 59.333333,
+      "longitude": 18.05,
+      "offshore": {
+        "latitude": 59.4,
+        "longitude": 19.0
+      }
+    },
+    {
+      "unlocode": "CLPUQ",
+      "name": "Rada Punta Arenas",
+      "country": "Chile",
+      "latitude": -53.166667,
+      "longitude": -70.9,
+      "offshore": {
+        "latitude": -52.9615,
+        "longitude": -70.56975,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "FRCER",
+      "name": "Rade De Cherbourg",
+      "country": "France",
+      "latitude": 49.65,
+      "longitude": -1.633333,
+      "offshore": {
+        "latitude": 49.89225,
+        "longitude": -1.8182500000000346,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "ZAPLZ",
+      "name": "Port Elizabeth",
+      "country": "South Africa",
+      "latitude": -33.951944444,
+      "longitude": 25.6425,
+      "offshore": {
+        "latitude": -34.50075,
+        "longitude": 26.005874999999946,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "KNBAS",
+      "name": "Basseterre",
+      "country": "Saint Kitts and Nevis",
+      "latitude": 17.3,
+      "longitude": -62.716667,
+      "offshore": {
+        "latitude": 17.0555,
+        "longitude": -62.310249999999996,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "ISAKU",
+      "name": "Akureyri",
+      "country": "Iceland",
+      "latitude": 65.683333,
+      "longitude": -18.083333,
+      "offshore": {
+        "latitude": 65.953125,
+        "longitude": -18.347999999999956,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "ESAGP",
+      "name": "Malaga",
+      "country": "Spain",
+      "latitude": 36.716667,
+      "longitude": -4.416667,
+      "offshore": {
+        "latitude": 36.394625000000005,
+        "longitude": -4.269625000000019,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "MXCZM",
+      "name": "San Miguel De Cozumel",
+      "country": "Mexico",
+      "latitude": 20.5,
+      "longitude": -86.966667,
+      "offshore": {
+        "latitude": 20.933,
+        "longitude": -85.60000000000002,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "ARUSH",
+      "name": "Ushuaia",
+      "country": "Argentina",
+      "latitude": -54.816667,
+      "longitude": -68.3,
+      "offshore": {
+        "latitude": -54.89,
+        "longitude": -67.8
+      }
+    },
+    {
+      "unlocode": "CAMTR",
+      "name": "Montreal",
+      "country": "Canada",
+      "latitude": 45.516667,
+      "longitude": -73.55,
+      "offshore": {
+        "latitude": 45.3455,
+        "longitude": -73.86124999999998,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "USPCV",
+      "name": "Canaveral Harbor",
+      "country": "United States",
+      "latitude": 28.410001634,
+      "longitude": -80.61679249,
+      "offshore": {
+        "latitude": 28.42475,
+        "longitude": -80.43475000000001,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "GBLIV",
+      "name": "Liverpool",
+      "country": "United Kingdom",
+      "latitude": 53.416667,
+      "longitude": -3.0,
+      "offshore": {
+        "latitude": 53.540875,
+        "longitude": -3.4039999999999964,
+        "isPortReference": false
+      }
+    },
+    {
+      "unlocode": "CYLMS",
+      "name": "Limassol",
+      "country": "Cyprus",
+      "latitude": 34.648889,
+      "longitude": 33.019722,
+      "offshore": {
+        "latitude": 34.69475,
+        "longitude": 33.37474999999995,
+        "isPortReference": false
+      }
+    }
+  ]
+}

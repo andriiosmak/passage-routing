@@ -1,0 +1,12 @@
+{
+  "dataset_version": "2026-12-22T08:00:00Z",
+  "source": "OpenStreetMap land polygons, split into grid with slight overlap",
+  "license": "ODbL-1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "shapefile_sha256": "82f03e1277cacb140b69ec07c06979afb4095040cd6c355889f3c84e8f854c6e",
+  "archive_sha256": "4a7eff0854fc0ed43c59adb5b63e667a8e847f2a0d35dcc64f15504740318f71",
+  "features": 880031,
+  "index_bytes": 1470140416,
+  "build_seconds": 8.004,
+  "index_sha256": "2d937e89278371f43ffa7db1fe31d5bf38e43a68537cb21ace85cbfa707e5af7"
+}

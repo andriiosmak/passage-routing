@@ -1,0 +1,246 @@
+using Passage.Routing.Approaches;
+using Passage.Routing.Contracts;
+using Passage.Routing.Exceptions;
+using Passage.Routing.Geography;
+
+namespace Passage.Routing.Coastal;
+
+// Connects actual ports and replaces unsafe network chords with checked coastal detours.
+internal sealed class CoastalRouteRefiner(Coastline coastline)
+{
+    private const double MaximumImplicitPortAnchorKilometers = 5;
+
+    internal IReadOnlyList<GeoPoint> Refine(IReadOnlyList<GeoPoint> network, GeoPoint start, GeoPoint end, CancellationToken token, bool startIsCoordinate = false, bool endIsCoordinate = false)
+    {
+        // Anchor local grids consistently so reversing a voyage does not change its coastal distance.
+        if (start.Latitude > end.Latitude || (start.Latitude == end.Latitude && start.Longitude > end.Longitude))
+        {
+            return Refine(network.Reverse().ToArray(), end, start, token, endIsCoordinate, startIsCoordinate).Reverse().ToArray();
+        }
+        try
+        {
+            return RefineCore(network, start, end, token, startIsCoordinate, endIsCoordinate);
+        }
+        catch (MaritimeRouteUnavailableException exception) when (
+            exception.Reason == MaritimeRouteFailure.NoPath && !startIsCoordinate && !endIsCoordinate &&
+            network.Count > 0 && network.Any(point => !PortApproachCatalog.IsApproachWaypoint(point))
+        )
+        {
+            // A nearby graph node can be across a land barrier. Rebuild the water path between saved guides.
+            var guides = network.Where(point => PortApproachCatalog.IsApproachWaypoint(point)).ToArray();
+            return RefineCore(guides, start, end, token, false, false, regional: true);
+        }
+        catch (MaritimeRouteUnavailableException exception) when (
+            exception.Reason == MaritimeRouteFailure.NoPath &&
+            ((!startIsCoordinate && !coastline.IsWater(start)) || (!endIsCoordinate && !coastline.IsWater(end)))
+        )
+        {
+            // A nearby mapped-water sliver can be disconnected from the sea. Retry on the
+            // global shoreline; the new approach still requires every water segment to clear land.
+            return RefineCore(network, start, end, token, startIsCoordinate, endIsCoordinate, shorelineOnly: true);
+        }
+    }
+
+    // A standalone terminal guide can end beside a river already used by the other port.
+    // Keep the full terminal guide and join only the main channel beyond the other branch.
+    private IReadOnlyList<GeoPoint>? JoinRiver(
+        GeoPoint terminal,
+        GeoPoint riverPort,
+        IReadOnlyList<GeoPoint> approach,
+        IReadOnlyList<GeoPoint> riverGuide,
+        CancellationToken token
+    ) {
+        if (PortApproachCatalog.MainChannel(terminal) is not null ||
+            PortApproachCatalog.MainChannel(riverPort) is not { } channel ||
+            OpenSeaClearanceConfiguration.Mode == OpenSeaClearanceConfiguration.ModeValue.Off)
+        {
+            return null;
+        }
+
+        var exit = approach[^1];
+        var junction = channel.MinBy(point => GeographicDistance.Kilometers(exit, point));
+        if (junction is null || GeographicDistance.Kilometers(exit, junction) > MaximumImplicitPortAnchorKilometers ||
+            !coastline.CanTravel(exit, junction) || !coastline.PreservesMappedRestrictions(exit, junction) ||
+            !StrictGeography.Shared.CanTravel(exit, junction, token) ||
+            GlobalLandReference.Shared?.IsClear(exit, junction, 0, token) != true)
+        {
+            return null;
+        }
+
+        return approach.Concat(riverGuide.TakeWhile(point => point != junction).Append(junction).Reverse()).ToArray();
+    }
+
+    private IReadOnlyList<GeoPoint> RefineCore(IReadOnlyList<GeoPoint> network, GeoPoint start, GeoPoint end, CancellationToken token, bool startIsCoordinate, bool endIsCoordinate, bool shorelineOnly = false, bool regional = false)
+    {
+        var pathfinder = new CoastalPathFinder(coastline);
+        if ((startIsCoordinate && !coastline.IsWater(start)) || (endIsCoordinate && !coastline.IsWater(end)))
+        {
+            throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.ValidationUncertain);
+        }
+        // Only directory references can enter anchoring; coordinate selections remain exact even if masks disagree.
+        var startApproach = startIsCoordinate ? null : PortApproachCatalog.HarbourApproach(start);
+        var endApproach = endIsCoordinate ? null : PortApproachCatalog.HarbourApproach(end);
+        var waterStart = startIsCoordinate ? start : startApproach?[0] ?? ResolveTerminal(start, shorelineOnly, regional, token);
+        var waterEnd = endIsCoordinate ? end : endApproach?[0] ?? ResolveTerminal(end, shorelineOnly, regional, token);
+        if (startIsCoordinate || endIsCoordinate)
+        {
+            ValidateStrictTerminal(start, waterStart, startApproach);
+            ValidateStrictTerminal(end, waterEnd, endApproach);
+        }
+        var points = new List<GeoPoint>();
+        if (waterStart != start)
+        {
+            points.Add(start with { IsPortReference = true });
+        }
+        points.Add(waterStart);
+        var waypoints = startIsCoordinate || endIsCoordinate
+            ? network
+            : ApplyPortApproaches(network, start, end);
+        // Ports on the same river use the intervening reach without heading out to the sea first.
+        var sharedApproach = startIsCoordinate || endIsCoordinate ? null : PortApproachCatalog.SharedHarbourApproach(start, end);
+        if (!startIsCoordinate && !endIsCoordinate && sharedApproach is null &&
+            startApproach is { Count: > 0 } && endApproach is { Count: > 0 })
+        {
+            sharedApproach = JoinRiver(start, end, startApproach, endApproach, token)
+                ?? JoinRiver(end, start, endApproach, startApproach, token)?.Reverse().ToArray();
+        }
+        // A coordinate alongside a saved channel can join it before the offshore gateway.
+        if (startIsCoordinate && endApproach is not null)
+        {
+            sharedApproach = JoinChannel(start, end, endApproach, token);
+        }
+        else if (endIsCoordinate && startApproach is not null)
+        {
+            sharedApproach = JoinChannel(end, start, startApproach, token)?.Reverse().ToArray();
+        }
+        var approach = sharedApproach ?? (startApproach ?? []).Concat(waypoints).Concat((endApproach ?? []).Reverse());
+        foreach (var point in approach.Append(waterEnd))
+        {
+            token.ThrowIfCancellationRequested();
+            // Approximate network vertices may lie on land; bridge to the next water vertex via a checked detour.
+            if (point == points[^1])
+            {
+                continue;
+            }
+            if (!coastline.IsWater(point))
+            {
+                if (PortApproachCatalog.IsApproachWaypoint(point))
+                {
+                    var failure = new MaritimeRouteUnavailableException(MaritimeRouteFailure.NoPath);
+                    failure.Data["ApproachFrom"] = points[^1];
+                    failure.Data["ApproachTo"] = point;
+                    throw failure;
+                }
+                continue;
+            }
+            try
+            {
+                // Detour around harbour structures without dropping either saved waypoint.
+                var from = points[^1];
+                var local = coastline.PreservesMappedStructures(from, point)
+                    ? null
+                    : pathfinder.TryFindFineShortcut(from, point, GeographicDistance.Kilometers(from, point) * 2, token);
+                var leg = local ?? (regional && !coastline.CanTravel(points[^1], point)
+                    ? pathfinder.TryRegionalPassage(points[^1], point, token) ?? pathfinder.Find(points[^1], point, token)
+                    : pathfinder.Find(points[^1], point, token));
+                points.AddRange(leg.Skip(1));
+            }
+            catch (MaritimeRouteUnavailableException exception)
+            {
+                exception.Data["ApproachFrom"] = points[^1];
+                exception.Data["ApproachTo"] = point;
+                throw;
+            }
+        }
+        if (points[^1] != waterEnd)
+        {
+            throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.NoPath);
+        }
+        if (waterEnd != end)
+        {
+            points.Add(end with { IsPortReference = true });
+        }
+        return startIsCoordinate || endIsCoordinate ? points : CoastalApproachShortener.Shorten(points, coastline, token);
+    }
+
+    private IReadOnlyList<GeoPoint>? JoinChannel(GeoPoint coordinate, GeoPoint port, IReadOnlyList<GeoPoint> guide, CancellationToken token)
+    {
+        if (PortApproachCatalog.MainChannel(port) is not { } channel)
+        {
+            return null;
+        }
+        var junction = channel.MinBy(point => GeographicDistance.Kilometers(coordinate, point));
+        if (junction is null || GeographicDistance.Kilometers(coordinate, junction) > MaximumImplicitPortAnchorKilometers ||
+            !coastline.CanTravel(coordinate, junction) || !coastline.PreservesMappedRestrictions(coordinate, junction) ||
+            !StrictGeography.Shared.CanTravel(coordinate, junction, token) ||
+            GlobalLandReference.Shared?.IsClear(coordinate, junction, 0, token) != true)
+        {
+            return null;
+        }
+
+        return guide.TakeWhile(point => point != junction).Append(junction).Reverse().ToArray();
+    }
+
+    private GeoPoint ResolveTerminal(GeoPoint marker, bool shorelineOnly, bool regional, CancellationToken token)
+    {
+        if (coastline.IsWater(marker)) return marker;
+        if (!regional)
+        {
+            var anchor = coastline.ResolvePort(marker, shorelineOnly);
+            if (GeographicDistance.Kilometers(marker, anchor) <= MaximumImplicitPortAnchorKilometers) return anchor;
+        }
+        // A directory pin on a quay can lie beside an isolated basin or a tiled shoreline seam.
+        // Use a nearby water point with a checked exit. The directory pin remains a reference.
+        foreach (var radius in new[] { 0.1, 0.25, 0.5, 1, 2, 3, 4, 5 })
+        {
+            token.ThrowIfCancellationRequested();
+            for (var bearing = 0; bearing < 32; bearing++)
+            {
+                var angle = bearing * Math.PI / 16;
+                GeoPoint Offset(double km) => new(
+                    marker.Latitude + km * Math.Cos(angle) / 111.32,
+                    Antimeridian.Normalize(marker.Longitude + km * Math.Sin(angle) / (111.32 * Math.Cos(marker.Latitude * Math.PI / 180)))
+                );
+                var candidate = Offset(radius);
+                if (!coastline.IsWater(candidate) || !coastline.CanTravel(candidate, Offset(radius + 2)))
+                {
+                    continue;
+                }
+                // A narrow disconnected channel can look open along its own axis.
+                // On retry require a grid-sized lateral exit as well.
+                var lateral = new GeoPoint(
+                    candidate.Latitude + Math.Sin(angle) * 0.01,
+                    Antimeridian.Normalize(candidate.Longitude - Math.Cos(angle) * 0.01 / Math.Cos(candidate.Latitude * Math.PI / 180))
+                );
+                if (!regional || coastline.CanTravel(candidate, lateral))
+                {
+                    return candidate;
+                }
+            }
+        }
+        return coastline.ResolvePort(marker, shorelineOnly);
+    }
+
+    private IEnumerable<GeoPoint> ApplyPortApproaches(IEnumerable<GeoPoint> waypoints, GeoPoint start, GeoPoint end)
+    {
+        if (PortApproachCatalog.AdditionalWaypoint(start) is { } departure && coastline.IsWater(departure))
+        {
+            waypoints = waypoints.Prepend(departure);
+        }
+        if (PortApproachCatalog.AdditionalWaypoint(end) is { } arrival && coastline.IsWater(arrival))
+        {
+            waypoints = waypoints.Append(arrival);
+        }
+        return waypoints;
+    }
+
+    private static void ValidateStrictTerminal(GeoPoint endpoint, GeoPoint anchor, IReadOnlyList<GeoPoint>? approach)
+    {
+        // Distant generic snaps lack the sourced terminal identity carried by explicit harbour guides.
+        if ((approach is null && GeographicDistance.Kilometers(endpoint, anchor) > MaximumImplicitPortAnchorKilometers) ||
+            StrictGeography.Shared.ClassifyExact(anchor) != GeographicPlacement.Water)
+        {
+            throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.ValidationUncertain);
+        }
+    }
+}

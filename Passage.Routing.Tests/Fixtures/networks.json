@@ -1,0 +1,976 @@
+[
+  {
+    "name": "single",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "distanceNauticalMiles": 120.08108016580226
+  },
+  {
+    "name": "reverse-chain",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 4
+      },
+      {
+        "latitude": 0,
+        "longitude": 1
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 4
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      },
+      {
+        "latitude": 0,
+        "longitude": 2
+      },
+      {
+        "latitude": 0,
+        "longitude": 1
+      }
+    ],
+    "distanceNauticalMiles": 180.12162024870338
+  },
+  {
+    "name": "interior-chain",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 2
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 2
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "distanceNauticalMiles": 60.04054008290113
+  },
+  {
+    "name": "branch",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 1,
+        "longitude": 2
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 2
+      },
+      {
+        "latitude": 1,
+        "longitude": 2
+      }
+    ],
+    "distanceNauticalMiles": 120.08108016580226
+  },
+  {
+    "name": "cycle",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 1,
+        "longitude": 2
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "distanceNauticalMiles": 169.81598107347753
+  },
+  {
+    "name": "disconnected",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 5
+      }
+    ],
+    "error": "NoRouteError"
+  },
+  {
+    "name": "crossing",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                -1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": -1
+      },
+      {
+        "latitude": 1,
+        "longitude": 0
+      }
+    ],
+    "error": "NoRouteError"
+  },
+  {
+    "name": "duplicate-edge",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 2
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "distanceNauticalMiles": 120.08108016580226
+  },
+  {
+    "name": "zero-edge",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 2
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 2
+      }
+    ],
+    "distanceNauticalMiles": 60.04054008290113
+  },
+  {
+    "name": "rounded-identity",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                2.000001,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 2.000001
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "distanceNauticalMiles": 120.08108016580226
+  },
+  {
+    "name": "same-rounded-identity",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                1.000001,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 1.000001
+      }
+    ],
+    "error": "NoRouteError"
+  },
+  {
+    "name": "arctic",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "pass": "northwest"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "error": "NoRouteError"
+  },
+  {
+    "name": "panama-open",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "pass": "panama"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 2
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "distanceNauticalMiles": 120.08108016580226
+  },
+  {
+    "name": "equal-forks",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 1
+      },
+      {
+        "latitude": 1,
+        "longitude": 2
+      },
+      {
+        "latitude": 0,
+        "longitude": 3
+      }
+    ],
+    "distanceNauticalMiles": 169.81598107347753
+  },
+  {
+    "name": "nearest-line-not-node",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0.1,
+        "longitude": 5
+      },
+      {
+        "latitude": 2,
+        "longitude": 5
+      }
+    ],
+    "error": "NoRouteError"
+  },
+  {
+    "name": "dateline",
+    "network": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                179,
+                0
+              ],
+              [
+                -179,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stops": [
+      {
+        "latitude": 0,
+        "longitude": 179
+      },
+      {
+        "latitude": 0,
+        "longitude": -179
+      }
+    ],
+    "points": [
+      {
+        "latitude": 0,
+        "longitude": 179
+      },
+      {
+        "latitude": 0,
+        "longitude": 181
+      }
+    ],
+    "distanceNauticalMiles": 120.08108016580177
+  }
+]

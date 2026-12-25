@@ -1,0 +1,302 @@
+{
+  "ports": [
+    {
+      "name": "Akaroa",
+      "notes": "Akaroa: leave by the centre of Akaroa Harbour.",
+      "aliases": [
+        [172.966667, -43.8],
+        [172.9665609, -43.8000055]
+      ],
+      "guide": [
+        [172.9665609, -43.8000055],
+        [172.938, -43.821],
+        [172.933, -43.864],
+        [172.947, -43.883],
+        [172.97, -43.927]
+      ]
+    },
+    {
+      "name": "Bluff",
+      "notes": "Bluff: follow the South Port and Awarua Bay leads.",
+      "aliases": [
+        [168.333333, -46.6],
+        [168.3355, -46.5924]
+      ],
+      "guide": [
+        [168.3355, -46.5924],
+        [168.3407, -46.5906],
+        [168.354, -46.595],
+        [168.36, -46.6],
+        [168.364, -46.608],
+        [168.385, -46.625]
+      ]
+    },
+    {
+      "name": "Gisborne",
+      "notes": "Gisborne: use the Eastland Port berth and Butlers breakwater controls.",
+      "aliases": [
+        [178.033333, -38.666667],
+        [178.023833, -38.674667]
+      ],
+      "guide": [
+        [178.023833, -38.674667],
+        [178.020167, -38.6765],
+        [178.004833, -38.688333],
+        [178.025333, -38.726]
+      ]
+    },
+    {
+      "name": "Greymouth",
+      "notes": "Greymouth: enter the Grey River between the charted breakwaters.",
+      "aliases": [
+        [171.216667, -42.433333],
+        [171.19995, -42.447]
+      ],
+      "guide": [
+        [171.19995, -42.447],
+        [171.2001, -42.446],
+        [171.1999, -42.445],
+        [171.199537, -42.4446945],
+        [171.194411, -42.441715],
+        [171.1907, -42.4393],
+        [171.1664457, -42.4254773]
+      ]
+    },
+    {
+      "name": "Lyttelton",
+      "notes": "Lyttelton: follow the port’s published inner-harbour controls.",
+      "aliases": [
+        [172.717975, -43.606668],
+        [172.717143, -43.607953]
+      ],
+      "guide": [
+        [172.717143, -43.607953],
+        [172.716283, -43.6139],
+        [172.796978, -43.60425],
+        [172.853667, -43.581833],
+        [172.94, -43.55]
+      ]
+    },
+    {
+      "name": "Napier",
+      "notes": "Napier: use the published South Channel approach to Wharf 6.",
+      "aliases": [
+        [176.916667, -39.483333],
+        [176.911267, -39.47125]
+      ],
+      "guide": [
+        [176.911267, -39.47125],
+        [176.9095667, -39.4619333],
+        [176.9226667, -39.46465],
+        [176.9983333, -39.475]
+      ]
+    },
+    {
+      "name": "New Plymouth",
+      "notes": "New Plymouth: reach Port Taranaki east of the main breakwater.",
+      "aliases": [
+        [174.033333, -39.066667],
+        [174.0358, -39.0562]
+      ],
+      "guide": [
+        [174.0358, -39.0562],
+        [174.0424, -39.0542],
+        [174.047, -39.05075],
+        [174.047, -39.029],
+        [174.03, -39.015]
+      ]
+    },
+    {
+      "name": "Nelson",
+      "notes": "Nelson: follow the port passage plan through the Boulder Bank Cut.",
+      "aliases": [
+        [173.266667, -41.266667],
+        [173.2739333, -41.2574667]
+      ],
+      "guide": [
+        [173.2739333, -41.2574667],
+        [173.266, -41.2628],
+        [173.2617667, -41.2665167],
+        [173.2568, -41.2627333],
+        [173.2526167, -41.2595333],
+        [173.2488333, -41.2491],
+        [173.2411, -41.2276],
+        [173.2411, -41.1886]
+      ]
+    },
+    {
+      "name": "Opua",
+      "notes": "Opua: reach the outer side of the wharf through the Bay of Islands.",
+      "aliases": [
+        [174.116667, -35.316667],
+        [174.1222, -35.3114]
+      ],
+      "guide": [
+        [174.1222, -35.3114],
+        [174.109, -35.298],
+        [174.1, -35.258],
+        [174.132, -35.228],
+        [174.284, -35.161]
+      ]
+    },
+    {
+      "name": "Picton",
+      "notes": "Picton: reach Picton Harbour through Queen Charlotte Sound.",
+      "aliases": [
+        [174.016667, -41.283333],
+        [174.0083, -41.2816]
+      ],
+      "guide": [
+        [174.0083, -41.2816],
+        [174.0147, -41.2704],
+        [174.083, -41.239],
+        [174.144, -41.228],
+        [174.213, -41.19],
+        [174.267, -41.104]
+      ]
+    },
+    {
+      "name": "Timaru",
+      "notes": "Timaru: pass through the opening beside the Eastern Extension Mole.",
+      "aliases": [
+        [171.25, -44.4],
+        [171.257, -44.3907]
+      ],
+      "guide": [
+        [171.257, -44.3907],
+        [171.26155, -44.3878],
+        [171.26675, -44.38515],
+        [171.273, -44.3828],
+        [171.304, -44.376]
+      ]
+    },
+    {
+      "name": "Tarakohe",
+      "notes": "Tarakohe: follow the leading line into the basin by the main wharf.",
+      "aliases": [
+        [172.89645, -40.82335]
+      ],
+      "guide": [
+        [172.89645, -40.82335],
+        [172.894, -40.821],
+        [172.882, -40.811],
+        [172.881, -40.786]
+      ]
+    },
+    {
+      "name": "Whanganui",
+      "notes": "Whanganui: enter the river between the port moles.",
+      "aliases": [
+        [175.033333, -39.95],
+        [175.024, -39.9529]
+      ],
+      "guide": [
+        [175.024, -39.9529],
+        [175.014, -39.9545],
+        [175.004, -39.951],
+        [174.994, -39.94825],
+        [174.986, -39.9477],
+        [174.97, -39.948],
+        [174.945, -39.955]
+      ]
+    },
+    {
+      "name": "Whangaroa",
+      "notes": "Whangaroa: approach Clansman Wharf through the natural harbour entrance.",
+      "aliases": [
+        [173.74415, -35.0443]
+      ],
+      "guide": [
+        [173.74415, -35.0443],
+        [173.7518, -35.01834],
+        [173.75234, -35.01738],
+        [173.7548, -35.01414],
+        [173.7548, -35.01102],
+        [173.79962, -34.96626],
+        [173.809, -34.962]
+      ]
+    },
+    {
+      "name": "Wellington",
+      "notes": "Wellington: clear the Miramar Peninsula and enter east of Point Halswell.",
+      "aliases": [
+        [174.783333, -41.283333],
+        [174.7835, -41.28375]
+      ],
+      "guide": [
+        [174.7835, -41.28375],
+        [174.808, -41.275],
+        [174.846, -41.283],
+        [174.854, -41.312],
+        [174.84, -41.341],
+        [174.815, -41.376]
+      ]
+    },
+    {
+      "name": "Whangārei",
+      "notes": "Whangārei: retain the selected inner harbour point and follow the shipping channel.",
+      "aliases": [
+        [174.433333, -35.8]
+      ],
+      "guide": [
+        [174.433333, -35.8],
+        [174.4468, -35.8109],
+        [174.4695, -35.8253],
+        [174.484, -35.8294],
+        [174.4992, -35.834],
+        [174.514, -35.8529],
+        [174.548, -35.883],
+        [174.605, -35.884]
+      ]
+    },
+    {
+      "name": "Westport",
+      "notes": "Westport: pass the Buller River breakwaters on the surveyed main lead.",
+      "aliases": [
+        [171.6, -41.75],
+        [171.5944, -41.7493]
+      ],
+      "guide": [
+        [171.5944, -41.7493],
+        [171.5919, -41.743],
+        [171.5908742, -41.7389696],
+        [171.5876893, -41.7258433],
+        [171.5802529, -41.7041668]
+      ]
+    },
+    {
+      "name": "Auckland Rangitoto",
+      "notes": "Guide directory approaches through their published channel where the mask permits it.",
+      "aliases": [
+        [174.77164, -36.83851]
+      ],
+      "additionalWaypoint": [174.82, -36.779],
+      "identifier": "NZAKL-RANGITOTO"
+    },
+    {
+      "name": "Manukau Harbor",
+      "notes": "Historic Onehunga Wharf via the non-drying Wairopa channel, the charted South Channel entrance and the Tasman Sea network. Historical LINZ depth data; shifting bar conditions are not represented.",
+      "aliases": [
+        [174.783333, -36.933333],
+        [174.7833, -36.9345]
+      ],
+      "guide": [
+        [174.7833, -36.9345],
+        [174.7623, -36.934],
+        [174.74142776998, -36.9375],
+        [174.733428036803, -36.939],
+        [174.7303, -36.944],
+        [174.7273, -36.9545],
+        [174.7128, -36.9705],
+        [174.6708, -36.994],
+        [174.59517265285, -37.035],
+        [174.52, -37.045],
+        [174.496671959124, -37.059],
+        [174.434, -37.079],
+        [174.39, -37.09],
+        [174.12, -37.07]
+      ],
+      "gateway": [174, -37]
+    }
+  ]
+}

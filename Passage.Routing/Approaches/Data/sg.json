@@ -1,0 +1,40 @@
+{
+  "ports": [
+    {
+      "name": "Keppel Terminal",
+      "notes": "SGKEP is the named Keppel terminal, not the Tanjong Pagar waterfront. The guide follows mapped Keppel Harbour water between the terminal and Brani.",
+      "aliases": [
+        [
+          103.85,
+          1.283333
+        ]
+      ],
+      "guide": [
+        [
+          103.837,
+          1.2655
+        ],
+        [
+          103.841,
+          1.263
+        ],
+        [
+          103.845,
+          1.26
+        ],
+        [
+          103.85,
+          1.26
+        ],
+        [
+          103.85325,
+          1.25225
+        ]
+      ],
+      "gateway": [
+        103.89075,
+        1.1815
+      ]
+    }
+  ]
+}

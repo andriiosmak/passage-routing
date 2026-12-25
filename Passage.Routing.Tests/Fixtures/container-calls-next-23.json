@@ -1,0 +1,237 @@
+{
+  "source": "23 container-vessel-call candidates supplied in the audit request, in supplied order; ranking edition unspecified",
+  "selection": "Resolved Passage directory references, including the existing Tema reference for recheck. See the 23-row selection in the December 13 audit. Offshore coordinates frozen before production changes. Port Everglades uses an open-water fixture east of the entrance; the first automatically selected node was in Miami.",
+  "ports": [
+    {
+      "unlocode": "TWKEL",
+      "name": "Chi-Lung",
+      "country": "Taiwan",
+      "latitude": 25.133333,
+      "longitude": 121.766667,
+      "offshore": {
+        "latitude": 25.78525,
+        "longitude": 121.66824999999994
+      }
+    },
+    {
+      "unlocode": "THBKK",
+      "name": "Bangkok",
+      "country": "Thailand",
+      "latitude": 13.75,
+      "longitude": 100.5,
+      "offshore": {
+        "latitude": 13,
+        "longitude": 100.40025000000003
+      }
+    },
+    {
+      "unlocode": "TWTXG",
+      "name": "Tai-Chung Kang",
+      "country": "Taiwan",
+      "latitude": 24.3,
+      "longitude": 120.5,
+      "offshore": {
+        "latitude": 24.6335,
+        "longitude": 120
+      }
+    },
+    {
+      "unlocode": "JPHKT",
+      "name": "Hakata",
+      "country": "Japan",
+      "latitude": 33.6,
+      "longitude": 130.4,
+      "offshore": {
+        "latitude": 34.018,
+        "longitude": 130.83000000000004
+      }
+    },
+    {
+      "unlocode": "USPEF",
+      "name": "Port Everglades",
+      "country": "United States",
+      "latitude": 26.1,
+      "longitude": -80.116667,
+      "offshore": {
+        "latitude": 26.1,
+        "longitude": -79.78
+      }
+    },
+    {
+      "unlocode": "ESLPA",
+      "name": "Las Palmas",
+      "country": "Spain",
+      "latitude": 28.15,
+      "longitude": -15.416667,
+      "offshore": {
+        "latitude": 28.371,
+        "longitude": -15.105749999999944
+      }
+    },
+    {
+      "unlocode": "JPMOJ",
+      "name": "Moji Ko",
+      "country": "Japan",
+      "latitude": 33.95,
+      "longitude": 130.966667,
+      "offshore": {
+        "latitude": 34.1355,
+        "longitude": 130.63874999999996
+      }
+    },
+    {
+      "unlocode": "JPSMZ",
+      "name": "Shimizu Ko",
+      "country": "Japan",
+      "latitude": 35.016667,
+      "longitude": 138.5,
+      "offshore": {
+        "latitude": 35,
+        "longitude": 139.29999999999995
+      }
+    },
+    {
+      "unlocode": "THSBP",
+      "name": "Siam Seaport",
+      "country": "Thailand",
+      "latitude": 13.133333,
+      "longitude": 100.883333,
+      "offshore": {
+        "latitude": 13.52075,
+        "longitude": 100.60199999999998
+      }
+    },
+    {
+      "unlocode": "IEMTL",
+      "name": "Dublin",
+      "country": "Ireland",
+      "latitude": 53.35,
+      "longitude": -6.25,
+      "offshore": {
+        "latitude": 53.6055,
+        "longitude": -6.06574999999998
+      }
+    },
+    {
+      "unlocode": "GTPBR",
+      "name": "Puerto Barrios",
+      "country": "Guatemala",
+      "latitude": 15.733333,
+      "longitude": -88.6,
+      "offshore": {
+        "latitude": 16.25,
+        "longitude": -87.79775000000001
+      }
+    },
+    {
+      "unlocode": "MACAS",
+      "name": "Casablanca",
+      "country": "Morocco",
+      "latitude": 33.6,
+      "longitude": -7.616667,
+      "offshore": {
+        "latitude": 34.035625,
+        "longitude": -7.860374999999976
+      }
+    },
+    {
+      "unlocode": "LTKLJ",
+      "name": "Klaipeda",
+      "country": "Lithuania",
+      "latitude": 55.716667,
+      "longitude": 21.116667,
+      "offshore": {
+        "latitude": 55.973625,
+        "longitude": 20.966125000000034
+      }
+    },
+    {
+      "unlocode": "TWTPE",
+      "name": "Tan-Shui",
+      "country": "Taiwan",
+      "latitude": 25.183333,
+      "longitude": 121.4,
+      "offshore": {
+        "latitude": 25.78525,
+        "longitude": 121.66824999999994
+      }
+    },
+    {
+      "unlocode": "VNDAD",
+      "name": "Da Nang",
+      "country": "Vietnam",
+      "latitude": 16.1,
+      "longitude": 108.216667,
+      "offshore": {
+        "latitude": 16.1,
+        "longitude": 109
+      }
+    },
+    {
+      "unlocode": "ILHFA",
+      "name": "Haifa",
+      "country": "Israel",
+      "latitude": 32.816667,
+      "longitude": 35.0,
+      "offshore": {
+        "latitude": 32.7665,
+        "longitude": 34.67224999999996
+      }
+    },
+    {
+      "unlocode": "CRPMN",
+      "name": "Puerto Moin",
+      "country": "Costa Rica",
+      "latitude": 10.0,
+      "longitude": -83.083333,
+      "offshore": {
+        "latitude": 10.64175,
+        "longitude": -83.04525000000001
+      }
+    },
+    {
+      "unlocode": "GHTEM",
+      "name": "Tema",
+      "country": "Ghana",
+      "latitude": 5.631944444,
+      "longitude": 0.015555556,
+      "offshore": {
+        "latitude": 4.383,
+        "longitude": 0.3392499999999927
+      }
+    },
+    {
+      "unlocode": "RUVVO",
+      "name": "Vladivostok",
+      "country": "Russia",
+      "latitude": 43.108888889,
+      "longitude": 131.888333333,
+      "offshore": {
+        "latitude": 42.75925,
+        "longitude": 131.98974999999996
+      }
+    },
+    {
+      "unlocode": "IDSRG",
+      "name": "Semarang",
+      "country": "Indonesia",
+      "latitude": -6.95,
+      "longitude": 110.416667,
+      "offshore": {
+        "latitude": -6.12925,
+        "longitude": 109.27949999999998
+      }
+    },
+    {
+      "unlocode": "PTLEI",
+      "name": "Porto De Leixoes",
+      "country": "Portugal",
+      "latitude": 41.183333,
+      "longitude": -8.7,
+      "offshore": {
+        "latitude": 41.252,
+        "longitude": -9.04774999999995
+      }
+    }
+  ]
+}

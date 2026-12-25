@@ -1,0 +1,24 @@
+{
+  "ports": [
+    {
+      "name": "Sulina",
+      "notes": "Historical commercial waterfront on the right bank of the Sulina branch, connected directly to the corrected mapped river track.",
+      "aliases": [
+        [
+          29.666667,
+          45.166667
+        ]
+      ],
+      "guide": [
+        [
+          29.674381540761964,
+          45.158990951007986
+        ],
+        [
+          29.67572525758533,
+          45.1593145037993
+        ]
+      ]
+    }
+  ]
+}

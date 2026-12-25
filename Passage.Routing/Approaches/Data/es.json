@@ -1,0 +1,70 @@
+{
+  "ports": [
+    {
+      "name": "Cádiz",
+      "notes": "Cádiz cruise basin, connected around the northern breakwater.",
+      "aliases": [
+        [-6.3, 36.533333]
+      ],
+      "guide": [
+        [-6.2874, 36.5343],
+        [-6.2818, 36.5385],
+        [-6.278, 36.542],
+        [-6.278, 36.5485],
+        [-6.29, 36.557]
+      ]
+    },
+    {
+      "name": "Ibiza",
+      "notes": "Passenger harbour at Ibiza, through the opening west of the Botafoc breakwater.",
+      "aliases": [
+        [1.45, 38.9]
+      ],
+      "guide": [
+        [1.4475, 38.9072],
+        [1.443, 38.9051],
+        [1.443, 38.9012],
+        [1.445, 38.894]
+      ]
+    },
+    {
+      "name": "Las Palmas",
+      "notes": "Las Palmas: reach the container basin around the southern tip of the outer breakwater.",
+      "aliases": [
+        [-15.416667, 28.15]
+      ],
+      "guide": [
+        [-15.41, 28.1385],
+        [-15.408, 28.122],
+        [-15.406, 28.116],
+        [-15.399, 28.114]
+      ]
+    },
+    {
+      "name": "Valencia",
+      "aliases": [
+        [-0.316667, 39.45]
+      ],
+      "guide": [
+        [-0.3195366, 39.4486957],
+        [-0.3139279, 39.441],
+        [-0.3089713, 39.4360435],
+        [-0.3047974, 39.4326522],
+        [-0.2982757, 39.4308261],
+        [-0.2941875, 39.4278125]
+      ]
+    },
+    {
+      "name": "Barcelona",
+      "notes": "Terminal Port Nou water anchor and southern harbour entrance.",
+      "aliases": [
+        [2.166667, 41.35]
+      ],
+      "guide": [
+        [2.168228089, 41.34897493],
+        [2.168228089, 41.31897493],
+        [2.181548995, 41.30897493]
+      ]
+    }
+  ]
+}

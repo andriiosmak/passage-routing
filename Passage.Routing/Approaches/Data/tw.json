@@ -1,0 +1,43 @@
+{
+  "ports": [
+    {
+      "name": "Keelung",
+      "notes": "Container-vessel-call audit: scoped harbour approaches. Keelung: approach the west container wharves clear of the western headland.",
+      "aliases": [
+        [121.766667, 25.133333]
+      ],
+      "guide": [
+        [121.7528, 25.151],
+        [121.7545, 25.1555],
+        [121.7518, 25.163],
+        [121.75, 25.193]
+      ]
+    },
+    {
+      "name": "Taichung",
+      "notes": "Taichung: pass the outer breakwaters and reach the inner container harbour.",
+      "aliases": [
+        [120.5, 24.3]
+      ],
+      "guide": [
+        [120.517, 24.281],
+        [120.51172, 24.28592],
+        [120.48596, 24.29952]
+      ]
+    },
+    {
+      "name": "Taipei",
+      "notes": "Taipei: use the outer harbour entrance to reach the container berths in Bali.",
+      "aliases": [
+        [121.4, 25.183333]
+      ],
+      "guide": [
+        [121.367, 25.1575],
+        [121.356, 25.152],
+        [121.344, 25.152],
+        [121.341, 25.167],
+        [121.343, 25.184]
+      ]
+    }
+  ]
+}

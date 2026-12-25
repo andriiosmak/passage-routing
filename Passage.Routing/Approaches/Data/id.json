@@ -1,0 +1,45 @@
+{
+  "ports": [
+    {
+      "name": "Gresik",
+      "notes": "Gresik's directory point is inland. Reach the legacy freight waterfront from Madura Strait.",
+      "aliases": [
+        [112.65, -7.15]
+      ],
+      "guide": [
+        [112.6651, -7.154],
+        [112.6655, -7.137],
+        [112.6531612, -7.107]
+      ]
+    },
+    {
+      "name": "Semarang",
+      "notes": "Semarang: reach the Tanjung Emas basin east of the old harbour pin.",
+      "aliases": [
+        [110.416667, -6.95]
+      ],
+      "guide": [
+        [110.4217, -6.941],
+        [110.4217, -6.9334]
+      ]
+    },
+    {
+      "name": "Jakarta",
+      "notes": "Pass southwest and west of the Thousand Islands on this approach.",
+      "aliases": [
+        [106.881961995872, -6.100004917257],
+        [106.883333, -6.1]
+      ],
+      "guide": [
+        [106.8815, -6.094],
+        [106.764843638889, -5.949409900794],
+        [106.670506800794, -5.893397403175],
+        [106.590910093651, -5.894380078571],
+        [106.447439485714, -5.883570649206],
+        [106.430734003968, -5.774493680159],
+        [106.437612731746, -5.652641930952],
+        [106.451370187302, -5.583854653175]
+      ]
+    }
+  ]
+}

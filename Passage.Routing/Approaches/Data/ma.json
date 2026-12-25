@@ -1,0 +1,17 @@
+{
+  "ports": [
+    {
+      "name": "Casablanca",
+      "notes": "Casablanca: enter the commercial basin around the end of the main breakwater.",
+      "aliases": [
+        [-7.616667, 33.6]
+      ],
+      "guide": [
+        [-7.598, 33.6146],
+        [-7.5908, 33.618],
+        [-7.59, 33.626],
+        [-7.559, 33.644]
+      ]
+    }
+  ]
+}

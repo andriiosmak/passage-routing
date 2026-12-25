@@ -1,0 +1,20 @@
+{
+  "ports": [
+    {
+      "name": "Jebel Ali",
+      "notes": "Jebel Ali's directory point is on the terminal. Exit past the breakwater and seaward of Palm Jumeirah.",
+      "aliases": [
+        [55.05, 25.016667]
+      ],
+      "guide": [
+        [55.044422, 25.016122],
+        [55.041683, 25.022261],
+        [55.033656, 25.024717],
+        [55.031767, 25.035767],
+        [55.033656, 25.044078],
+        [55.104, 25.149],
+        [55.146, 25.172]
+      ]
+    }
+  ]
+}

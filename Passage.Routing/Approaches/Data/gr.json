@@ -1,0 +1,16 @@
+{
+  "ports": [
+    {
+      "name": "Rhodes",
+      "notes": "Rhodes commercial basin, between the cruise piers.",
+      "aliases": [
+        [28.233333, 36.45]
+      ],
+      "guide": [
+        [28.2356, 36.4456],
+        [28.235, 36.4484],
+        [28.236, 36.453]
+      ]
+    }
+  ]
+}

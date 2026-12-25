@@ -1,0 +1,25 @@
+{
+  "ports": [
+    {
+      "name": "Sines",
+      "aliases": [[-8.866667, 37.95]],
+      "guide": [
+        [-8.886, 37.9385],
+        [-8.91, 37.94]
+      ]
+    },
+    {
+      "name": "Leixões",
+      "notes": "Leixões: pass south of the outer mole and north of the cruise-terminal breakwater.",
+      "aliases": [
+        [-8.7032, 41.184],
+        [-8.7, 41.183333]
+      ],
+      "guide": [
+        [-8.70645, 41.1775],
+        [-8.7055, 41.169],
+        [-8.721, 41.164]
+      ]
+    }
+  ]
+}

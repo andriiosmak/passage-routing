@@ -1,0 +1,24 @@
+{
+  "ports": [
+    {
+      "name": "Dammam",
+      "notes": "First container terminal water anchor and northern harbour exit, retaining the historical directory alias.",
+      "aliases": [
+        [
+          50.2,
+          26.5
+        ]
+      ],
+      "guide": [
+        [
+          50.194575276,
+          26.496345315
+        ],
+        [
+          50.194575276,
+          26.516345315
+        ]
+      ]
+    }
+  ]
+}

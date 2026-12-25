@@ -1,0 +1,34 @@
+{
+  "ports": [
+    {
+      "name": "Haifa",
+      "notes": "Haifa: use the opening east of the old main breakwater to reach the commercial harbour.",
+      "aliases": [
+        [35, 32.816667]
+      ],
+      "guide": [
+        [35.0145, 32.823],
+        [35.019, 32.827],
+        [35.0211, 32.832],
+        [35.0218, 32.839]
+      ]
+    },
+    {
+      "name": "Ashdod",
+      "notes": "Enter Ashdod from the north, east of the curving breakwater.",
+      "aliases": [
+        [34.65, 31.816667]
+      ],
+      "guide": [
+        [34.64021163, 31.82281568],
+        [34.63902206, 31.82697916],
+        [34.63922032, 31.83253046],
+        [34.6398151, 31.83927133],
+        [34.64001337, 31.8505722],
+        [34.63902206, 31.85533046],
+        [34.63148815, 31.85592524],
+        [34.6059125, 31.85077046]
+      ]
+    }
+  ]
+}

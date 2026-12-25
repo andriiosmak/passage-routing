@@ -1,0 +1,61 @@
+{
+  "ports": [
+    {
+      "name": "Antwerp – Noordzee Terminal",
+      "verifiedFairwaySource": "https://www.openstreetmap.org/relation/9745220",
+      "notes": "PSA Noordzee Terminal water anchor through the mapped Western Scheldt main fairway to the downstream bend. Historical city marker remains an alias. Downstream network attachment lies inside the mapped main fairway. Water anchor sits 22 m farther from the quay for strict shoreline clearance.",
+      "aliases": [
+        [
+          4.4,
+          51.216667
+        ],
+        [
+          4.265278,
+          51.3503
+        ]
+      ],
+      "guide": [
+        [
+          4.265278,
+          51.3501
+        ],
+        [
+          4.24025,
+          51.35236
+        ],
+        [
+          4.221,
+          51.367357743
+        ],
+        [
+          4.205,
+          51.396041407
+        ],
+        [
+          4.189,
+          51.398454991
+        ],
+        [
+          4.138,
+          51.373111407
+        ],
+        [
+          4.086,
+          51.369800161
+        ],
+        [
+          4.046,
+          51.37857878
+        ],
+        [
+          4.036230811,
+          51.392
+        ]
+      ],
+      "gateway": [
+        4.037375,
+        51.3985
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+using GeoPoint = Passage.Routing.Contracts.GeoPoint;
+using System.Diagnostics;
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using Passage.Routing.Algorithms;
+using Passage.Routing.Network;
+using Xunit;
+using Xunit.Abstractions;
+
+namespace Passage.Routing.Tests;
+
+// Guards bundled network integrity, snapping semantics and deployment-independent loading.
+public sealed class MaritimeNetworkTests(ITestOutputHelper output)
+{
+    [Fact]
+    public async Task Embedded_network_matches_reference_fingerprint_and_routes_without_filesystem_data()
+    {
+        using var stream = typeof(MaritimeNetwork).Assembly.GetManifestResourceStream("Passage.Routing.MaritimeNetwork");
+        Assert.NotNull(stream);
+        var hash = Convert.ToHexStringLower(SHA256.HashData(stream));
+        Assert.Equal("dd04384571e626fc4f33c071a4544a1160406f3b8014c921ef112220d7ed1cec", hash);
+        var allocated = GC.GetAllocatedBytesForCurrentThread();
+        var watch = Stopwatch.StartNew();
+        var network = MaritimeNetworkLoader.LoadDefault();
+        output.WriteLine(
+            $"Network load: {watch.Elapsed.TotalMilliseconds:F1} ms; allocations: {GC.GetAllocatedBytesForCurrentThread() - allocated:N0} bytes."
+        );
+        // The loader substitutes charted canal and harbour connections and removes the Møn chord.
+        // The Montréal Seaway replacement contributes 77 points in place of the original three.
+        // The Sulina repair removes three obsolete lines and adds two lines with 13 net points.
+        // The New Zealand corrections add 15 lines with 67 points and seven points to the Fiordland replacement.
+        // The Australian harbour repairs add eight lines with 124 points.
+        Assert.Equal(72500, network.Lines.Count);
+        // The Cape Cod Canal, St Lawrence and New York connections add 67 points.
+        // The Jiuduansha tidal-flat correction adds five points to the Yangtze edge.
+        // The mapped Panama Canal alignment adds 30 vertices while retaining both junctions.
+        // Updated canal and harbour approaches add 86 vertices.
+        Assert.Equal(151894, network.Lines.Sum(line => line.Points.Count));
+        Assert.True(network.Coordinates.Count > 30_000);
+        Assert.Contains(network.Coordinates, p => p.Longitude > 180);
+        Assert.Contains(network.Lines, line => line.Passage == "northwest");
+        var router = new MaritimeRouteService(network);
+        await router.GetRouteAsync([new(44.406667, 8.861389), new(37.933333, 23.65)], default);
+        watch.Restart();
+        for (var i = 0; i < 10; i++) await router.GetRouteAsync([new(44.406667, 8.861389), new(37.933333, 23.65)], default);
+        output.WriteLine($"Warm Atlantic route mean: {watch.Elapsed.TotalMilliseconds / 10:F1} ms.");
+    }
+
+    [Fact]
+    public void Dateline_node_identity_joins_both_longitude_spellings()
+    {
+        Assert.Equal(MaritimeNetwork.Identity(new(0, 180)), MaritimeNetwork.Identity(new(0, -180)));
+    }
+
+    [Theory]
+    [InlineData("{\"type\":\"Point\",\"features\":[]}")]
+    [InlineData("{\"type\":\"FeatureCollection\",\"features\":[]}")]
+    [InlineData("{\"type\":\"FeatureCollection\",\"features\":[{\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]}}]}")]
+    [InlineData("{\"type\":\"FeatureCollection\",\"features\":[{\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[1,2]]}}]}")]
+    [InlineData("{\"type\":\"FeatureCollection\",\"features\":[{\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[1,91],[2,2]]}}]}")]
+    [InlineData("{\"type\":\"FeatureCollection\",\"features\":[{\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[1,2,3],[2,2]]}}]}")]
+    public void Invalid_networks_fail_loudly(string json)
+    {
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
+        Assert.Throws<InvalidDataException>(() => MaritimeNetworkLoader.Load(stream));
+    }
+
+    [Theory]
+    [InlineData("[[181,0],[182,1]]")]
+    [InlineData("[[1,0,3],[2,1]]")]
+    [InlineData("[[1,0]]")]
+    [InlineData("""[["longitude",0],[2,1]]""")]
+    public void Regional_line_reader_rejects_invalid_coordinates(string json)
+    {
+        using var document = JsonDocument.Parse(json);
+        Assert.Throws<InvalidDataException>(() => RoutingData.ReadLineCoordinates(document.RootElement));
+    }
+
+    [Fact]
+    public void Network_line_reader_preserves_unwrapped_longitudes()
+    {
+        using var document = JsonDocument.Parse("[[180.755,1],[181,2]]");
+        var points = RoutingData.ReadLineCoordinates(document.RootElement, allowUnwrappedLongitude: true);
+        Assert.Equal(new GeoPoint(1, 180.755), points[0]);
+    }
+
+    [Fact]
+    public void Snapping_uses_nearest_line_then_vertex_not_nearest_global_vertex()
+    {
+        using var stream = new MemoryStream(
+            Encoding.UTF8.GetBytes(
+                """
+            {"type":"FeatureCollection","features":[
+                {"geometry":{"type":"LineString","coordinates":[[-10,0],[10,0]]}},
+                {"geometry":{"type":"LineString","coordinates":[[0,0.5],[0,1]]}}]}
+            """
+            )
+        );
+        var network = MaritimeNetworkLoader.Load(stream);
+        Assert.Equal(new GeoPoint(0, -10), NetworkSnapper.Snap(new(0.1, 0), network, default));
+        Assert.ThrowsAny<OperationCanceledException>(
+            () => NetworkSnapper.Snap(new(0.1, 0), network, new CancellationToken(true))
+        );
+    }
+
+    [Theory]
+    [InlineData(-0.000005, 0)]
+    [InlineData(0.000005, 1)]
+    [InlineData(-0.000006, -1)]
+    public void Node_identity_matches_javascript_rounding(double longitude, long expected)
+    {
+        Assert.Equal(expected, MaritimeNetwork.Identity(new(0, longitude)).Item1);
+    }
+}

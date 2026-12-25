@@ -1,0 +1,386 @@
+{
+  "baseLand": "Passage.Routing.Coastline",
+  "landReplacements": [
+    {
+      "description": "Detailed OSM shoreline at HKHKG including harbour edges and islands.",
+      "bounds": [114.17, 22.263, 114.259, 22.318],
+      "resource": "Passage.Routing.HKHKGCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at ARBUE including harbour edges and islands.",
+      "bounds": [-58.379, -34.612, -58.296266, -34.539586],
+      "resource": "Passage.Routing.ARBUECoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at ARUSH including harbour edges and islands.",
+      "bounds": [-68.316704, -54.843143, -68.221236, -54.799166],
+      "resource": "Passage.Routing.ARUSHCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at BLGUS including harbour edges and islands.",
+      "bounds": [-62.918261, 17.862102, -62.836705, 17.928222],
+      "resource": "Passage.Routing.BLGUSCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at CLCLR including harbour edges and islands.",
+      "bounds": [-70.179466, -52.929441, -70.083946, -52.885873],
+      "resource": "Passage.Routing.CLCLRCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at EGPSD including harbour edges and islands.",
+      "bounds": [32.282863, 31.256427, 32.369869, 31.307659],
+      "resource": "Passage.Routing.EGPSDCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at FRNCE including harbour edges and islands.",
+      "bounds": [7.237037, 43.635276, 7.30725, 43.715622],
+      "resource": "Passage.Routing.FRNCECoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at GBLIV including harbour edges and islands.",
+      "bounds": [-3.060976, 53.39725, -2.987315, 53.479245],
+      "resource": "Passage.Routing.GBLIVCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at JPMKW including harbour edges and islands.",
+      "bounds": [137.236779, 34.697088, 137.319527, 34.751419],
+      "resource": "Passage.Routing.JPMKWCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at KNBAS including harbour edges and islands.",
+      "bounds": [-62.734681, 17.223786, -62.66582, 17.309987],
+      "resource": "Passage.Routing.KNBASCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at KRPUS including harbour edges and islands.",
+      "bounds": [129.012606, 35.025965, 129.069843, 35.114116],
+      "resource": "Passage.Routing.KRPUSCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at MXZLO including harbour edges and islands.",
+      "bounds": [-104.374241, 19.021926, -104.295394, 19.083698],
+      "resource": "Passage.Routing.MXZLOCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at PRHUC including harbour edges and islands.",
+      "bounds": [-65.765701, 18.142766, -65.67207, 18.195459],
+      "resource": "Passage.Routing.PRHUCCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at PTLIS including harbour edges and islands.",
+      "bounds": [-9.219103, 38.662908, -9.137, 38.7155],
+      "resource": "Passage.Routing.PTLISCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at RUZAR including harbour edges and islands.",
+      "bounds": [131.067111, 42.593996, 131.130296, 42.652192],
+      "resource": "Passage.Routing.RUZARCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at TRIZT including harbour edges and islands.",
+      "bounds": [29.845697, 40.724246, 29.936356, 40.777486],
+      "resource": "Passage.Routing.TRIZTCoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at USCP4 including harbour edges and islands.",
+      "bounds": [-122.783211, 48.787565, -122.734438, 48.88219],
+      "resource": "Passage.Routing.USCP4CoastalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at USTPA including harbour edges and islands.",
+      "bounds": [-82.477522, 27.841353, -82.426129, 27.935046],
+      "resource": "Passage.Routing.USTPACoastalLand"
+    },
+    {
+      "description": "Use detailed OSM land for the BRSSO harbour window, retaining all mapped islands.",
+      "bounds": [-45.439096, -23.86025, -45.355096, -23.74025],
+      "resource": "Passage.Routing.BRSSOHarbourLand"
+    },
+    {
+      "description": "Use detailed OSM land for the PLGDN harbour window, retaining all mapped islands.",
+      "bounds": [18.65247, 54.34549, 18.69047, 54.43749],
+      "resource": "Passage.Routing.PLGDNHarbourLand"
+    },
+    {
+      "description": "Use detailed OSM land for the USNTD harbour window, retaining all mapped islands.",
+      "bounds": [-119.251231, 34.093191, -119.159231, 34.203191],
+      "resource": "Passage.Routing.USNTDHarbourLand"
+    },
+    {
+      "description": "Use detailed OSM land for the GBCOL harbour window, retaining all mapped islands.",
+      "bounds": [0.89, 51.78, 1.023, 51.9232],
+      "resource": "Passage.Routing.GBCOLHarbourLand"
+    },
+    {
+      "description": "Use detailed OSM land for the USANZ harbour window, retaining all mapped islands.",
+      "bounds": [-121.884, 37.993, -121.74, 38.045],
+      "resource": "Passage.Routing.USANZHarbourLand"
+    },
+    {
+      "description": "Use detailed OSM land for the FRURO harbour window, retaining all mapped islands.",
+      "bounds": [1.003805, 49.397577, 1.129805, 49.489577],
+      "resource": "Passage.Routing.FRUROHarbourLand"
+    },
+    {
+      "description": "Replace the Scheldt window with archived OSM land and the explicitly mapped river and main navigation fairway.",
+      "bounds": [3.95, 51.33, 4.283, 51.445],
+      "resource": "Passage.Routing.AntwerpScheldtLand"
+    },
+    {
+      "description": "Replace historic base land inside the verified Stockholm water window.",
+      "bounds": [
+        18.08,
+        59.17,
+        19.19,
+        59.47
+      ],
+      "resource": "Passage.Routing.StockholmBaseLand"
+    },
+    {
+      "description": "Correct false GSHHG land using the independently mapped Sydney Harbour NSW HydroArea water window.",
+      "bounds": [
+        151.17,
+        -33.89,
+        151.31,
+        -33.81
+      ],
+      "resource": "Passage.Routing.SydneyHarbourBaseLand"
+    },
+    {
+      "description": "Correct GSHHG false land along the mapped Port Pirie River channel.",
+      "bounds": [
+        137.97,
+        -33.185,
+        138.04,
+        -33.1
+      ],
+      "resource": "Passage.Routing.PortPirieBaseLand"
+    },
+    {
+      "description": "Correct falsely mapped Burnett River land at Bundaberg using the OSM river multipolygon.",
+      "bounds": [
+        152.375,
+        -24.778,
+        152.406,
+        -24.748
+      ],
+      "resource": "Passage.Routing.BundabergBaseLand"
+    },
+    {
+      "description": "Correct false GSHHG land along the archived mapped Tamar River centreline.",
+      "bounds": [
+        146.75,
+        -41.445,
+        147.14,
+        -41.055
+      ],
+      "resource": "Passage.Routing.TamarBaseLand"
+    },
+    {
+      "description": "Correct base land in the independently mapped St Lawrence water corridor.",
+      "bounds": [
+        -73.62,
+        45.45,
+        -71.12,
+        46.9
+      ],
+      "resource": "Passage.Routing.StLawrenceBaseLand"
+    },
+    {
+      "description": "Correct base land in the independently mapped Santarém water corridor.",
+      "bounds": [
+        -54.9,
+        -2.55,
+        -54.55,
+        -2.12
+      ],
+      "resource": "Passage.Routing.SantaremBaseLand"
+    },
+    {
+      "description": "Correct base land in the independently mapped Cape Cod water corridor.",
+      "bounds": [
+        -70.65,
+        41.71,
+        -70.46,
+        41.81
+      ],
+      "resource": "Passage.Routing.CapeCodBaseLand"
+    },
+    {
+      "description": "Replace the historical East River land window with independently mapped OSM coastline.",
+      "bounds": [
+        -74.12,
+        40.62,
+        -73.75,
+        40.84
+      ],
+      "resource": "Passage.Routing.NewYorkEastRiverBaseLand"
+    },
+    {
+      "description": "Preserve the charted historic non-drying Manukau channel within a bounded route corridor using LINZ depth polygons and OSM shoreline.",
+      "bounds": [
+        174.1,
+        -37.12,
+        174.81,
+        -36.91
+      ],
+      "resource": "Passage.Routing.ManukauBaseLand"
+    }
+  ],
+  "regionalLand": [
+    "Passage.Routing.SydneyLand",
+    "Passage.Routing.BradleysHeadLand",
+    "Passage.Routing.RangitotoLand",
+    "Passage.Routing.SpikeIslandLand",
+    "Passage.Routing.TsumekizakiLand",
+    "Passage.Routing.NewZealandApproachLand",
+    "Passage.Routing.BrisbaneApproachLand",
+    "Passage.Routing.KielFjordLand",
+    "Passage.Routing.RandomPortApproachLand",
+    "Passage.Routing.BanksStraitLand",
+    "Passage.Routing.DubaiTransitLand",
+    "Passage.Routing.LianyungangReviewLand",
+    "Passage.Routing.SeattleReviewLand",
+    "Passage.Routing.VancouverReviewLand"
+  ],
+  "portLand": [
+    "Passage.Routing.AuditedPortLand"
+  ],
+  "riverPolygons": ["Passage.Routing.ThamesWater", "Passage.Routing.AuditedRiverWater", "Passage.Routing.SeineWater", "Passage.Routing.AmazonEstuaryWater", "Passage.Routing.SydneyHydroWater", "Passage.Routing.BritishApproachWater", "Passage.Routing.KielCanalWater", "Passage.Routing.SuezCanalWater", "Passage.Routing.PanamaCanalWater", "Passage.Routing.KarnaphuliWater", "Passage.Routing.RiverMouthWater", "Passage.Routing.RiverDeltaWater", "Passage.Routing.MinjiangWater", "Passage.Routing.JinjiangWater", "Passage.Routing.HuonWater", "Passage.Routing.DniesterWater"],
+  "mappedWater": [
+    "Passage.Routing.ReviewedPortWater",
+    "Passage.Routing.KielCanalWater",
+    "Passage.Routing.SuezCanalWater",
+    "Passage.Routing.PanamaCanalWater",
+    "Passage.Routing.BritishApproachWater",
+    "Passage.Routing.ApproachWater",
+    "Passage.Routing.NewZealandApproachWater",
+    "Passage.Routing.HoustonApproachWater",
+    "Passage.Routing.SeineWater",
+    "Passage.Routing.HuonWater",
+    "Passage.Routing.KarnaphuliWater",
+    "Passage.Routing.RiverMouthWater",
+    "Passage.Routing.RiverDeltaWater",
+    "Passage.Routing.MinjiangWater",
+    "Passage.Routing.JinjiangWater",
+    "Passage.Routing.DniesterWater",
+    "Passage.Routing.PasurWater",
+    "Passage.Routing.HamptonWater",
+    "Passage.Routing.SaintLawrenceWater",
+    "Passage.Routing.HaiphongWater",
+    "Passage.Routing.ThailandWater",
+    "Passage.Routing.ElbeWater",
+    "Passage.Routing.ThamesWater",
+    "Passage.Routing.GuayasRiverWater",
+    "Passage.Routing.PearlRiverWater",
+    "Passage.Routing.YongWater",
+    "Passage.Routing.SaigonRiverWater",
+    "Passage.Routing.HunterApproachWater",
+    "Passage.Routing.RigaApproachWater",
+    "Passage.Routing.JacksonvilleApproachWater",
+    "Passage.Routing.AmsterdamApproachWater",
+    "Passage.Routing.MontrealSeawayWater",
+    "Passage.Routing.AuditedRiverWater",
+    "Passage.Routing.UkraineCoastalWater",
+    "Passage.Routing.UkraineRiverWater",
+    "Passage.Routing.AntwerpScheldtWater"
+  ],
+  "structureOutlines": [
+    {
+      "description": "Pearl River industrial quay at Guangzhou.",
+      "points": [
+        [113.31051, 23.05684],
+        [113.312173, 23.05684],
+        [113.316871, 23.05672],
+        [113.317742, 23.056027],
+        [113.317556, 23.055342],
+        [113.316809, 23.054876],
+        [113.31404, 23.05472],
+        [113.313356, 23.054316],
+        [113.310618, 23.054284]
+      ]
+    },
+    {
+      "description": "Reclaimed terminal facing the Yangpu approach.",
+      "points": [
+        [109.151196, 19.72219],
+        [109.160291, 19.725305],
+        [109.168016, 19.72518],
+        [109.173124, 19.723062],
+        [109.177609, 19.722564],
+        [109.176986, 19.720321],
+        [109.164029, 19.707987],
+        [109.151196, 19.707738]
+      ]
+    }
+  ],
+  "structureLand": [
+    "Passage.Routing.HarbourStructuresOsm",
+    "Passage.Routing.MontrealSeawayLand",
+    "Passage.Routing.StockholmApproachLand",
+    "Passage.Routing.RandomPortApproachEightLand",
+    "Passage.Routing.AuditedRiverLand",
+    "Passage.Routing.UkraineCoastalLand",
+    "Passage.Routing.UkraineRiverLand",
+    "Passage.Routing.SydneyHeadsLand",
+    "Passage.Routing.SydneyHarbourConfirmedLand"
+  ],
+  "canalBuffers": {
+    "suez": 0.005,
+    "panama": 0.00015,
+    "kiel": 0.00015,
+    "corinth": 0.005
+  },
+  "shortcutValidationRegions": [
+    {
+      "description": "Complete archived OSM coastline for dammam offshore approach and clearance checks.",
+      "bounds": [49.95, 26.0, 51.15, 27.1],
+      "resource": "Passage.Routing.DammamOffshoreReferenceLand",
+      "adaptiveClearance": true
+    },
+    {
+      "description": "Complete archived OSM coastline for lianyungang-offshore offshore approach and clearance checks.",
+      "bounds": [119.3, 34.05, 121.1, 35.2],
+      "resource": "Passage.Routing.LianyungangOffshoreReferenceLand",
+      "adaptiveClearance": true
+    },
+    {
+      "description": "Complete archived OSM land inside the bounded Dubai transit coastline window.",
+      "bounds": [55.18, 25.195, 55.29, 25.29],
+      "resource": "Passage.Routing.DubaiTransitLand"
+    },
+    {
+      "description": "Complete archived coastline and separately mapped inland waterways for the audited Ukrainian Black Sea and Azov approaches.",
+      "bounds": [28.183488599999997, 43.995999999999995, 37.763, 47.183333000000005],
+      "resource": "Passage.Routing.UkraineShortcutReferenceLand"
+    },
+    {
+      "description": "Complete archived New Zealand coastline and independently mapped LINZ river water for the audited routes.",
+      "bounds": [165, -49, 179.95, -33],
+      "resource": "Passage.Routing.NewZealandShortcutReferenceLand"
+    },
+    {
+      "description": "Complete archived Sydney coastal shorelines with independently verified NSW HydroArea water in the harbour window.",
+      "bounds": [150.9, -34.3, 152, -33.3],
+      "resource": "Passage.Routing.SydneyShortcutReferenceLand"
+    },
+    {
+      "description": "Complete archived Cairns coastline in the independently checked coastal and offshore window.",
+      "bounds": [145.55, -17.15, 146.3, -16.25],
+      "resource": "Passage.Routing.CairnsShortcutReferenceLand"
+    },
+    {
+      "description": "Complete archived OSM coastline for Baltic open water and Irbe Strait",
+      "bounds": [19.9, 55.4, 25.2, 58.7],
+      "resource": "Passage.Routing.BalticOffshoreShortcutReferenceLand",
+      "adaptiveClearance": true
+    },
+    {
+      "description": "Complete archived OSM coastline for Bahamas offshore waters around Acklins",
+      "bounds": [-77, 19, -71, 26],
+      "resource": "Passage.Routing.BahamasOffshoreShortcutReferenceLand",
+      "adaptiveClearance": true
+    }
+  ],
+  "riverCorridorBuffer": 0.00015
+}

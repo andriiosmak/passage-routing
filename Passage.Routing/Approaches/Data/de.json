@@ -1,0 +1,26 @@
+{
+  "ports": [
+    {
+      "name": "Wilhelmshaven",
+      "aliases": [[8.166667, 53.533333]],
+      "guide": [
+        [8.171667, 53.542333],
+        [8.28075, 53.631]
+      ]
+    },
+    {"name": "Hamburg", "aliases": [[9.933333, 53.55]], "guide": [[9.933385271202845, 53.54421442669313], [9.908141342636554, 53.54171442669313], [9.849238842648546, 53.54671442669313], [9.8335, 53.5505], [9.693, 53.569], [9.6802, 53.569], [9.625643409791055, 53.589000000000006], [9.55828681958211, 53.619], [9.535, 53.63325], [9.535, 53.64205], [9.45067609821309, 53.73325], [9.3905, 53.779250000000005], [9.354062500000001, 53.8009375], [9.337130350311487, 53.830937500000005]], "notes": "OSM river polygon coverage checked on each saved segment. OpenStreetMap contributors, ODbL.", "verifiedFairwaySource": "https://download.geofabrik.de/europe/germany/hamburg.html"},
+    {
+      "name": "Kiel",
+      "notes": "Meet the water beside Ostseekai and connect to the existing inner Kiel Fjord node.",
+      "aliases": [
+        [10.133333, 54.316667]
+      ],
+      "guide": [
+        [10.1499, 54.3284],
+        [10.162, 54.3375],
+        [10.1645, 54.354],
+        [10.162375, 54.3665]
+      ]
+    }
+  ]
+}

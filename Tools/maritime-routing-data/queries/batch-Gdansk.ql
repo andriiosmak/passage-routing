@@ -1,0 +1,1 @@
+[out:json][timeout:30];(way["water"~"^(river|canal|harbour|tidal|lagoon)$"](54.25,18.5,54.6,18.85);relation["water"~"^(river|canal|harbour|tidal|lagoon)$"](54.25,18.5,54.6,18.85);way["waterway"~"^(riverbank|dock)$"](54.25,18.5,54.6,18.85);relation["waterway"~"^(riverbank|dock)$"](54.25,18.5,54.6,18.85););out body geom;

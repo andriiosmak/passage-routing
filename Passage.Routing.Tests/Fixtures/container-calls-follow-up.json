@@ -1,0 +1,61 @@
+{
+  "source": "December 13 container-vessel-call audit and DP World terminal position",
+  "selection": "Follow-up for five unresolved candidates. Original offshore pins for Bangkok, Shimizu and Puerto Barrios, and frozen Sea Reach and Java Sea endpoints for London Gateway and the legacy Gresik directory record.",
+  "ports": [
+    {
+      "unlocode": "THBKK",
+      "name": "Bangkok",
+      "country": "Thailand",
+      "latitude": 13.75,
+      "longitude": 100.5,
+      "offshore": {
+        "latitude": 13,
+        "longitude": 100.40025000000003
+      }
+    },
+    {
+      "unlocode": "JPSMZ",
+      "name": "Shimizu Ko",
+      "country": "Japan",
+      "latitude": 35.016667,
+      "longitude": 138.5,
+      "offshore": {
+        "latitude": 35,
+        "longitude": 139.29999999999995
+      }
+    },
+    {
+      "unlocode": "GTPBR",
+      "name": "Puerto Barrios",
+      "country": "Guatemala",
+      "latitude": 15.733333,
+      "longitude": -88.6,
+      "offshore": {
+        "latitude": 16.25,
+        "longitude": -87.79775000000001
+      }
+    },
+    {
+      "unlocode": "GBLGP",
+      "name": "London Gateway Port",
+      "country": "United Kingdom",
+      "latitude": 51.5045,
+      "longitude": 0.505833333,
+      "offshore": {
+        "latitude": 51.50375,
+        "longitude": 0.82625
+      }
+    },
+    {
+      "unlocode": "IDGRE",
+      "name": "Gresik",
+      "country": "Indonesia",
+      "latitude": -7.15,
+      "longitude": 112.65,
+      "offshore": {
+        "latitude": -6.85,
+        "longitude": 112.65
+      }
+    }
+  ]
+}

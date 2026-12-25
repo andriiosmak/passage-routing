@@ -1,0 +1,21 @@
+{
+  "ports": [
+    {
+      "name": "Papeete",
+      "notes": "Papeete harbour is approached through Passe de Papeete at the southwest end of the reef breakwater.",
+      "aliases": [
+        [-149.583333, -17.533333]
+      ],
+      "guide": [
+        [-149.5725, -17.5368],
+        [-149.5735, -17.5395],
+        [-149.578, -17.5405],
+        [-149.583, -17.541],
+        [-149.586, -17.5368],
+        [-149.59, -17.532],
+        [-149.598, -17.52],
+        [-149.7, -17.4]
+      ]
+    }
+  ]
+}

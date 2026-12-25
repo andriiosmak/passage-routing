@@ -1,0 +1,15 @@
+{
+  "ports": [
+    {
+      "name": "Moín",
+      "notes": "Moín: stop in water alongside the offshore container terminal.",
+      "aliases": [
+        [-83.083333, 10]
+      ],
+      "guide": [
+        [-83.0924, 10.0151],
+        [-83.0894, 10.0211]
+      ]
+    }
+  ]
+}

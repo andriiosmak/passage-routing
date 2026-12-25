@@ -1,0 +1,1347 @@
+{
+  "source": "\u00a9 OpenStreetMap contributors / ODbL. Frozen rectangles completely inside the archived split land polygon, selected where the 2026-12-18 baseline public water geometry crossed land. Each entry is [west, south, east, north]. Coordinates and offshore partner come from the frozen audit inputs.",
+  "cases": [
+    {
+      "code": "IDBOA",
+      "port": {
+        "latitude": -8.75,
+        "longitude": 115.216667
+      },
+      "offshore": {
+        "latitude": -9.089375,
+        "longitude": 115.60424999999998
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          115.235797105,
+          -8.79870144,
+          115.235914793,
+          -8.798583751
+        ],
+        [
+          115.235605949,
+          -8.802433729,
+          115.236105949,
+          -8.801933729
+        ],
+        [
+          115.235603946,
+          -8.802631792,
+          115.236103946,
+          -8.802131792
+        ]
+      ]
+    },
+    {
+      "code": "ARBUE",
+      "port": {
+        "latitude": -34.6,
+        "longitude": -58.366667
+      },
+      "offshore": {
+        "latitude": -34.29475,
+        "longitude": -58.20024999999998
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          -58.359569249,
+          -34.604959989,
+          -58.359069249,
+          -34.604459989
+        ],
+        [
+          -58.356601783,
+          -34.60715,
+          -58.356101783,
+          -34.60665
+        ],
+        [
+          -58.356593412,
+          -34.597232468,
+          -58.356093412,
+          -34.596732468
+        ],
+        [
+          -58.365594105,
+          -34.600310574,
+          -58.365094105,
+          -34.599810574
+        ]
+      ]
+    },
+    {
+      "code": "USTPA",
+      "port": {
+        "latitude": 27.916667,
+        "longitude": -82.45
+      },
+      "offshore": {
+        "latitude": 27.93625,
+        "longitude": -83.00725
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          -82.44721365,
+          27.914933035,
+          -82.44671365,
+          27.915433035
+        ],
+        [
+          -82.472911954,
+          27.822437005,
+          -82.472790596,
+          27.822558363
+        ],
+        [
+          -82.679222874,
+          27.694351558,
+          -82.679211688,
+          27.694362743
+        ],
+        [
+          -82.736218805,
+          27.683926101,
+          -82.736137565,
+          27.684007342
+        ],
+        [
+          -82.447845181,
+          27.916607151,
+          -82.447345181,
+          27.917107151
+        ]
+      ]
+    },
+    {
+      "code": "MYPEN",
+      "port": {
+        "latitude": 5.416667,
+        "longitude": 100.35
+      },
+      "offshore": {
+        "latitude": 7.318,
+        "longitude": 100.68224999999995
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          100.366505695,
+          5.091139976,
+          100.367005695,
+          5.091639976
+        ],
+        [
+          104.298300397,
+          1.36216952,
+          104.298512056,
+          1.362381178
+        ]
+      ]
+    },
+    {
+      "code": "FRNCE",
+      "port": {
+        "latitude": 43.7,
+        "longitude": 7.283333
+      },
+      "offshore": {
+        "latitude": 43.4825,
+        "longitude": 7.514374999999973
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          7.28397497,
+          43.698496964,
+          7.284299334,
+          43.698821328
+        ],
+        [
+          7.286121278,
+          43.694280445,
+          7.2865576,
+          43.694716766
+        ],
+        [
+          7.283970505,
+          43.698500306,
+          7.284298394,
+          43.698828195
+        ]
+      ]
+    },
+    {
+      "code": "GBBEL",
+      "port": {
+        "latitude": 54.616667,
+        "longitude": -5.9
+      },
+      "offshore": {
+        "latitude": 54.6845,
+        "longitude": -5.446000000000026
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          -5.885848675,
+          54.624759694,
+          -5.885673814,
+          54.624934554
+        ],
+        [
+          -5.877554379,
+          54.631760321,
+          -5.877526009,
+          54.631788691
+        ],
+        [
+          -5.872767796,
+          54.635791873,
+          -5.872716382,
+          54.635843287
+        ]
+      ]
+    },
+    {
+      "code": "GBDVR",
+      "port": {
+        "latitude": 51.116667,
+        "longitude": 1.333333
+      },
+      "offshore": {
+        "latitude": 51.325874999999996,
+        "longitude": 1.6056250000000318
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          1.336861716,
+          51.115702938,
+          1.336901768,
+          51.11574299
+        ],
+        [
+          1.341895322,
+          51.117564669,
+          1.34191046,
+          51.117579806
+        ]
+      ]
+    },
+    {
+      "code": "PTLIS",
+      "port": {
+        "latitude": 38.7,
+        "longitude": -9.166667
+      },
+      "offshore": {
+        "latitude": 38.4855,
+        "longitude": -8.932999999999993
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          -9.166850391,
+          38.699802342,
+          -9.166463332,
+          38.700189402
+        ],
+        [
+          -9.166862485,
+          38.699804515,
+          -9.166471515,
+          38.700195485
+        ]
+      ]
+    },
+    {
+      "code": "JPHKD",
+      "port": {
+        "latitude": 41.783333,
+        "longitude": 140.716667
+      },
+      "offshore": {
+        "latitude": 41.9,
+        "longitude": 141.25
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          140.703016662,
+          41.783083,
+          140.703516662,
+          41.783583
+        ],
+        [
+          140.70299806,
+          41.783070802,
+          140.70349806,
+          41.783570802
+        ]
+      ]
+    },
+    {
+      "code": "FRCER",
+      "port": {
+        "latitude": 49.65,
+        "longitude": -1.633333
+      },
+      "offshore": {
+        "latitude": 49.89225,
+        "longitude": -1.8182500000000346
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          -1.631888571,
+          49.651832466,
+          -1.631499425,
+          49.652221612
+        ],
+        [
+          -1.62167892,
+          49.658723074,
+          -1.621605684,
+          49.658796311
+        ],
+        [
+          -1.623370198,
+          49.673942229,
+          -1.623325089,
+          49.673987338
+        ],
+        [
+          -1.631951935,
+          49.651801533,
+          -1.631632498,
+          49.65212097
+        ]
+      ]
+    },
+    {
+      "code": "ESAGP",
+      "port": {
+        "latitude": 36.716667,
+        "longitude": -4.416667
+      },
+      "offshore": {
+        "latitude": 36.394625000000005,
+        "longitude": -4.269625000000019
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          -4.41818127,
+          36.711764403,
+          -4.417900612,
+          36.712045061
+        ],
+        [
+          -4.421094628,
+          36.70193677,
+          -4.420594628,
+          36.70243677
+        ]
+      ]
+    },
+    {
+      "code": "CYLMS",
+      "port": {
+        "latitude": 34.648889,
+        "longitude": 33.019722
+      },
+      "offshore": {
+        "latitude": 34.69475,
+        "longitude": 33.37474999999995
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          33.026245905,
+          34.648576293,
+          33.026352697,
+          34.648683084
+        ]
+      ]
+    },
+    {
+      "code": "MYPEN_sea_side",
+      "port": {
+        "latitude": 5.416667,
+        "longitude": 100.35
+      },
+      "offshore": {
+        "latitude": 5.4,
+        "longitude": 99.97000000000003
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          100.325871837,
+          5.363781975,
+          100.326241522,
+          5.36415166
+        ],
+        [
+          100.309924074,
+          5.318998769,
+          100.30999529,
+          5.319069986
+        ],
+        [
+          100.307559104,
+          5.312539958,
+          100.307789596,
+          5.31277045
+        ],
+        [
+          100.281260119,
+          5.259402745,
+          100.281760119,
+          5.259902745
+        ]
+      ]
+    },
+    {
+      "code": "ARUSH_sea_side",
+      "port": {
+        "latitude": -54.816667,
+        "longitude": -68.3
+      },
+      "offshore": {
+        "latitude": -54.89,
+        "longitude": -67.80000000000001
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          -68.300080507,
+          -54.816751681,
+          -68.299912213,
+          -54.816583387
+        ],
+        [
+          -68.300084997,
+          -54.816751997,
+          -68.299915003,
+          -54.816582003
+        ]
+      ]
+    },
+    {
+      "code": "ESCAD",
+      "port": {
+        "latitude": 36.533333,
+        "longitude": -6.3
+      },
+      "offshore": {
+        "latitude": 36.7645,
+        "longitude": -6.474500000000035
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          -6.310230926,
+          36.528230443,
+          -6.31021975,
+          36.528241618
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 36.5343,
+        "longitude": -6.2874
+      },
+      "approachGates": []
+    },
+    {
+      "code": "ESIBZ",
+      "port": {
+        "latitude": 38.9,
+        "longitude": 1.45
+      },
+      "offshore": {
+        "latitude": 38.9875,
+        "longitude": 1.0964999999999918
+      },
+      "pinOnLand": false,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 38.9072,
+        "longitude": 1.4475
+      },
+      "approachGates": []
+    },
+    {
+      "code": "GRRHO",
+      "port": {
+        "latitude": 36.45,
+        "longitude": 28.233333
+      },
+      "offshore": {
+        "latitude": 36.4825,
+        "longitude": 27.89575000000002
+      },
+      "pinOnLand": false,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 36.4456,
+        "longitude": 28.2356
+      },
+      "approachGates": []
+    },
+    {
+      "code": "BRREC",
+      "port": {
+        "latitude": -8.05,
+        "longitude": -34.866667
+      },
+      "offshore": {
+        "latitude": -8.8,
+        "longitude": -34.69999999999999
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          -34.863475787,
+          -8.050855074,
+          -34.863384818,
+          -8.050764105
+        ],
+        [
+          -34.853168962,
+          -8.053415778,
+          -34.85310571,
+          -8.053352526
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": -8.05,
+        "longitude": -34.866667
+      },
+      "approachGates": [
+        {
+          "latitude": -8.0448,
+          "longitude": -34.86
+        }
+      ]
+    },
+    {
+      "code": "PFPPT",
+      "port": {
+        "latitude": -17.533333,
+        "longitude": -149.583333
+      },
+      "offshore": {
+        "latitude": -17.34125,
+        "longitude": -149.78250000000003
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          -149.577890091,
+          -17.530742275,
+          -149.57754038,
+          -17.530392564
+        ],
+        [
+          -149.575588954,
+          -17.529544676,
+          -149.575494378,
+          -17.5294501
+        ],
+        [
+          -149.575217732,
+          -17.52934006,
+          -149.575209295,
+          -17.529331623
+        ],
+        [
+          -149.568021814,
+          -17.52309531,
+          -149.567833939,
+          -17.522907435
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": -17.5368,
+        "longitude": -149.5725
+      },
+      "approachGates": [
+        {
+          "latitude": -17.5405,
+          "longitude": -149.578
+        }
+      ]
+    },
+    {
+      "code": "GBTIL",
+      "port": {
+        "latitude": 51.466667,
+        "longitude": 0.333333
+      },
+      "offshore": {
+        "latitude": 51.45775,
+        "longitude": 0.7754999999999654
+      },
+      "pinOnLand": true,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 51.4497,
+        "longitude": 0.3642
+      },
+      "approachGates": [
+        {
+          "latitude": 51.47375,
+          "longitude": 0.457
+        }
+      ]
+    },
+    {
+      "code": "USMSY",
+      "port": {
+        "latitude": 29.95,
+        "longitude": -90.05
+      },
+      "offshore": {
+        "latitude": 28.82,
+        "longitude": -89.44
+      },
+      "pinOnLand": true,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 29.94,
+        "longitude": -90.06
+      },
+      "approachGates": [
+        {
+          "latitude": 29.8788,
+          "longitude": -89.9653
+        },
+        {
+          "latitude": 29.14665,
+          "longitude": -89.257
+        },
+        {
+          "latitude": 28.884,
+          "longitude": -89.4316
+        }
+      ]
+    },
+    {
+      "code": "BRMAO",
+      "port": {
+        "latitude": -3.133333,
+        "longitude": -60.016667
+      },
+      "offshore": {
+        "latitude": 0,
+        "longitude": -48
+      },
+      "pinOnLand": true,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": -3.145,
+        "longitude": -60.017
+      },
+      "approachGates": [
+        {
+          "latitude": -3.164,
+          "longitude": -59.972
+        },
+        {
+          "latitude": -3.12,
+          "longitude": -58.336
+        },
+        {
+          "latitude": -0.05,
+          "longitude": -51.066
+        },
+        {
+          "latitude": 0.125209,
+          "longitude": -50.750398
+        },
+        {
+          "latitude": 0.503566,
+          "longitude": -48.957469
+        }
+      ]
+    },
+    {
+      "code": "UAILK",
+      "port": {
+        "latitude": 46.3,
+        "longitude": 30.65
+      },
+      "offshore": {
+        "latitude": 46.528,
+        "longitude": 30.949250000000006
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          30.66282526597329,
+          46.29187456413932,
+          30.662925265973293,
+          46.29197456413932
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 46.327,
+        "longitude": 30.658
+      },
+      "approachGates": [
+        {
+          "latitude": 46.32,
+          "longitude": 30.666
+        },
+        {
+          "latitude": 46.3202,
+          "longitude": 30.675
+        }
+      ]
+    },
+    {
+      "code": "UAODS",
+      "port": {
+        "latitude": 46.483333,
+        "longitude": 30.733333
+      },
+      "offshore": {
+        "latitude": 46.053,
+        "longitude": 30.731499999999983
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          30.73911949626308,
+          46.496420892578215,
+          30.739219496263082,
+          46.49652089257822
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 46.494,
+        "longitude": 30.749
+      },
+      "approachGates": [
+        {
+          "latitude": 46.499,
+          "longitude": 30.755
+        },
+        {
+          "latitude": 46.501,
+          "longitude": 30.767
+        }
+      ]
+    },
+    {
+      "code": "UAYZE",
+      "port": {
+        "latitude": 46.6,
+        "longitude": 31.016667
+      },
+      "offshore": {
+        "latitude": 46.25,
+        "longitude": 30.900499999999965
+      },
+      "pinOnLand": false,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 46.619,
+        "longitude": 31.021
+      },
+      "approachGates": [
+        {
+          "latitude": 46.606,
+          "longitude": 31.018
+        },
+        {
+          "latitude": 46.598,
+          "longitude": 31.014
+        }
+      ]
+    },
+    {
+      "code": "UABGD",
+      "port": {
+        "latitude": 46.181944,
+        "longitude": 30.376389
+      },
+      "offshore": {
+        "latitude": 46.053,
+        "longitude": 30.731499999999983
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          30.470184424755978,
+          46.080711241451795,
+          30.470207104683666,
+          46.080733921379476
+        ],
+        [
+          30.47256869215219,
+          46.078876527474094,
+          30.472668692152194,
+          46.0789765274741
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 46.18109243,
+        "longitude": 30.37810167
+      },
+      "approachGates": [
+        {
+          "latitude": 46.1172757,
+          "longitude": 30.4583072
+        },
+        {
+          "latitude": 46.0770116,
+          "longitude": 30.4678559
+        }
+      ]
+    },
+    {
+      "code": "UASKD",
+      "port": {
+        "latitude": 46.1,
+        "longitude": 32.916667
+      },
+      "offshore": {
+        "latitude": 46.528,
+        "longitude": 30.949250000000006
+      },
+      "pinOnLand": false,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 46.106,
+        "longitude": 32.9116
+      },
+      "approachGates": [
+        {
+          "latitude": 46.102,
+          "longitude": 32.912
+        },
+        {
+          "latitude": 46.095,
+          "longitude": 32.915
+        }
+      ]
+    },
+    {
+      "code": "UAKEH",
+      "port": {
+        "latitude": 45.35,
+        "longitude": 36.483333
+      },
+      "offshore": {
+        "latitude": 45.59075,
+        "longitude": 36.22149999999999
+      },
+      "pinOnLand": false,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 45.3555,
+        "longitude": 36.4805
+      },
+      "approachGates": [
+        {
+          "latitude": 45.354,
+          "longitude": 36.4855
+        },
+        {
+          "latitude": 45.35,
+          "longitude": 36.495
+        }
+      ]
+    },
+    {
+      "code": "UAZKA",
+      "port": {
+        "latitude": 45.2,
+        "longitude": 33.383333
+      },
+      "offshore": {
+        "latitude": 44.1545,
+        "longitude": 34.028999999999996
+      },
+      "pinOnLand": true,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 45.1885,
+        "longitude": 33.378
+      },
+      "approachGates": [
+        {
+          "latitude": 45.1855,
+          "longitude": 33.383
+        },
+        {
+          "latitude": 45.177,
+          "longitude": 33.392
+        }
+      ]
+    },
+    {
+      "code": "UAMPW",
+      "port": {
+        "latitude": 47.083333,
+        "longitude": 37.566667
+      },
+      "offshore": {
+        "latitude": 46.81025,
+        "longitude": 37.575000000000045
+      },
+      "pinOnLand": false,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 47.057,
+        "longitude": 37.5135
+      },
+      "approachGates": [
+        {
+          "latitude": 47.054,
+          "longitude": 37.515
+        },
+        {
+          "latitude": 47.052,
+          "longitude": 37.518
+        }
+      ]
+    },
+    {
+      "code": "UAFEO",
+      "port": {
+        "latitude": 45.016667,
+        "longitude": 35.433333
+      },
+      "offshore": {
+        "latitude": 44.4655,
+        "longitude": 35.491499999999974
+      },
+      "pinOnLand": false,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 45.028,
+        "longitude": 35.394
+      },
+      "approachGates": [
+        {
+          "latitude": 45.032,
+          "longitude": 35.394
+        },
+        {
+          "latitude": 45.036,
+          "longitude": 35.405
+        }
+      ]
+    },
+    {
+      "code": "UASVP",
+      "port": {
+        "latitude": 44.616667,
+        "longitude": 33.533333
+      },
+      "offshore": {
+        "latitude": 44.1545,
+        "longitude": 34.028999999999996
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          33.53257499604612,
+          44.616617,
+          33.532674996046126,
+          44.616717
+        ],
+        [
+          33.52414465865779,
+          44.616617,
+          33.52424465865779,
+          44.616717
+        ],
+        [
+          33.5170687945453,
+          44.616617,
+          33.517168794545306,
+          44.616717
+        ],
+        [
+          33.510431191626964,
+          44.616617,
+          33.51053119162697,
+          44.616717
+        ],
+        [
+          33.505461344745456,
+          44.616617,
+          33.50556134474546,
+          44.616717
+        ],
+        [
+          33.38577212645184,
+          44.58328173309359,
+          33.385872126451844,
+          44.583381733093596
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 44.621,
+        "longitude": 33.527
+      },
+      "approachGates": [
+        {
+          "latitude": 44.6216,
+          "longitude": 33.515
+        },
+        {
+          "latitude": 44.622,
+          "longitude": 33.506
+        }
+      ]
+    },
+    {
+      "code": "UANLV",
+      "port": {
+        "latitude": 46.95,
+        "longitude": 31.983333
+      },
+      "offshore": {
+        "latitude": 46.528,
+        "longitude": 30.949250000000006
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          31.92983144559782,
+          46.772114885643084,
+          31.929931445597823,
+          46.77221488564309
+        ],
+        [
+          31.93360285015439,
+          46.76693102455679,
+          31.933702850154393,
+          46.76703102455679
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 46.942,
+        "longitude": 32.012
+      },
+      "approachGates": [
+        {
+          "latitude": 46.932495,
+          "longitude": 32.0134269
+        },
+        {
+          "latitude": 46.8183788,
+          "longitude": 31.9099784
+        },
+        {
+          "latitude": 46.6526979,
+          "longitude": 31.9298464
+        },
+        {
+          "latitude": 46.58,
+          "longitude": 31.45
+        }
+      ]
+    },
+    {
+      "code": "UAOCT",
+      "port": {
+        "latitude": 46.833333,
+        "longitude": 31.933333
+      },
+      "offshore": {
+        "latitude": 46.528,
+        "longitude": 30.949250000000006
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          31.92983144559782,
+          46.772114885643084,
+          31.929931445597823,
+          46.77221488564309
+        ],
+        [
+          31.93360285015439,
+          46.76693102455679,
+          31.933702850154393,
+          46.76703102455679
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 46.8334,
+        "longitude": 31.942
+      },
+      "approachGates": [
+        {
+          "latitude": 46.8350495,
+          "longitude": 31.9322691
+        },
+        {
+          "latitude": 46.742109,
+          "longitude": 31.9084698
+        },
+        {
+          "latitude": 46.595041,
+          "longitude": 31.8004527
+        },
+        {
+          "latitude": 46.58,
+          "longitude": 31.45
+        }
+      ]
+    },
+    {
+      "code": "UAKHE",
+      "port": {
+        "latitude": 46.616667,
+        "longitude": 32.6
+      },
+      "offshore": {
+        "latitude": 46.528,
+        "longitude": 30.949250000000006
+      },
+      "pinOnLand": true,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 46.6224,
+        "longitude": 32.616
+      },
+      "approachGates": [
+        {
+          "latitude": 46.62059424313256,
+          "longitude": 32.617463656549326
+        },
+        {
+          "latitude": 46.585058,
+          "longitude": 32.497344
+        },
+        {
+          "latitude": 46.5051569,
+          "longitude": 32.3311329
+        },
+        {
+          "latitude": 46.58,
+          "longitude": 31.45
+        }
+      ]
+    },
+    {
+      "code": "UARNI",
+      "port": {
+        "latitude": 45.433333,
+        "longitude": 28.3
+      },
+      "offshore": {
+        "latitude": 44.697,
+        "longitude": 29.051500000000033
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          28.954984575319294,
+          44.835539400738206,
+          28.955084575319297,
+          44.83563940073821
+        ],
+        [
+          29.765694811011354,
+          45.20342836056131,
+          29.765794811011357,
+          45.203528360561315
+        ],
+        [
+          29.726961483219768,
+          45.16218779981523,
+          29.72706148321977,
+          45.16228779981523
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 45.42097575307707,
+        "longitude": 28.28560422584119
+      },
+      "approachGates": [
+        {
+          "latitude": 45.4171383,
+          "longitude": 28.284514
+        },
+        {
+          "latitude": 45.3342077,
+          "longitude": 28.9648796
+        },
+        {
+          "latitude": 45.439094,
+          "longitude": 29.3797297
+        },
+        {
+          "latitude": 45.3400026,
+          "longitude": 29.754054
+        }
+      ]
+    },
+    {
+      "code": "UAIZM",
+      "port": {
+        "latitude": 45.333333,
+        "longitude": 28.85
+      },
+      "offshore": {
+        "latitude": 45.18,
+        "longitude": 29.98199999999997
+      },
+      "pinOnLand": true,
+      "landBoxes": [
+        [
+          29.763933448325197,
+          45.19322747468618,
+          29.7640334483252,
+          45.193327474686185
+        ],
+        [
+          29.760810296400024,
+          45.17995,
+          29.760910296400027,
+          45.18005
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 45.3156235,
+        "longitude": 28.8608212
+      },
+      "approachGates": [
+        {
+          "latitude": 45.3156235,
+          "longitude": 28.8613008
+        },
+        {
+          "latitude": 45.422737,
+          "longitude": 29.2243732
+        },
+        {
+          "latitude": 45.4543871,
+          "longitude": 29.4888588
+        },
+        {
+          "latitude": 45.3400026,
+          "longitude": 29.754054
+        }
+      ]
+    },
+    {
+      "code": "UAYAL",
+      "port": {
+        "latitude": 44.483333,
+        "longitude": 34.166667
+      },
+      "offshore": {
+        "latitude": 44.1545,
+        "longitude": 34.028999999999996
+      },
+      "pinOnLand": false,
+      "landBoxes": [],
+      "expectedAnchor": {
+        "latitude": 44.4938,
+        "longitude": 34.1683
+      },
+      "approachGates": [
+        {
+          "latitude": 44.4907,
+          "longitude": 34.1673
+        },
+        {
+          "latitude": 44.486,
+          "longitude": 34.169
+        }
+      ]
+    },
+    {
+      "code": "UAUDY",
+      "port": {
+        "latitude": 45.466667,
+        "longitude": 29.7
+      },
+      "offshore": {
+        "latitude": 45.18,
+        "longitude": 29.982
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          29.734780159811255,
+          45.490081855614854,
+          29.73486740782693,
+          45.49016910363053
+        ],
+        [
+          29.763933448325197,
+          45.19322747468618,
+          29.7640334483252,
+          45.193327474686185
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 45.46883449,
+        "longitude": 29.69948187
+      },
+      "approachGates": [
+        {
+          "latitude": 45.48,
+          "longitude": 29.708
+        },
+        {
+          "latitude": 45.498,
+          "longitude": 29.71
+        }
+      ]
+    },
+    {
+      "code": "ROSUL",
+      "port": {
+        "latitude": 45.166667,
+        "longitude": 29.666667
+      },
+      "offshore": {
+        "latitude": 45.18,
+        "longitude": 29.982
+      },
+      "pinOnLand": false,
+      "landBoxes": [
+        [
+          29.754551305003943,
+          45.16271,
+          29.75463130500394,
+          45.162789999999994
+        ],
+        [
+          29.701461588466117,
+          45.16632146811318,
+          29.701541588466114,
+          45.16640146811318
+        ]
+      ],
+      "expectedAnchor": {
+        "latitude": 45.158990951007986,
+        "longitude": 29.674381540761964
+      },
+      "approachGates": [
+        {
+          "latitude": 45.1593145037993,
+          "longitude": 29.67572525758533
+        },
+        {
+          "latitude": 45.1456606,
+          "longitude": 29.7676918
+        }
+      ]
+    }
+  ]
+}

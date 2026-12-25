@@ -1,0 +1,343 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": 30500,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -80.590871452,
+            28.409673647
+          ],
+          [
+            -80.592602514,
+            28.409670449
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 30500,
+        "channellineidpk": null,
+        "channellinetype": null,
+        "depthclassification": "C",
+        "depthdatum": null,
+        "depthuom": null,
+        "mediaidfk": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "sdsfeaturedescription": "Centerline",
+        "sdsfeaturename": "CANAVERAL HARBOR",
+        "sdsid": "8ed1b29f-2e07-4cd8-83fd-fc72359d15d0",
+        "sdsmetadataid": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "statusdate": null,
+        "se_anno_cad_data": "",
+        "channelareaidfk": null,
+        "channelreachidfk": null,
+        "stationlinevalue": null,
+        "sourceagency": "CESAJ_DIS",
+        "sourceprojection": "NAD_1983_StatePlane_Florida_East_FIPS_0901_Feet",
+        "dateuploaded": 1794787200000,
+        "usacedistrictcode": "CESAJ",
+        "dateloadedenterprise": 1794857548000,
+        "Shape__Length": 0.001731064953999584
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30503,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -80.592602514,
+            28.409670449
+          ],
+          [
+            -80.600304675,
+            28.4096559550001
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 30503,
+        "channellineidpk": null,
+        "channellinetype": null,
+        "depthclassification": "C",
+        "depthdatum": null,
+        "depthuom": null,
+        "mediaidfk": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "sdsfeaturedescription": "Centerline",
+        "sdsfeaturename": "CANAVERAL HARBOR",
+        "sdsid": "045decba-951c-4a9a-a73f-b09e7b216e87",
+        "sdsmetadataid": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "statusdate": null,
+        "se_anno_cad_data": "",
+        "channelareaidfk": null,
+        "channelreachidfk": null,
+        "stationlinevalue": null,
+        "sourceagency": "CESAJ_DIS",
+        "sourceprojection": "NAD_1983_StatePlane_Florida_East_FIPS_0901_Feet",
+        "dateuploaded": 1794787200000,
+        "usacedistrictcode": "CESAJ",
+        "dateloadedenterprise": 1794857548000,
+        "Shape__Length": 0.007702174637458993
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30451,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -80.544967229,
+            28.3876517630001
+          ],
+          [
+            -80.574796726,
+            28.40970229
+          ],
+          [
+            -80.574796874,
+            28.40970229
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 30451,
+        "channellineidpk": null,
+        "channellinetype": null,
+        "depthclassification": "C",
+        "depthdatum": null,
+        "depthuom": null,
+        "mediaidfk": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "sdsfeaturedescription": "Centerline",
+        "sdsfeaturename": "CANAVERAL HARBOR",
+        "sdsid": "5645ff43-6833-4cbe-924c-4641b2f55ae9",
+        "sdsmetadataid": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "statusdate": null,
+        "se_anno_cad_data": "",
+        "channelareaidfk": null,
+        "channelreachidfk": null,
+        "stationlinevalue": null,
+        "sourceagency": "CESAJ_DIS",
+        "sourceprojection": "NAD_1983_StatePlane_Florida_East_FIPS_0901_Feet",
+        "dateuploaded": 1794787200000,
+        "usacedistrictcode": "CESAJ",
+        "dateloadedenterprise": 1794857548000,
+        "Shape__Length": 0.037094954000970584
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30452,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -80.602793563,
+            28.409788684
+          ],
+          [
+            -80.61109922,
+            28.409772413
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 30452,
+        "channellineidpk": null,
+        "channellinetype": null,
+        "depthclassification": "C",
+        "depthdatum": null,
+        "depthuom": null,
+        "mediaidfk": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "sdsfeaturedescription": "Centerline",
+        "sdsfeaturename": "CANAVERAL HARBOR",
+        "sdsid": "5b377460-42e4-40ed-81d7-4b2b883d83cd",
+        "sdsmetadataid": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "statusdate": null,
+        "se_anno_cad_data": "",
+        "channelareaidfk": null,
+        "channelreachidfk": null,
+        "stationlinevalue": null,
+        "sourceagency": "CESAJ_DIS",
+        "sourceprojection": "NAD_1983_StatePlane_Florida_East_FIPS_0901_Feet",
+        "dateuploaded": 1794787200000,
+        "usacedistrictcode": "CESAJ",
+        "dateloadedenterprise": 1794857548000,
+        "Shape__Length": 0.008305672937636639
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30498,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -80.5318461699999,
+            28.3779474840001
+          ],
+          [
+            -80.544967229,
+            28.3876517630001
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 30498,
+        "channellineidpk": null,
+        "channellinetype": null,
+        "depthclassification": "C",
+        "depthdatum": null,
+        "depthuom": null,
+        "mediaidfk": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "sdsfeaturedescription": "Centerline",
+        "sdsfeaturename": "CANAVERAL HARBOR",
+        "sdsid": "19697d29-2556-4569-8f1f-352e389b4d65",
+        "sdsmetadataid": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "statusdate": null,
+        "se_anno_cad_data": "",
+        "channelareaidfk": null,
+        "channelreachidfk": null,
+        "stationlinevalue": null,
+        "sourceagency": "CESAJ_DIS",
+        "sourceprojection": "NAD_1983_StatePlane_Florida_East_FIPS_0901_Feet",
+        "dateuploaded": 1794787200000,
+        "usacedistrictcode": "CESAJ",
+        "dateloadedenterprise": 1794857548000,
+        "Shape__Length": 0.016319780028902678
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30504,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -80.600304675,
+            28.4096559550001
+          ],
+          [
+            -80.602793563,
+            28.409788684
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 30504,
+        "channellineidpk": null,
+        "channellinetype": null,
+        "depthclassification": "C",
+        "depthdatum": null,
+        "depthuom": null,
+        "mediaidfk": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "sdsfeaturedescription": "Centerline",
+        "sdsfeaturename": "CANAVERAL HARBOR",
+        "sdsid": "f6f2c67d-2b43-4a4d-b507-1128eb9039d7",
+        "sdsmetadataid": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "statusdate": null,
+        "se_anno_cad_data": "",
+        "channelareaidfk": null,
+        "channelreachidfk": null,
+        "stationlinevalue": null,
+        "sourceagency": "CESAJ_DIS",
+        "sourceprojection": "NAD_1983_StatePlane_Florida_East_FIPS_0901_Feet",
+        "dateuploaded": 1794787200000,
+        "usacedistrictcode": "CESAJ",
+        "dateloadedenterprise": 1794857548000,
+        "Shape__Length": 0.002492424615521684
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30505,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -80.611099832,
+            28.4100130780001
+          ],
+          [
+            -80.61679249,
+            28.410001634
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 30505,
+        "channellineidpk": null,
+        "channellinetype": null,
+        "depthclassification": "C",
+        "depthdatum": null,
+        "depthuom": null,
+        "mediaidfk": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "sdsfeaturedescription": "Centerline",
+        "sdsfeaturename": "CANAVERAL HARBOR",
+        "sdsid": "63271905-d244-42b6-adf2-ad5e3b59e51f",
+        "sdsmetadataid": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "statusdate": null,
+        "se_anno_cad_data": "",
+        "channelareaidfk": null,
+        "channelreachidfk": null,
+        "stationlinevalue": null,
+        "sourceagency": "CESAJ_DIS",
+        "sourceprojection": "NAD_1983_StatePlane_Florida_East_FIPS_0901_Feet",
+        "dateuploaded": 1794787200000,
+        "usacedistrictcode": "CESAJ",
+        "dateloadedenterprise": 1794857548000,
+        "Shape__Length": 0.00569266950296171
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30499,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -80.574796874,
+            28.40970229
+          ],
+          [
+            -80.590871452,
+            28.409673647
+          ]
+        ]
+      },
+      "properties": {
+        "OBJECTID": 30499,
+        "channellineidpk": null,
+        "channellinetype": null,
+        "depthclassification": "C",
+        "depthdatum": null,
+        "depthuom": null,
+        "mediaidfk": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "sdsfeaturedescription": "Centerline",
+        "sdsfeaturename": "CANAVERAL HARBOR",
+        "sdsid": "361675b9-ec82-4ab5-be28-8a9e64f8a86e",
+        "sdsmetadataid": "NCF_CESAJ_DIS_FLORIDA_EAST_20261116.ZIP",
+        "statusdate": null,
+        "se_anno_cad_data": "",
+        "channelareaidfk": null,
+        "channelreachidfk": null,
+        "stationlinevalue": null,
+        "sourceagency": "CESAJ_DIS",
+        "sourceprojection": "NAD_1983_StatePlane_Florida_East_FIPS_0901_Feet",
+        "dateuploaded": 1794787200000,
+        "usacedistrictcode": "CESAJ",
+        "dateloadedenterprise": 1794857548000,
+        "Shape__Length": 0.016074603519231515
+      }
+    }
+  ]
+}

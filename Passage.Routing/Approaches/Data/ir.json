@@ -1,0 +1,21 @@
+{
+  "ports": [
+    {
+      "name": "Bandar Abbas",
+      "notes": "Leave Shahid Bahonar through the charted approach, then pass east of Qeshm and west of Larak.",
+      "aliases": [
+        [56.2, 27.15]
+      ],
+      "guide": [
+        [56.202156, 27.15],
+        [56.205, 27.12],
+        [56.235, 27.1175],
+        [56.263, 27.105],
+        [56.31, 27.075],
+        [56.34, 26.99],
+        [56.32, 26.92],
+        [56.3, 26.78]
+      ]
+    }
+  ]
+}

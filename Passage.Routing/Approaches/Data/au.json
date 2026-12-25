@@ -1,0 +1,115 @@
+{
+  "ports": [
+    {
+      "name": "Brisbane",
+      "notes": "Reach the Brisbane River berth area through the entrance west of Fisherman Islands.",
+      "aliases": [
+        [153.151546, -27.400043]
+      ],
+      "guide": [
+        [153.1517, -27.392],
+        [153.1568, -27.385],
+        [153.1626, -27.3788],
+        [153.1717, -27.367],
+        [153.182246, -27.352459],
+        [153.214, -27.3],
+        [153.282, -27.24],
+        [153.35129, -27.13842],
+        [153.30098, -27.055587],
+        [153.255702, -27.040742],
+        [153.235, -26.96],
+        [153.179598, -26.814168],
+        [153.32, -26.73]
+      ]
+    },
+    {
+      "name": "Wallaroo",
+      "notes": "Approach the north side of the Wallaroo grain jetty in Spencer Gulf. The historical port position is retained as an alias. The berth water and gulf connection use the archived OSM coastline.",
+      "aliases": [
+        [137.616667, -33.933333],
+        [137.625, -33.9205]
+      ],
+      "guide": [
+        [137.625, -33.9205],
+        [137.55, -33.93]
+      ]
+    },
+    {
+      "name": "Port Pirie",
+      "notes": "Published Flinders Ports pilot passage departure waypoints from inner port to pilot boarding ground.",
+      "aliases": [
+        [138.016667, -33.183333],
+        [138.0124807, -33.1756372]
+      ],
+      "guide": [
+        [138.0124807, -33.1756372],
+        [138.0148933, -33.1677725],
+        [138.0154983, -33.1537638],
+        [138.0124553, -33.147713],
+        [138.0109715, -33.1413065],
+        [138.019248, -33.1265742],
+        [138.0198357, -33.1217625],
+        [138.0170473, -33.116402],
+        [138.0070382, -33.1095145],
+        [137.998173, -33.1053],
+        [137.9907133, -33.1003947],
+        [137.9818995, -33.0916678],
+        [137.9780437, -33.0851628],
+        [137.9701795, -33.0601037],
+        [137.9681295, -33.0553003],
+        [137.9415552, -33.047213],
+        [137.8791513, -33.051639],
+        [137.8207458, -33.051639],
+        [137.7583333, -33.0758333]
+      ]
+    },
+    {
+      "name": "Bundaberg",
+      "notes": "Burnett River sugar terminal approach, using OSM relation 1109603 and mapped river centreline corroborated by MSQ pilotage plan, ending at the published pilot boarding ground.",
+      "aliases": [
+        [152.35, -24.866667],
+        [152.3804769, -24.7709895]
+      ],
+      "guide": [
+        [152.3804769, -24.7709895],
+        [152.3803389, -24.7694912],
+        [152.3802635, -24.7678244],
+        [152.381461, -24.7639486],
+        [152.3843, -24.7605],
+        [152.3884, -24.7576],
+        [152.393, -24.75629],
+        [152.3969, -24.75563],
+        [152.4007294, -24.7554378],
+        [152.495, -24.76]
+      ]
+    },
+    {
+      "name": "Launceston",
+      "notes": "Upper Tamar River at the Launceston waterfront near Home Point and Seaport. Follow mapped River Tamar way 29169708 through the estuary, corroborated by the MAST River Tamar Boating Guide.",
+      "aliases": [
+        [147.116667, -41.45],
+        [147.1278769, -41.4349337]
+      ],
+      "guide": [
+        [147.1278769, -41.4349337],
+        [147.1263212, -41.4329469]
+      ]
+    },
+    {
+      "name": "Ardrossan",
+      "notes": "Flinders Ports 2020 departure pilot passage from Viterra jetty, connecting Gulf St Vincent to the offshore graph.",
+      "aliases": [
+        [137.916667, -34.433333],
+        [137.9265983, -34.4393183]
+      ],
+      "guide": [
+        [137.9265983, -34.4393183],
+        [137.9277117, -34.4364233],
+        [137.9321733, -34.4348767],
+        [137.9362483, -34.434895]
+      ]
+    },
+    {"name": "Newcastle", "aliases": [[151.783333, -32.916667], [151.7801825, -32.9169707], [151.777, -32.924]], "guide": [[151.777, -32.924], [151.784, -32.924], [151.792, -32.92], [151.799, -32.9164], [151.8015, -32.9159], [151.803, -32.9188], [151.81, -32.921], [151.85, -32.95]], "notes": "NSW Spatial Services HydroArea 1129929"},
+    {"name": "Sydney", "aliases": [[151.2, -33.866667], [151.2, -33.854167]], "guide": [[151.2, -33.854167], [151.209, -33.8517], [151.2301, -33.8542], [151.2542, -33.8542], [151.264, -33.844], [151.273, -33.834], [151.292, -33.824], [151.36, -33.82]], "notes": "NSW Spatial Services HydroArea 1164638"}
+  ]
+}

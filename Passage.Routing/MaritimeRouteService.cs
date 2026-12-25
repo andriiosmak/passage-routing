@@ -1,0 +1,107 @@
+using Passage.Routing.Approaches;
+using Passage.Routing.Algorithms;
+using Passage.Routing.Coastal;
+using Passage.Routing.Contracts;
+using Passage.Routing.Exceptions;
+using Passage.Routing.Network;
+
+namespace Passage.Routing;
+
+// Generates ordered multi-stop maritime network routes using native C# only.
+public sealed class MaritimeRouteService : IMaritimeRouteService
+{
+    private readonly RouteCalculator calculator;
+
+    public static async Task<MaritimeRouteService> CreateIndexedDefaultAsync(
+        string cacheDirectory,
+        bool allowDownload = true,
+        CancellationToken cancellationToken = default
+    ) {
+        await GlobalLandIndex.PrepareAsync(cacheDirectory, allowDownload, cancellationToken: cancellationToken);
+        return CreateIndexedDefault();
+    }
+
+    internal MaritimeRouteService(MaritimeNetwork network, bool requireGlobalIndex = false, bool warnOnLandIntersection = false)
+    {
+        calculator = new RouteCalculator(network, requireGlobalIndex, warnOnLandIntersection);
+    }
+
+    // Creates a calculator using the bundled production network and geography.
+    public static MaritimeRouteService CreateDefault()
+    {
+        var network = MaritimeNetworkLoader.LoadDefault();
+        // Every calculation needs this shared geography. Load it before callers
+        // start a request deadline, including the first mixed port/GPS route.
+        _ = StrictGeography.Shared;
+        return new MaritimeRouteService(network);
+    }
+
+    // API hosts must validate the shoreline before accepting or caching any voyage.
+    public static MaritimeRouteService CreateIndexedDefault(bool warnOnLandIntersection = false)
+    {
+        if (OpenSeaClearanceConfiguration.Mode != OpenSeaClearanceConfiguration.ModeValue.Enabled ||
+            GlobalLandReference.Shared is null)
+        {
+            throw new InvalidOperationException("Routing requires the enabled, checksum-verified global shoreline index.");
+        }
+        _ = StrictGeography.Shared;
+        return new MaritimeRouteService(MaritimeNetworkLoader.LoadDefault(), requireGlobalIndex: true, warnOnLandIntersection: warnOnLandIntersection);
+    }
+
+    // Initialize the shared route data before the host accepts its first voyage.
+    public static MaritimeRouteService CreateWarmedDefault()
+    {
+        var service = CreateDefault();
+        if (OpenSeaClearanceConfiguration.Mode != OpenSeaClearanceConfiguration.ModeValue.Off)
+        {
+            _ = GlobalLandReference.Shared;
+        }
+        return service;
+    }
+
+    // Calculates independent water legs. Each leg preserves exact coordinate stops and may anchor ports.
+    public CalculatedRoute CalculateRoute(IReadOnlyList<RouteStop> stops, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        RouteInputValidation.RequireStops(stops);
+        var requested = stops.ToArray();
+        var inputs = new ResolvedRouteStop[requested.Length];
+        for (var index = 0; index < requested.Length; index++)
+        {
+            var stop = requested[index];
+            if (stop is null || !RouteInputValidation.IsValidPosition(stop.Position) || stop.Position.IsCoordinateEndpoint ||
+                !Enum.IsDefined(stop.Kind))
+            {
+                throw new ArgumentException("Route stops require a plain geographic position and a valid endpoint kind.", nameof(stops));
+            }
+            inputs[index] = new(PortApproachCatalog.ResolvePosition(stop), stop.Kind == RouteStopKind.Coordinate);
+        }
+        var legs = new List<RouteLeg>(inputs.Length - 1);
+        for (var i = 1; i < inputs.Length; i++)
+        {
+            var result = calculator.Calculate([inputs[i - 1], inputs[i]], cancellationToken);
+            var water = result.WaterPoints;
+            if (water.Count < 2 || result.DistanceNauticalMiles is not > 0)
+            {
+                throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.NoPath);
+            }
+            legs.Add(new(requested[i - 1], requested[i], water, result.DistanceNauticalMiles) { ValidationUncertain = result.ValidationUncertain });
+        }
+        return new(legs.AsReadOnly(), legs.Sum(leg => leg.DistanceNauticalMiles), RoutingData.Version);
+    }
+
+    // Compatibility contract for existing consumers that persist schematic directory markers.
+    public Task<MaritimeRouteResult> GetRouteAsync(IReadOnlyList<GeoPoint> stops, CancellationToken cancellationToken) =>
+        Task.FromResult(CalculateLegacyRoute(stops, cancellationToken));
+
+    private MaritimeRouteResult CalculateLegacyRoute(IReadOnlyList<GeoPoint> stops, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        ArgumentNullException.ThrowIfNull(stops);
+        var inputs = stops.ToArray();
+        RouteInputValidation.ValidateLegacyStops(inputs);
+        var resolved = inputs.Select(point => new ResolvedRouteStop(point with { IsCoordinateEndpoint = false }, point.IsCoordinateEndpoint)).ToArray();
+        var result = calculator.Calculate(resolved, cancellationToken);
+        return new MaritimeRouteResult(result.Points, result.DistanceNauticalMiles) { ValidationUncertain = result.ValidationUncertain };
+    }
+}

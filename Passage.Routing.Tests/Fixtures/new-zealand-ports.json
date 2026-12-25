@@ -1,0 +1,237 @@
+{
+  "source": "Passage local PostgreSQL Ports table, 2026-12-13",
+  "selection": "All 21 New Zealand directory records. Offshore controls were frozen before production edits. Manukau, Whangarei and Whangaroa use nearby open-water points on their respective entrance coasts. The Tarakohe and Whangaroa entries use the corrected seeded positions. Baseline evidence retains their original directory positions. The 2026-12-21 recheck aligns verified harbour markers with their water anchors.",
+  "ports": [
+    {
+      "unlocode": "NZAKA",
+      "name": "Akaroa",
+      "country": "New Zealand",
+      "latitude": -43.8000055,
+      "longitude": 172.9665609,
+      "offshore": {
+        "latitude": -43.7,
+        "longitude": 173.8
+      }
+    },
+    {
+      "unlocode": "NZAKL",
+      "name": "Auckland",
+      "country": "New Zealand",
+      "latitude": -36.83851,
+      "longitude": 174.77164,
+      "offshore": {
+        "latitude": -36.7,
+        "longitude": 175.2
+      }
+    },
+    {
+      "unlocode": "NZBLU",
+      "name": "Bluff Harbor",
+      "country": "New Zealand",
+      "latitude": -46.5924,
+      "longitude": 168.3355,
+      "offshore": {
+        "latitude": -47,
+        "longitude": 169.5
+      }
+    },
+    {
+      "unlocode": "NZGIS",
+      "name": "Gisborne",
+      "country": "New Zealand",
+      "latitude": -38.674667,
+      "longitude": 178.023833,
+      "offshore": {
+        "latitude": -40,
+        "longitude": 178
+      }
+    },
+    {
+      "unlocode": "NZGMN",
+      "name": "Greymouth",
+      "country": "New Zealand",
+      "latitude": -42.447,
+      "longitude": 171.19995,
+      "offshore": {
+        "latitude": -42,
+        "longitude": 171
+      }
+    },
+    {
+      "unlocode": "NZMCY",
+      "name": "Manukau Harbor",
+      "country": "New Zealand",
+      "latitude": -36.933333,
+      "longitude": 174.783333,
+      "offshore": {
+        "latitude": -37.07,
+        "longitude": 173.93
+      }
+    },
+    {
+      "unlocode": "NZNPE",
+      "name": "Napier",
+      "country": "New Zealand",
+      "latitude": -39.47125,
+      "longitude": 176.911267,
+      "offshore": {
+        "latitude": -40,
+        "longitude": 178
+      }
+    },
+    {
+      "unlocode": "NZNSN",
+      "name": "Nelson",
+      "country": "New Zealand",
+      "latitude": -41.2574667,
+      "longitude": 173.2739333,
+      "offshore": {
+        "latitude": -40.3,
+        "longitude": 173.9
+      }
+    },
+    {
+      "unlocode": "NZNPL",
+      "name": "New Plymouth",
+      "country": "New Zealand",
+      "latitude": -39.0562,
+      "longitude": 174.0358,
+      "offshore": {
+        "latitude": -40.3,
+        "longitude": 173.9
+      }
+    },
+    {
+      "unlocode": "NZOPX",
+      "name": "Opua",
+      "country": "New Zealand",
+      "latitude": -35.3114,
+      "longitude": 174.1222,
+      "offshore": {
+        "latitude": -35.3,
+        "longitude": 175.2
+      }
+    },
+    {
+      "unlocode": "NZORR",
+      "name": "Otago Harbor",
+      "country": "New Zealand",
+      "latitude": -45.816667,
+      "longitude": 170.633333,
+      "offshore": {
+        "latitude": -46,
+        "longitude": 171
+      }
+    },
+    {
+      "unlocode": "NZPCN",
+      "name": "Picton",
+      "country": "New Zealand",
+      "latitude": -41.2816,
+      "longitude": 174.0083,
+      "offshore": {
+        "latitude": -40.3,
+        "longitude": 173.9
+      }
+    },
+    {
+      "unlocode": "NZLYT",
+      "name": "Port Lyttelton",
+      "country": "New Zealand",
+      "latitude": -43.607953,
+      "longitude": 172.717143,
+      "offshore": {
+        "latitude": -43.7,
+        "longitude": 173.8
+      }
+    },
+    {
+      "unlocode": "NZTKH",
+      "name": "Tarakohe",
+      "country": "New Zealand",
+      "latitude": -40.82335,
+      "longitude": 172.89645,
+      "offshore": {
+        "latitude": -40.5,
+        "longitude": 172
+      }
+    },
+    {
+      "unlocode": "NZTRG",
+      "name": "Tauranga",
+      "country": "New Zealand",
+      "latitude": -37.66,
+      "longitude": 176.1776,
+      "offshore": {
+        "latitude": -36.7,
+        "longitude": 175.2
+      }
+    },
+    {
+      "unlocode": "NZTIU",
+      "name": "Timaru",
+      "country": "New Zealand",
+      "latitude": -44.3907,
+      "longitude": 171.257,
+      "offshore": {
+        "latitude": -46,
+        "longitude": 171
+      }
+    },
+    {
+      "unlocode": "NZWAG",
+      "name": "Wanganui",
+      "country": "New Zealand",
+      "latitude": -39.9529,
+      "longitude": 175.024,
+      "offshore": {
+        "latitude": -40.3,
+        "longitude": 173.9
+      }
+    },
+    {
+      "unlocode": "NZWLG",
+      "name": "Wellington",
+      "country": "New Zealand",
+      "latitude": -41.28375,
+      "longitude": 174.7835,
+      "offshore": {
+        "latitude": -42,
+        "longitude": 175
+      }
+    },
+    {
+      "unlocode": "NZWSZ",
+      "name": "Westport",
+      "country": "New Zealand",
+      "latitude": -41.7493,
+      "longitude": 171.5944,
+      "offshore": {
+        "latitude": -42,
+        "longitude": 171
+      }
+    },
+    {
+      "unlocode": "NZWRE",
+      "name": "Whangarei",
+      "country": "New Zealand",
+      "latitude": -35.8,
+      "longitude": 174.433333,
+      "offshore": {
+        "latitude": -35.84,
+        "longitude": 175.03
+      }
+    },
+    {
+      "unlocode": "NZWHR",
+      "name": "Whangaroa",
+      "country": "New Zealand",
+      "latitude": -35.0443,
+      "longitude": 173.74415,
+      "offshore": {
+        "latitude": -34.92,
+        "longitude": 174.19
+      }
+    }
+  ]
+}

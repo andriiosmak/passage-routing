@@ -1,0 +1,7 @@
+bin/
+obj/
+TestResults/
+*.sqlite*
+*.zip
+*.nupkg
+.DS_Store

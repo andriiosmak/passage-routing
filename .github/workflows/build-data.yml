@@ -1,0 +1,13 @@
+name: Verify existing shoreline
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          curl --fail --location --output land-index.sqlite https://github.com/andriiosmak/passage-routing/releases/download/data-2026.12.22/land-index.sqlite
+          echo '2d937e89278371f43ffa7db1fe31d5bf38e43a68537cb21ace85cbfa707e5af7  land-index.sqlite' | sha256sum --check
+          PASSAGE_GLOBAL_LAND_INDEX_PATH="$PWD/land-index.sqlite" dotnet test Passage.Routing.Tests -c Release
