@@ -5,3 +5,6 @@ TestResults/
 *.zip
 *.nupkg
 .DS_Store
+*.partial
+__pycache__/
+artifacts/

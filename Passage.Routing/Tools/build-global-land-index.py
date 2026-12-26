@@ -25,7 +25,7 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def build(source: Path, output: Path, archive: Path | None) -> None:
+def build(source: Path, output: Path, archive: Path | None, date: str = SOURCE_DATE) -> None:
     started = time.perf_counter()
     source_hash = file_sha256(source)
     archive_hash = file_sha256(archive) if archive else None
@@ -78,7 +78,7 @@ def build(source: Path, output: Path, archive: Path | None) -> None:
                 db.executemany("INSERT INTO shape_bounds VALUES (?, ?, ?, ?, ?)", ((r[0], r[2], r[3], r[4], r[5]) for r in batch))
         metadata = {
             "schema_version": "1",
-            "dataset_version": SOURCE_DATE,
+            "dataset_version": date,
             "source": SOURCE_NAME,
             "source_url": "https://osmdata.openstreetmap.de/data/land-polygons.html",
             "license": LICENSE,
@@ -95,7 +95,7 @@ def build(source: Path, output: Path, archive: Path | None) -> None:
     finally:
         db.close()
     manifest = {
-        "dataset_version": SOURCE_DATE,
+        "dataset_version": date,
         "source": SOURCE_NAME,
         "license": LICENSE,
         "attribution": "© OpenStreetMap contributors",
@@ -115,8 +115,9 @@ def main() -> None:
     parser.add_argument("--source", type=Path, required=True, help="extracted land_polygons.shp")
     parser.add_argument("--output", type=Path, required=True, help="output sqlite file")
     parser.add_argument("--archive", type=Path, help="optional source zip to include its checksum")
+    parser.add_argument("--date", default=SOURCE_DATE)
     args = parser.parse_args()
-    build(args.source, args.output, args.archive)
+    build(args.source, args.output, args.archive, args.date)
 
 
 if __name__ == "__main__":

@@ -138,3 +138,19 @@ Each direction passes when the production service builds a positive finite
 route with both endpoints preserved. A schematic port link can pass. The
 check measures route availability. Shoreline and chart review are separate.
 Each calculation has a 25-second cancellation deadline after initialization.
+
+## Indexed routing on .NET 10
+
+Install with `dotnet add package Passage.Routing --version 0.8.0`.
+The example above uses the bundled data. For global clearance use
+`await MaritimeRouteService.CreateIndexedDefaultAsync(cacheDirectory)`
+once at startup. The first download requires the public
+[data-2026.12.22 asset](https://github.com/andriiosmak/passage-routing/releases/tag/data-2026.12.22).
+Until that asset is available, set PASSAGE_GLOBAL_LAND_INDEX_PATH to
+the matching prebuilt land-index.sqlite before startup. For offline use
+pass allowDownload: false. Keep the cache on a persistent writable volume.
+The December 22 dataset occupies 1,470,140,416 bytes on disk.
+
+MIT applies to original code. See Network/Data/THIRD-PARTY-NOTICES.md
+inside the package for separate data terms and attribution, including
+© OpenStreetMap contributors under ODbL 1.0.

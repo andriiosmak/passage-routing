@@ -22,3 +22,32 @@ The shoreline is derived from © OpenStreetMap contributors under ODbL 1.0.
 See [source and transformation details](Passage.Routing/Network/Data/README.md).
 Reuse the existing database for code releases. Only run the builder manually
 when the pinned source or generation logic changes.
+
+## Release procedure
+
+Run `dotnet pack Passage.Routing -c Release -o artifacts` and
+`bash scripts/verify-package.sh artifacts 0.8.0` for a clean consumer.
+Run `bash scripts/test-index.sh` with the pinned database at the path
+beside the tracked manifest. A missing copy requires a published data asset.
+
+For the initial dataset run `python3 scripts/shoreline.py stage PATH_TO_INDEX`
+in a checkout with an empty artifacts destination. Attach the resulting
+land-index.sqlite, manifest.json and SHA256SUMS to data-2026.12.22 after
+approval. Include © OpenStreetMap contributors, ODbL 1.0, and links to
+the source and transformation instructions. Verify anonymous access before
+enabling cold downloads. Keep existing releases immutable.
+
+For a refresh, edit scripts/request.json with the reviewed source hashes,
+timestamp and semantic builder revision. Dispatch Prepare shoreline with
+rebuild selected. Matching inputs skip all source transfers. For a new
+candidate review the generated manifest and run the full tests against it.
+Update the dated external manifest, version and paths in the reader, tests,
+scripts and host together. Replace scripts/inputs.json with the approved
+request. Preserve older assets for rollback.
+
+For automated NuGet publication configure the nuget GitHub environment
+with required reviewers, NUGET_USER and a matching NuGet Trusted Publishing
+policy for andriiosmak/passage-routing and publish.yml. Publish an approved
+v-prefixed release only after the data asset is available. Each version
+can be published once. For a manual first upload use the verified archive
+and omit the duplicate GitHub publishing trigger.

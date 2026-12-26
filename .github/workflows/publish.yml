@@ -1,4 +1,4 @@
-name: Validate release package
+name: Publish Passage.Routing
 on:
   release:
     types: [published]
@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
@@ -17,8 +19,36 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          python3 Passage.Routing/Network/Data/verify-assets.py
+          bash scripts/test-index.sh
           dotnet pack Passage.Routing -c Release -p:PackageVersion="${TAG#v}" -o artifacts
+          bash scripts/verify-package.sh artifacts "${TAG#v}"
+          cd artifacts
+          sha256sum *.nupkg > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: routing-package
-          path: artifacts/*.nupkg
+          path: artifacts/
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: routing-package
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: sha256sum --check SHA256SUMS
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: dotnet nuget push "Passage.Routing.${TAG#v}.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"

@@ -1,13 +1,32 @@
-name: Verify existing shoreline
-on: workflow_dispatch
+name: Prepare shoreline
+on:
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        type: boolean
+        default: false
+        description: Build a reviewed input change from pinned source files
 permissions:
   contents: read
+concurrency: prepare-shoreline
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: |
-          curl --fail --location --output land-index.sqlite https://github.com/andriiosmak/passage-routing/releases/download/data-2026.12.22/land-index.sqlite
-          echo '2d937e89278371f43ffa7db1fe31d5bf38e43a68537cb21ace85cbfa707e5af7  land-index.sqlite' | sha256sum --check
-          PASSAGE_GLOBAL_LAND_INDEX_PATH="$PWD/land-index.sqlite" dotnet test Passage.Routing.Tests -c Release
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - if: ${{ !inputs.rebuild }}
+        run: bash scripts/test-index.sh
+      - if: inputs.rebuild
+        run: |
+          python3 scripts/build-update.py
+      - if: inputs.rebuild && hashFiles('artifacts/SHA256SUMS') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-shoreline
+          path: artifacts/
+          compression-level: 0

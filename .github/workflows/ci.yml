@@ -13,4 +13,4 @@ jobs:
       - run: python3 Passage.Routing/Network/Data/verify-assets.py
       - run: dotnet test Passage.Routing.Tests -c Release --filter FullyQualifiedName~IndexTests
       - run: dotnet pack Passage.Routing -c Release -o artifacts
-      - run: unzip -l artifacts/*.nupkg
+      - run: bash scripts/verify-package.sh artifacts 0.8.0
