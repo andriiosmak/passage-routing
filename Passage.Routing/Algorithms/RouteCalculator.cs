@@ -343,15 +343,6 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
                         ? TimeSpan.FromSeconds(60) - elapsed
                         : TimeSpan.FromMilliseconds(Math.Min(standaloneLimit, 8000 - elapsed.TotalMilliseconds));
                     var globalRefineStarted = Stopwatch.GetTimestamp();
-                    // Retain the first continuous offshore run that the final clearance check
-                    // requires. Its vertices still undergo the normal global and local land checks.
-                    if (FindClearanceRun(established, coastline, token) is { } run)
-                    {
-                        for (var i = run.Start; i <= run.End; i++)
-                        {
-                            protectedPoints.Add(established[i]);
-                        }
-                    }
                     candidate = new GlobalLandDetourRefiner(global, StrictGeography.Shared, coastline, requiresStrictWater)
                         .Refine(
                             candidate,
@@ -446,6 +437,23 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
                     if (!PreservesCheckedWater(established, candidate, coastline, requiresStrictWater, token))
                     {
                         candidate = ReconnectObstructedLegs(candidate, inputs.ToHashSet(), coastline, search, token);
+                    }
+                    if (!PreservesEstablishedClearance(established, candidate, coastline, token))
+                    {
+                        // A global shortcut can remove the only offshore run covered by the local
+                        // shoreline. Restore its original span between shared anchors before
+                        // trying offsets. The complete route still goes through final validation.
+                        if (FindClearanceRun(established, coastline, token) is { } run)
+                        {
+                            var restored = RestoreClearanceSection(established, candidate, run);
+                            if (restored is not null &&
+                                PreservesCheckedWater(established, restored, coastline, requiresStrictWater, token) &&
+                                PreservesEstablishedClearance(established, restored, coastline, token) &&
+                                IsGloballyLandClear(restored, protectedLinks, global, token, terminalStops, verifiedFairwayLinks, includeProtectedTransitions: true))
+                            {
+                                candidate = restored;
+                            }
+                        }
                     }
                     if (!PreservesEstablishedClearance(established, candidate, coastline, token))
                     {
@@ -826,6 +834,25 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
             if (strict && !StrictGeography.Shared.CanTravel(start, end, token)) return false;
         }
         return true;
+    }
+
+    private static IReadOnlyList<GeoPoint>? RestoreClearanceSection(
+        IReadOnlyList<GeoPoint> baseline,
+        IReadOnlyList<GeoPoint> candidate,
+        (int Start, int End) run
+    ) {
+        var anchors = candidate.ToList();
+        var first = run.Start;
+        var last = run.End;
+        while (first > 0 && !anchors.Contains(baseline[first])) first--;
+        while (last < baseline.Count - 1 && !anchors.Contains(baseline[last])) last++;
+        var begin = anchors.IndexOf(baseline[first]);
+        var finish = anchors.IndexOf(baseline[last]);
+        if (begin < 0 || finish <= begin) return null;
+        return candidate.Take(begin)
+            .Concat(baseline.Skip(first).Take(last - first + 1))
+            .Concat(candidate.Skip(finish + 1))
+            .ToArray();
     }
 
     private static bool PreservesEstablishedClearance(
