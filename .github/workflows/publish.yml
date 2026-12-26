@@ -47,7 +47,7 @@ jobs:
       - uses: NuGet/login@v1
         id: login
         with:
-          user: ${{ vars.NUGET_USER }}
+          user: ${{ vars.NUGET_USER || 'aosmak' }}
       - env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
           TAG: ${{ github.event.release.tag_name }}

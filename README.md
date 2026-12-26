@@ -46,7 +46,7 @@ scripts and host together. Replace scripts/inputs.json with the approved
 request. Preserve older assets for rollback.
 
 For automated NuGet publication configure the nuget GitHub environment
-with required reviewers, NUGET_USER and a matching NuGet Trusted Publishing
+with required reviewers and a matching NuGet Trusted Publishing
 policy for andriiosmak/passage-routing and publish.yml. Publish an approved
 v-prefixed release only after the data asset is available. Each version
 can be published once. For a manual first upload use the verified archive
