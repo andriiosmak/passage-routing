@@ -1,0 +1,5 @@
+{
+  "ports": [
+    {"name": "Visakhapatnam – cargo approach", "aliases": [[83.2949946, 17.6890812]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[83.2949946, 17.6890812], [83.30465117, 17.6806812], [83.31, 17.66]]}
+  ]
+}

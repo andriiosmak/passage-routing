@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Hamburg – cargo approach", "aliases": [[9.9381109, 53.5142543]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[9.9381109, 53.5142543], [9.93676551, 53.5354543], [9.92196621, 53.5414543], [9.79079061, 53.5526543], [9.64952458, 53.5750543], [9.555, 53.61]]},
     {
       "name": "Wilhelmshaven",
       "aliases": [[8.166667, 53.533333]],

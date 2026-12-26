@@ -1,0 +1,6 @@
+{
+  "ports": [
+    {"name": "Richards Bay – cargo approach", "aliases": [[32.04371, -28.794794]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[32.04371, -28.794794], [32.09985192, -28.814794], [32.1, -28.85]]},
+    {"name": "Durban – cargo approach", "aliases": [[31.0300555, -29.8856457]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[31.0300555, -29.8856457], [31.03928249, -29.8852457], [31.06419536, -29.8644457], [31.1, -29.9]]}
+  ]
+}

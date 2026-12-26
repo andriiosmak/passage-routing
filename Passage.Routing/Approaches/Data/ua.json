@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Kerch – cargo approach", "aliases": [[36.4711345, 45.336909]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[36.4711345, 45.336909], [36.49745266, 45.317669], [36.45007997, 45.076429], [36.4, 45.0]]},
     {
       "name": "Chornomorsk",
       "notes": "Historic commercial first basin through the Sukhyi Liman harbour entrance.",

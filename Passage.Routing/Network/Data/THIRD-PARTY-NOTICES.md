@@ -332,3 +332,15 @@ The transit axes, mapped water extracts and lock-area land corrections in
 0.9.1 also contain data © OpenStreetMap contributors, ODbL 1.0.
 See the [corridor sources and processing notes](README.md#inland-corridors-and-lock-approaches--december-2026)
 and the source way lists in the individual axis features.
+
+### Cargo harbour water
+
+The embedded cargo harbour water layer contains data © OpenStreetMap
+contributors, licensed under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+See [OpenStreetMap copyright and attribution](https://www.openstreetmap.org/copyright).
+The source is the OpenFreeMap planet vector tile snapshot
+`20261220_080001_pt` at zoom levels 12 and 14. The layer combines mapped
+water polygons, excluding intermittent water and tunnels, clipped to harbour
+and river areas, merged across tile boundaries, simplified and subdivided for
+spatial queries. The derived water database is distributed under ODbL 1.0
+as gzip-compressed WKB in longitude, latitude order (WGS 84).

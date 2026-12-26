@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Fujairah – cargo approach", "aliases": [[56.3692749, 25.2043808]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[56.3692749, 25.2043808], [56.3692749, 25.2015808], [56.48, 25.2]]},
     {
       "name": "Jebel Ali",
       "notes": "Jebel Ali's directory point is on the terminal. Exit past the breakwater and seaward of Palm Jumeirah.",

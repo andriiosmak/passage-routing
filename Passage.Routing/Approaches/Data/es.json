@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Cartagena – cargo approach", "aliases": [[-0.9620167, 37.5674276]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[-0.9620167, 37.5674276], [-0.97160496, 37.5714276], [-0.98068857, 37.5666276], [-0.9723, 37.5545]]},
     {
       "name": "Cádiz",
       "notes": "Cádiz cruise basin, connected around the northern breakwater.",

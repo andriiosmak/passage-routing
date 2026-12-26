@@ -41,6 +41,7 @@
     }
   ],
   "ports": [
+    {"name": "Amsterdam – cargo approach", "aliases": [[4.8192759, 52.4043451]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[4.8192759, 52.4043451], [4.8105722, 52.4189251], [4.79818048, 52.4235151], [4.71217608, 52.4361151], [4.65818361, 52.4623051], [4.60714155, 52.4676151], [4.53411895, 52.4659951], [4.531, 52.467]]},
     {
       "name": "Amsterdam",
       "verifiedFairwaySource": "https://data.overheid.nl/dataset/451c1e14-2ce3-4432-87fd-4bcfaa683a90",

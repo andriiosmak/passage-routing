@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Juaymah – cargo approach", "aliases": [[50.067, 26.925]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[50.067, 26.925], [50.171, 26.885]]},
     {
       "name": "Dammam",
       "notes": "First container terminal water anchor and northern harbour exit, retaining the historical directory alias.",

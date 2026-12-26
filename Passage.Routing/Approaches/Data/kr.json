@@ -1,0 +1,6 @@
+{
+  "ports": [
+    {"name": "Busan – cargo approach", "aliases": [[128.8221727, 35.0764549]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[128.8221727, 35.0764549], [128.78509973, 35.0616949], [128.78810564, 35.0387349], [128.83068946, 34.9825649], [129.09725, 34.9485]]},
+    {"name": "Incheon – cargo approach", "aliases": [[126.6132243, 37.4459237]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[126.6132243, 37.4459237], [126.60698947, 37.4432237], [126.59508662, 37.4328737], [126.44, 37.42]]}
+  ]
+}

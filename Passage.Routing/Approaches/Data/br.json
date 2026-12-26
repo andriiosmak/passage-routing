@@ -149,6 +149,9 @@
     }
   ],
   "ports": [
+    {"name": "Vila Do Conde – cargo approach", "aliases": [[-48.74869, -1.539931]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[-48.74869, -1.539931], [-48.46478747, -0.764731], [-48.45, -0.65]]},
+    {"name": "Santos – cargo approach", "aliases": [[-46.3282409, -23.9269356]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[-46.3282409, -23.9269356], [-46.31117425, -23.9359356], [-46.30395374, -23.9563356], [-46.28885632, -23.9809356], [-46.29476401, -23.9899356], [-46.32561526, -23.9989356], [-46.32627167, -24.0133356], [-46.32298962, -24.0163356], [-46.3225651, -24.016891]]},
+    {"name": "Porto do Acu – cargo approach", "aliases": [[-41.0147643, -21.8571994]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[-41.0147643, -21.8571994], [-40.99493916, -21.8443994], [-40.95, -21.86]]},
     {
       "name": "Santos",
       "aliases": [[-46.3, -23.95]],

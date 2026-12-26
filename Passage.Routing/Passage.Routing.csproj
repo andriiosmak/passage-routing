@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Passage.Routing</AssemblyName>
     <RootNamespace>Passage.Routing</RootNamespace>
-    <Version>0.9.1</Version>
+    <Version>0.9.2</Version>
     <Authors>Andrii Osmak</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/andriiosmak/passage-routing</RepositoryUrl>
@@ -30,6 +30,7 @@
     <EmbeddedResource Include="Network/Data/Graph/network-corrections.json" LogicalName="Passage.Routing.NetworkCorrections" />
     <EmbeddedResource Include="Network/Data/Geography/geographic-layers.json" LogicalName="Passage.Routing.GeographicLayers" />
     <EmbeddedResource Include="Network/Data/Graph/marnet-5km.geojson.gz" LogicalName="Passage.Routing.MaritimeNetwork" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz" LogicalName="Passage.Routing.CargoHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-osm-approaches.wkb.gz" LogicalName="Passage.Routing.ApproachWater" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-transit-suez.wkb.gz" LogicalName="Passage.Routing.SuezTransitLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-transit-kiel.wkb.gz" LogicalName="Passage.Routing.KielTransitLand" />

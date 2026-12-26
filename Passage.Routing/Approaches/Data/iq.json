@@ -1,0 +1,5 @@
+{
+  "ports": [
+    {"name": "Umm Qasr – cargo approach", "aliases": [[47.9355801, 30.056696]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[47.9355801, 30.056696], [47.97197398, 30.002696], [48.02136567, 29.999946], [48.06902432, 30.025446], [48.16867422, 30.014946], [48.50344011, 29.826446], [48.68, 29.85]]}
+  ]
+}

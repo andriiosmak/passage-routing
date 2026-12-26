@@ -1,0 +1,5 @@
+{
+  "ports": [
+    {"name": "Mombasa – cargo approach", "aliases": [[39.624373, -4.0483633]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[39.624373, -4.0483633], [39.64001202, -4.0501633], [39.65565104, -4.0723633], [39.66888406, -4.0807633], [39.733, -4.104]]}
+  ]
+}

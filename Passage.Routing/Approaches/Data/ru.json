@@ -1,0 +1,5 @@
+{
+  "ports": [
+    {"name": "Saint Petersburg – cargo approach", "aliases": [[30.2182511, 59.8806316]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[30.2182511, 59.8806316], [30.21771304, 59.8806316], [30.1983429, 59.8879216], [30.17466827, 59.8865716], [30.16874962, 59.8881916], [30.16982574, 59.8895416], [30.18275, 59.8966875]]}
+  ]
+}

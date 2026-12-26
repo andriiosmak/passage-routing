@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Lumut – cargo approach", "aliases": [[100.6458813, 4.2372105]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[100.6458813, 4.2372105], [100.59053001, 4.2440105], [100.58, 4.21]]},
     {
       "name": "Tanjung Pelepas",
       "notes": "Use the deep-water approach west of the container terminal.",

@@ -1,5 +1,8 @@
 {
   "ports": [
+    {"name": "Melbourne – cargo approach", "aliases": [[144.9056262, -37.8175612]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[144.9056262, -37.8175612], [144.90638573, -37.8211612], [144.89803095, -37.8319612], [144.89803095, -37.8415612], [144.9177786, -37.8679612], [144.9, -37.906]]},
+    {"name": "Newcastle – cargo approach", "aliases": [[151.771305, -32.8904691]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[151.771305, -32.8904691], [151.77703317, -32.9172491], [151.78523838, -32.9211491], [151.80459029, -32.9147791], [151.812, -32.921]]},
+    {"name": "Weipa – cargo approach", "aliases": [[141.865924, -12.6743194]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[141.865924, -12.6743194], [141.8, -12.67]]},
     {
       "name": "Brisbane",
       "notes": "Reach the Brisbane River berth area through the entrance west of Fisherman Islands.",

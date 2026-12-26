@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2
+
+- Add cargo terminal approaches for the 2025 top-200 port directory, including connections to the lower Paraná, Yangtze, Scheldt and Elbe.
+- Update mapped water around harbour entrances and inland channels using OpenStreetMap water polygons. The routing asset manifest includes the new water layer and country guides.
+
 ## 0.9.1
 
 - Restore through routes on the Welland, Ghent–Terneuzen, Danube–Black Sea and Volga–Don canals and the lower Paraná using connected, mapped waterway geometry.

@@ -1,5 +1,7 @@
 {
   "ports": [
+    {"name": "Antwerp – cargo approach", "aliases": [[4.2844706, 51.3022834]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[4.2844706, 51.3022834], [4.25510454, 51.3447634], [4.2525, 51.3465], [4.244, 51.357], [4.22125, 51.36375]]},
+    {"name": "Ghent – cargo approach", "aliases": [[3.7686409, 51.1296618]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[3.7686409, 51.1296618], [3.80205603, 51.1863618], [3.8029165, 51.2101218], [3.81180808, 51.2400018], [3.83862623, 51.2688018], [3.83963012, 51.2828418], [3.82055625, 51.3328818], [3.81897871, 51.3406218], [3.829161, 51.3621318], [3.85, 51.387]]},
     {
       "name": "Antwerp – Noordzee Terminal",
       "verifiedFairwaySource": "https://www.openstreetmap.org/relation/9745220",
