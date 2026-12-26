@@ -205,12 +205,33 @@
       [-2.997, 53.39],
       [-3.005314824966177, 53.41524945458749],
       [-3.007875, 53.420249999999996]
-  ]}],
+  ]}, {
+    "id": "thames",
+    "guide": [
+      [0.2542664923003742, 51.46585093609587],
+      [0.2817561009919855, 51.458],
+      [0.28977932946893925, 51.463],
+      [0.31384901489980055, 51.467999999999996],
+      [0.3459419288076156, 51.448],
+      [0.3642, 51.4497],
+      [0.414, 51.4495],
+      [0.457, 51.47375],
+      [0.47125, 51.48575],
+      [0.48975, 51.48925],
+      [0.505833333, 51.493190416585],
+      [0.539625, 51.5015],
+      [0.5945, 51.5044],
+      [0.7033, 51.5022],
+      [0.8263, 51.5037],
+      [0.977, 51.571],
+      [0.96174321, 51.6055]
+    ]
+  }],
   "ports": [
     {"name": "Manchester", "aliases": [[-2.266667, 53.483333]], "waterway": "mersey", "notes": "Manchester Ship Canal via Eastham Locks to the Mersey. OpenStreetMap contributors, ODbL, Geofabrik 2026-12-24."},
     {"name": "Liverpool", "aliases": [[-3, 53.416667]], "waterway": "mersey", "waterwayStart": 203},
     {"name": "Southampton", "aliases": [[-1.4, 50.9]], "guide": [[-1.4079222536683311, 50.888839832392044], [-1.401, 50.882], [-1.39, 50.877], [-1.3762, 50.8688], [-1.31775, 50.835]], "notes": "Southampton Water, OSM river polygons and split shoreline, December 2026."},
-    {"name": "London", "aliases": [[-0.0833329999999, 51.5]], "guide": [[0.2542664923003742, 51.46585093609587], [0.2817561009919855, 51.458], [0.28977932946893925, 51.463], [0.31384901489980055, 51.467999999999996], [0.3459419288076156, 51.448], [0.366, 51.4505], [0.4343826348007167, 51.45525], [0.4665, 51.48525]], "notes": "OSM river polygon coverage checked on each saved segment. OpenStreetMap contributors, ODbL.", "verifiedFairwaySource": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html"},
+    {"name": "London", "aliases": [[0.2542664923003742, 51.46585093609587], [-0.0833329999999, 51.5]], "waterway": "thames", "waterwayEnd": 11, "notes": "OSM river polygon coverage checked on each saved segment. OpenStreetMap contributors, ODbL.", "verifiedFairwaySource": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html"},
     {
       "name": "Colne estuary",
       "notes": "Tidal Colne approach via Wivenhoe and Brightlingsea. OSM way 145920552. Retain the former directory pin as a legacy reference.",
@@ -230,13 +251,11 @@
       "name": "London Gateway",
       "notes": "Thames approach to the mouth of the estuary, checked against the OSM coastline.",
       "aliases": [[0.505833333, 51.5045]],
-      "guide": [
+      "waterway": "thames",
+      "waterwayStart": 10,
+      "branch": [
         [0.505833333, 51.5045],
-        [0.5945, 51.5044],
-        [0.7033, 51.5022],
-        [0.8263, 51.5037],
-        [0.977, 51.571],
-        [0.96174321, 51.6055]
+        [0.505833333, 51.493190416585]
       ]
     },
     {
@@ -244,15 +263,9 @@
       "aliases": [
         [0.333333, 51.466667]
       ],
-      "guide": [
-        [0.3642, 51.4497],
-        [0.414, 51.4495],
-        [0.457, 51.47375],
-        [0.47125, 51.48575],
-        [0.48975, 51.48925],
-        [0.53975, 51.5015],
-        [0.539625, 51.5015]
-      ]
+      "waterway": "thames",
+      "waterwayStart": 5,
+      "waterwayEnd": 11
     },
     {
       "name": "Felixstowe",

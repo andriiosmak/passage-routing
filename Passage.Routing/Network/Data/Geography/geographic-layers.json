@@ -2,6 +2,21 @@
   "baseLand": "Passage.Routing.Coastline",
   "landReplacements": [
     {
+      "description": "OSM shoreline and mapped canal banks at Panama.",
+      "bounds": [-79.9352, 8.8606, -79.5039, 9.3242],
+      "resource": "Passage.Routing.PanamaTransitLand"
+    },
+    {
+      "description": "OSM shoreline and mapped canal banks at Kiel.",
+      "bounds": [9.1206, 53.8765, 10.1714, 54.381],
+      "resource": "Passage.Routing.KielTransitLand"
+    },
+    {
+      "description": "OSM shoreline and mapped canal banks at Suez.",
+      "bounds": [32.56, 29.934, 32.597, 29.988],
+      "resource": "Passage.Routing.SuezTransitLand"
+    },
+    {
       "description": "Detailed OSM shoreline at HKHKG including harbour edges and islands.",
       "bounds": [114.17, 22.263, 114.259, 22.318],
       "resource": "Passage.Routing.HKHKGCoastalLand"
@@ -246,8 +261,17 @@
   "portLand": [
     "Passage.Routing.AuditedPortLand"
   ],
-  "riverPolygons": ["Passage.Routing.ThamesWater", "Passage.Routing.AuditedRiverWater", "Passage.Routing.SeineWater", "Passage.Routing.AmazonEstuaryWater", "Passage.Routing.SydneyHydroWater", "Passage.Routing.BritishApproachWater", "Passage.Routing.KielCanalWater", "Passage.Routing.SuezCanalWater", "Passage.Routing.PanamaCanalWater", "Passage.Routing.KarnaphuliWater", "Passage.Routing.RiverMouthWater", "Passage.Routing.RiverDeltaWater", "Passage.Routing.MinjiangWater", "Passage.Routing.JinjiangWater", "Passage.Routing.HuonWater", "Passage.Routing.DniesterWater"],
+  "riverPolygons": ["Passage.Routing.VolgaTransitWater", "Passage.Routing.ParanaTransitWater", "Passage.Routing.DbsTransitWater", "Passage.Routing.GhentTransitWater", "Passage.Routing.WellandTransitWater", "Passage.Routing.AmazonTransitWater", "Passage.Routing.RhineTransitWater", "Passage.Routing.YangtzeTransitWater", "Passage.Routing.DanubeTransitWater", "Passage.Routing.HoustonApproachWater", "Passage.Routing.ThamesWater", "Passage.Routing.AuditedRiverWater", "Passage.Routing.SeineWater", "Passage.Routing.AmazonEstuaryWater", "Passage.Routing.SydneyHydroWater", "Passage.Routing.BritishApproachWater", "Passage.Routing.KielCanalWater", "Passage.Routing.SuezCanalWater", "Passage.Routing.PanamaCanalWater", "Passage.Routing.KarnaphuliWater", "Passage.Routing.RiverMouthWater", "Passage.Routing.RiverDeltaWater", "Passage.Routing.MinjiangWater", "Passage.Routing.JinjiangWater", "Passage.Routing.HuonWater", "Passage.Routing.DniesterWater"],
   "mappedWater": [
+    "Passage.Routing.VolgaTransitWater",
+    "Passage.Routing.ParanaTransitWater",
+    "Passage.Routing.DbsTransitWater",
+    "Passage.Routing.GhentTransitWater",
+    "Passage.Routing.WellandTransitWater",
+    "Passage.Routing.AmazonTransitWater",
+    "Passage.Routing.RhineTransitWater",
+    "Passage.Routing.YangtzeTransitWater",
+    "Passage.Routing.DanubeTransitWater",
     "Passage.Routing.ReviewedPortWater",
     "Passage.Routing.KielCanalWater",
     "Passage.Routing.SuezCanalWater",

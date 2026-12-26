@@ -3,7 +3,10 @@
     {
       "name": "Causeway Bay",
       "aliases": [
-        [114.2, 22.266667],
+        [
+          114.2,
+          22.266667
+        ],
         [
           114.18831,
           22.286364
@@ -25,7 +28,9 @@
         [
           114.18730238247511,
           22.288365395240202
-        ],
+        ]
+      ],
+      "outerGuide": [
         [
           114.19204345549055,
           22.29156920553976
@@ -42,7 +47,8 @@
           114.2205,
           22.2925
         ]
-      ]
+      ],
+      "notes": "The shelter entrance is common to both directions. Use the eastern Victoria Harbour reach only when the network uses its eastern gateway."
     }
   ]
 }

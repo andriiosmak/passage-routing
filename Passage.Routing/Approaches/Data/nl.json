@@ -1,12 +1,7 @@
 {
-  "ports": [
+  "waterways": [
     {
-      "name": "Amsterdam",
-      "verifiedFairwaySource": "https://data.overheid.nl/dataset/451c1e14-2ce3-4432-87fd-4bcfaa683a90",
-      "notes": "Connect the passenger waterfront through the North Sea Canal and IJmuiden sea lock.",
-      "aliases": [
-        [4.9, 52.366667]
-      ],
+      "id": "north-sea-canal",
       "guide": [
         [4.91036138, 52.37955335],
         [4.90430564, 52.37999617],
@@ -43,6 +38,17 @@
         [4.53315535, 52.46651148],
         [4.47244804, 52.47341836]
       ]
+    }
+  ],
+  "ports": [
+    {
+      "name": "Amsterdam",
+      "verifiedFairwaySource": "https://data.overheid.nl/dataset/451c1e14-2ce3-4432-87fd-4bcfaa683a90",
+      "notes": "Connect the passenger waterfront through the North Sea Canal and IJmuiden sea lock.",
+      "aliases": [
+        [4.9, 52.366667]
+      ],
+      "waterway": "north-sea-canal"
     },
     {
       "name": "Rotterdam",

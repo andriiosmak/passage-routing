@@ -63,17 +63,21 @@ internal static class CountryApproachLoader
         var additionalWaypoint = ReadOptionalPoint(port, "additionalWaypoint");
         var corridorOrder = port.TryGetProperty("riverCorridorOrder", out var order) ? order.GetInt32() : 0;
         var waterwayStart = port.TryGetProperty("waterwayStart", out var offset) ? offset.GetInt32() : 0;
+        int? waterwayEnd = port.TryGetProperty("waterwayEnd", out var end) ? end.GetInt32() : null;
         var verifiedFairwaySource = ReadOptionalText(port, "verifiedFairwaySource");
         IReadOnlyList<GeoPoint>? guide = port.TryGetProperty("guide", out var coordinates) ? ReadGuide(coordinates) : null;
         ApproachWaterway? waterway = null;
         if (port.TryGetProperty("waterway", out _))
         {
             if (guide is not null || !waterways.TryGetValue(ReadRequiredText(port, "waterway"), out waterway) ||
-                waterwayStart < 0 || waterwayStart >= waterway.Guide.Count - 1)
+                waterwayStart < 0 || waterwayStart >= waterway.Guide.Count - 1 ||
+                waterwayEnd <= waterwayStart || waterwayEnd >= waterway.Guide.Count)
             {
                 throw new InvalidDataException($"Port approach {name} has an invalid shared waterway or anchor index.");
             }
-            var sharedGuide = waterway.Guide.Skip(waterwayStart);
+            // Inland approaches can hand off to the network before the last mapped estuary point.
+            var last = waterwayEnd ?? waterway.Guide.Count - 1;
+            var sharedGuide = waterway.Guide.Skip(waterwayStart).Take(last - waterwayStart + 1);
             if (port.TryGetProperty("branch", out var branchCoordinates))
             {
                 var branch = ReadGuide(branchCoordinates);
@@ -85,7 +89,7 @@ internal static class CountryApproachLoader
             }
             guide = Array.AsReadOnly(sharedGuide.ToArray());
         }
-        else if (waterwayStart != 0 || port.TryGetProperty("branch", out _))
+        else if (waterwayStart != 0 || waterwayEnd is not null || port.TryGetProperty("branch", out _))
         {
             throw new InvalidDataException($"Port approach {name} has an anchor index or branch without a shared waterway.");
         }
@@ -93,6 +97,11 @@ internal static class CountryApproachLoader
             (verifiedFairwaySource is not null && guide is null))
         {
             throw new InvalidDataException($"Port approach {name} has no guide or waypoint, or invalid corridor metadata.");
+        }
+        var outerGuide = port.TryGetProperty("outerGuide", out var outer) ? ReadGuide(outer) : null;
+        if (outerGuide is not null && (guide is null || outerGuide.Count == 0))
+        {
+            throw new InvalidDataException($"Port approach {name} needs an inner guide before a gateway extension.");
         }
         return new(
             Array.AsReadOnly(aliases),
@@ -103,7 +112,9 @@ internal static class CountryApproachLoader
             additionalWaypoint,
             waterway,
             waterwayStart,
-            verifiedFairwaySource
+            verifiedFairwaySource,
+            waterwayEnd,
+            outerGuide
         );
     }
 

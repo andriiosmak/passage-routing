@@ -908,3 +908,32 @@ the database to the mobile package or routing DLL.
 
 The clearance tests travel with the library under `Passage.Routing/Tests` and
 run with `dotnet test Passage.Routing/Tests/Passage.Routing.SelfTests.csproj`.
+
+### Inland corridors and lock approaches · December 2026
+
+The five `axis-*.geojson` features contain derived centreline geometry,
+a UTC snapshot and the OpenStreetMap way IDs. The WGS84 geometry uses longitude,
+latitude order. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The regional
+`water-transit-*` and `land-transit-*` files use the same attribution as
+the existing water extracts and coastline, respectively. The pinned outputs
+and byte lengths are in `assets.json`.
+
+To review or refresh a reach, retrieve its ordered waterway ways and the
+surrounding natural water and reservoir rings, including multipolygon inner
+rings. Assemble connected ways by common nodes. Preserve both sides of locks
+and the islands excluded from the water polygons. On the lower Paraná, two
+straight river chords intersected islands. The revised reaches follow the
+connected open water inside the measured banks. At the first Volga–Don lock,
+the mapped covered boat passage follows way 106893290 between the facing lock
+walls. At the reservoir seam the two rings share the surveyed intermediate
+mouth vertex. Check full line coverage before exporting any line.
+
+Clip the water polygons to the reach, retaining intersecting components.
+The extract boundary only limits which existing water is included. It cannot
+turn land into water. For the Panama, Suez and Kiel coastline replacements,
+clip the indexed land to each manifest extent and subtract only the corresponding
+mapped canal polygon. Encode polygons as two-dimensional, gzip-compressed WKB.
+Recompute the manifest, verify the embedded network fingerprint and run
+the bidirectional waterway and port regression tests. A segment that leaves
+mapped water requires review of the source geometry.

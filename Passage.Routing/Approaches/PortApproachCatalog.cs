@@ -1,5 +1,6 @@
 using System.Collections.Frozen;
 using Passage.Routing.Contracts;
+using Passage.Routing.Geography;
 
 namespace Passage.Routing.Approaches;
 
@@ -52,12 +53,31 @@ internal static class PortApproachCatalog
             ? (guide, source)
             : null;
 
-    internal static GeoPoint NetworkApproach(GeoPoint port) =>
-        HarbourApproaches.GetValueOrDefault(port)?.Gateway ?? HarbourApproach(port)?[^1] ?? port;
+    // A harbour can have a common inner guide and a directional outer fairway.
+    // On a coastal recovery with no graph vertices, use the other mapped fairway
+    // as the heading reference. An unverified directory pin cannot select a branch.
+    internal static IReadOnlyList<GeoPoint>? GuideForNetwork(GeoPoint port, GeoPoint other, IReadOnlyList<GeoPoint> network)
+    {
+        var approach = HarbourApproaches.GetValueOrDefault(port);
+        if (approach is not { Guide: { } guide, OuterGuide: { } outer })
+        {
+            return approach?.Guide;
+        }
+        var usesGateway = network.Contains(outer[^1]) ||
+            (network.Count == 0 && HarbourApproach(other) is { } destination &&
+             GeographicDistance.Kilometers(outer[^1], destination[^1]) < GeographicDistance.Kilometers(guide[^1], destination[^1]));
+        return usesGateway ? guide.Concat(outer).ToArray() : guide;
+    }
+
+    internal static GeoPoint NetworkApproach(GeoPoint port)
+    {
+        var approach = HarbourApproaches.GetValueOrDefault(port);
+        return approach?.Gateway ?? approach?.OuterGuide?[^1] ?? approach?.Guide?[^1] ?? port;
+    }
 
     internal static IReadOnlyList<GeoPoint>? MainChannel(GeoPoint port) =>
         HarbourApproaches.GetValueOrDefault(port) is { Waterway: { } river } approach
-            ? river.Guide.Skip(approach.WaterwayStart).ToArray()
+            ? river.Guide.Skip(approach.WaterwayStart).Take((approach.WaterwayEnd ?? river.Guide.Count - 1) - approach.WaterwayStart + 1).ToArray()
             : null;
 
     internal static IReadOnlyList<GeoPoint>? SharedHarbourApproach(GeoPoint start, GeoPoint end)
@@ -69,13 +89,18 @@ internal static class PortApproachCatalog
             return null;
         }
         var junction = Math.Max(departure.WaterwayStart, arrival.WaterwayStart);
-        var downstreamCount = waterway.Guide.Count - junction;
+        // A guide can hand off to the sea network before the last estuary waypoint.
+        // Count each downstream tail separately so a terminal branch stays intact.
+        var departureTail = (departure.WaterwayEnd ?? waterway.Guide.Count - 1) - junction;
+        var arrivalTail = (arrival.WaterwayEnd ?? waterway.Guide.Count - 1) - junction;
+        if (departureTail < 0 || arrivalTail < 0)
+        {
+            return null;
+        }
         var departureGuide = departure.Guide!;
         var arrivalGuide = arrival.Guide!;
-        // A terminal can connect to a mainstem at a branch, and both ports can share
-        // the river below that junction. Traverse only the two upstream reaches.
-        return departureGuide.Take(departureGuide.Count - downstreamCount + 1)
-            .Concat(arrivalGuide.Take(arrivalGuide.Count - downstreamCount).Reverse())
+        return departureGuide.Take(departureGuide.Count - departureTail)
+            .Concat(arrivalGuide.Take(arrivalGuide.Count - arrivalTail - 1).Reverse())
             .ToArray();
     }
 

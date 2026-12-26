@@ -16,7 +16,7 @@ groups = {
     "cache": ("Cache", 3),
     "shoreline": ("Shoreline", 17),
     "contracts": ("Public routing contracts", 16),
-    "routes": ("Route calculations", 673),
+    "routes": ("Route calculations", 718),
     "ports": ("Reviewed ports", 528),
 }
 

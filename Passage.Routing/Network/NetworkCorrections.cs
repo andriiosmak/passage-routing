@@ -55,7 +55,9 @@ internal static class NetworkCorrections
                     lines.Add(new(ReadReplacement(correction), passage));
                     break;
                 case "addLine":
-                    lines.Add(new(ReadReplacement(correction), null));
+                    var label = correction.TryGetProperty("passage", out var name) ? name.GetString() : null;
+                    if (label is not null && string.IsNullOrWhiteSpace(label)) throw InvalidTarget(correction);
+                    lines.Add(new(ReadReplacement(correction), label));
                     break;
                 default:
                     throw new InvalidDataException("Unknown routing network correction operation.");

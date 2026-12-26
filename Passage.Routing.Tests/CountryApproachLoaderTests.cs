@@ -80,6 +80,9 @@ public sealed class CountryApproachLoaderTests
     }
 
     [Theory]
+    [InlineData("""{"name":"Port","aliases":[[1,2]],"waterway":"river","waterwayEnd":3}""")]
+    [InlineData("""{"name":"Port","aliases":[[1,2]],"waterway":"river","waterwayStart":1,"waterwayEnd":1}""")]
+    [InlineData("""{"name":"Port","aliases":[[1,2]],"guide":[[1,2],[2,2]],"waterwayEnd":1}""")]
     [InlineData("{\"name\":\"Port\",\"aliases\":[],\"guide\":[[1,2],[2,2]]}")]
     [InlineData("{\"name\":\"Port\",\"aliases\":[[181,2]],\"guide\":[[1,2],[2,2]]}")]
     [InlineData("{\"name\":\"Port\",\"aliases\":[[1,2]],\"guide\":[[1,2]]}")]

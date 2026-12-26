@@ -12,5 +12,7 @@ internal sealed record PortApproachDefinition(
     GeoPoint? AdditionalWaypoint = null,
     ApproachWaterway? Waterway = null,
     int WaterwayStart = 0,
-    string? VerifiedFairwaySource = null
+    string? VerifiedFairwaySource = null,
+    int? WaterwayEnd = null,
+    IReadOnlyList<GeoPoint>? OuterGuide = null
 );

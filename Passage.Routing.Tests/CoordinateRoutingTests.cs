@@ -1,3 +1,4 @@
+using RouteStop = Passage.Routing.Contracts.RouteStop;
 using Passage.Routing.Geography;
 using GeoPoint = Passage.Routing.Contracts.GeoPoint;
 using NetTopologySuite.Geometries;
@@ -13,6 +14,24 @@ namespace Passage.Routing.Tests;
 [Collection(nameof(WarmedRoutingCollection))]
 public sealed class CoordinateRoutingTests
 {
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Malacca_exact_stops_do_not_backtrack_to_distant_network_vertices(bool reverse)
+    {
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        var stops = new[] { RouteStop.Coordinate(5, 98), RouteStop.Coordinate(1.35, 103.4) };
+        if (reverse) Array.Reverse(stops);
+
+        var leg = Assert.Single(router.CalculateRoute(stops).Legs);
+
+        Assert.Equal(stops[0].Position, leg.WaterPoints[0]);
+        Assert.Equal(stops[1].Position, leg.WaterPoints[^1]);
+        Assert.False(leg.ValidationUncertain);
+        Assert.InRange(leg.DistanceNauticalMiles, 390, 470);
+        Assert.All(leg.WaterPoints, point => Assert.InRange(point.Latitude, 1.2, 5.2));
+    }
+
     [Fact]
     public void Offshore_shortcut_can_reach_an_exact_stop_just_inside_preferred_clearance()
     {

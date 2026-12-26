@@ -111,9 +111,31 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
             (point, index) => coordinateStops[index] || network.Coastline is null ? point : PortApproachCatalog.NetworkApproach(point)
         ).ToArray();
         var snapped = networkInputs.Select(point => NetworkSnapper.Snap(point, network, cancellationToken)).ToArray();
-        // Preserve established routes, but retain edge positions when vertex rounding collapses distinct stops.
+        // Keep edge positions when vertex rounding collapses distinct stops.
         var needsProjection = Enumerable.Range(1, snapped.Length - 1).Any(index => snapped[index - 1] == snapped[index]);
         var attachments = needsProjection ? networkInputs.Select(point => NetworkSnapper.SnapToSegment(point, network, cancellationToken)).ToArray() : null;
+        if (!needsProjection && inputs.Length == 2 &&
+            (coordinateStops is [true, true] ||
+             (coordinateStops is [false, false] && inputs.SequenceEqual(networkInputs) &&
+              inputs.All(point => network.Coastline?.IsWater(point) == true &&
+                                  PortApproachCatalog.HarbourApproach(point) is null &&
+                                  PortApproachCatalog.VerifiedFairway(point) is null))))
+        {
+            // Sparse edges can send both ends away from the voyage. Only switch when
+            // each projection also halves the distance to its network attachment.
+            var span = GeographicDistance.Kilometers(inputs[0], inputs[1]);
+            if (GeographicDistance.Kilometers(snapped[0], inputs[1]) > span &&
+                GeographicDistance.Kilometers(snapped[1], inputs[0]) > span)
+            {
+                var projected = networkInputs.Select(point => NetworkSnapper.SnapToSegment(point, network, cancellationToken)).ToArray();
+                if (projected.Select((attachment, index) =>
+                    GeographicDistance.Kilometers(inputs[index], attachment.Point) * 2 <
+                    GeographicDistance.Kilometers(inputs[index], snapped[index])).All(improved => improved))
+                {
+                    attachments = projected;
+                }
+            }
+        }
         var combined = new List<GeoPoint>();
         double distance = 0;
         for (var i = 1; i < snapped.Length; i++)

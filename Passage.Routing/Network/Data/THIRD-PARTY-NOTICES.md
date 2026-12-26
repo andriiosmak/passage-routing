@@ -327,3 +327,8 @@ The local `land-*-coast-osm.wkb.gz` layers use the OpenStreetMap
 land-polygons-split-4326 dataset from the global land index, clipped to the
 bounds recorded in geographic-layers.json. They retain the detailed coastline
 and islands at the reviewed approaches. © OpenStreetMap contributors, ODbL.
+
+The transit axes, mapped water extracts and lock-area land corrections in
+0.9.1 also contain data © OpenStreetMap contributors, ODbL 1.0.
+See the [corridor sources and processing notes](README.md#inland-corridors-and-lock-approaches--december-2026)
+and the source way lists in the individual axis features.

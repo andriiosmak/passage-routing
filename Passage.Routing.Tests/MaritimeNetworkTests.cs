@@ -33,12 +33,14 @@ public sealed class MaritimeNetworkTests(ITestOutputHelper output)
         // The Sulina repair removes three obsolete lines and adds two lines with 13 net points.
         // The New Zealand corrections add 15 lines with 67 points and seven points to the Fiordland replacement.
         // The Australian harbour repairs add eight lines with 124 points.
-        Assert.Equal(72500, network.Lines.Count);
+        // Five surveyed inland channel axes are independent graph components.
+        Assert.Equal(72505, network.Lines.Count);
         // The Cape Cod Canal, St Lawrence and New York connections add 67 points.
         // The Jiuduansha tidal-flat correction adds five points to the Yangtze edge.
         // The mapped Panama Canal alignment adds 30 vertices while retaining both junctions.
         // Updated canal and harbour approaches add 86 vertices.
-        Assert.Equal(151894, network.Lines.Sum(line => line.Points.Count));
+        // Two additional lock-alignment vertices and 598 mapped river and canal points.
+        Assert.Equal(152494, network.Lines.Sum(line => line.Points.Count));
         Assert.True(network.Coordinates.Count > 30_000);
         Assert.Contains(network.Coordinates, p => p.Longitude > 180);
         Assert.Contains(network.Lines, line => line.Passage == "northwest");

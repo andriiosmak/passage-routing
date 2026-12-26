@@ -60,8 +60,8 @@
     "bytes": 6028
   },
   "Approaches/Data/gb.json": {
-    "sha256": "211b4bc4b3f591b15975a5183e27ecb40ec475d3e1e17ab14b970e2b556f0f44",
-    "bytes": 9205
+    "sha256": "933bc8b29b7b4f44bb14a511f627df77a1594b98a23e7df837e5700e06f89aa1",
+    "bytes": 9421
   },
   "Approaches/Data/gh.json": {
     "sha256": "59ca11fb1a46ee035e4d8562161b7e0ec97bb37d0b0bb67da3351f487d22f1e6",
@@ -76,8 +76,8 @@
     "bytes": 526
   },
   "Approaches/Data/hk.json": {
-    "sha256": "8bdd70c8e7eb391b81bc74b35ba5f7e1ace711a0fdeff9f87c675b60acf30926",
-    "bytes": 799
+    "sha256": "20f224bfc773b1dce7d37cbcf31560ca6050f41cc4f6b71b8b594f056f45b5ba",
+    "bytes": 1015
   },
   "Approaches/Data/id.json": {
     "sha256": "a21077bf9b46a7f6eca7fdc5094cd2834b02f68f75e96aa4fe978be2129e6f43",
@@ -124,8 +124,8 @@
     "bytes": 530
   },
   "Approaches/Data/nl.json": {
-    "sha256": "56b04a2c5372f5e3ca2774c98d128122f6c3db8746c667d369e15cb4ec542a2e",
-    "bytes": 2664
+    "sha256": "140a62fee3a6074f73ff6a6dfe81929c5bafae4a42a31bd269b1bff5c716c340",
+    "bytes": 2765
   },
   "Approaches/Data/nz.json": {
     "sha256": "21d4c18cba460d0ae196ec00ecc1a20a474744651f12b002d5b71277748b5784",
@@ -415,6 +415,18 @@
     "sha256": "1a86a06ee4fc8a79af3141248a79b3918b0fb5ab7f22097b0fee8c4c41b19e29",
     "bytes": 39668
   },
+  "Network/Data/Geography/Land/land-transit-kiel.wkb.gz": {
+    "sha256": "58faabd3cbc9342c4a8292eeb74a56bcc032e623a28b52cc8c2bd454b2d35468",
+    "bytes": 29118
+  },
+  "Network/Data/Geography/Land/land-transit-panama.wkb.gz": {
+    "sha256": "0f2a93d8a247da06f678b3020282b1c42943d031ab1b2fdcb1162620cb8d632f",
+    "bytes": 84048
+  },
+  "Network/Data/Geography/Land/land-transit-suez.wkb.gz": {
+    "sha256": "260bea72f386369dd37a69098a21b972910a44541dd949bdc99168d8d5263884",
+    "bytes": 8429
+  },
   "Network/Data/Geography/Land/land-trizt-coast-osm.wkb.gz": {
     "sha256": "3108c93b8765eab04ca66d109468435ae7079fb29bf5d96a308251befb32684f",
     "bytes": 8260
@@ -595,6 +607,42 @@
     "sha256": "527b3af54c577d0a3be71d672293c96389f19471e0f3dac63bd698a520d3b8fc",
     "bytes": 4674
   },
+  "Network/Data/Geography/Water/water-transit-amazon.wkb.gz": {
+    "sha256": "0ed73c9580ae1ac7ff06284bfc391447218656254edad21cb5ca4ac4408456f1",
+    "bytes": 137863
+  },
+  "Network/Data/Geography/Water/water-transit-danube.wkb.gz": {
+    "sha256": "6b0e5788e7e409f17a0108919a05c9768f819e0a28817a476134ba83d6b86b0e",
+    "bytes": 30389
+  },
+  "Network/Data/Geography/Water/water-transit-dbs.wkb.gz": {
+    "sha256": "15444b47c39f941c419ea58ac3e03b48eea56fd55574595631549c896e17b639",
+    "bytes": 14511
+  },
+  "Network/Data/Geography/Water/water-transit-ghent.wkb.gz": {
+    "sha256": "2539663e32d559633e5db49758d95c5022ea61475c3f1e3baee4ac84032e42b0",
+    "bytes": 21018
+  },
+  "Network/Data/Geography/Water/water-transit-parana.wkb.gz": {
+    "sha256": "fd5194e3c648347a7253a3a282cdcc3ffaabb6af785ba06f579f920ac8c630fa",
+    "bytes": 10710
+  },
+  "Network/Data/Geography/Water/water-transit-rhine.wkb.gz": {
+    "sha256": "e78ea811e361f4862e099fa15d2f43cb14ec87ab6b87b9c3f7c6e4f9c15bc2e0",
+    "bytes": 26256
+  },
+  "Network/Data/Geography/Water/water-transit-volga.wkb.gz": {
+    "sha256": "8004071498bb2a0e06d93213ae3a8aca7d643e49893636e240158b21750b41b9",
+    "bytes": 217046
+  },
+  "Network/Data/Geography/Water/water-transit-welland.wkb.gz": {
+    "sha256": "fb76b922230ad7224c3c505e696c625d85b685d9028ec844037964954814bb72",
+    "bytes": 21016
+  },
+  "Network/Data/Geography/Water/water-transit-yangtze.wkb.gz": {
+    "sha256": "9c48b428f2a8f328774715742ec411c783a9c306d34dbd6a12d8c4372ae0f0b7",
+    "bytes": 76657
+  },
   "Network/Data/Geography/Water/water-ukraine-coastal-approaches.wkb.gz": {
     "sha256": "57e4a92b6b9b9920fabeaecb8e5811687d8ba87147a38b3e0f4d520d982dd923",
     "bytes": 7528
@@ -608,8 +656,28 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "d6424f242fa6acc9511c09797d037cbffec1f21f3ff40ebb6512558cbac4b1e1",
-    "bytes": 14721
+    "sha256": "b310a56501bd41d348702e10a84f04d4399dc901f11671f7cb571689f678b9e0",
+    "bytes": 16037
+  },
+  "Network/Data/Graph/axis-danube-black-sea.geojson": {
+    "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
+    "bytes": 2242
+  },
+  "Network/Data/Graph/axis-ghent-terneuzen.geojson": {
+    "sha256": "280c22ad54cc9a26d748101fc386324af060d47c862a9910c6c07d11d0873ae2",
+    "bytes": 2167
+  },
+  "Network/Data/Graph/axis-lower-parana.geojson": {
+    "sha256": "7539fb27ccae2719edf8eb671690ec2e0fb6f717ef6579ac17cafde76342322d",
+    "bytes": 1311
+  },
+  "Network/Data/Graph/axis-volga-don-canal.geojson": {
+    "sha256": "ed08a6d6ed42001fe5d1bf028e6020ca5091121c0d83384103fe96784786bc93",
+    "bytes": 7678
+  },
+  "Network/Data/Graph/axis-welland-canal.geojson": {
+    "sha256": "a412935efac1133397b5b5cbb9d0c575c0907df50e7b104e319ea280a92962b6",
+    "bytes": 2708
   },
   "Network/Data/Graph/kiel-canal-centreline.geojson": {
     "sha256": "0b037535a0488037c0a9b110ddc3806a99f99ced2add7ee101cf07daafc1e69a",
@@ -624,7 +692,7 @@
     "bytes": 5203
   },
   "Network/Data/Graph/network-corrections.json": {
-    "sha256": "d57d208ea51e5f6aee76387a9ce4d41c826070d20054578079f5451e09f37d04",
-    "bytes": 26904
+    "sha256": "9d169f255caed5e985ce1ea61180f8f244b0946d1f7bdedaf9b11f987379782e",
+    "bytes": 28178
   }
 }

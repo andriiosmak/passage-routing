@@ -5,6 +5,36 @@
   ],
   "corrections": [
     {
+      "description": "OSM navigable channel geometry for volga don canal from connected waterway ways.",
+      "operation": "addLine",
+      "passage": "volga-don-canal",
+      "resource": "Passage.Routing.VolgaTransitAxis"
+    },
+    {
+      "description": "OSM navigable channel geometry for lower parana from connected waterway ways.",
+      "operation": "addLine",
+      "passage": "lower-parana",
+      "resource": "Passage.Routing.ParanaTransitAxis"
+    },
+    {
+      "description": "OSM navigable channel geometry for danube black sea from connected waterway ways.",
+      "operation": "addLine",
+      "passage": "danube-black-sea",
+      "resource": "Passage.Routing.DbsTransitAxis"
+    },
+    {
+      "description": "OSM navigable channel geometry for ghent terneuzen from connected waterway ways.",
+      "operation": "addLine",
+      "passage": "ghent-terneuzen",
+      "resource": "Passage.Routing.GhentTransitAxis"
+    },
+    {
+      "description": "OSM navigable channel geometry for welland canal from connected waterway ways.",
+      "operation": "addLine",
+      "passage": "welland-canal",
+      "resource": "Passage.Routing.WellandTransitAxis"
+    },
+    {
       "description": "Follow the mapped Suez Canal via the Bitter Lakes and Port Said (OSM ways 925360882 and 5038117).",
       "operation": "replacePassage",
       "passage": "suez",
@@ -178,9 +208,8 @@
         [-79.9198173, 9.3114771],
         [-79.9191717, 9.3073274],
         [-79.9171261, 9.30277],
-        [-79.9141214, 9.282307],
-        [-79.9134368, 9.2782565],
-        [-79.9110829, 9.262555],
+        [-79.913435002, 9.27825677],
+        [-79.911037948, 9.262561739],
         [-79.9113583, 9.2583136],
         [-79.9157524, 9.2509288],
         [-79.9172548, 9.2486858],
@@ -255,8 +284,11 @@
         [-79.6305315, 9.0285094],
         [-79.624223, 9.0222178],
         [-79.6125286, 9.0118335],
-        [-79.5924363, 8.9860262],
-        [-79.5839259, 8.9752318],
+        [-79.592438875, 8.986017195],
+        [-79.592088955, 8.985600024],
+        [-79.589875327, 8.982794071],
+        [-79.585788051, 8.97761456],
+        [-79.583935181, 8.975224483],
         [-79.5765422, 8.9670147],
         [-79.5750724, 8.9647044],
         [-79.5744991, 8.9635464],

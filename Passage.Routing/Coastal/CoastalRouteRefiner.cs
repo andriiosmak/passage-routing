@@ -78,8 +78,8 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
             throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.ValidationUncertain);
         }
         // Only directory references can enter anchoring; coordinate selections remain exact even if masks disagree.
-        var startApproach = startIsCoordinate ? null : PortApproachCatalog.HarbourApproach(start);
-        var endApproach = endIsCoordinate ? null : PortApproachCatalog.HarbourApproach(end);
+        var startApproach = startIsCoordinate ? null : PortApproachCatalog.GuideForNetwork(start, end, network);
+        var endApproach = endIsCoordinate ? null : PortApproachCatalog.GuideForNetwork(end, start, network);
         var waterStart = startIsCoordinate ? start : startApproach?[0] ?? ResolveTerminal(start, shorelineOnly, regional, token);
         var waterEnd = endIsCoordinate ? end : endApproach?[0] ?? ResolveTerminal(end, shorelineOnly, regional, token);
         if (startIsCoordinate || endIsCoordinate)
@@ -104,14 +104,15 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
             sharedApproach = JoinRiver(start, end, startApproach, endApproach, token)
                 ?? JoinRiver(end, start, endApproach, startApproach, token)?.Reverse().ToArray();
         }
-        // A coordinate alongside a saved channel can join it before the offshore gateway.
-        if (startIsCoordinate && endApproach is not null)
+        // A stop without its own guide can meet a mapped channel before the offshore
+        // gateway. Use its resolved water location and retain both sourced guides.
+        if (startApproach is null && endApproach is not null)
         {
-            sharedApproach = JoinChannel(start, end, endApproach, token);
+            sharedApproach = JoinChannel(waterStart, end, endApproach, token);
         }
-        else if (endIsCoordinate && startApproach is not null)
+        else if (endApproach is null && startApproach is not null)
         {
-            sharedApproach = JoinChannel(end, start, startApproach, token)?.Reverse().ToArray();
+            sharedApproach = JoinChannel(waterEnd, start, startApproach, token)?.Reverse().ToArray();
         }
         var approach = sharedApproach ?? (startApproach ?? []).Concat(waypoints).Concat((endApproach ?? []).Reverse());
         foreach (var point in approach.Append(waterEnd))
@@ -165,9 +166,31 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
 
     private IReadOnlyList<GeoPoint>? JoinChannel(GeoPoint coordinate, GeoPoint port, IReadOnlyList<GeoPoint> guide, CancellationToken token)
     {
-        if (PortApproachCatalog.MainChannel(port) is not { } channel)
+        var channel = PortApproachCatalog.MainChannel(port);
+        if (channel is null)
         {
-            return null;
+            // A stop alongside a long guide edge can otherwise double back via its
+            // offshore end. Retain the entire inbound guide up to the checked join.
+            const double maximumOffsetKilometers = 0.25;
+            var best = maximumOffsetKilometers;
+            IReadOnlyList<GeoPoint>? prefix = null;
+            for (var i = 1; i < guide.Count; i++)
+            {
+                token.ThrowIfCancellationRequested();
+                var projection = GeographicDistance.ClosestPointOnSegment(coordinate, guide[i - 1], guide[i]);
+                var offset = GeographicDistance.Kilometers(coordinate, projection);
+                if (offset >= best || projection == guide[i] || projection == guide[i - 1] ||
+                    !coastline.CanTravel(coordinate, projection) ||
+                    !coastline.PreservesMappedRestrictions(coordinate, projection) ||
+                    !StrictGeography.Shared.CanTravel(coordinate, projection, token) ||
+                    GlobalLandReference.Shared?.IsClear(coordinate, projection, 0, token) != true)
+                {
+                    continue;
+                }
+                best = offset;
+                prefix = guide.Take(i).Append(projection).Reverse().ToArray();
+            }
+            return prefix;
         }
         var junction = channel.MinBy(point => GeographicDistance.Kilometers(coordinate, point));
         if (junction is null || GeographicDistance.Kilometers(coordinate, junction) > MaximumImplicitPortAnchorKilometers ||

@@ -14,6 +14,113 @@ public sealed class RiverAndCanalConnectionTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
+    public void Eastern_arrivals_keep_the_eastern_harbour_fairway(bool reverse)
+    {
+        var shelter = RouteStop.Port(22.266667, 114.2);
+        var yantian = RouteStop.Port(22.5848267, 114.2764533);
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        var leg = Assert.Single(router.CalculateRoute(reverse ? [yantian, shelter] : [shelter, yantian]).Legs);
+
+        Assert.False(leg.ValidationUncertain);
+        Assert.InRange(leg.DistanceNauticalMiles, 30, 36);
+        Assert.Contains(new GeoPoint(22.2925, 114.2205), leg.WaterPoints);
+        AssertWater(leg.WaterPoints);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void London_directory_pin_matches_the_Dartford_water_endpoint_without_an_estuary_loop(bool reverse)
+    {
+        var london = RouteStop.Port(51.46585093609587, 0.2542664923003742);
+        var grain = RouteStop.Port(51.4294143, 0.7124169);
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        var leg = Assert.Single(router.CalculateRoute(reverse ? [grain, london] : [london, grain]).Legs);
+
+        Assert.Equal(london.Position, reverse ? leg.WaterPoints[^1] : leg.WaterPoints[0]);
+        Assert.DoesNotContain(leg.WaterPoints, point => point.IsPortReference);
+        Assert.All(leg.WaterPoints, point => Assert.True(point.Longitude < 0.8));
+        Assert.InRange(leg.DistanceNauticalMiles, 17, 26);
+        Assert.False(leg.ValidationUncertain);
+        AssertWater(leg.WaterPoints);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void London_and_Gateway_use_the_shared_Thames_approach_without_leaving_the_river(bool reverse)
+    {
+        var london = RouteStop.Port(51.46585093609587, 0.2542664923003742);
+        var gateway = RouteStop.Port(51.5045, 0.505833333);
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        var leg = Assert.Single(router.CalculateRoute(reverse ? [gateway, london] : [london, gateway]).Legs);
+
+        Assert.Equal(london.Position, reverse ? leg.WaterPoints[^1] : leg.WaterPoints[0]);
+        Assert.Equal(gateway.Position, reverse ? leg.WaterPoints[0] : leg.WaterPoints[^1]);
+        Assert.All(leg.WaterPoints, point => Assert.InRange(point.Longitude, 0.25, 0.55));
+        Assert.InRange(leg.DistanceNauticalMiles, 10, 15);
+        Assert.False(leg.ValidationUncertain);
+        AssertWater(leg.WaterPoints);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Causeway_Bay_exits_the_breakwaters_without_doubling_back_in_Victoria_Harbour(bool reverse)
+    {
+        var hongKong = RouteStop.Port(22.286364, 114.18831);
+        var huizhou = RouteStop.Port(22.716667, 114.516667);
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        var leg = Assert.Single(router.CalculateRoute(reverse ? [huizhou, hongKong] : [hongKong, huizhou]).Legs);
+        var departure = reverse ? leg.WaterPoints.Reverse().ToArray() : leg.WaterPoints.ToArray();
+
+        Assert.Equal(hongKong.Position, departure[0]);
+        Assert.Contains(new GeoPoint(22.287952770032852, 114.1870836420855), departure);
+        Assert.All(departure.TakeWhile(p => p.Latitude > 22.26), p => Assert.True(p.Longitude < 114.2));
+        Assert.False(leg.ValidationUncertain);
+        AssertWater(departure);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void North_Sea_Canal_stops_at_the_requested_outer_harbour_position(bool reverse)
+    {
+        var amsterdam = RouteStop.Port(52.366667, 4.9);
+        var outerHarbour = RouteStop.Port(52.47, 4.52);
+        var service = MaritimeRouteService.CreateIndexedDefault();
+        var leg = Assert.Single(service.CalculateRoute(reverse ? [outerHarbour, amsterdam] : [amsterdam, outerHarbour]).Legs);
+
+        var points = leg.WaterPoints;
+        Assert.Equal(outerHarbour.Position, reverse ? points[0] : points[^1]);
+        Assert.All(points, point => Assert.True(point.Longitude >= outerHarbour.Position.Longitude));
+        Assert.Contains(points, point => point.Longitude is > 4.58 and < 4.64);
+        Assert.False(leg.ValidationUncertain);
+        AssertWater(points);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Thames_ports_join_at_Tilbury_without_going_out_to_the_estuary(bool reverse)
+    {
+        var london = RouteStop.Port(51.5, -0.0833329999999);
+        var tilbury = RouteStop.Port(51.466667, 0.333333);
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        var leg = Assert.Single(router.CalculateRoute(reverse ? [tilbury, london] : [london, tilbury]).Legs);
+
+        var points = leg.WaterPoints;
+        Assert.Equal(new GeoPoint(51.46585093609587, 0.2542664923003742), reverse ? points[^1] : points[0]);
+        Assert.Equal(new GeoPoint(51.4497, 0.3642), reverse ? points[0] : points[^1]);
+        Assert.All(points, point => Assert.InRange(point.Longitude, 0.25, 0.365));
+        Assert.InRange(leg.DistanceNauticalMiles, 4, 6);
+        Assert.False(leg.ValidationUncertain);
+        AssertWater(points);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
     public async Task Manaus_Santarem_uses_only_the_shared_inland_river_reach(bool reverse)
     {
         GeoPoint[] stops = [new(-3.133333, -60.016667), new(-2.416667, -54.716667)];

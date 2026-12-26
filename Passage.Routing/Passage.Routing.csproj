@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Passage.Routing</AssemblyName>
     <RootNamespace>Passage.Routing</RootNamespace>
-    <Version>0.9.0</Version>
+    <Version>0.9.1</Version>
     <Authors>Andrii Osmak</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/andriiosmak/passage-routing</RepositoryUrl>
@@ -31,6 +31,9 @@
     <EmbeddedResource Include="Network/Data/Geography/geographic-layers.json" LogicalName="Passage.Routing.GeographicLayers" />
     <EmbeddedResource Include="Network/Data/Graph/marnet-5km.geojson.gz" LogicalName="Passage.Routing.MaritimeNetwork" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-osm-approaches.wkb.gz" LogicalName="Passage.Routing.ApproachWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-transit-suez.wkb.gz" LogicalName="Passage.Routing.SuezTransitLand" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-transit-kiel.wkb.gz" LogicalName="Passage.Routing.KielTransitLand" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-transit-panama.wkb.gz" LogicalName="Passage.Routing.PanamaTransitLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-gshhg.wkb.gz" LogicalName="Passage.Routing.Coastline" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-port-audit-osm.wkb.gz" LogicalName="Passage.Routing.AuditedPortLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-harbour-structures-osm.wkb.gz" LogicalName="Passage.Routing.HarbourStructuresOsm" />
@@ -104,6 +107,15 @@
     <EmbeddedResource Include="Network/Data/Geography/Land/land-ustpa-coast-osm.wkb.gz" LogicalName="Passage.Routing.USTPACoastalLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-antwerp-scheldt.wkb.gz" LogicalName="Passage.Routing.AntwerpScheldtLand" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-kiel-osm.wkb.gz" LogicalName="Passage.Routing.KielCanalWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-transit-danube.wkb.gz" LogicalName="Passage.Routing.DanubeTransitWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-transit-yangtze.wkb.gz" LogicalName="Passage.Routing.YangtzeTransitWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-transit-rhine.wkb.gz" LogicalName="Passage.Routing.RhineTransitWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-transit-amazon.wkb.gz" LogicalName="Passage.Routing.AmazonTransitWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-transit-welland.wkb.gz" LogicalName="Passage.Routing.WellandTransitWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-transit-ghent.wkb.gz" LogicalName="Passage.Routing.GhentTransitWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-transit-dbs.wkb.gz" LogicalName="Passage.Routing.DbsTransitWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-transit-parana.wkb.gz" LogicalName="Passage.Routing.ParanaTransitWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-transit-volga.wkb.gz" LogicalName="Passage.Routing.VolgaTransitWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-suez-osm.wkb.gz" LogicalName="Passage.Routing.SuezCanalWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-panama-osm.wkb.gz" LogicalName="Passage.Routing.PanamaCanalWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-sydney-nsw.wkb.gz" LogicalName="Passage.Routing.SydneyHydroWater" />
@@ -136,6 +148,11 @@
     <EmbeddedResource Include="Network/Data/Geography/Land/land-kiel-fjord-osm.wkb.gz" LogicalName="Passage.Routing.KielFjordLand" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-jacksonville-usace.wkb.gz" LogicalName="Passage.Routing.JacksonvilleApproachWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-amsterdam-pdok.wkb.gz" LogicalName="Passage.Routing.AmsterdamApproachWater" />
+    <EmbeddedResource Include="Network/Data/Graph/axis-welland-canal.geojson" LogicalName="Passage.Routing.WellandTransitAxis" />
+    <EmbeddedResource Include="Network/Data/Graph/axis-ghent-terneuzen.geojson" LogicalName="Passage.Routing.GhentTransitAxis" />
+    <EmbeddedResource Include="Network/Data/Graph/axis-danube-black-sea.geojson" LogicalName="Passage.Routing.DbsTransitAxis" />
+    <EmbeddedResource Include="Network/Data/Graph/axis-lower-parana.geojson" LogicalName="Passage.Routing.ParanaTransitAxis" />
+    <EmbeddedResource Include="Network/Data/Graph/axis-volga-don-canal.geojson" LogicalName="Passage.Routing.VolgaTransitAxis" />
     <EmbeddedResource Include="Network/Data/Graph/kiel-canal-centreline.geojson" LogicalName="Passage.Routing.KielCanalCentreline" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-brisbane-osm.wkb.gz" LogicalName="Passage.Routing.BrisbaneApproachLand" />
     <None Update="Network/Data/Licenses/*.txt;Network/Data/THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
