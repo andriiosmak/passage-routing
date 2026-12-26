@@ -28,8 +28,8 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
             return TryFind(end, start, baseline?.Reverse().ToArray(), token)?.Reverse().ToArray();
         }
         var strict = start.IsCoordinate || end.IsCoordinate;
-        var startGuide = strict ? null : PortApproachCatalog.HarbourApproach(start.Position);
-        var endGuide = strict ? null : PortApproachCatalog.HarbourApproach(end.Position);
+        var startGuide = start.IsCoordinate ? PortApproachCatalog.ExactApproach(start.Position) : PortApproachCatalog.HarbourApproach(start.Position);
+        var endGuide = end.IsCoordinate ? PortApproachCatalog.ExactApproach(end.Position) : PortApproachCatalog.HarbourApproach(end.Position);
         var startWater = startGuide?[0] ?? start.Position;
         var endWater = endGuide?[0] ?? end.Position;
         // An unverified land-based directory marker cannot establish which harbour is intended.
@@ -57,8 +57,8 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
             var startVertices = NearbyVertices(departure, budget.Token);
             var endVertices = NearbyVertices(arrival, budget.Token);
             var sharedComponents = startVertices.Select(vertex => vertex.Component).Intersect(endVertices.Select(vertex => vertex.Component)).ToHashSet();
-            var starts = Attachments(departure, startVertices, sharedComponents, budget.Token);
-            var ends = Attachments(arrival, endVertices, sharedComponents, budget.Token);
+            var starts = Attachments(departure, startVertices, sharedComponents, strict, budget.Token);
+            var ends = Attachments(arrival, endVertices, sharedComponents, strict, budget.Token);
             var pairs = starts.SelectMany(a => ends.Select(b => (Start: a, End: b)))
                 .OrderBy(pair => pair.Start.Component != pair.End.Component)
                 .ThenBy(pair => pair.Start.Length + pair.End.Length + GeographicDistance.Kilometers(pair.Start.Vertex, pair.End.Vertex));
@@ -130,6 +130,7 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
         GeoPoint point,
         IReadOnlyList<CandidateVertex> nearby,
         IReadOnlySet<int> sharedComponents,
+        bool strict,
         CancellationToken token
     ) {
         // Avoid filling the bounded search with vertices from one dense, disconnected line or bearing.
@@ -138,7 +139,10 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
             .OrderBy(item => !sharedComponents.Contains(item.Vertex.Component)).ThenBy(item => item.Rank).ThenBy(item => item.Vertex.Distance)
             .Take(MaximumNearbyVertices);
         var result = new List<Attachment>();
-        var finder = new CoastalPathFinder(coastline);
+        // Reject obstructed connections before they occupy a slot in the bounded candidate set.
+        var finder = strict && GlobalLandReference.Shared is { } reference
+            ? new CoastalPathFinder(reference.ForSearch(coastline, strict: true))
+            : new CoastalPathFinder(coastline);
         foreach (var (candidate, _) in ordered)
         {
             token.ThrowIfCancellationRequested();

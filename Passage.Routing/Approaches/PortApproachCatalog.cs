@@ -69,6 +69,10 @@ internal static class PortApproachCatalog
         return usesGateway ? guide.Concat(outer).ToArray() : guide;
     }
 
+    // A directory alias can have a different water anchor. Only join a guide at the selected position.
+    internal static IReadOnlyList<GeoPoint>? ExactApproach(GeoPoint point) =>
+        HarbourApproach(point) is { Count: > 0 } guide && guide[0] == point ? guide : null;
+
     internal static GeoPoint NetworkApproach(GeoPoint port)
     {
         var approach = HarbourApproaches.GetValueOrDefault(port);

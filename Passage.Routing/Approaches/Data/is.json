@@ -1,0 +1,24 @@
+{
+  "ports": [
+    {
+      "name": "Kópavogur",
+      "notes": "Westbound from Kópavogur Harbour past the airport peninsula, then around Reykjanes. Checked against Esri World Imagery and the indexed shore.",
+      "aliases": [
+        [-21.95, 64.116666667]
+      ],
+      "guide": [
+        [-21.95, 64.116666667],
+        [-21.96, 64.119],
+        [-21.98, 64.122],
+        [-22.02, 64.133],
+        [-22.09975, 64.134875],
+        [-22.28, 64.11575],
+        [-22.552, 64.131875],
+        [-22.77, 64.1],
+        [-22.86, 64.03],
+        [-22.86, 63.87],
+        [-22.65, 63.74]
+      ]
+    }
+  ]
+}

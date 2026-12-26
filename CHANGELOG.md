@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.3
+
+- Connect Oslo and Kópavogur through Oslofjord and around the Reykjanes peninsula, including the Oslo–Kópavogur voyage in both directions.
+- Use harbour guides at matching exact water positions and check alternative coordinate connections against the indexed shoreline.
+- Search locally for short GPS legs and repair obstructed guide sections while retaining exact endpoints.
+- Check minimum GPS clearance before graph search and preserve separate port markers when a nearby checked water anchor is needed.
+
 ## 0.9.2
 
 - Add cargo terminal approaches for the 2025 top-200 port directory, including connections to the lower Paraná, Yangtze, Scheldt and Elbe.

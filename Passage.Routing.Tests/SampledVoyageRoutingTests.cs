@@ -74,6 +74,36 @@ public sealed class SampledVoyageRoutingTests
         }
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Piraeus_directory_reference_connects_through_the_Zea_marina_entrance(bool reverse)
+    {
+        var sample = Samples["GRPIR-GPS"];
+        var gps = sample.Arrival with { IsCoordinateEndpoint = true };
+        var router = MaritimeRouteService.CreateWarmedDefault();
+        var result = await router.GetRouteAsync(reverse ? [gps, sample.Departure] : [sample.Departure, gps], default);
+        var points = reverse ? result.Points.Reverse().ToArray() : result.Points.ToArray();
+        Assert.False(result.ValidationUncertain);
+        Assert.Equal(sample.Departure with { IsPortReference = true }, points[0]);
+        AssertEndpoint(gps, points[^1]);
+        var water = WaterRouteGeometry.Points(points);
+        // Esri World Imagery, 2026-12-27. The anchor lies inside the basin and the first
+        // chord must pass between the north pier and the southern breakwater.
+        Assert.InRange(water[0].Latitude, 37.9323, 37.9327);
+        Assert.InRange(water[0].Longitude, 23.6493, 23.6498);
+        Assert.InRange(GeographicDistance.Kilometers(sample.Departure, water[0]), 0, 0.15);
+        var shore = Assert.IsType<GlobalLandReference>(GlobalLandReference.Shared).ForSearch();
+        foreach (var (a, b) in water.Zip(water.Skip(1)))
+        {
+            Assert.True(StrictGeography.Shared.CanTravel(a, b));
+            Assert.True(shore.IsClear(a, b, 0, default));
+        }
+        var exit = water.Zip(water.Skip(1)).First(edge => edge.First.Longitude < 23.651 && edge.Second.Longitude >= 23.651);
+        var ratio = (23.651 - exit.First.Longitude) / (exit.Second.Longitude - exit.First.Longitude);
+        Assert.InRange(exit.First.Latitude + ratio * (exit.Second.Latitude - exit.First.Latitude), 37.93225, 37.9328);
+    }
+
     private static void AssertEndpoint(GeoPoint expected, GeoPoint actual)
     {
         Assert.Equal(expected.Latitude, actual.Latitude);

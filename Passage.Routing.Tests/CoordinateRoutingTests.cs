@@ -15,6 +15,54 @@ namespace Passage.Routing.Tests;
 public sealed class CoordinateRoutingTests
 {
     [Theory]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public async Task Ushuaia_exact_routes_follow_the_channel(bool gpsStart, bool gpsEnd)
+    {
+        var a = new GeoPoint(-54.8171661, -68.2987037);
+        var b = new GeoPoint(-54.765, -64.916);
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        var route = await router.GetRouteAsync([a with { IsCoordinateEndpoint = gpsStart }, b with { IsCoordinateEndpoint = gpsEnd }], default);
+        var water = WaterRouteGeometry.Points(route.Points);
+        Assert.Equal(a, water[0]);
+        Assert.Equal(b, water[^1]);
+        Assert.False(route.ValidationUncertain);
+        Assert.All(water.Zip(water.Skip(1)), edge => Assert.True(StrictGeography.Shared.CanTravel(edge.First, edge.Second)));
+    }
+    [Theory]
+    [InlineData(-54.8171661, -68.2987037, -53.783333, -67.683333)]
+    [InlineData(22.286364, 114.18831, 22.716667, 114.516667)]
+    public async Task Mixed_route_keeps_the_pin_separate_from_the_checked_approach(double lat, double lon, double portLat, double portLon)
+    {
+        var gps = new GeoPoint(lat, lon) { IsCoordinateEndpoint = true };
+        var port = new GeoPoint(portLat, portLon);
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        foreach (var reverse in new[] { false, true })
+        {
+            var result = await router.GetRouteAsync(reverse ? [port, gps] : [gps, port], default);
+            var water = WaterRouteGeometry.Points(result.Points);
+            Assert.False(result.ValidationUncertain);
+            Assert.Equal(gps with { IsCoordinateEndpoint = false }, reverse ? water[^1] : water[0]);
+            Assert.Equal(port with { IsPortReference = true }, reverse ? result.Points[0] : result.Points[^1]);
+            Assert.All(water.Zip(water.Skip(1)), edge => Assert.True(StrictGeography.Shared.CanTravel(edge.First, edge.Second)));
+        }
+    }
+
+    [Fact]
+    public async Task Rio_Grande_exact_position_inside_minimum_clearance_cannot_be_moved_offshore()
+    {
+        var pin = new GeoPoint(-53.783333, -67.683333);
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        Assert.Equal(GeographicPlacement.Water, StrictGeography.Shared.ClassifyExact(pin));
+        Assert.False(StrictGeography.Shared.CanTravel(pin, pin));
+        var error = await Assert.ThrowsAsync<MaritimeRouteUnavailableException>(
+            () => router.GetRouteAsync([pin with { IsCoordinateEndpoint = true }, new(-54.765, -64.916)], default)
+        );
+        Assert.Equal(MaritimeRouteFailure.ValidationUncertain, error.Reason);
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public void Malacca_exact_stops_do_not_backtrack_to_distant_network_vertices(bool reverse)

@@ -1,3 +1,4 @@
+using Passage.Routing.Approaches;
 using Passage.Routing.Contracts;
 using Passage.Routing.Exceptions;
 using Xunit;
@@ -114,12 +115,18 @@ public sealed class PublicRoutingContractTests
     {
         var router = MaritimeRouteService.CreateDefault();
         var destination = RouteStop.Port(59.450128, 24.766676);
-        var canonical = router.CalculateRoute([RouteStop.Port(59.333333, 18.05), destination]);
+        var directory = RouteStop.Port(59.333333, 18.05);
+        var guide = PortApproachCatalog.HarbourApproach(directory.Position)!;
+        Assert.NotEmpty(guide);
+        var canonical = router.CalculateRoute([directory, destination]);
         var requested = RouteStop.Port(59.334, 18.051, "SESTO-STADSGARDEN");
         var identified = router.CalculateRoute([requested, destination]);
 
         Assert.Equal(requested, identified.Legs[0].Departure);
-        Assert.Equal(canonical.Legs[0].WaterPoints, identified.Legs[0].WaterPoints);
+        // Offshore refinement has a separate time budget on each call. Compare the complete mapped approach.
+        Assert.Equal(directory.Position, PortApproachCatalog.ResolvePosition(requested));
+        Assert.Equal(guide, canonical.Legs[0].WaterPoints.Take(guide.Count).ToArray());
+        Assert.Equal(guide, identified.Legs[0].WaterPoints.Take(guide.Count).ToArray());
     }
 
     [Fact]

@@ -180,14 +180,15 @@ internal static class StrictCoordinateRouteRefiner
             {
                 token.ThrowIfCancellationRequested();
                 point = candidate[target];
-                if (point.IsPortReference || GeographicDistance.Kilometers(result[^1], point) > MaximumLocalRepairKilometers ||
+                if (point.IsPortReference || (target != index && GeographicDistance.Kilometers(result[^1], point) > MaximumLocalRepairKilometers) ||
                     geography.ClassifyExact(point) != GeographicPlacement.Water)
                 {
                     continue;
                 }
                 try
                 {
-                    result.AddRange(pathfinder.Find(result[^1], point, token).Skip(1));
+                    var finder = target > index ? new CoastalPathFinder(geography, fineHarbours: true) : pathfinder;
+                    result.AddRange(finder.Find(result[^1], point, token).Skip(1));
                     index = target;
                     break;
                 }

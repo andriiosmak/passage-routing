@@ -78,10 +78,10 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
             throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.ValidationUncertain);
         }
         // Only directory references can enter anchoring; coordinate selections remain exact even if masks disagree.
-        var startApproach = startIsCoordinate ? null : PortApproachCatalog.GuideForNetwork(start, end, network);
-        var endApproach = endIsCoordinate ? null : PortApproachCatalog.GuideForNetwork(end, start, network);
-        var waterStart = startIsCoordinate ? start : startApproach?[0] ?? ResolveTerminal(start, shorelineOnly, regional, token);
-        var waterEnd = endIsCoordinate ? end : endApproach?[0] ?? ResolveTerminal(end, shorelineOnly, regional, token);
+        var startApproach = startIsCoordinate ? PortApproachCatalog.ExactApproach(start) : PortApproachCatalog.GuideForNetwork(start, end, network);
+        var endApproach = endIsCoordinate ? PortApproachCatalog.ExactApproach(end) : PortApproachCatalog.GuideForNetwork(end, start, network);
+        var waterStart = startIsCoordinate ? start : startApproach?[0] ?? ResolveTerminal(start, shorelineOnly, regional, token, endIsCoordinate);
+        var waterEnd = endIsCoordinate ? end : endApproach?[0] ?? ResolveTerminal(end, shorelineOnly, regional, token, startIsCoordinate);
         if (startIsCoordinate || endIsCoordinate)
         {
             ValidateStrictTerminal(start, waterStart, startApproach);
@@ -108,11 +108,11 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
         // gateway. Use its resolved water location and retain both sourced guides.
         if (startApproach is null && endApproach is not null)
         {
-            sharedApproach = JoinChannel(waterStart, end, endApproach, token);
+            sharedApproach = JoinChannel(waterStart, end, endApproach, startIsCoordinate, token);
         }
         else if (endApproach is null && startApproach is not null)
         {
-            sharedApproach = JoinChannel(waterEnd, start, startApproach, token)?.Reverse().ToArray();
+            sharedApproach = JoinChannel(waterEnd, start, startApproach, endIsCoordinate, token)?.Reverse().ToArray();
         }
         var approach = sharedApproach ?? (startApproach ?? []).Concat(waypoints).Concat((endApproach ?? []).Reverse());
         foreach (var point in approach.Append(waterEnd))
@@ -164,7 +164,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
         return startIsCoordinate || endIsCoordinate ? points : CoastalApproachShortener.Shorten(points, coastline, token);
     }
 
-    private IReadOnlyList<GeoPoint>? JoinChannel(GeoPoint coordinate, GeoPoint port, IReadOnlyList<GeoPoint> guide, CancellationToken token)
+    private IReadOnlyList<GeoPoint>? JoinChannel(GeoPoint coordinate, GeoPoint port, IReadOnlyList<GeoPoint> guide, bool exact, CancellationToken token)
     {
         var channel = PortApproachCatalog.MainChannel(port);
         if (channel is null)
@@ -190,6 +190,22 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
                 best = offset;
                 prefix = guide.Take(i).Append(projection).Reverse().ToArray();
             }
+            // A GPS stop near the gateway can require a reversal at the graph
+            // gateway. Keep every guide point and check the entire link to the exact stop.
+            if (prefix is null && exact && guide.Count > 0)
+            {
+                var exit = guide[^1];
+                var gateway = PortApproachCatalog.NetworkApproach(port);
+                var attachment = GeographicDistance.Kilometers(exit, gateway);
+                if (gateway != exit && GeographicDistance.ClosestPointOnSegment(coordinate, exit, gateway) == gateway &&
+                    GeographicDistance.Kilometers(coordinate, gateway) < attachment &&
+                    coastline.CanTravel(exit, coordinate) && coastline.PreservesMappedRestrictions(exit, coordinate) &&
+                    StrictGeography.Shared.CanTravel(exit, coordinate, token) &&
+                    GlobalLandReference.Shared?.IsClear(exit, coordinate, 0, token) == true)
+                {
+                    return guide.Reverse().ToArray();
+                }
+            }
             return prefix;
         }
         var junction = channel.MinBy(point => GeographicDistance.Kilometers(coordinate, point));
@@ -204,13 +220,14 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
         return guide.TakeWhile(point => point != junction).Append(junction).Reverse().ToArray();
     }
 
-    private GeoPoint ResolveTerminal(GeoPoint marker, bool shorelineOnly, bool regional, CancellationToken token)
+    private GeoPoint ResolveTerminal(GeoPoint marker, bool shorelineOnly, bool regional, CancellationToken token, bool strict)
     {
-        if (coastline.IsWater(marker)) return marker;
-        if (!regional)
+        bool Usable(GeoPoint point) => !strict || StrictGeography.Shared.CanTravel(point, point, token);
+        if (coastline.IsWater(marker) && Usable(marker)) return marker;
+        if (!regional && !coastline.IsWater(marker))
         {
             var anchor = coastline.ResolvePort(marker, shorelineOnly);
-            if (GeographicDistance.Kilometers(marker, anchor) <= MaximumImplicitPortAnchorKilometers) return anchor;
+            if (GeographicDistance.Kilometers(marker, anchor) <= MaximumImplicitPortAnchorKilometers && Usable(anchor)) return anchor;
         }
         // A directory pin on a quay can lie beside an isolated basin or a tiled shoreline seam.
         // Use a nearby water point with a checked exit. The directory pin remains a reference.
@@ -225,7 +242,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
                     Antimeridian.Normalize(marker.Longitude + km * Math.Sin(angle) / (111.32 * Math.Cos(marker.Latitude * Math.PI / 180)))
                 );
                 var candidate = Offset(radius);
-                if (!coastline.IsWater(candidate) || !coastline.CanTravel(candidate, Offset(radius + 2)))
+                if (!coastline.IsWater(candidate) || !Usable(candidate) || !coastline.CanTravel(candidate, Offset(radius + 2)))
                 {
                     continue;
                 }
@@ -241,6 +258,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
                 }
             }
         }
+        if (strict) throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.ValidationUncertain);
         return coastline.ResolvePort(marker, shorelineOnly);
     }
 

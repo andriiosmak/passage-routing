@@ -70,6 +70,11 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         foreach (var stop in stops.Where(stop => stop.IsCoordinate))
         {
             geography.ValidateCoordinateEndpoint(stop.Position);
+            // Every incident segment includes the exact stop in its minimum-clearance check.
+            if (!geography.CanTravel(stop.Position, stop.Position, cancellationToken))
+            {
+                throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.ValidationUncertain);
+            }
         }
         var strict = stops.Any(stop => stop.IsCoordinate);
         var coordinateStops = stops.Select(stop => stop.IsCoordinate).ToArray();
@@ -86,12 +91,12 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
             if (directDistance > 0 && (direct.Length == 2 || Enumerable.Range(1, direct.Length - 1)
                 .All(index => geography.CanTravel(direct[index - 1], direct[index], cancellationToken))))
             {
-                return Complete(direct, directDistance, inputs, started, cancellationToken);
+                return Complete(direct, directDistance, inputs, started, cancellationToken, strict: true, terminalStops);
             }
         }
         // Keep the exact directory position when a local water path reaches it.
         // Retain the ordinary graph search for remote, inland or disconnected terminals.
-        if (strict && inputs.Length == 2 && coordinateStops[0] != coordinateStops[1] &&
+        if (strict && inputs.Length == 2 &&
             requireGlobalIndex && network.Coastline is { } localCoast && GlobalLandReference.Shared is { } reference &&
             GeographicDistance.Kilometers(inputs[0], inputs[1]) is > 0 and <= 12)
         {
@@ -108,7 +113,8 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
             }
         }
         var networkInputs = inputs.Select(
-            (point, index) => coordinateStops[index] || network.Coastline is null ? point : PortApproachCatalog.NetworkApproach(point)
+            (point, index) => network.Coastline is null ? point :
+                coordinateStops[index] ? PortApproachCatalog.ExactApproach(point)?[^1] ?? point : PortApproachCatalog.NetworkApproach(point)
         ).ToArray();
         var snapped = networkInputs.Select(point => NetworkSnapper.Snap(point, network, cancellationToken)).ToArray();
         // Keep edge positions when vertex rounding collapses distinct stops.

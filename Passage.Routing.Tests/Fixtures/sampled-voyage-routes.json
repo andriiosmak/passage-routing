@@ -122,6 +122,19 @@
       "maximumNauticalMiles": 1261
     },
     {
+      "id": "NOOSL-ISKOV",
+      "region": "North Atlantic",
+      "departure": {
+        "latitude": 59.898055556,
+        "longitude": 10.745555556
+      },
+      "arrival": {
+        "latitude": 64.116666667,
+        "longitude": -21.95
+      },
+      "maximumNauticalMiles": 1500
+    },
+    {
       "id": "IEMTL-NOOSL",
       "region": "North Sea",
       "departure": {
@@ -573,7 +586,7 @@
         "isPortReference": false
       },
       "arrivalIsCoordinate": true,
-      "terminalFailure": "ValidationUncertain"
+      "maximumNauticalMiles": 25
     },
     {
       "id": "ITGIT-GPS",
