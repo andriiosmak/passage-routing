@@ -51,8 +51,8 @@ Configure NuGet Trusted Publishing for andriiosmak/passage-routing,
 publish.yml and the nuget environment. NUGET_USER defaults to aosmak.
 Restrict version tag creation to trusted maintainers. After verifying the
 data asset, push a reviewed tag such as `git push origin v0.8.0`.
-The tag starts regression tests and a clean package installation. The
+Publishing a stable GitHub release with a new vMAJOR.MINOR.PATCH tag also triggers this workflow. Data tags and already published versions skip publication. A version tag starts regression tests and a clean package installation. The
 publish job exchanges the GitHub identity for a temporary NuGet key.
 A fresh runner installs the exact public version and calculates a route
-before creating the GitHub release. If verification needs another attempt,
+before creating the GitHub release if needed. If verification needs another attempt,
 rerun failed jobs to preserve the successful publication.
