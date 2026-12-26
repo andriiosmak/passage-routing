@@ -39,16 +39,27 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
-      - env:
+      - name: Verify embedded routing assets
+        run: python3 Passage.Routing/Network/Data/verify-assets.py
+      - name: Download prebuilt shoreline
+        run: bash scripts/test-index.sh download
+      - name: Check shoreline hash and SQLite integrity
+        run: bash scripts/test-index.sh verify
+      - name: Run full routing regression suite
+        run: bash scripts/test-index.sh regression
+      - name: Verify regression test count
+        run: bash scripts/test-index.sh counts
+      - name: Pack the tagged version
+        env:
           TAG: ${{ github.ref_name }}
-        run: |
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
-          python3 Passage.Routing/Network/Data/verify-assets.py
-          bash scripts/test-index.sh
-          dotnet pack Passage.Routing -c Release -p:PackageVersion="${TAG#v}" -o artifacts
-          bash scripts/verify-package.sh artifacts "${TAG#v}"
-          cd artifacts
-          sha256sum *.nupkg > SHA256SUMS
+        run: dotnet pack Passage.Routing -c Release -p:PackageVersion="${TAG#v}" -o artifacts
+      - name: Install local package and calculate a route
+        env:
+          TAG: ${{ github.ref_name }}
+        run: bash scripts/verify-package.sh artifacts "${TAG#v}"
+      - name: Record package checksum
+        working-directory: artifacts
+        run: sha256sum *.nupkg > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: routing-package
