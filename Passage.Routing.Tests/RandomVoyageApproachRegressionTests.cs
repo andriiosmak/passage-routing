@@ -8,6 +8,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Reproduces the blocked port approaches from the seeded random voyage audit.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class RandomVoyageApproachRegressionTests
 {
     private static readonly Lazy<MaritimeNetwork> Network = new(MaritimeNetworkLoader.LoadDefault);

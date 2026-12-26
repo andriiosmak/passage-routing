@@ -18,16 +18,17 @@ verify() {
     fi
 }
 
-regression() {
-    dotnet test Passage.Routing.Tests -c Release --logger 'trx;LogFileName=full.trx' --logger 'console;verbosity=normal'
-}
-
-counts() {
-    python3 -c 'import xml.etree.ElementTree as ET; assert int(ET.parse("Passage.Routing.Tests/TestResults/full.trx").find(".//{*}Counters").get("passed")) >= 773'
-}
-
 case "${1:-all}" in
-    all) download; verify; regression; counts ;;
-    download|verify|regression|counts) "$1" ;;
-    *) echo "Expected download, verify, regression, counts or all" >&2; exit 2 ;;
+    all)
+        download
+        verify
+        dotnet build Passage.Routing.Tests -c Release
+        dotnet build Passage.Routing/Tests/Passage.Routing.SelfTests.csproj -c Release
+        for group in unit data cache contracts shoreline routes ports; do
+            bash scripts/test-group.sh "$group"
+        done
+        python3 scripts/test-report.py --check
+        ;;
+    download|verify) "$1" ;;
+    *) echo "Expected download, verify or all" >&2; exit 2 ;;
 esac

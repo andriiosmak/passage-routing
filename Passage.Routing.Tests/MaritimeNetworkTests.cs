@@ -12,6 +12,7 @@ using Xunit.Abstractions;
 namespace Passage.Routing.Tests;
 
 // Guards bundled network integrity, snapping semantics and deployment-independent loading.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class MaritimeNetworkTests(ITestOutputHelper output)
 {
     [Fact]

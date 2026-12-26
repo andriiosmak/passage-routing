@@ -6,6 +6,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Checks the public water endpoint and known shoreline obstructions for the next container-port batch.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class ContainerPortApproachTests
 {
     [Theory]

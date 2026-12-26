@@ -7,6 +7,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Checks that disconnected mapped-water anchoring can recover without relaxing water or coordinate rules.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class CoastalAnchorRetryTests
 {
     [Theory]

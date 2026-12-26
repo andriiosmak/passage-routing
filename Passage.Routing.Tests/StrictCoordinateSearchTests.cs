@@ -8,6 +8,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Checks strict reuse of the bounded pathfinder with synthetic islands and disconnected water.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class StrictCoordinateSearchTests
 {
     [Fact]

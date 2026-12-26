@@ -8,6 +8,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Covers the real port pairs whose river and canal links were previously unavailable.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class RiverAndCanalConnectionTests
 {
     [Theory]

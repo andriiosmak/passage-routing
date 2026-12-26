@@ -9,6 +9,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Reproduces the historical Bradleys Head crossing and checks complete harbour approaches.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class HarbourAccuracyTests
 {
     [Theory]

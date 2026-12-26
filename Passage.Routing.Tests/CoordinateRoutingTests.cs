@@ -10,6 +10,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Exercises exact attachments, convenience-mask isolation and cache policy using deterministic local geography.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class CoordinateRoutingTests
 {
     [Fact]

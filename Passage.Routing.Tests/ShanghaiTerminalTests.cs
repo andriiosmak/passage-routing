@@ -9,6 +9,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Checks that Shanghai reaches the selected Waigaoqiao container terminal water.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class ShanghaiTerminalTests
 {
     private static readonly Lazy<MaritimeNetwork> Network = new(MaritimeNetworkLoader.LoadDefault);

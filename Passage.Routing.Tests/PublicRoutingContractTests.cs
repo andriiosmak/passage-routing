@@ -5,6 +5,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Exercises the supported standalone routing contract without friend assembly access.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class PublicRoutingContractTests
 {
     [Fact]

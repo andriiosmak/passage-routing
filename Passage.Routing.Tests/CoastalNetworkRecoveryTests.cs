@@ -10,6 +10,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Exercises automatic coastal attachment selection through the public routing service.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class CoastalNetworkRecoveryTests
 {
     private static readonly GeoPoint Port = new(0, -140);

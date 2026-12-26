@@ -7,6 +7,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Uses independent CBD control locations so a route cannot pass merely by agreeing with a defective land mask.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class SydneyCoastlineRegressionTests
 {
     private static readonly Lazy<MaritimeNetwork> Network = new(MaritimeNetworkLoader.LoadDefault);

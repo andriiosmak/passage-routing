@@ -6,6 +6,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Checks coordinate contracts and agreement between returned geometry and segment validation.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class GeographicBoundaryTests
 {
     [Theory]

@@ -5,6 +5,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Protect the required inland canal and the exposed offshore route to the Mersey.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class LiverpoolApproachTests
 {
     [Theory]

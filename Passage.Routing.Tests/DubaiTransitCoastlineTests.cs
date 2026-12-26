@@ -6,6 +6,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Checks the Jebel Ali transit route against the independently mapped Dubai shoreline.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class DubaiTransitCoastlineTests
 {
     [Theory]

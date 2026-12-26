@@ -10,6 +10,7 @@
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
     <None Update="Fixtures/*.*json;Fixtures/*.wkb" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../Passage.Routing/Tests/PortRoutingFixture.cs" Link="PortRoutingFixture.cs" />
     <ProjectReference Include="../Passage.Routing/Passage.Routing.csproj" />
   </ItemGroup>
 </Project>

@@ -9,6 +9,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Reproduces shoreline crossings and wrong harbour landfalls from the New Zealand audit.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class NewZealandPortApproachTests
 {
     // Each control lies on land in the independent LINZ or OpenStreetMap reference.

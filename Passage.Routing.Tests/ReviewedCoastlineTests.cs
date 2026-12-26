@@ -6,6 +6,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Checks previously missed land crossings using independently sourced coastline polygons.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class ReviewedCoastlineTests
 {
     private static readonly Lazy<MaritimeRouteService> Router = new(MaritimeRouteService.CreateDefault);

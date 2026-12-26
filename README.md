@@ -59,8 +59,22 @@ rerun failed jobs to preserve the successful publication.
 
 ### Understanding Actions results
 
-Each branch push runs one Passage.Routing workflow with named asset, cache,
-package and consumer checks. Stable version tags run the full route suite,
-publish to NuGet and verify installation from the public feed. Open the run
+Each branch push runs one Passage.Routing CI workflow. It checks unit tests,
+network data and cache behavior before shoreline geometry, routing contracts,
+route regressions and 528 directional checks for 264 ports. The historical
+DEKIE entry lacks a current directory record. Run one group locally with
+`bash scripts/test-group.sh unit` or select `data`, `cache`, `contracts`,
+`shoreline`, `routes` or `ports`. Use `bash scripts/test-index.sh` for all groups.
+
+Every successful build verifies the package in a temporary console app.
+Stable version tags also publish to NuGet and verify public installation.
+Open the run
 summary for failed route names, theory parameters, assertion messages and
 stack traces. Download routing-regressions for the complete TRX report.
+
+Build the two test projects once in Release mode before selecting individual
+groups. Each group uses its own test host and reuses the built DLLs.
+The routing fixture initializes the shared geography and prebuilt index once
+per host before route deadlines begin. The cache, data and unit steps can run
+without a shoreline installation. A failed group still allows the remaining
+groups to report results. Any failure blocks packaging and publication.

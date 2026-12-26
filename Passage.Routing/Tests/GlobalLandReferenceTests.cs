@@ -10,6 +10,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Exercises the external reference index's status and longitude seam behavior without production data.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class GlobalLandReferenceTests
 {
     [Fact]

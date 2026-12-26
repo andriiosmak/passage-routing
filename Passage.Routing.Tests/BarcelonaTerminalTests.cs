@@ -6,6 +6,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Preserves the Port Nou water endpoint and the southern harbour entrance for existing and corrected pins.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class BarcelonaTerminalTests
 {
     private static readonly Lazy<MaritimeNetwork> Network = new(MaritimeNetworkLoader.LoadDefault);

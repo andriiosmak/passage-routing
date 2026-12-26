@@ -8,6 +8,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Replays routes that failed to reach the named harbour in the random voyage audit.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class NamedPortTerminalRegressionTests
 {
     private static readonly GeoPoint Boston = new(42.35, -71.05);

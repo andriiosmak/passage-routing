@@ -7,6 +7,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Checks the restored Australian harbour graph connections and legacy harbour markers.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class AustralianPortApproachTests
 {
     [Theory]

@@ -6,6 +6,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Checks the Keppel terminal endpoint and its water approach in both directions.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class KeppelTerminalTests
 {
     [Theory]

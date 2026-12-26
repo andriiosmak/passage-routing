@@ -8,6 +8,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Compares the native router with fixed outputs from the pinned local JavaScript reference.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class MaritimeRouteGoldenTests
 {
     public static IEnumerable<object[]> ReferenceRoutes()

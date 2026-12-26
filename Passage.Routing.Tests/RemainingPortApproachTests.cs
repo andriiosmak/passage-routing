@@ -8,6 +8,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Regressions for the mapped Scheldt fairway and the two offshore approaches.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class RemainingPortApproachTests
 {
     private static readonly Lazy<MaritimeNetwork> Network = new(MaritimeNetworkLoader.LoadDefault);

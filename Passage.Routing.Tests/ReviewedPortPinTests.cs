@@ -4,6 +4,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Replays directory markers that previously snapped away from water or produced a shoreline warning.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class ReviewedPortPinTests
 {
     private static readonly Lazy<MaritimeRouteService> Router = new(() => MaritimeRouteService.CreateIndexedDefault());

@@ -4,6 +4,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Verifies the production Auckland approach and route symmetry.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class AucklandRoutingTests
 {
     [Fact]

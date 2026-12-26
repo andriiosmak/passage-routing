@@ -5,6 +5,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Exercises the directory ports through IJmuiden to Hamburg and Antwerp with the API's mandatory index.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class AmsterdamFairwayTests
 {
     private static readonly Lazy<MaritimeRouteService> Calculator = new(() => MaritimeRouteService.CreateIndexedDefault());

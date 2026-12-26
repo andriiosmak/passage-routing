@@ -1,6 +1,7 @@
 """Show route failures directly in the Actions summary and annotations."""
 from pathlib import Path
 import os
+import sys
 import xml.etree.ElementTree as ET
 import html
 
@@ -9,8 +10,24 @@ def escape(value):
     return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 
 
+groups = {
+    "unit": ("Unit tests", 53),
+    "data": ("Routing data", 30),
+    "cache": ("Cache", 3),
+    "shoreline": ("Shoreline", 17),
+    "contracts": ("Public routing contracts", 16),
+    "routes": ("Route calculations", 673),
+    "ports": ("Reviewed ports", 528),
+}
+
+
+def results(group):
+    project = "Passage.Routing/Tests" if group in ("shoreline", "ports") else "Passage.Routing.Tests"
+    return Path(project) / "TestResults" / (group + ".trx")
+
+
 def report(path, summary):
-    print("## Routing regression tests", file=summary)
+    print("## " + groups[path.stem][0], file=summary)
     if not path.is_file():
         print("The runner stopped before producing a TRX report. Check the build and test output.", file=summary)
         return
@@ -29,5 +46,19 @@ def report(path, summary):
 
 
 if __name__ == "__main__":
-    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
-        report(Path("Passage.Routing.Tests/TestResults/full.trx"), output)
+    if sys.argv[1:] == ["--check"]:
+        errors = []
+        for group, (label, minimum) in groups.items():
+            if not results(group).is_file():
+                errors.append(f"{label}: missing TRX report")
+                continue
+            count = int(ET.parse(results(group)).find(".//{*}Counters").get("passed"))
+            if count < minimum or (group == "ports" and count != minimum):
+                errors.append(f"{label}: expected {minimum} passing cases, got {count}")
+        if errors:
+            sys.exit("\n".join(errors))
+    else:
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+            for group in groups:
+                if results(group).exists():
+                    report(results(group), output)

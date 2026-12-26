@@ -6,6 +6,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Verifies the Antwerp directory marker and legacy alias reach the Noordzee terminal waterfront.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class AntwerpTerminalTests
 {
     private static readonly Lazy<MaritimeNetwork> Network = new(MaritimeNetworkLoader.LoadDefault);

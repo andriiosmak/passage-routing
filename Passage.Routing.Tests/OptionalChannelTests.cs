@@ -7,6 +7,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Captures the Menai Strait shortcut and duplicated offshore turn in the reported voyage.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class OptionalChannelTests
 {
     [Theory]

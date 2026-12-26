@@ -8,6 +8,7 @@ using Xunit.Abstractions;
 namespace Passage.Routing.Tests;
 
 // Guards public water geometry for the pilot routes and previously failing port approaches.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class PortApproachRegressionTests(ITestOutputHelper output)
 {
     private static readonly Lazy<MaritimeNetwork> Network = new(MaritimeNetworkLoader.LoadDefault);

@@ -1,4 +1,8 @@
-name: Passage.Routing
+name: Passage.Routing CI
+run-name: >-
+  ${{ github.ref_type == 'branch' && format('Check {0}', github.ref_name) ||
+      (github.event.release.prerelease || !startsWith(github.ref, 'refs/tags/v')) && format('Skip package publication for {0}', github.ref_name) ||
+      format('Publish Passage.Routing {0} to NuGet', github.ref_name) }}
 on:
   push:
     tags: ['v[0-9]*']
@@ -11,37 +15,27 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  checks:
-    name: Check branch
-    if: github.ref_type == 'branch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: 10.0.x
-      - name: Verify embedded routing assets
-        run: python3 Passage.Routing/Network/Data/verify-assets.py
-      - name: Run offline cache tests
-        run: dotnet test Passage.Routing.Tests -c Release --filter FullyQualifiedName~IndexTests
-      - name: Build development package
-        run: dotnet pack Passage.Routing -c Release -p:PackageVersion=0.0.0-ci.${{ github.run_id }} -o artifacts
-      - name: Check installation and routing
-        run: bash scripts/verify-package.sh artifacts 0.0.0-ci.${{ github.run_id }}
   version:
-    if: startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease
+    name: Check version availability
+    if: github.ref_type == 'branch' || (startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease)
     runs-on: ubuntu-latest
     outputs:
+      version: ${{ steps.check.outputs.version }}
       available: ${{ steps.check.outputs.available }}
     steps:
-      - id: check
+      - name: Select a development or release version
+        id: check
         env:
           TAG: ${{ github.ref_name }}
         run: |
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            echo "version=0.0.0-ci.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
           version="${TAG#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
           status=$(curl -sSI --retry 3 -o /dev/null -w '%{http_code}' "https://api.nuget.org/v3-flatcontainer/passage.routing/$version/passage.routing.$version.nupkg")
           case "$status" in
             200) echo "Version $version is already published." ; echo "available=true" >> "$GITHUB_OUTPUT" ;;
@@ -49,10 +43,10 @@ jobs:
             *) echo "Unexpected NuGet status $status"; exit 1 ;;
           esac
   pack:
-    name: Test and pack on Apple silicon
+    name: Test and pack on Linux ARM64
     needs: version
     if: needs.version.outputs.available == 'false'
-    runs-on: macos-15
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v6
         with:
@@ -66,36 +60,65 @@ jobs:
         run: bash scripts/test-index.sh download
       - name: Check shoreline hash and SQLite integrity
         run: bash scripts/test-index.sh verify
-      - name: Run full routing regression suite
-        run: bash scripts/test-index.sh regression
-      - name: Verify regression test count
-        run: bash scripts/test-index.sh counts
+      - name: Build engine tests once
+        run: dotnet build Passage.Routing.Tests -c Release
+      - name: Build shoreline and port tests once
+        id: built
+        run: dotnet build Passage.Routing/Tests/Passage.Routing.SelfTests.csproj -c Release --no-dependencies
+      - name: Run unit tests for geometry and graph algorithms
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: bash scripts/test-group.sh unit
+      - name: Validate network data and approach definitions
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: bash scripts/test-group.sh data
+      - name: Check cache integrity and offline startup
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: bash scripts/test-group.sh cache
+      - name: Check global shoreline and detour geometry
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: bash scripts/test-group.sh shoreline
+      - name: Check public routing contracts
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: bash scripts/test-group.sh contracts
+      - name: Run route regressions
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: bash scripts/test-group.sh routes
+      - name: Test 264 reviewed ports in both directions
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: bash scripts/test-group.sh ports
+      - name: Verify test counts across all groups
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: python3 scripts/test-report.py --check
       - name: Summarize test names, failures and stack traces
         if: always()
         run: python3 scripts/test-report.py
       - name: Save regression test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: routing-regressions
-          path: Passage.Routing.Tests/TestResults/full.trx
+          path: |
+            Passage.Routing.Tests/TestResults/*.trx
+            Passage.Routing/Tests/TestResults/*.trx
           if-no-files-found: warn
-      - name: Pack the tagged version
+      - name: Build NuGet package
         env:
-          TAG: ${{ github.ref_name }}
-        run: dotnet pack Passage.Routing -c Release -p:PackageVersion="${TAG#v}" -o artifacts
-      - name: Install local package and calculate a route
+          VERSION: ${{ needs.version.outputs.version }}
+        run: dotnet pack Passage.Routing -c Release --no-restore -p:PackageVersion="$VERSION" -o artifacts
+      - name: Install into a clean consumer and calculate a route
         env:
-          TAG: ${{ github.ref_name }}
-        run: bash scripts/verify-package.sh artifacts "${TAG#v}"
+          VERSION: ${{ needs.version.outputs.version }}
+        run: bash scripts/verify-package.sh artifacts "$VERSION"
       - name: Record package checksum
         working-directory: artifacts
-        run: shasum -a 256 *.nupkg > SHA256SUMS
-      - uses: actions/upload-artifact@v4
+        run: sha256sum *.nupkg > SHA256SUMS
+      - uses: actions/upload-artifact@v7
         with:
           name: routing-package
           path: artifacts/
   publish:
+    if: startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease
+    name: Publish to NuGet.org
     needs: pack
     runs-on: ubuntu-latest
     environment: nuget
@@ -103,7 +126,7 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: routing-package
       - uses: actions/setup-dotnet@v5
@@ -119,6 +142,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: dotnet nuget push "Passage.Routing.${TAG#v}.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
   verify:
+    name: Install from NuGet.org and calculate a route
     needs: publish
     runs-on: ubuntu-latest
     steps:
@@ -132,13 +156,14 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: bash scripts/verify-package.sh public "${TAG#v}"
   release:
+    name: Create GitHub release
     if: github.event_name == 'push'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: routing-package
       - env:

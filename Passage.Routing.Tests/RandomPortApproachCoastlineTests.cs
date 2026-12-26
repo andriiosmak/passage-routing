@@ -10,6 +10,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Verifies the actual returned water line against frozen independent coastline control areas.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class RandomPortApproachCoastlineTests
 {
     private static readonly Lazy<MaritimeNetwork> Network = new(MaritimeNetworkLoader.LoadDefault);
@@ -51,8 +52,9 @@ public sealed class RandomPortApproachCoastlineTests
         var port = fixture.Port;
         var offshore = fixture.Offshore;
         var network = Network.Value;
+        var router = new MaritimeRouteService(network);
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-        var route = await new MaritimeRouteService(network).GetRouteAsync(
+        var route = await router.GetRouteAsync(
             arrival ? [offshore, port] : [port, offshore],
             deadline.Token
         );

@@ -7,6 +7,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Exercises the offshore preference and its preservation of constrained route geometry.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class OpenSeaClearanceTests
 {
     [Theory]

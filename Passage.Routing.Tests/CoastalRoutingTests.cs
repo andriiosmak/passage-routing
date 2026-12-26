@@ -10,6 +10,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Reproduces offshore gaps and land crossings and checks that coastal repairs never substitute unchecked chords.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class CoastalRoutingTests
 {
     private static readonly Lazy<MaritimeNetwork> Network = new(MaritimeNetworkLoader.LoadDefault);

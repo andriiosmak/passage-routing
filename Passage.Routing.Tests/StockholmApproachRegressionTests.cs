@@ -9,6 +9,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Replays the failed Stockholm route and verifies that the public geometry reaches Stadsgården via the eastern fairway.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class StockholmApproachRegressionTests
 {
     private static readonly GeoPoint Directory = new(59.333333, 18.05);

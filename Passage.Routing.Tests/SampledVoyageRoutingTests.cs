@@ -9,6 +9,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Guards the successful routes from a seeded sample across major sailing regions.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class SampledVoyageRoutingTests
 {
     private static readonly IReadOnlyDictionary<string, SampledVoyage> Samples = LoadSamples();

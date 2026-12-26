@@ -6,6 +6,7 @@ using Xunit;
 namespace Passage.Routing.Tests;
 
 // Checks reviewed directory markers against terminal references and both route directions.
+[Collection(nameof(WarmedRoutingCollection))]
 public sealed class ReviewedTerminalMarkerTests
 {
     private static readonly Lazy<MaritimeNetwork> Network = new(MaritimeNetworkLoader.LoadDefault);
