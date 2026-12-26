@@ -1,36 +1,19 @@
-name: Publish Passage.Routing
+name: Passage.Routing
 on:
   push:
     tags: ['v[0-9]*']
+    branches: ['**']
   release:
     types: [published]
 concurrency:
-  group: nuget-${{ github.ref }}
+  group: nuget-${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
   cancel-in-progress: false
 permissions:
   contents: read
 jobs:
-  version:
-    if: startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease
-    runs-on: ubuntu-latest
-    outputs:
-      available: ${{ steps.check.outputs.available }}
-    steps:
-      - id: check
-        env:
-          TAG: ${{ github.ref_name }}
-        run: |
-          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
-          version="${TAG#v}"
-          status=$(curl -sSI --retry 3 -o /dev/null -w '%{http_code}' "https://api.nuget.org/v3-flatcontainer/passage.routing/$version/passage.routing.$version.nupkg")
-          case "$status" in
-            200) echo "Version $version is already published." ; echo "available=true" >> "$GITHUB_OUTPUT" ;;
-            404) echo "available=false" >> "$GITHUB_OUTPUT" ;;
-            *) echo "Unexpected NuGet status $status"; exit 1 ;;
-          esac
-  pack:
-    needs: version
-    if: needs.version.outputs.available == 'false'
+  checks:
+    name: Check branch
+    if: github.ref_type == 'branch' && github.ref != 'refs/heads/release-retry/v0.8.0'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -41,6 +24,49 @@ jobs:
           dotnet-version: 10.0.x
       - name: Verify embedded routing assets
         run: python3 Passage.Routing/Network/Data/verify-assets.py
+      - name: Run offline cache tests
+        run: dotnet test Passage.Routing.Tests -c Release --filter FullyQualifiedName~IndexTests
+      - name: Build development package
+        run: dotnet pack Passage.Routing -c Release -o artifacts
+      - name: Check installation and routing
+        run: bash scripts/verify-package.sh artifacts 0.8.0
+  version:
+    if: (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/release-retry/v0.8.0') && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - id: check
+        env:
+          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
+          version="${TAG#v}"
+          status=$(curl -sSI --retry 3 -o /dev/null -w '%{http_code}' "https://api.nuget.org/v3-flatcontainer/passage.routing/$version/passage.routing.$version.nupkg")
+          case "$status" in
+            200) echo "Version $version is already published." ; echo "available=true" >> "$GITHUB_OUTPUT" ;;
+            404) echo "available=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unexpected NuGet status $status"; exit 1 ;;
+          esac
+  pack:
+    name: Test and pack on Apple silicon
+    needs: version
+    if: needs.version.outputs.available == 'false'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Confirm release inputs match the original version tag
+        if: github.ref == 'refs/heads/release-retry/v0.8.0'
+        run: |
+          git fetch --depth=1 https://github.com/andriiosmak/passage-routing.git refs/tags/v0.8.0
+          git diff --exit-code FETCH_HEAD HEAD -- Passage.Routing LICENSE
+      - name: Verify embedded routing assets
+        run: python3 Passage.Routing/Network/Data/verify-assets.py
       - name: Download prebuilt shoreline
         run: bash scripts/test-index.sh download
       - name: Check shoreline hash and SQLite integrity
@@ -49,17 +75,27 @@ jobs:
         run: bash scripts/test-index.sh regression
       - name: Verify regression test count
         run: bash scripts/test-index.sh counts
+      - name: Summarize test names, failures and stack traces
+        if: always()
+        run: python3 scripts/test-report.py
+      - name: Save regression test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: routing-regressions
+          path: Passage.Routing.Tests/TestResults/full.trx
+          if-no-files-found: warn
       - name: Pack the tagged version
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
         run: dotnet pack Passage.Routing -c Release -p:PackageVersion="${TAG#v}" -o artifacts
       - name: Install local package and calculate a route
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
         run: bash scripts/verify-package.sh artifacts "${TAG#v}"
       - name: Record package checksum
         working-directory: artifacts
-        run: sha256sum *.nupkg > SHA256SUMS
+        run: shasum -a 256 *.nupkg > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: routing-package
@@ -85,7 +121,7 @@ jobs:
           user: ${{ vars.NUGET_USER || 'aosmak' }}
       - env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
         run: dotnet nuget push "Passage.Routing.${TAG#v}.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
   verify:
     needs: publish
@@ -98,7 +134,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
         run: bash scripts/verify-package.sh public "${TAG#v}"
   release:
     if: github.event_name == 'push'
@@ -112,7 +148,7 @@ jobs:
           name: routing-package
       - env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
           GH_REPO: ${{ github.repository }}
         run: |
           sha256sum --check SHA256SUMS

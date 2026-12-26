@@ -43,7 +43,9 @@ public sealed class HarbourAccuracyTests
         {
             Array.Reverse(stops);
         }
-        var route = await MaritimeRouteService.CreateDefault().GetRouteAsync(stops, default);
+        // Load the global index before the voyage's optional clearance timer starts.
+        var router = MaritimeRouteService.CreateWarmedDefault();
+        var route = await router.GetRouteAsync(stops, default);
         var water = WaterRouteGeometry.Points(route.Points)
             .Select(point => point with { Longitude = Antimeridian.Normalize(point.Longitude) }).ToArray();
         var coast = MaritimeNetworkLoader.LoadDefault().Coastline!;
@@ -56,8 +58,8 @@ public sealed class HarbourAccuracyTests
             local,
             edge =>
             {
-                Assert.True(coast.HasReferenceClearance(edge.First, edge.Second, 18.52));
-                Assert.True(StrictGeography.Shared.HasOffshoreClearance(edge.First, edge.Second, default));
+                Assert.True(coast.HasReferenceClearance(edge.First, edge.Second, 18.52), $"Reference clearance below 10 NM from {edge.First} to {edge.Second}");
+                Assert.True(StrictGeography.Shared.HasOffshoreClearance(edge.First, edge.Second, default), $"Offshore clearance failed from {edge.First} to {edge.Second}");
             }
         );
         Assert.DoesNotContain(water, point => point.Latitude is > 22.4 and < 22.75 && point.Longitude is > -74.3 and < -73.85);
