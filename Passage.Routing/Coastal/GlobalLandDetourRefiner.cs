@@ -276,6 +276,13 @@ internal sealed class GlobalLandDetourRefiner(
         {
             try
             {
+                // On ocean crossings, repair corridors spanning multiple grid windows before
+                // optional searches spend the remaining budget on individual windows.
+                const double longCrossingNauticalMiles = 3000;
+                if (GeographicDistance.NauticalMiles(result) > longCrossingNauticalMiles)
+                {
+                    ExtendOffshoreCorridors(result, terminalStops, protectedLinks, protectedPoints, clearanceBudget.Token);
+                }
                 result = ImproveClearanceSections(result, terminalStops, protectedLinks, protectedPoints, clearanceBudget.Token, ref repaired, out deferredLocalSections);
             }
             catch (OperationCanceledException) when (!token.IsCancellationRequested)
