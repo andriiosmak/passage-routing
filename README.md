@@ -56,3 +56,11 @@ publish job exchanges the GitHub identity for a temporary NuGet key.
 A fresh runner installs the exact public version and calculates a route
 before creating the GitHub release if needed. If verification needs another attempt,
 rerun failed jobs to preserve the successful publication.
+
+### Understanding Actions results
+
+Each branch push runs one Passage.Routing workflow with named asset, cache,
+package and consumer checks. Stable version tags run the full route suite,
+publish to NuGet and verify installation from the public feed. Open the run
+summary for failed route names, theory parameters, assertion messages and
+stack traces. Download routing-regressions for the complete TRX report.

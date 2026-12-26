@@ -6,14 +6,14 @@ on:
   release:
     types: [published]
 concurrency:
-  group: nuget-${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
+  group: nuget-${{ github.ref_name }}
   cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   checks:
     name: Check branch
-    if: github.ref_type == 'branch' && github.ref != 'refs/heads/release-retry/v0.8.0'
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -27,18 +27,18 @@ jobs:
       - name: Run offline cache tests
         run: dotnet test Passage.Routing.Tests -c Release --filter FullyQualifiedName~IndexTests
       - name: Build development package
-        run: dotnet pack Passage.Routing -c Release -o artifacts
+        run: dotnet pack Passage.Routing -c Release -p:PackageVersion=0.0.0-ci.${{ github.run_id }} -o artifacts
       - name: Check installation and routing
-        run: bash scripts/verify-package.sh artifacts 0.8.0
+        run: bash scripts/verify-package.sh artifacts 0.0.0-ci.${{ github.run_id }}
   version:
-    if: (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/release-retry/v0.8.0') && !github.event.release.prerelease
+    if: startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease
     runs-on: ubuntu-latest
     outputs:
       available: ${{ steps.check.outputs.available }}
     steps:
       - id: check
         env:
-          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
+          TAG: ${{ github.ref_name }}
         run: |
           [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
           version="${TAG#v}"
@@ -60,11 +60,6 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
-      - name: Confirm release inputs match the original version tag
-        if: github.ref == 'refs/heads/release-retry/v0.8.0'
-        run: |
-          git fetch --depth=1 https://github.com/andriiosmak/passage-routing.git refs/tags/v0.8.0
-          git diff --exit-code FETCH_HEAD HEAD -- Passage.Routing LICENSE
       - name: Verify embedded routing assets
         run: python3 Passage.Routing/Network/Data/verify-assets.py
       - name: Download prebuilt shoreline
@@ -87,11 +82,11 @@ jobs:
           if-no-files-found: warn
       - name: Pack the tagged version
         env:
-          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
+          TAG: ${{ github.ref_name }}
         run: dotnet pack Passage.Routing -c Release -p:PackageVersion="${TAG#v}" -o artifacts
       - name: Install local package and calculate a route
         env:
-          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
+          TAG: ${{ github.ref_name }}
         run: bash scripts/verify-package.sh artifacts "${TAG#v}"
       - name: Record package checksum
         working-directory: artifacts
@@ -121,7 +116,7 @@ jobs:
           user: ${{ vars.NUGET_USER || 'aosmak' }}
       - env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
-          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
+          TAG: ${{ github.ref_name }}
         run: dotnet nuget push "Passage.Routing.${TAG#v}.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
   verify:
     needs: publish
@@ -134,7 +129,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - env:
-          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
+          TAG: ${{ github.ref_name }}
         run: bash scripts/verify-package.sh public "${TAG#v}"
   release:
     if: github.event_name == 'push'
@@ -148,7 +143,7 @@ jobs:
           name: routing-package
       - env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name == 'release-retry/v0.8.0' && 'v0.8.0' || github.ref_name }}
+          TAG: ${{ github.ref_name }}
           GH_REPO: ${{ github.repository }}
         run: |
           sha256sum --check SHA256SUMS
