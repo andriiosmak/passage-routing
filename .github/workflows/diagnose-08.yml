@@ -13,7 +13,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           curl -sSL -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/51874515101/logs" -o "$RUNNER_TEMP/run.zip"
-          if ! unzip -p "$RUNNER_TEMP/run.zip" '0_pack.txt' > "$RUNNER_TEMP/pack.log"; then
+          if ! unzip -p "$RUNNER_TEMP/run.zip" '3_pack.txt' > "$RUNNER_TEMP/pack.log"; then
             unzip -Z1 "$RUNNER_TEMP/run.zip" | head -12 | while read -r name; do echo "::warning::$name"; done
             exit 1
           fi
