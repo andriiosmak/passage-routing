@@ -1,12 +1,14 @@
 name: Publish Passage.Routing
 on:
-  release:
-    types: [published]
+  push:
+    tags: ['v*']
+concurrency:
+  group: nuget-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   pack:
-    if: startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -16,7 +18,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - env:
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.ref_name }}
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
           python3 Passage.Routing/Network/Data/verify-assets.py
@@ -50,5 +52,36 @@ jobs:
           user: ${{ vars.NUGET_USER || 'aosmak' }}
       - env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.ref_name }}
         run: dotnet nuget push "Passage.Routing.${TAG#v}.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
+  verify:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - env:
+          TAG: ${{ github.ref_name }}
+        run: bash scripts/verify-package.sh public "${TAG#v}"
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: routing-package
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum --check SHA256SUMS
+          gh release create "$TAG" --verify-tag --title "Passage.Routing ${TAG#v}" \
+            --notes "Install with dotnet add package Passage.Routing --version ${TAG#v}. [NuGet package](https://www.nuget.org/packages/Passage.Routing/${TAG#v}). [Shoreline data](https://github.com/$GH_REPO/releases/tag/data-2026.12.22). For approximate routing only." \
+            "Passage.Routing.${TAG#v}.nupkg" SHA256SUMS

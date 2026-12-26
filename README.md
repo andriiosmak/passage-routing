@@ -45,9 +45,14 @@ Update the dated external manifest, version and paths in the reader, tests,
 scripts and host together. Replace scripts/inputs.json with the approved
 request. Preserve older assets for rollback.
 
-For automated NuGet publication configure the nuget GitHub environment
-with required reviewers and a matching NuGet Trusted Publishing
-policy for andriiosmak/passage-routing and publish.yml. Publish an approved
-v-prefixed release only after the data asset is available. Each version
-can be published once. For a manual first upload use the verified archive
-and omit the duplicate GitHub publishing trigger.
+## Publishing through GitHub Actions
+
+Configure NuGet Trusted Publishing for andriiosmak/passage-routing,
+publish.yml and the nuget environment. NUGET_USER defaults to aosmak.
+Restrict version tag creation to trusted maintainers. After verifying the
+data asset, push a reviewed tag such as `git push origin v0.8.0`.
+The tag starts regression tests and a clean package installation. The
+publish job exchanges the GitHub identity for a temporary NuGet key.
+A fresh runner installs the exact public version and calculates a route
+before creating the GitHub release. If verification needs another attempt,
+rerun failed jobs to preserve the successful publication.
