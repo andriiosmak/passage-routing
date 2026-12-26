@@ -1,0 +1,24 @@
+name: Inspect 0.8.0 pack failure
+on:
+  push:
+    paths: ['.github/workflows/diagnose-08.yml']
+permissions:
+  actions: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report failing tests from the first release attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/andriiosmak/passage-routing/actions/jobs/160379219993/logs > "$RUNNER_TEMP/pack.log"
+          python3 - <<'PY'
+          import os, re, pathlib
+          lines = (pathlib.Path(os.environ['RUNNER_TEMP']) / 'pack.log').read_text().splitlines()
+          selected = [line[28:][:240] for line in lines if re.search(r'\[FAIL\]|Failed!|Failed Passage|Error Message:|Assert\.|Exception:|error [A-Z]+[0-9]+|Passed!|Traceback|AssertionError|No such file|error :|The build failed',line)]
+          for line in selected[:16]:
+              print('::error::'+line.replace('%','%25'))
+          if not selected:
+              print('::error::No test markers found in the pack log')
+          PY
