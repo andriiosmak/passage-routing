@@ -12,7 +12,7 @@ using System.Text.Json;
 
 namespace Passage.Routing.Coastal;
 
-// Reads only polygons selected by the external SQLite R*Tree; the global data never enters the app bundle.
+// Reads only polygons selected by the external SQLite R*Tree; the full database stays on disk.
 internal sealed class GlobalLandReference
 {
     // A chord query separates true land intersections from a 10 NM clearance shortfall.

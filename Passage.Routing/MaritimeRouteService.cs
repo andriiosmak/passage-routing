@@ -12,6 +12,18 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
 {
     private readonly RouteCalculator calculator;
 
+    // Prefer a deployed database, then provision the per-user cache.
+    public static async Task<MaritimeRouteService> CreateAsync(CancellationToken cancellationToken = default)
+    {
+        var (path, hash) = await ShorelineCache.PrepareAsync(
+            ShorelineCache.DefaultDirectory,
+            cancellationToken: cancellationToken,
+            preferPublished: true
+        );
+        GlobalLandReference.Register(path, hash);
+        return CreateIndexedDefault();
+    }
+
     public static async Task<MaritimeRouteService> CreateIndexedDefaultAsync(
         string cacheDirectory,
         bool allowDownload = true,

@@ -1,0 +1,21 @@
+<Project>
+  <Target Name="PassagePrepareShoreline" BeforeTargets="CoreCompile;ComputeFilesToPublish"
+          Condition="'$(PassageRoutingPrepare)' != 'false' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <Message Importance="high" Text="Passage.Routing is checking the shoreline cache. The first download is 1.47 GB." />
+    <Exec Command="dotnet &quot;$(MSBuildThisFileDirectory)../tools/Passage.Routing.Prepare.dll&quot;"
+          ConsoleToMSBuild="true" StandardOutputImportance="Low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_PassageIndexPath" />
+    </Exec>
+  </Target>
+  <Target Name="PassagePublishShoreline" AfterTargets="ComputeFilesToPublish"
+          Condition="'$(_PassageIndexPath)' != '' and '$(PassageRoutingPublishIndex)' != 'false'">
+    <ItemGroup>
+      <ResolvedFileToPublish Include="$(_PassageIndexPath)"
+                             RelativePath="data/open-sea/2026-12-22/land-index.sqlite"
+                             CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+      <ResolvedFileToPublish Include="$(MSBuildThisFileDirectory)../tools/manifest.json"
+                             RelativePath="data/open-sea/2026-12-22/manifest.json"
+                             CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    </ItemGroup>
+  </Target>
+</Project>

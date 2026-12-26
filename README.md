@@ -1,80 +1,65 @@
 # Passage.Routing
 
-Approximate offline maritime routing for .NET 10. Unsuitable for navigation.
-See [usage and data sources](Passage.Routing/README.md). MIT covers original code.
-[Third-party notices](Passage.Routing/Network/Data/THIRD-PARTY-NOTICES.md) apply to adapted code and datasets.
+Calculate approximate maritime routes and distances in nautical miles with .NET 10.
+Includes a shipping network, port approaches and global shoreline checks.
+For planning and reference only. Unsuitable for navigation.
 
-Install Passage.Routing 0.8.0 from a local feed during development.
-For strict global clearance, initialize before serving requests.
+## Install
 
-```csharp
-var router = await Passage.Routing.MaritimeRouteService.CreateIndexedDefaultAsync("/var/cache/passage");
+```sh
+dotnet add package Passage.Routing --version 0.9.0
 ```
 
-The first online initialization requires the data-2026.12.22 release asset
-land-index.sqlite (1,470,140,416 bytes). Until that asset is published,
-set PASSAGE_GLOBAL_LAND_INDEX_PATH to the verified local database.
-Use allowDownload: false for offline startup. Mount a persistent writable cache
-across container replacements. The cache key includes the database digest.
-Use one dataset per process. The synchronous factories perform local lookups only.
+The first build downloads the [1.47 GB shoreline index](https://github.com/andriiosmak/passage-routing/releases/tag/data-2026.12.22)
+and verifies its SHA-256 checksum. Later builds reuse the same dataset under
+`~/.passage/routing`. Restore alone installs the package. Routing works offline
+once the data is available.
 
-The shoreline is derived from © OpenStreetMap contributors under ODbL 1.0.
-See [source and transformation details](Passage.Routing/Network/Data/README.md).
-Reuse the existing database for code releases. Only run the builder manually
-when the pinned source or generation logic changes.
+## Calculate a route
 
-## Release procedure
+```csharp
+using Passage.Routing;
+using Passage.Routing.Contracts;
 
-Run `dotnet pack Passage.Routing -c Release -o artifacts` and
-`bash scripts/verify-package.sh artifacts 0.8.0` for a clean consumer.
-Run `bash scripts/test-index.sh` with the pinned database at the path
-beside the tracked manifest. A missing copy requires a published data asset.
+var router = await MaritimeRouteService.CreateAsync();
+var route = router.CalculateRoute([
+    RouteStop.Port(59.333333, 18.05),     // Stockholm
+    RouteStop.Port(59.450128, 24.766676)  // Tallinn
+]);
 
-For the initial dataset run `python3 scripts/shoreline.py stage PATH_TO_INDEX`
-in a checkout with an empty artifacts destination. Attach the resulting
-land-index.sqlite, manifest.json and SHA256SUMS to data-2026.12.22 after
-approval. Include © OpenStreetMap contributors, ODbL 1.0, and links to
-the source and transformation instructions. Verify anonymous access before
-enabling cold downloads. Keep existing releases immutable.
+foreach (var leg in route.Legs)
+    Console.WriteLine($"{leg.DistanceNauticalMiles:F1} nautical miles");
+```
 
-For a refresh, edit scripts/request.json with the reviewed source hashes,
-timestamp and semantic builder revision. Dispatch Prepare shoreline with
-rebuild selected. Matching inputs skip all source transfers. For a new
-candidate review the generated manifest and run the full tests against it.
-Update the dated external manifest, version and paths in the reader, tests,
-scripts and host together. Replace scripts/inputs.json with the approved
-request. Preserve older assets for rollback.
+Create the router once at startup and reuse it. Initialization opens the index
+and loads the network and geography. Use `RouteStop.Coordinate` for an exact
+position or `RouteStop.Port` for a port that may need a nearby water access point.
+Draw each leg’s `WaterPoints` separately.
 
-## Publishing through GitHub Actions
+## ASP.NET Core
 
-Configure NuGet Trusted Publishing for andriiosmak/passage-routing,
-publish.yml and the nuget environment. NUGET_USER defaults to aosmak.
-Restrict version tag creation to trusted maintainers. After verifying the
-data asset, push a reviewed tag such as `git push origin v0.8.0`.
-Publishing a stable GitHub release with a new vMAJOR.MINOR.PATCH tag also triggers this workflow. Data tags and already published versions skip publication. A version tag starts regression tests and a clean package installation. The
-publish job exchanges the GitHub identity for a temporary NuGet key.
-A fresh runner installs the exact public version and calculates a route
-before creating the GitHub release if needed. If verification needs another attempt,
-rerun failed jobs to preserve the successful publication.
+```csharp
+using Passage.Routing;
 
-### Understanding Actions results
+builder.Services.AddPassageRouting();
+```
 
-Each branch push runs one Passage.Routing CI workflow. It checks unit tests,
-network data and cache behavior before shoreline geometry, routing contracts,
-route regressions and 528 directional checks for 264 ports. The historical
-DEKIE entry lacks a current directory record. Run one group locally with
-`bash scripts/test-group.sh unit` or select `data`, `cache`, `contracts`,
-`shoreline`, `routes` or `ports`. Use `bash scripts/test-index.sh` for all groups.
+Inject `IMaritimeRouteService` into controllers or endpoints. The host warms
+the singleton before serving requests.
 
-Every successful build verifies the package in a temporary console app.
-Stable version tags also publish to NuGet and verify public installation.
-Open the run
-summary for failed route names, theory parameters, assertion messages and
-stack traces. Download routing-regressions for the complete TRX report.
+## Deployment and offline use
 
-Build the two test projects once in Release mode before selecting individual
-groups. Each group uses its own test host and reuses the built DLLs.
-The routing fixture initializes the shared geography and prebuilt index once
-per host before route deadlines begin. The cache, data and unit steps can run
-without a shoreline installation. A failed group still allows the remaining
-groups to report results. Any failure blocks packaging and publication.
+`dotnet publish` includes the index by default. If it is absent at startup,
+the router checks the cache and downloads missing data when allowed.
+
+| Setting | Effect |
+| --- | --- |
+| `PASSAGE_ROUTING_CACHE` | Choose a persistent cache directory. |
+| `PASSAGE_GLOBAL_LAND_INDEX_PATH` | Use an existing verified SQLite file. |
+| `PASSAGE_ROUTING_ALLOW_DOWNLOAD=false` | Require local data during build and startup. |
+| `-p:PassageRoutingPublishIndex=false` | Omit the index from publish output. |
+| `-p:PassageRoutingPrepare=false` | Skip build-time preparation and bundling. Initialize at startup. |
+
+[MIT license](https://github.com/andriiosmak/passage-routing/blob/HEAD/LICENSE) for original code.
+Shoreline © OpenStreetMap contributors, ODbL 1.0.
+[Data sources and licenses](https://github.com/andriiosmak/passage-routing/blob/HEAD/Passage.Routing/Network/Data/THIRD-PARTY-NOTICES.md).

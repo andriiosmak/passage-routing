@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Passage.Routing</AssemblyName>
     <RootNamespace>Passage.Routing</RootNamespace>
-    <Version>0.8.0</Version>
+    <Version>0.9.0</Version>
     <Authors>Andrii Osmak</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/andriiosmak/passage-routing</RepositoryUrl>
@@ -18,6 +18,11 @@
     <None Include="../LICENSE" Pack="true" PackagePath="/" />
     <Compile Remove="Tests/**/*.cs" />
     <EmbeddedResource Include="Network/Data/assets.json" LogicalName="Passage.Routing.AssetManifest" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.12" />
+    <ProjectReference Include="../Tools/Passage.Routing.Prepare/Passage.Routing.Prepare.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <None Update="buildTransitive/Passage.Routing.targets" Pack="true" PackagePath="buildTransitive/Passage.Routing.targets" />
+    <None Include="../Tools/Passage.Routing.Prepare/bin/$(Configuration)/net10.0/Passage.Routing.Prepare.dll;../Tools/Passage.Routing.Prepare/bin/$(Configuration)/net10.0/Passage.Routing.Prepare.runtimeconfig.json" Pack="true" PackagePath="tools/" />
+    <None Update="Network/Data/External/*/*/manifest.json" Pack="true" PackagePath="tools/manifest.json" />
     <PackageReference Include="NetTopologySuite" Version="2.6.0" />
     <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.12" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.12" />
