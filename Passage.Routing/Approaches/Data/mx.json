@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Lazaro Cardenas – cargo approach", "aliases": [[-102.1788966, 17.9350596]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[-102.1788966, 17.9350596], [-102.16272054, 17.9218296], [-102.193, 17.888]]},
     {
       "name": "Lázaro Cárdenas",
       "notes": "Approach through the river-mouth gap between the breakwater heads.",

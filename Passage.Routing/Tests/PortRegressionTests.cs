@@ -48,6 +48,18 @@ public sealed class PortRegressionTests(
         Assert.Equal(265, codes.Count);
     }
 
+    [Fact]
+    public void Singapore_to_Ust_Luga_keeps_the_checked_offshore_section_after_refinement()
+    {
+        var from = RouteStop.Port(1.2549245, 103.7802752);
+        var to = RouteStop.Port(59.6774934, 28.4096179);
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        var leg = fixture.Service.CalculateRoute([from, to], deadline.Token).Legs.Single();
+        Assert.False(leg.ValidationUncertain);
+        Assert.Equal(from.Position, leg.WaterPoints[0]);
+        Assert.Equal(to.Position, leg.WaterPoints[^1]);
+    }
+
     [Theory]
     [MemberData(nameof(Directions))]
     public async Task PortBuildsBothWays(string code, string direction)

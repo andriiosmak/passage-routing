@@ -343,6 +343,15 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
                         ? TimeSpan.FromSeconds(60) - elapsed
                         : TimeSpan.FromMilliseconds(Math.Min(standaloneLimit, 8000 - elapsed.TotalMilliseconds));
                     var globalRefineStarted = Stopwatch.GetTimestamp();
+                    // Retain the first continuous offshore run that the final clearance check
+                    // requires. Its vertices still undergo the normal global and local land checks.
+                    if (FindClearanceRun(established, coastline, token) is { } run)
+                    {
+                        for (var i = run.Start; i <= run.End; i++)
+                        {
+                            protectedPoints.Add(established[i]);
+                        }
+                    }
                     candidate = new GlobalLandDetourRefiner(global, StrictGeography.Shared, coastline, requiresStrictWater)
                         .Refine(
                             candidate,
@@ -825,23 +834,34 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         Coastline coastline,
         CancellationToken token
     ) {
-        if (baseline.SequenceEqual(candidate)) return true;
+        return baseline.SequenceEqual(candidate) || FindClearanceRun(baseline, coastline, token) is null ||
+            FindClearanceRun(candidate, coastline, token) is not null;
+    }
+
+    private static (int Start, int End)? FindClearanceRun(
+        IReadOnlyList<GeoPoint> points,
+        Coastline coastline,
+        CancellationToken token
+    ) {
         var target = StrictGeography.PreferredOffshoreClearanceKilometers;
-        bool HasEstablishedRun(IReadOnlyList<GeoPoint> points)
+        var first = 0;
+        var distance = 0d;
+        for (var i = 1; i < points.Count; i++)
         {
-            var run = 0d;
-            foreach (var (start, end) in points.Zip(points.Skip(1)))
+            token.ThrowIfCancellationRequested();
+            var start = points[i - 1];
+            var end = points[i];
+            if (start.IsPortReference || end.IsPortReference || !coastline.HasShortcutCoverage(start, end) ||
+                !coastline.HasReferenceClearance(start, end, target))
             {
-                token.ThrowIfCancellationRequested();
-                run = !start.IsPortReference && !end.IsPortReference && coastline.HasShortcutCoverage(start, end) &&
-                    coastline.HasReferenceClearance(start, end, target)
-                    ? run + GeographicDistance.Kilometers(start, end)
-                    : 0;
-                if (run >= target) return true;
+                distance = 0;
+                first = i;
+                continue;
             }
-            return false;
+            distance += GeographicDistance.Kilometers(start, end);
+            if (distance >= target) return (first, i);
         }
-        return !HasEstablishedRun(baseline) || HasEstablishedRun(candidate);
+        return null;
     }
 
     private static bool IsTerminalTransition(GeoPoint start, GeoPoint end, IReadOnlyList<GeoPoint>? terminals) =>
