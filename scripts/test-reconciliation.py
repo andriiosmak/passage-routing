@@ -69,6 +69,16 @@ class ReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 report.results(path)
 
+    def test_truncated_preview_must_resolve_to_one_reviewed_full_row(self):
+        prefix = "X" * 444
+        preview = prefix + "···"
+        full = prefix + "123)"
+        self.assertEqual(full, report.reviewed_name(preview, [full]))
+        for reference in ([], [full, prefix + "234)"]):
+            with self.assertRaises(ValueError):
+                report.reviewed_name(preview, reference)
+        self.assertEqual("ShortLabel···", report.reviewed_name("ShortLabel···", []))
+
     def test_host_specific_infinity_leaves_quoted_data_alone(self):
         self.assertEqual("Case(lat: -∞, lon: ∞)", report.stable("Case(lat: -Infinity, lon: Infinity)"))
         self.assertEqual('Case(code: "Infinity")', report.stable('Case(code: "Infinity")'))

@@ -16,8 +16,20 @@ def stable(value):
     return re.sub(r'(?<=: )(-?)Infinity(?=[,)])', r'\1∞', value)
 
 
+def reviewed_name(name, expected):
+    # VSTest cuts long discovery labels at column 448, including four spaces
+    # of indentation. TRX contains the complete display text.
+    if len(name) != 447 or not name.endswith("···"):
+        return name
+    matches = [case for case in expected if case.startswith(name[:-3])]
+    if len(matches) != 1:
+        raise ValueError(f"Truncated display needs a unique reviewed row: {name}")
+    return matches[0]
+
+
 def discovered(path):
-    names = [stable(line.strip()) for line in path.read_text().splitlines()
+    baseline = Path("scripts/reviewed-tests.txt").read_text().splitlines()
+    names = [reviewed_name(stable(line.strip()), baseline) for line in path.read_text().splitlines()
              if line.startswith("    Passage.Routing.Tests.")]
     if not names or len(set(names)) != len(names):
         raise ValueError(f"{path}: empty discovery or colliding scenario names")

@@ -2,19 +2,22 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 import csv
+import runpy
 import json
 import re
 import sys
 
 if len(sys.argv) != 3:
     sys.exit("Provide original engine and self lists in that order")
+verify = runpy.run_path(str(Path(__file__).with_name("test-report.py")))
 folder = Path("Passage.Routing.Tests/TestResults")
+reference = Path("scripts/reviewed-tests.txt").read_text().splitlines()
 def cases(path):
     result = [line.strip() for line in Path(path).read_text().splitlines()
               if line.startswith("    Passage.Routing.Tests.")]
     if not result:
         sys.exit(f"Empty input: {path}")
-    return result
+    return [verify["reviewed_name"](name, reference) for name in result]
 
 
 def method(name):

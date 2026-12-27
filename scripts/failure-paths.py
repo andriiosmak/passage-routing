@@ -5,7 +5,6 @@ from hashlib import sha256
 import csv
 import re
 import sys
-import xml.etree.ElementTree as ET
 
 source = Path("Passage.Routing")
 review = Path("scripts/failure-paths.tsv")
@@ -56,8 +55,15 @@ if "--results" in sys.argv:
     suite = Path(sys.argv[sys.argv.index("--results") + 1])
 passed = set()
 if suite.exists():
-    passed = {row.attrib["testName"].split("(")[0] for row in ET.parse(suite).findall(".//{*}UnitTestResult")
-              if row.get("outcome") == "Passed"}
+    from runpy import run_path
+    reconciliation = run_path(str(Path(__file__).with_name("test-report.py")))
+    expected = reconciliation["discovered"](report / ("all.txt" if suite.name == "all.trx" else "exceptions.txt"))
+    observed = reconciliation["results"](suite)
+    if expected != observed:
+        print(f"Failure evidence differs: {len(expected - observed)} absent and {len(observed - expected)} unexpected.")
+    methods = Counter(name.split("(")[0] for name in expected)
+    outcomes = Counter(name.split("(")[0] for name in observed.intersection(expected))
+    passed = {method for method, count in methods.items() if outcomes[method] == count}
 counts = Counter()
 with (report / "failure-coverage.tsv").open("w") as output:
     writer = csv.writer(output, delimiter="\t", lineterminator="\n")

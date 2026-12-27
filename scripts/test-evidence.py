@@ -1,6 +1,7 @@
 """Build traceable migration and coverage reports directly from the candidate."""
 from pathlib import Path
 import csv
+import runpy
 from collections import defaultdict, Counter
 import hashlib
 import json
@@ -10,6 +11,7 @@ import sys
 root = Path("Passage.Routing.Tests")
 out = root / "TestResults"
 out.mkdir(exist_ok=True)
+verify = runpy.run_path(str(Path(__file__).with_name("test-report.py")))
 test_names = Path("scripts/reviewed-tests.txt").read_text().splitlines()
 units = {}
 for folder in root.iterdir():
@@ -28,7 +30,7 @@ with (out / "migration.tsv").open("w") as f:
             continue
         for line in plan.read_text().splitlines():
             if line.startswith("    Passage.Routing.Tests."):
-                execution[line.strip()] = plan.stem
+                execution[verify["reviewed_name"](line.strip(), test_names)] = plan.stem
     for case in test_names:
         cls = case.split(".")[3]
         path = units[cls]
