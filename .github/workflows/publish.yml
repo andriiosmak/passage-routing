@@ -75,7 +75,22 @@ jobs:
         run: bash scripts/test-group.sh unit
       - name: Exception tests
         if: ${{ !cancelled() && steps.built.outcome == 'success' }}
-        run: bash scripts/test-group.sh exceptions
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/exceptions.log"
+          bash scripts/test-group.sh exceptions 2>&1 | tee "$log" || {
+            status=$?
+            # VSTest or MSBuild can fail after every TRX row has passed.
+            python3 - "$log" <<'PY'
+          import pathlib, re, sys
+          lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          errors = [line for line in lines if re.search(r"error|failed|aborted|crash|warning", line, re.I)
+                    and not line.lstrip().startswith(("Passed ", "::"))]
+          message = "\n".join(errors[-10:] + lines[-8:])[:3000]
+          print("::error::Exception runner: " + message.replace("%", "%25").replace("\n", "%0A"))
+          PY
+            exit "$status"
+          }
       - name: Public contract tests
         if: ${{ !cancelled() && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh contracts

@@ -71,7 +71,20 @@ public sealed class ShorelineFaultTests : IDisposable
         Assert.Null(GlobalLandReference.CreateDefault(path, null));
         var digest = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
         File.WriteAllText(path + ".manifest.json", $$"""{"index_sha256":"{{digest}}"}""");
-        Assert.Null(GlobalLandReference.CreateDefault(path, null));
+        // MSBuild interprets "SQLite Error 26:" on stderr as a compiler diagnostic.
+        // This assembly runs serially, so scope the capture to the corrupt file probe.
+        using var diagnostic = new StringWriter();
+        var previous = Console.Error;
+        try
+        {
+            Console.SetError(diagnostic);
+            Assert.Null(GlobalLandReference.CreateDefault(path, null));
+        }
+        finally
+        {
+            Console.SetError(previous);
+        }
+        Assert.Contains("SQLite Error 26:", diagnostic.ToString());
         using var fixture = GlobalLandReferenceTests.TestIndex.Create([]);
         Assert.Null(GlobalLandReference.CreateDefault(fixture.Path, "checked-by-test"));
         Populate(fixture.Path);
