@@ -146,7 +146,8 @@ public sealed class RiverAndCanalConnectionTests
     public async Task Montreal_Quebec_follows_the_mapped_st_lawrence_channel(bool reverse)
     {
         GeoPoint[] stops = [new(45.516667, -73.55), new(46.816667, -71.216667)];
-        GeoPoint[] anchors = [new(45.515834769, -73.546043584), new(46.817, -71.198)];
+        // Montreal’s cargo marker is a port reference. The water track starts at the Seaway junction.
+        GeoPoint[] anchors = [new(45.51713381, -73.54529358), new(46.817, -71.198)];
         if (reverse)
         {
             Array.Reverse(stops);

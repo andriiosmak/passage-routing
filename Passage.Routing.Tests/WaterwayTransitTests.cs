@@ -35,7 +35,8 @@ public sealed class WaterwayTransitTests
     [InlineData("Rhine", 51.9, 4.483333, 51.98, 4.05, 51.89879, 4.28376, 22)]
     [InlineData("Danube", 45.416667, 28.083333, 45.333333, 28.85, 45.227117, 28.697348, 58)]
     [InlineData("Amazon", -3.133333, -60.016667, -2.416667, -54.716667, -2.54, -57.28, 424)]
-    [InlineData("Lawrence", 45.516667, -73.55, 46.816667, -71.216667, 46.1135, -73.0135, 147)]
+    // The shared St. Lawrence guide leaves Sorel through the mapped channel at the head of Lake Saint-Pierre.
+    [InlineData("Lawrence", 45.516667, -73.55, 46.816667, -71.216667, 46.07440635, -73.0236876, 147)]
     [InlineData("Thames", 51.46585093609587, 0.2542664923003742, 51.4294143, 0.7124169, 51.48575, 0.47125, 25)]
     [InlineData("Scheldt", 51.216667, 4.4, 51.45, 3.6, 51.4085, 4.005319, 33)]
     [InlineData("VolgaDon", 48.5471047, 44.5870318, 48.613322, 43.5065538, 48.492664, 44.202599, 63)]
