@@ -59,6 +59,13 @@ internal static class PortApproachCatalog
     internal static IReadOnlyList<GeoPoint>? GuideForNetwork(GeoPoint port, GeoPoint other, IReadOnlyList<GeoPoint> network)
     {
         var approach = HarbourApproaches.GetValueOrDefault(port);
+        // A common waterway may continue past this terminal's junction with the graph.
+        // Keep the whole channel for shared legs, and leave it at the gateway for other destinations.
+        if (approach is { Waterway: not null, Gateway: { } junction, Guide: { } fairway } &&
+            fairway[^1] != junction && fairway.Contains(junction))
+        {
+            return fairway.TakeWhile(point => point != junction).Append(junction).ToArray();
+        }
         if (approach is not { Guide: { } guide, OuterGuide: { } outer })
         {
             return approach?.Guide;

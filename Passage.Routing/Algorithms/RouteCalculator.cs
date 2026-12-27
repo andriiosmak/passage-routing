@@ -102,11 +102,34 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         {
             var port = coordinateStops[0] ? inputs[1] : inputs[0];
             var coordinate = coordinateStops[0] ? inputs[0] : inputs[1];
-            if (localCoast.IsWater(port) && geography.CanTravel(port, port, cancellationToken))
+            // Only a named terminal may use its catalogued berth. Keep the reference link
+            // outside the checked water path and never snap either end of a GPS-only leg.
+            var checkedWater = reference.ForSearch(localCoast, strict: true);
+            var anchor = port;
+            if (coordinateStops[0] != coordinateStops[1] &&
+                PortApproachCatalog.HarbourApproach(port) is { Count: > 0 } guide)
             {
-                var search = new CoastalPathFinder(reference.ForSearch(localCoast, strict: true));
-                if (search.TryHarbourLeg(port, coordinate, cancellationToken) is { } leg)
+                var berth = guide[0] == port && guide.Count > 1 ? guide[1] : guide[0];
+                var separation = GeographicDistance.Kilometers(port, berth);
+                // A directory marker can be in the GPS clearance margin beside a quay.
+                // In that case only a nearby catalogued water point is eligible. The
+                // exact coordinate and the complete sailing leg still receive strict checks.
+                if (berth != port && GeographicDistance.Kilometers(berth, coordinate) <= 12 &&
+                    (checkedWater.Check(port, port, 0, cancellationToken) == GlobalLandReference.SegmentStatus.LandIntersection ||
+                     (separation <= 0.15 && !geography.CanTravel(port, port, cancellationToken))))
                 {
+                    anchor = berth;
+                }
+            }
+            if (anchor != coordinate && localCoast.IsWater(anchor) && geography.CanTravel(anchor, anchor, cancellationToken))
+            {
+                var search = new CoastalPathFinder(checkedWater);
+                if (search.TryHarbourLeg(anchor, coordinate, cancellationToken) is { } leg)
+                {
+                    if (anchor != port)
+                    {
+                        leg = leg.Prepend(port with { IsPortReference = true }).ToArray();
+                    }
                     var route = coordinateStops[0] ? leg.Reverse().ToArray() : leg;
                     return Complete(route, GeographicDistance.NauticalMiles(route), inputs, started, cancellationToken, strict: true, terminalStops);
                 }

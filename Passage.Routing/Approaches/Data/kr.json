@@ -1,6 +1,9 @@
 {
   "ports": [
-    {"name": "Busan – cargo approach", "aliases": [[128.8221727, 35.0764549]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[128.8221727, 35.0764549], [128.78509973, 35.0616949], [128.78810564, 35.0387349], [128.83068946, 34.9825649], [129.09725, 34.9485]]},
-    {"name": "Incheon – cargo approach", "aliases": [[126.6132243, 37.4459237]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[126.6132243, 37.4459237], [126.60698947, 37.4432237], [126.59508662, 37.4328737], [126.44, 37.42]]}
+    {"name": "Busan – cargo approach", "aliases": [[128.8221727, 35.0764549]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[128.8221727, 35.0764549], [128.78509973, 35.0616949], [128.78810564, 35.0387349]]},
+    {"name": "Incheon – cargo approach", "aliases": [[126.6132243, 37.4459237]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[126.6132243, 37.4459237], [126.60698947, 37.4432237], [126.59508662, 37.4328737], [126.44, 37.42]]},
+    {"name": "Masan – harbour approach", "aliases": [[128.566667, 35.183333]], "notes": "Keep the directory reference separate from the water approach.", "guide": [[128.568667, 35.178333], [128.591137, 35.173333]]},
+    {"name": "Mokpo – harbour approach", "aliases": [[126.383333, 34.783333]], "notes": "Keep the directory reference separate from the water approach.", "guide": [[126.385333, 34.781333], [126.382453, 34.778933], [126.373333, 34.778933], [126.36902, 34.777298]]},
+    {"name": "Mukho – harbour approach", "aliases": [[129.116667, 37.566667]], "notes": "Keep the directory reference separate from the water approach.", "guide": [[129.122167, 37.567667], [129.154, 37.558]]}
   ]
 }

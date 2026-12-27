@@ -2,6 +2,226 @@
   "baseLand": "Passage.Routing.Coastline",
   "landReplacements": [
     {
+      "description": "Detailed terminal shoreline at CAMTR.",
+      "bounds": [  -73.563043584,
+        45.502834769,
+        -73.529043584,
+        45.528834769
+      ],
+      "resource": "Passage.Routing.CAMTRTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at CAHAM.",
+      "bounds": [  -79.8681457,
+        43.2583608,
+        -79.8341457,
+        43.2843608
+      ],
+      "resource": "Passage.Routing.CAHAMTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at CASOR.",
+      "bounds": [  -73.133667,
+        46.037,
+        -73.099667,
+        46.063
+      ],
+      "resource": "Passage.Routing.CASORTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at CALBA.",
+      "bounds": [  -70.895415,
+        48.3244001,
+        -70.861415,
+        48.3504001
+      ],
+      "resource": "Passage.Routing.CALBATerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at CASNI.",
+      "bounds": [  -82.433667,
+        42.970333,
+        -82.399667,
+        42.996333
+      ],
+      "resource": "Passage.Routing.CASNITerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at CATRR.",
+      "bounds": [  -72.5596337,
+        46.3474104,
+        -72.5256337,
+        46.3734104
+      ],
+      "resource": "Passage.Routing.CATRRTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USBTR.",
+      "bounds": [  -91.2083112,
+        30.4364205,
+        -91.1743112,
+        30.4624205
+      ],
+      "resource": "Passage.Routing.USBTRTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USLU8.",
+      "bounds": [  -90.5840645,
+        30.0405751,
+        -90.5500645,
+        30.0665751
+      ],
+      "resource": "Passage.Routing.USLU8TerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USBPT.",
+      "bounds": [  -94.041687,
+        30.008848,
+        -94.007687,
+        30.034848
+      ],
+      "resource": "Passage.Routing.USBPTTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USMSY.",
+      "bounds": [  -90.1150557,
+        29.8994205,
+        -90.0810557,
+        29.9254205
+      ],
+      "resource": "Passage.Routing.USMSYTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USLCH.",
+      "bounds": [  -93.267,
+        30.2051712,
+        -93.233,
+        30.2311712
+      ],
+      "resource": "Passage.Routing.USLCHTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USSUL.",
+      "bounds": [  -89.7010779,
+        29.4690948,
+        -89.6670779,
+        29.4950948
+      ],
+      "resource": "Passage.Routing.USSULTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USSAV.",
+      "bounds": [  -81.1584726,
+        32.119743,
+        -81.1244726,
+        32.145743
+      ],
+      "resource": "Passage.Routing.USSAVTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USPOA.",
+      "bounds": [  -93.9670316,
+        29.8309521,
+        -93.9330316,
+        29.8569521
+      ],
+      "resource": "Passage.Routing.USPOATerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USFPO.",
+      "bounds": [  -95.339665,
+        28.9199864,
+        -95.305665,
+        28.9459864
+      ],
+      "resource": "Passage.Routing.USFPOTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USPHL.",
+      "bounds": [  -75.166333,
+        39.926,
+        -75.105333,
+        39.972
+      ],
+      "resource": "Passage.Routing.USPHLTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USMOB.",
+      "bounds": [  -88.0476577,
+        30.6529817,
+        -88.0136577,
+        30.6789817
+      ],
+      "resource": "Passage.Routing.USMOBTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USORF.",
+      "bounds": [  -76.3452929,
+        36.8940673,
+        -76.3112929,
+        36.9200673
+      ],
+      "resource": "Passage.Routing.USORFTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at USHOU.",
+      "bounds": [  -95.0172605,
+        29.6681949,
+        -94.9832605,
+        29.6941949
+      ],
+      "resource": "Passage.Routing.USHOUTerminalLand"
+    },
+    {
+      "description": "Detailed terminal shoreline at CAHAL.",
+      "bounds": [  -63.5953788014,
+        44.6437476772,
+        -63.5613788014,
+        44.6697476772
+      ],
+      "resource": "Passage.Routing.CAHALTerminalLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at KRMOK.",
+      "bounds": [126.35, 34.76, 126.4, 34.8],
+      "resource": "Passage.Routing.KRMOKKoreaHarbourLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at KRINC.",
+      "bounds": [126.58, 37.415, 126.633, 37.461],
+      "resource": "Passage.Routing.KRINCKoreaHarbourLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at JPKSM.",
+      "bounds": [140.663, 35.905, 140.724, 35.972],
+      "resource": "Passage.Routing.JPKSMJapanHarbourLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at JPOIT.",
+      "bounds": [131.683, 33.248, 131.719, 33.292],
+      "resource": "Passage.Routing.JPOITJapanHarbourLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at JPTMK.",
+      "bounds": [141.601, 42.606, 141.657, 42.65],
+      "resource": "Passage.Routing.JPTMKJapanHarbourLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at JPNGS.",
+      "bounds": [129.812, 32.695, 129.861, 32.734],
+      "resource": "Passage.Routing.JPNGSJapanHarbourLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at JPFYM.",
+      "bounds": [133.434, 34.42, 133.469, 34.467],
+      "resource": "Passage.Routing.JPFYMJapanHarbourLand"
+    },
+    {
+      "description": "Detailed OSM shoreline at JPCHB.",
+      "bounds": [140.024, 35.511, 140.067, 35.553],
+      "resource": "Passage.Routing.JPCHBJapanHarbourLand"
+    },
+    {
       "description": "OSM shoreline and mapped canal banks at Panama.",
       "bounds": [-79.9352, 8.8606, -79.5039, 9.3242],
       "resource": "Passage.Routing.PanamaTransitLand"
@@ -261,8 +481,10 @@
   "portLand": [
     "Passage.Routing.AuditedPortLand"
   ],
-  "riverPolygons": ["Passage.Routing.CargoHarbourWater", "Passage.Routing.VolgaTransitWater", "Passage.Routing.ParanaTransitWater", "Passage.Routing.DbsTransitWater", "Passage.Routing.GhentTransitWater", "Passage.Routing.WellandTransitWater", "Passage.Routing.AmazonTransitWater", "Passage.Routing.RhineTransitWater", "Passage.Routing.YangtzeTransitWater", "Passage.Routing.DanubeTransitWater", "Passage.Routing.HoustonApproachWater", "Passage.Routing.ThamesWater", "Passage.Routing.AuditedRiverWater", "Passage.Routing.SeineWater", "Passage.Routing.AmazonEstuaryWater", "Passage.Routing.SydneyHydroWater", "Passage.Routing.BritishApproachWater", "Passage.Routing.KielCanalWater", "Passage.Routing.SuezCanalWater", "Passage.Routing.PanamaCanalWater", "Passage.Routing.KarnaphuliWater", "Passage.Routing.RiverMouthWater", "Passage.Routing.RiverDeltaWater", "Passage.Routing.MinjiangWater", "Passage.Routing.JinjiangWater", "Passage.Routing.HuonWater", "Passage.Routing.DniesterWater"],
+  "riverPolygons": ["Passage.Routing.SouthAmericanEstuaryWater", "Passage.Routing.NorthAmericanInlandWater", "Passage.Routing.CargoHarbourWater", "Passage.Routing.VolgaTransitWater", "Passage.Routing.ParanaTransitWater", "Passage.Routing.DbsTransitWater", "Passage.Routing.GhentTransitWater", "Passage.Routing.WellandTransitWater", "Passage.Routing.AmazonTransitWater", "Passage.Routing.RhineTransitWater", "Passage.Routing.YangtzeTransitWater", "Passage.Routing.DanubeTransitWater", "Passage.Routing.HoustonApproachWater", "Passage.Routing.ThamesWater", "Passage.Routing.AuditedRiverWater", "Passage.Routing.SeineWater", "Passage.Routing.AmazonEstuaryWater", "Passage.Routing.SydneyHydroWater", "Passage.Routing.BritishApproachWater", "Passage.Routing.KielCanalWater", "Passage.Routing.SuezCanalWater", "Passage.Routing.PanamaCanalWater", "Passage.Routing.KarnaphuliWater", "Passage.Routing.RiverMouthWater", "Passage.Routing.RiverDeltaWater", "Passage.Routing.MinjiangWater", "Passage.Routing.JinjiangWater", "Passage.Routing.HuonWater", "Passage.Routing.DniesterWater"],
   "mappedWater": [
+    "Passage.Routing.SouthAmericanEstuaryWater",
+    "Passage.Routing.NorthAmericanInlandWater",
     "Passage.Routing.CargoHarbourWater",
     "Passage.Routing.VolgaTransitWater",
     "Passage.Routing.ParanaTransitWater",

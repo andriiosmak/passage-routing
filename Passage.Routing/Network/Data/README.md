@@ -937,3 +937,66 @@ mapped canal polygon. Encode polygons as two-dimensional, gzip-compressed WKB.
 Recompute the manifest, verify the embedded network fingerprint and run
 the bidirectional waterway and port regression tests. A segment that leaves
 mapped water requires review of the source geometry.
+
+### Japanese harbour connections, December 2026
+
+The old line between Suo-nada and Osaka Bay crossed islands and a section of
+Honshu. Its first vertex east of Hiroshima could not be reached by the bounded
+harbour search. The replacement connects the western bay exit, the central
+Seto Inland Sea and Akashi Strait. Separate branches join the cargo basins at
+Fukuyama and Mizushima. Tokyo Bay has connections for the current cargo
+terminal, Kawasaki and Kisarazu. The historical Tokyo and Yokohama aliases
+remain in the country catalogue. A northern Osaka Bay link avoids the southern
+junction between Osaka and Kobe. The Kanmon Strait line meets Moji at its
+eastern entrance so eastbound voyages leave directly. The two Shimizu links
+connect Suruga Bay to either side of the Pacific network around Izu.
+
+The coordinates in the graph corrections and Japanese guides are approximate
+routing controls. The Seto alignment uses checked paths from the December 26
+port positions, with additional turns selected around indexed islands and
+breakwaters. The catalogue keeps land references at Naha, Kawasaki, Yokkaichi
+and Sendai-Shiogama separate from the adjacent water anchors. Kashima retains
+its exact cargo pin inside the breakwater. No guide has a land-check exemption.
+
+Run `python3 Tools/maritime-routing-data/build-east-asia-harbours.py` from the
+repository root with the pinned December 22 OSM land index in the external
+data directory and the Python dependencies from the data tools. The six Japanese
+replacement windows in `Geography/geographic-layers.json` use the union of
+intersecting land polygons clipped to the specified bounds, including their
+islands and holes. At Oita, subtract the mapped cargo harbour water already
+used by the indexed checks to preserve the industrial basin. No buffer is
+applied. Regenerate the asset hashes and run `verify-assets.py` after changes.
+The test filter `FullyQualifiedName~JapanesePortTests` covers both directions
+and includes nearby GPS controls with the ordinary strict clearance checks.
+
+### South Korean harbour connections, December 2026
+
+The Incheon and Mokpo replacement windows use the same clipped land source and build
+script as the Japanese windows. They preserve the approaches beside the cargo
+quay. Masan, Mokpo and Mukho retain their directory references and use
+separate water anchors. The southern graph branches at Busan New Port for
+Masan Bay and the passage south of Geoje towards Gwangyang. The western
+connections join Pyeongtaek and Daesan to the Incheon channel and Yellow Sea.
+These are approximate routing controls checked against indexed land.
+Run the filter `FullyQualifiedName~SouthKoreanPortTests` for harbour pairs,
+detour checks and nearby GPS endpoints.
+
+## North American terminal approaches
+
+The Canadian and US terminal windows, inland water polygons and connecting
+routes use © OpenStreetMap contributors under [ODbL 1.0](https://www.openstreetmap.org/copyright).
+Sources include the [OpenFreeMap snapshot](https://tiles.openfreemap.org/planet/20261220_080001_pt/tiles.json)
+(OpenMapTiles water layer), the [Geofabrik Louisiana extract](https://download.geofabrik.de/north-america/us/louisiana.html)
+of 26 December 2026 and the existing Welland Canal and St. Lawrence data.
+The terminal windows replace coarse local shoreline detail. Inland water
+coverage follows mapped polygons clipped around the river and lake routes.
+Check both the directory reference and the water leg when updating a terminal.
+
+## Pará and Uruguay estuaries
+
+The Belém and Nueva Palmira approaches use © OpenStreetMap contributors,
+[ODbL 1.0](https://www.openstreetmap.org/copyright), via the OpenFreeMap
+20 December 2026 snapshot. The estuary water layer is the union of mapped
+water polygons clipped to the approach neighbourhoods (zoom 12, water layer).
+The clip limits coverage. Only the mapped water inside the clip contributes
+to the shoreline check.

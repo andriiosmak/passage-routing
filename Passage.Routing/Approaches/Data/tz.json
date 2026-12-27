@@ -1,0 +1,36 @@
+{
+  "ports": [
+    {
+      "name": "Dar es Salaam",
+      "aliases": [
+        [
+          39.3,
+          -6.816667
+        ]
+      ],
+      "notes": "Follow the mapped harbour entrance and clear the breakwater.",
+      "guide": [
+        [
+          39.302,
+          -6.816667
+        ],
+        [
+          39.304,
+          -6.815
+        ],
+        [
+          39.308,
+          -6.812
+        ],
+        [
+          39.3118,
+          -6.8122
+        ],
+        [
+          39.32,
+          -6.8
+        ]
+      ]
+    }
+  ]
+}

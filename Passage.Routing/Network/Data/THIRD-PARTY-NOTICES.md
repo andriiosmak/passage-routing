@@ -344,3 +344,29 @@ water polygons, excluding intermittent water and tunnels, clipped to harbour
 and river areas, merged across tile boundaries, simplified and subdivided for
 spatial queries. The derived water database is distributed under ODbL 1.0
 as gzip-compressed WKB in longitude, latitude order (WGS 84).
+
+The harbour land windows for JPKSM, JPOIT, JPTMK, JPNGS, JPFYM,
+JPCHB, KRINC and KRMOK use the December 22 split OSM land polygons described above.
+JPOIT also uses the cargo harbour water layer. © OpenStreetMap contributors,
+ODbL 1.0. See the [data guide](README.md#japanese-harbour-connections-december-2026)
+for the clipping and reconstruction process.
+
+## North American terminal approaches
+
+The Canadian and US terminal windows, inland water polygons and connecting
+routes use © OpenStreetMap contributors under [ODbL 1.0](https://www.openstreetmap.org/copyright).
+Sources include the [OpenFreeMap snapshot](https://tiles.openfreemap.org/planet/20261220_080001_pt/tiles.json)
+(OpenMapTiles water layer), the [Geofabrik Louisiana extract](https://download.geofabrik.de/north-america/us/louisiana.html)
+of 26 December 2026 and the existing Welland Canal and St. Lawrence data.
+The terminal windows replace coarse local shoreline detail. Inland water
+coverage follows mapped polygons clipped around the river and lake routes.
+Check both the directory reference and the water leg when updating a terminal.
+
+## Pará and Uruguay estuaries
+
+The Belém and Nueva Palmira approaches use © OpenStreetMap contributors,
+[ODbL 1.0](https://www.openstreetmap.org/copyright), via the OpenFreeMap
+20 December 2026 snapshot. The estuary water layer is the union of mapped
+water polygons clipped to the approach neighbourhoods (zoom 12, water layer).
+The clip limits coverage. Only the mapped water inside the clip contributes
+to the shoreline check.

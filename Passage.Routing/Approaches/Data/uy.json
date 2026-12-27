@@ -1,0 +1,5 @@
+{
+  "ports": [
+    {"name": "Nueva Palmira", "aliases": [[-58.416667, -33.883333]], "notes": "Follow the river channel to the estuary. OpenStreetMap water via OpenFreeMap, December 2026.", "guide": [[-58.421667, -33.880333], [-58.423666999999995, -33.884333], [-58.419667, -33.913333], [-58.384667, -33.982333], [-58.211667, -34.268333], [-58.2, -34.29475]]}
+  ]
+}

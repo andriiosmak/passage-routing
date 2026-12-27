@@ -20,12 +20,12 @@
     "bytes": 2021
   },
   "Approaches/Data/br.json": {
-    "sha256": "243350d70102a8b25f6f5d82f69a76f08716413d6cfc80352a6a243138802461",
-    "bytes": 6718
+    "sha256": "84b15213c033e813b53ab5278e3249005b0338705d14634c16eabe10bae4a304",
+    "bytes": 7097
   },
   "Approaches/Data/ca.json": {
-    "sha256": "5059a8b126aae91fb6fba0539539e137c812ca0c4c5ffdee926b3d6892898340",
-    "bytes": 3720
+    "sha256": "5110345012e8ac0ccfe40fc4736606d44bb5becd1cbd1342b7e44799bb284778",
+    "bytes": 10323
   },
   "Approaches/Data/cn.json": {
     "sha256": "6c33a46fd5d30282f139eb332a9bba0b96adfee3309abb9d81562f7327d75ee7",
@@ -48,8 +48,8 @@
     "bytes": 537
   },
   "Approaches/Data/eg.json": {
-    "sha256": "2dda92d893a27fb5205cae07a6d29792559529416e22456558c768484d5bc272",
-    "bytes": 421
+    "sha256": "6ded75f2c8dd545588ba424016974fb798666dd45b34cdfd27ff2f199f601827",
+    "bytes": 1034
   },
   "Approaches/Data/es.json": {
     "sha256": "7d65f670ff07a2ba70752578c5272ff3cfa1e19dd5bcc59eba50d12609b99ed2",
@@ -104,24 +104,24 @@
     "bytes": 451
   },
   "Approaches/Data/is.json": {
-    "bytes": 604,
-    "sha256": "c6eb2f5177d2c86a42d7bf8c7cbc9681d248f60f3cf7d6446ee34e4b1973b978"
+    "sha256": "c6eb2f5177d2c86a42d7bf8c7cbc9681d248f60f3cf7d6446ee34e4b1973b978",
+    "bytes": 604
   },
   "Approaches/Data/it.json": {
     "sha256": "fe8171293792d7d8f1b0a6e6508b5e5f9801a84404a8b713b26bab9ef283b2e6",
     "bytes": 459
   },
   "Approaches/Data/jp.json": {
-    "sha256": "e97afde31fc572552882c81336a86b235197ede5aa866dfc9c453463ee9d7ca0",
-    "bytes": 2416
+    "sha256": "bd2346c1f16d8eac39104b531db8d77f54d238ba91f82361ff22bb167f63f966",
+    "bytes": 3447
   },
   "Approaches/Data/ke.json": {
     "sha256": "df51d2bd676dc39fc83c253f7c239826e3fef4e985118ef9e84bb90e1c8de7e6",
     "bytes": 357
   },
   "Approaches/Data/kr.json": {
-    "sha256": "50c50a3f77f71d3daa50cc0e6d2b7428fd8772d41c23fe5ec380dce71e4c9f67",
-    "bytes": 681
+    "sha256": "eeecbbaa8ac7e97a586389ee3f10c1d4e345840796128df0465a4e82d8b80396",
+    "bytes": 1328
   },
   "Approaches/Data/lt.json": {
     "sha256": "a5100fe6345b2cb2a94b45f4bda7e70b52bad5cb03b86375ec24aa6c737dcbfd",
@@ -148,8 +148,8 @@
     "bytes": 3177
   },
   "Approaches/Data/no.json": {
-    "bytes": 1396,
-    "sha256": "ec787ced714761f8945a457e0e46efeb4a20d54b442c670e4874c39fe5594e3b"
+    "sha256": "ec787ced714761f8945a457e0e46efeb4a20d54b442c670e4874c39fe5594e3b",
+    "bytes": 1396
   },
   "Approaches/Data/nz.json": {
     "sha256": "21d4c18cba460d0ae196ec00ecc1a20a474744651f12b002d5b71277748b5784",
@@ -199,13 +199,21 @@
     "sha256": "5971a21f166e7879d80d8c97ed96d8c2388e18bf849139b60eb2af6bccad8b22",
     "bytes": 1047
   },
+  "Approaches/Data/tz.json": {
+    "sha256": "579b9e8472c9bb93a892fd0c4973394830e1038560b6a014628599df5163dacb",
+    "bytes": 533
+  },
   "Approaches/Data/ua.json": {
     "sha256": "36ae738824c19db777a49b329e3d4d36d5160c0ff806d903ca8d3e92e43be8ce",
     "bytes": 44367
   },
   "Approaches/Data/us.json": {
-    "sha256": "e20657ad918b9ec23f9b37bc8a9d5aaa42a06607bdc1f626aa23c4a7fbb66055",
-    "bytes": 24049
+    "sha256": "030050a1525a409dd39fc6981aa113e25b2d66d4d745082470693c186b3f2961",
+    "bytes": 24809
+  },
+  "Approaches/Data/uy.json": {
+    "sha256": "eff5d72edc29702cce56e1c1026973529ac560d6ce8e006cb87e262c3b3f2f37",
+    "bytes": 365
   },
   "Approaches/Data/vn.json": {
     "sha256": "49e33ebf53927f483a34258221955ae1af0fdc1a03fe89273040f25625ee4095",
@@ -259,13 +267,41 @@
     "sha256": "7294e418945335dfd7fced1f9d3b3e287ca1b052d8f851ff1d6bb75af88fe87f",
     "bytes": 5308
   },
+  "Network/Data/Geography/Land/land-cahal-terminal-osm.wkb.gz": {
+    "sha256": "68f15ac940ec98d1665ce84a4fa25d896333994e3ae16ad55181d54c9073c2c6",
+    "bytes": 7817
+  },
+  "Network/Data/Geography/Land/land-caham-terminal-osm.wkb.gz": {
+    "sha256": "5b8791923d780f5c5f4fa137b89b616e253e6227a451b6d47c22cea2221952f0",
+    "bytes": 535
+  },
   "Network/Data/Geography/Land/land-cairns-shortcut-reference.wkb.gz": {
     "sha256": "ebdee76ac5a08b920e582c9ab82c709b06ef9942bda090893fec80e0eb4558bc",
     "bytes": 76093
   },
+  "Network/Data/Geography/Land/land-calba-terminal-osm.wkb.gz": {
+    "sha256": "704d8921edf83c85d4b3e905542676b2e084174b315deeba6622b9312a74b3b5",
+    "bytes": 500
+  },
+  "Network/Data/Geography/Land/land-camtr-terminal-osm.wkb.gz": {
+    "sha256": "f445e4c5ec215e666b3e7fc39c10f37a26b8004f5f2b06bea4f557c8d315847d",
+    "bytes": 2024
+  },
   "Network/Data/Geography/Land/land-cape-cod-base.wkb.gz": {
     "sha256": "55e911a8c2adaf063a76b612849121c5ff74fa8f5951082132ad066d84f6a26d",
     "bytes": 41996
+  },
+  "Network/Data/Geography/Land/land-casni-terminal-osm.wkb.gz": {
+    "sha256": "afb657eacbd790286b7769be610d27c29d2fa7c80b68b68a2510e01c9265eae2",
+    "bytes": 3140
+  },
+  "Network/Data/Geography/Land/land-casor-terminal-osm.wkb.gz": {
+    "sha256": "946162c34d43b31edf58aa10a7c474863f385031977172f13c21615d1d9fe3d7",
+    "bytes": 1464
+  },
+  "Network/Data/Geography/Land/land-catrr-terminal-osm.wkb.gz": {
+    "sha256": "30aa68720e2340b13b5edbac4ed988d8b051a10e10a1690bdda9226e587ddba9",
+    "bytes": 2014
   },
   "Network/Data/Geography/Land/land-clclr-coast-osm.wkb.gz": {
     "sha256": "4c98c466954c26d0c4348aefd303e45331a8be5a8da546e4e14d0715def38e8e",
@@ -311,9 +347,33 @@
     "sha256": "04423d62e20a0cc9448fd3d27d7edd93ee0a1e54a9a2c4da225803c94359621c",
     "bytes": 26350
   },
+  "Network/Data/Geography/Land/land-jpchb-coast-osm.wkb.gz": {
+    "sha256": "3f586d486ca039441f63c9eb7e45cba88258f9a59e4acbcf69ac715b61b8523d",
+    "bytes": 1463
+  },
+  "Network/Data/Geography/Land/land-jpfym-coast-osm.wkb.gz": {
+    "sha256": "8433d1a767098f0537f258702ccad0506e29d75892bfb1bba4750d439ee0f2e9",
+    "bytes": 968
+  },
+  "Network/Data/Geography/Land/land-jpksm-coast-osm.wkb.gz": {
+    "sha256": "4160601c85c880ef68637d8d6c54eae20ea28fdebb862cb901c15310dbeba2a6",
+    "bytes": 5492
+  },
   "Network/Data/Geography/Land/land-jpmkw-coast-osm.wkb.gz": {
     "sha256": "d4525cc178b6e98c9a2645a02da6a98883b0862441fdd74272a5dc50c0ff5767",
     "bytes": 3141
+  },
+  "Network/Data/Geography/Land/land-jpngs-coast-osm.wkb.gz": {
+    "sha256": "8cef600f9e9fef7a6bedf8e34610a3438366a08669ddf5024b9c4bd9c22ff467",
+    "bytes": 17692
+  },
+  "Network/Data/Geography/Land/land-jpoit-coast-osm.wkb.gz": {
+    "sha256": "802568c837351e4bedb8f887d2870a7f02114fc8c3fafd4caf33cfb5e63ab869",
+    "bytes": 2272
+  },
+  "Network/Data/Geography/Land/land-jptmk-coast-osm.wkb.gz": {
+    "sha256": "74fc5c4c4f3981a2278318a754306e0ac5c402fa171c2767d77de1d5f98debfc",
+    "bytes": 5126
   },
   "Network/Data/Geography/Land/land-kiel-fjord-osm.wkb.gz": {
     "sha256": "6cf57158f3adc8bfb97d4c02aaca654615bd7f3a5e4bc6b93dab3cdab73609bc",
@@ -322,6 +382,14 @@
   "Network/Data/Geography/Land/land-knbas-coast-osm.wkb.gz": {
     "sha256": "ea68926f54358c6e4da6054da830626255b2051896d874d805caf730bfea757e",
     "bytes": 7748
+  },
+  "Network/Data/Geography/Land/land-krinc-coast-osm.wkb.gz": {
+    "sha256": "8d8649340082a1269c7822dd065e0d47057f7d3114edb0e0156ea16f85d3abb7",
+    "bytes": 7228
+  },
+  "Network/Data/Geography/Land/land-krmok-coast-osm.wkb.gz": {
+    "sha256": "5808fd409c52bf16a46348e008a9ea5bd0e7dcf66db617c473fe6eaf282a557b",
+    "bytes": 10208
   },
   "Network/Data/Geography/Land/land-krpus-coast-osm.wkb.gz": {
     "sha256": "5be8ae5cb1e4712507c51f8df62018d2f979e2290bb4d862560aaf42ad3747d9",
@@ -483,13 +551,65 @@
     "sha256": "d1f23cfeaf3552c7318c28bbb6c42f4c4ab1fe82b16998986fd34f1396e5550b",
     "bytes": 33174
   },
+  "Network/Data/Geography/Land/land-usbpt-terminal-osm.wkb.gz": {
+    "sha256": "a8ec5dfb61408d79f2785908ebe6cc569a4b2d1cb58aef91d09cab5dfb28ef56",
+    "bytes": 2813
+  },
+  "Network/Data/Geography/Land/land-usbtr-terminal-osm.wkb.gz": {
+    "sha256": "d9f25f0360b2a7a31c40af3326ef4775bf08db1fa2a354d5c5741a0dcecedf85",
+    "bytes": 422
+  },
   "Network/Data/Geography/Land/land-uscp4-coast-osm.wkb.gz": {
     "sha256": "05137ccbfb5ceef4db0f19e93f530dc4813e1da1f6dd6811b79e575a8b8de2dd",
     "bytes": 763
   },
+  "Network/Data/Geography/Land/land-usfpo-terminal-osm.wkb.gz": {
+    "sha256": "c43bac29c86e0c3f65d78fa39e80cb63b12d65a8b4c1acf092433126a58d7259",
+    "bytes": 3954
+  },
+  "Network/Data/Geography/Land/land-ushou-terminal-osm.wkb.gz": {
+    "sha256": "76e43782d20e027e3de322f32621b90cc198003b97ed6ca6ab181ccb59fe049d",
+    "bytes": 3546
+  },
+  "Network/Data/Geography/Land/land-uslch-terminal-osm.wkb.gz": {
+    "sha256": "d8c046f7847feafa4c695c90ddc6efcdf682aff4964239aa3d76e005f2d2614b",
+    "bytes": 1491
+  },
+  "Network/Data/Geography/Land/land-uslu8-terminal-osm.wkb.gz": {
+    "sha256": "47cdc656ab045be519ca84a769f6ba6b3b755388cd0c240fb32757ac03b213d3",
+    "bytes": 1810
+  },
+  "Network/Data/Geography/Land/land-usmob-terminal-osm.wkb.gz": {
+    "sha256": "10bdaae28e55cfdf4a656e9afb5f0095a8604805b3eb07de37a08334c15ea8b1",
+    "bytes": 5133
+  },
+  "Network/Data/Geography/Land/land-usmsy-terminal-osm.wkb.gz": {
+    "sha256": "9c318b15ac825596493175c227eccea1f9e0567c9cb0fe8ef0887a2a5ffd9460",
+    "bytes": 1546
+  },
   "Network/Data/Geography/Land/land-usntd-harbour-osm.wkb.gz": {
     "sha256": "f1a3a18ea7bf6538f0c772c110794f63e0388fb3f02d6e3253e078b2312dd300",
     "bytes": 9657
+  },
+  "Network/Data/Geography/Land/land-usorf-terminal-osm.wkb.gz": {
+    "sha256": "3a3d1c3fd7006dc882dfaeec6730cea3d064f9488d19d1a04eaa9b3713be2047",
+    "bytes": 3439
+  },
+  "Network/Data/Geography/Land/land-usphl-terminal-osm.wkb.gz": {
+    "sha256": "1aebca194885c5674e5e42fae374dca0a04bfe7055c304a5e6d6c02f9df90442",
+    "bytes": 1140
+  },
+  "Network/Data/Geography/Land/land-uspoa-terminal-osm.wkb.gz": {
+    "sha256": "9b9d8d404c2dfba766dc9d86ae7b60edc281d227f4cf255c6261b47e83d73eb6",
+    "bytes": 3223
+  },
+  "Network/Data/Geography/Land/land-ussav-terminal-osm.wkb.gz": {
+    "sha256": "76c557f0e7c6a36351b0b15b628184f7c19f9895c607e58dce391d232fc76240",
+    "bytes": 2719
+  },
+  "Network/Data/Geography/Land/land-ussul-terminal-osm.wkb.gz": {
+    "sha256": "f2483171b9d45fc0c5efcc2fcc551b89faf8fb62169391578cbc2191efc10e24",
+    "bytes": 5201
   },
   "Network/Data/Geography/Land/land-ustpa-coast-osm.wkb.gz": {
     "sha256": "315bf47947e95c3d3d7a87d723216e61d8af89ecaac2d297ff70b0ed9db45ea4",
@@ -583,6 +703,10 @@
     "sha256": "40536301015561fadb552ebd323a47445efa88c7180a8a2dc72d135ba3fce27f",
     "bytes": 159953
   },
+  "Network/Data/Geography/Water/water-north-america-inland-osm.wkb.gz": {
+    "sha256": "707b1063b8240c53aa513aa4bbb5c9908ed87e037ba38cb3db34a6df071d76f7",
+    "bytes": 510527
+  },
   "Network/Data/Geography/Water/water-osm-approaches.wkb.gz": {
     "sha256": "a4fca39d3b6418e9d7984d5d9f5842f372c3f73b98a46a0726878334ed3f1654",
     "bytes": 14102372
@@ -622,6 +746,10 @@
   "Network/Data/Geography/Water/water-seine-osm.wkb.gz": {
     "sha256": "c125a09734e2e85b31e910f3b21de4a578a7a464f6ff88d6016d95337f12f14a",
     "bytes": 199512
+  },
+  "Network/Data/Geography/Water/water-south-american-estuaries-osm.wkb.gz": {
+    "sha256": "b3b537341a5e9f738f1e4b934ba25170955fc4d99536c1cbbf5ed6124cd81505",
+    "bytes": 17286
   },
   "Network/Data/Geography/Water/water-st-lawrence-osm.wkb.gz": {
     "sha256": "c9a013010953d83c1cdecc7e6a2ff276e15367c571aee4aac8176b3d3c475952",
@@ -692,8 +820,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "e08057f4d3958a90d961d5f1f43a7474ca17c52ae2860e19853b296fcc0d3051",
-    "bytes": 16115
+    "sha256": "05a67c466c335b671c061ab1f89bd1a81b605e56d0ecf4b48138f59e2ebafe4f",
+    "bytes": 22310
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -728,7 +856,7 @@
     "bytes": 5203
   },
   "Network/Data/Graph/network-corrections.json": {
-    "sha256": "9d169f255caed5e985ce1ea61180f8f244b0946d1f7bdedaf9b11f987379782e",
-    "bytes": 28178
+    "sha256": "4d406199813c228c05cc22c48fa5fc29db36e2b08931368d216962405f80d24f",
+    "bytes": 53541
   }
 }
