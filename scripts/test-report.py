@@ -101,7 +101,20 @@ def reconcile(directory, suites):
         raise ValueError("Execution did not match discovery")
 
 
+def annotate_failures(path):
+    # Keep the original test exit code. Expose failures before later suites finish.
+    failed = ET.parse(path).findall(".//{*}UnitTestResult[@outcome='Failed']")
+    for row in failed:
+        reason = row.findtext(".//{*}Message") or "No assertion details in TRX"
+        text = f"{row.get('testName')}: {reason[:1200]}"
+        encoded = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::error::{encoded}")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--annotate-failures":
+        annotate_failures(Path(sys.argv[2]))
+        sys.exit(0)
     suites = ["all"] if "--all" in sys.argv else groups[:-1] if "--routes" in sys.argv else groups
     try:
         reconcile(root, suites)

@@ -22,4 +22,11 @@ fi
 if [[ -n ${SOL_OUTPUT:-} ]]; then
     args+=(--artifacts-path "$SOL_OUTPUT" --results-directory "$PWD/Passage.Routing.Tests/TestResults")
 fi
-dotnet test Passage.Routing.Tests -c Release --no-build "${args[@]}"
+dotnet test Passage.Routing.Tests -c Release --no-build "${args[@]}" || {
+    status=$?
+    report="Passage.Routing.Tests/TestResults/$1.trx"
+    if [[ ${GITHUB_ACTIONS:-} == true && -f $report && ${2:-} != --list ]]; then
+        python3 scripts/test-report.py --annotate-failures "$report" || echo "Could not read $report" >&2
+    fi
+    exit "$status"
+}

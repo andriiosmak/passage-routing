@@ -1,5 +1,7 @@
 import importlib.util
 import tempfile
+from contextlib import redirect_stdout
+from io import StringIO
 import os
 from unittest.mock import patch
 import unittest
@@ -103,6 +105,20 @@ class ReportTests(unittest.TestCase):
                 plan.write_text(f"    {linux}\n    {canonical}\n")
                 with self.assertRaisesRegex(ValueError, "colliding"):
                     report.discovered(plan)
+
+    def test_ci_reports_every_failed_row_without_interpreting_workflow_commands(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "exceptions.trx"
+            path.write_text(
+                '<TestRun><Results><UnitTestResult testName="A" outcome="Passed"/>'
+                '<UnitTestResult testName="B" outcome="Failed"><Output><ErrorInfo>'
+                '<Message>50% complete\n::warning::input</Message></ErrorInfo></Output></UnitTestResult>'
+                '<UnitTestResult testName="C" outcome="Failed"/></Results></TestRun>')
+            output = StringIO()
+            with redirect_stdout(output):
+                report.annotate_failures(path)
+            self.assertEqual(["::error::B: 50%25 complete%0A::warning::input",
+                              "::error::C: No assertion details in TRX"], output.getvalue().splitlines())
 
     def test_reviewable_theory_ids_are_required(self):
         with tempfile.TemporaryDirectory() as temp:
