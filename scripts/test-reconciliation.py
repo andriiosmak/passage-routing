@@ -83,6 +83,27 @@ class ReportTests(unittest.TestCase):
         self.assertEqual("Case(lat: -∞, lon: ∞)", report.stable("Case(lat: -Infinity, lon: Infinity)"))
         self.assertEqual('Case(code: "Infinity")', report.stable('Case(code: "Infinity")'))
 
+    def test_discovery_and_trx_agree_across_infinity_formats(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            plan = folder / "exceptions.txt"
+            result = folder / "exceptions.trx"
+            method = "Passage.Routing.Tests.ExceptionContractTests.Invalid_middle_stop_is_rejected_by_both_entry_points"
+            for sign in ("", "-"):
+                canonical = f"{method}(latitude: {sign}∞, longitude: 0)"
+                linux = canonical.replace("∞", "Infinity")
+                for label in (linux, canonical):
+                    plan.write_text(f"    {label}\n")
+                    result.write_text(
+                        '<TestRun><ResultSummary outcome="Completed"/><Results>'
+                        f'<UnitTestResult testName="{label}" outcome="Passed" testId="1"/>'
+                        '</Results></TestRun>')
+                    self.assertEqual({canonical}, report.discovered(plan))
+                    self.assertEqual({canonical}, report.results(result))
+                plan.write_text(f"    {linux}\n    {canonical}\n")
+                with self.assertRaisesRegex(ValueError, "colliding"):
+                    report.discovered(plan)
+
     def test_reviewable_theory_ids_are_required(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "theories.txt"

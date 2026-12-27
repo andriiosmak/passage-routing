@@ -25,12 +25,16 @@ with (out / "migration.tsv").open("w") as f:
     writer = csv.writer(f, delimiter="\t", lineterminator="\n")
     writer.writerow(["reviewed case", "source", "previous location", "category", "execution suite"])
     execution = {}
-    for plan in out.glob("*.txt"):
-        if plan.stem in ("discovery", "all", "routes"):
-            continue
-        for line in plan.read_text().splitlines():
-            if line.startswith("    Passage.Routing.Tests."):
-                execution[verify["reviewed_name"](line.strip(), test_names)] = plan.stem
+    for suite in verify["groups"]:
+        for case in verify["discovered"](out / f"{suite}.txt"):
+            if case in execution:
+                raise ValueError(f"Duplicate execution assignment for {case}: {execution[case]} and {suite}")
+            execution[case] = suite
+    reviewed = set(test_names)
+    missing = reviewed - execution.keys()
+    extra = execution.keys() - reviewed
+    if missing or extra:
+        raise ValueError(f"Migration mismatch: missing {sorted(missing)[:5]}, unexpected {sorted(extra)[:5]}")
     for case in test_names:
         cls = case.split(".")[3]
         path = units[cls]
