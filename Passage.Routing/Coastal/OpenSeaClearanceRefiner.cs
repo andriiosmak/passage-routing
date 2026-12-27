@@ -5,8 +5,12 @@ using Passage.Routing.Geography;
 namespace Passage.Routing.Coastal;
 
 // Improves an already valid route wherever there is room for an offshore detour.
-internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeography geography)
+internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeography geography,
+    Func<CoastalPathFinder, GeoPoint, GeoPoint, CancellationToken, IReadOnlyList<GeoPoint>>? search = null)
 {
+    private readonly Func<CoastalPathFinder, GeoPoint, GeoPoint, CancellationToken, IReadOnlyList<GeoPoint>> find =
+        search ?? ((finder, start, end, token) => finder.Find(start, end, token));
+
     private const double ApproachTransitionKilometers = 28;
     private const double SampleKilometers = 25;
     private const double TransitionCheckKilometers = 8;
@@ -19,7 +23,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
     private const double LargeReversalExcessKilometers = 3;
 
     // Preserve original vertices outside accepted replacement windows.
-    private sealed record Sample(GeoPoint Point, double Distance, bool Original);
+    internal sealed record Sample(GeoPoint Point, double Distance, bool Original);
 
     internal IReadOnlyList<GeoPoint> Refine(
         IReadOnlyList<GeoPoint> points,
@@ -143,7 +147,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
 
     // A successful clearance repair can leave redundant network vertices. Only replace
     // those vertices when the entire shorter chord satisfies the full offshore preference.
-    private IReadOnlyList<GeoPoint> ShortenPreferredClearance(IReadOnlyList<GeoPoint> points, CancellationToken token)
+    internal IReadOnlyList<GeoPoint> ShortenPreferredClearance(IReadOnlyList<GeoPoint> points, CancellationToken token)
     {
         var result = new List<GeoPoint> { points[0] };
         for (var i = 0; i < points.Count - 1;)
@@ -170,7 +174,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
         return result;
     }
 
-    private IReadOnlyList<GeoPoint> ImproveCoastBeforeNarrowPassage(IReadOnlyList<GeoPoint> points, CancellationToken token)
+    internal IReadOnlyList<GeoPoint> ImproveCoastBeforeNarrowPassage(IReadOnlyList<GeoPoint> points, CancellationToken token)
     {
         if (points.Count < 3 || !coastline.HasAdaptiveClearanceCoverage(points[0], points[^1]))
         {
@@ -225,7 +229,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
                 {
                     try
                     {
-                        var middle = finder.Find(pair[1], pair[2], budget.Token);
+                        var middle = find(finder, pair[1], pair[2], budget.Token);
                         GeoPoint[] replacement = [start, .. middle, end];
                         if (GeographicDistance.NauticalMiles(replacement) * 1.852 <= maximumLength &&
                             middle.Zip(middle.Skip(1)).All(
@@ -259,7 +263,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
 
     // Search between clear offshore anchors before spending the budget on the rest of a voyage.
     // A narrower target is considered only across an actual constricted passage.
-    private IReadOnlyList<GeoPoint> ImproveVerifiedIntervals(IReadOnlyList<GeoPoint> points, CancellationToken token)
+    internal IReadOnlyList<GeoPoint> ImproveVerifiedIntervals(IReadOnlyList<GeoPoint> points, CancellationToken token)
     {
         if (points.Count < 3 || !points.Any(point => coastline.HasAdaptiveClearanceCoverage(point, point)))
         {
@@ -312,7 +316,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
                 try
                 {
                     var finder = new CoastalPathFinder(CheckedEdge);
-                    var candidate = finder.Find(original[0], original[^1], localBudget.Token);
+                    var candidate = find(finder, original[0], original[^1], localBudget.Token);
                     var length = GeographicDistance.NauticalMiles(candidate) * 1.852;
                     if (length > originalLength * MaximumDistanceRatio || length - originalLength > MaximumExtraKilometers ||
                         !candidate.Zip(candidate.Skip(1)).All(edge => ClearWithReference(edge.First, edge.Second, clearance, localBudget.Token)))
@@ -347,7 +351,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
         return result.Where(retained.Contains).ToArray();
     }
 
-    private IReadOnlyList<GeoPoint> RefineLocalClearance(IReadOnlyList<GeoPoint> points, CancellationToken token)
+    internal IReadOnlyList<GeoPoint> RefineLocalClearance(IReadOnlyList<GeoPoint> points, CancellationToken token)
     {
         var start = points[0];
         var end = points[^1];
@@ -450,7 +454,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
             }
             try
             {
-                var candidate = finder.Find(a, b, token);
+                var candidate = find(finder, a, b, token);
                 var candidateLength = GeographicDistance.NauticalMiles(candidate) * 1.852;
                 if (candidateLength > originalLength * MaximumDistanceRatio ||
                     candidateLength - originalLength > MaximumExtraKilometers ||
@@ -538,7 +542,13 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
     private bool ClearWithReference(GeoPoint a, GeoPoint b, double kilometers, CancellationToken token) =>
         geography.HasClearance(a, b, kilometers, token) && coastline.HasReferenceClearance(a, b, kilometers);
 
-    private IReadOnlyList<GeoPoint>? TryOffshoreCorridor(IReadOnlyList<Sample> samples, CancellationToken token)
+    internal bool Water(GeoPoint a, GeoPoint b, CancellationToken searchToken)
+    {
+        searchToken.ThrowIfCancellationRequested();
+        return coastline.CanUseExtendedShortcut(a, b);
+    }
+
+    internal IReadOnlyList<GeoPoint>? TryOffshoreCorridor(IReadOnlyList<Sample> samples, CancellationToken token)
     {
         var length = samples[^1].Distance;
         var transition = StrictGeography.PreferredOffshoreClearanceKilometers;
@@ -556,11 +566,6 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
         var departure = Anchor(left, transition);
         var arrival = Anchor(right, length - transition);
         var costs = new Dictionary<(GeoPoint, GeoPoint), double>();
-        bool Water(GeoPoint a, GeoPoint b, CancellationToken searchToken)
-        {
-            searchToken.ThrowIfCancellationRequested();
-            return coastline.CanUseExtendedShortcut(a, b);
-        }
         double Cost(GeoPoint a, GeoPoint b, CancellationToken searchToken)
         {
             if (costs.TryGetValue((a, b), out var cached) || costs.TryGetValue((b, a), out cached))
@@ -591,7 +596,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
         budget.CancelAfter(TimeSpan.FromMilliseconds(2500));
         try
         {
-            var path = new CoastalPathFinder(Water, Cost).Find(departure, arrival, budget.Token);
+            var path = find(new CoastalPathFinder(Water, Cost), departure, arrival, budget.Token);
             var prefix = samples.Take(left).Where(sample => sample.Original).Select(sample => sample.Point).ToArray();
             var suffix = samples.Skip(right).Where(sample => sample.Original).Select(sample => sample.Point).SkipWhile(point => point == arrival);
             var result = prefix.Concat(path).Concat(suffix).ToList();
@@ -653,7 +658,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
 
     // Repair each deficient interval between already-clear offshore points. A successful
     // harbour exit on one end must not leave an unrelated headland close to the route.
-    private IReadOnlyList<GeoPoint> ImproveOffshoreInterior(IReadOnlyList<GeoPoint> points, CancellationToken token)
+    internal IReadOnlyList<GeoPoint> ImproveOffshoreInterior(IReadOnlyList<GeoPoint> points, CancellationToken token)
     {
         var samples = SampleRoute(points);
         var result = new List<GeoPoint>();
@@ -687,7 +692,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
             localBudget.CancelAfter(TimeSpan.FromMilliseconds(800));
             try
             {
-                var candidate = finder.Find(samples[left].Point, samples[i].Point, localBudget.Token);
+                var candidate = find(finder, samples[left].Point, samples[i].Point, localBudget.Token);
                 var originalLength = samples[i].Distance - samples[left].Distance;
                 var candidateLength = GeographicDistance.NauticalMiles(candidate) * 1.852;
                 if (candidateLength > originalLength * MaximumDistanceRatio || candidateLength - originalLength > MaximumExtraKilometers)
@@ -717,7 +722,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
 
     // Independently improve a terminal transition even if another part of the voyage is too
     // constrained for one end-to-end offshore search. Once clear of the harbour, leave the coast.
-    private IReadOnlyList<GeoPoint> ImproveTerminalTransition(IReadOnlyList<GeoPoint> points, CancellationToken token)
+    internal IReadOnlyList<GeoPoint> ImproveTerminalTransition(IReadOnlyList<GeoPoint> points, CancellationToken token)
     {
         var samples = SampleRoute(points);
         var firstClear = samples.FindIndex(sample => geography.HasOffshoreClearance(sample.Point, sample.Point, token));
@@ -750,7 +755,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
             localBudget.CancelAfter(TimeSpan.FromMilliseconds(500));
             try
             {
-                var offshore = finder.Find(exit, end, localBudget.Token);
+                var offshore = find(finder, exit, end, localBudget.Token);
                 GeoPoint[] candidate = [start, .. offshore];
                 var candidateLength = GeographicDistance.NauticalMiles(candidate) * 1.852;
                 if (candidateLength > originalLength * MaximumDistanceRatio || candidateLength - originalLength > MaximumExtraKilometers)
@@ -777,7 +782,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
         return points;
     }
 
-    private List<GeoPoint> FindOffshoreExits(GeoPoint start, CancellationToken token)
+    internal List<GeoPoint> FindOffshoreExits(GeoPoint start, CancellationToken token)
     {
         var exits = new List<GeoPoint>();
         var centerScale = Math.Cos(start.Latitude * Math.PI / 180);
@@ -810,7 +815,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
 
     // A short voyage between two ports may have no existing offshore vertices. Search a
     // checked connection between candidate exits when a straight offshore leg is unsuitable.
-    private IReadOnlyList<GeoPoint>? TryOffshoreConnection(
+    internal IReadOnlyList<GeoPoint>? TryOffshoreConnection(
         GeoPoint start,
         GeoPoint end,
         double originalLength,
@@ -832,7 +837,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
             localBudget.CancelAfter(TimeSpan.FromMilliseconds(500));
             try
             {
-                var offshore = finder.Find(pair.Start, pair.End, localBudget.Token);
+                var offshore = find(finder, pair.Start, pair.End, localBudget.Token);
                 GeoPoint[] candidate = [start, .. offshore, end];
                 var length = GeographicDistance.NauticalMiles(candidate) * 1.852;
                 // A short coastal voyage often has a necessary offshore departure and return.
@@ -855,7 +860,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
         return null;
     }
 
-    private IReadOnlyList<GeoPoint>? TryOffshoreLeg(
+    internal IReadOnlyList<GeoPoint>? TryOffshoreLeg(
         GeoPoint start,
         GeoPoint end,
         double originalLength,
@@ -913,7 +918,7 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
         return null;
     }
 
-    private static List<Sample> SampleRoute(IReadOnlyList<GeoPoint> points)
+    internal static List<Sample> SampleRoute(IReadOnlyList<GeoPoint> points)
     {
         var samples = new List<Sample> { new(points[0], 0, true) };
         var distance = 0.0;

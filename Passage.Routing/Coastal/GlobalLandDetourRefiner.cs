@@ -10,16 +10,19 @@ internal sealed class GlobalLandDetourRefiner(
     GlobalLandReference landReference,
     StrictGeography geography,
     Coastline? coastline = null,
-    bool strict = false
+    bool strict = false,
+    Action<CancellationTokenSource, TimeSpan>? schedule = null
 )
 {
+    private readonly Action<CancellationTokenSource, TimeSpan> scheduleBudget =
+        schedule ?? ((source, delay) => source.CancelAfter(delay));
     private readonly GlobalLandReference reference = landReference.ForSearch(coastline, strict);
     private const double TerminalTransitionKilometers = StrictGeography.PreferredOffshoreClearanceKilometers;
     private const double MaximumOpenSeaTransitionKilometers = 3 * StrictGeography.PreferredOffshoreClearanceKilometers;
     private const double MaximumDetourRatio = 1.5;
     private const double MaximumDetourExtraKilometers = 150;
     private const double PreferredWindowKilometers = 300;
-    private sealed record OffshoreExit(GeoPoint Anchor, IReadOnlyList<GeoPoint> Transition, double Length);
+    internal sealed record OffshoreExit(GeoPoint Anchor, IReadOnlyList<GeoPoint> Transition, double Length);
 
     internal IReadOnlyList<GeoPoint> Refine(
         IReadOnlyList<GeoPoint> points,
@@ -42,7 +45,7 @@ internal sealed class GlobalLandDetourRefiner(
         var workTime = availableTime ?? TimeSpan.FromSeconds(3);
         if (workTime <= TimeSpan.Zero) return points;
         var started = Stopwatch.GetTimestamp();
-        budget.CancelAfter(workTime);
+        scheduleBudget(budget, workTime);
         var result = new List<GeoPoint> { points[0] };
         var repaired = 0;
         var unresolved = 0;
@@ -271,7 +274,7 @@ internal sealed class GlobalLandDetourRefiner(
         using var clearanceBudget = CancellationTokenSource.CreateLinkedTokenSource(budget.Token);
         var clearanceTime = workTime - Stopwatch.GetElapsedTime(started) - TimeSpan.FromMilliseconds(400);
         if (clearanceTime <= TimeSpan.Zero) clearanceBudget.Cancel();
-        else clearanceBudget.CancelAfter(clearanceTime);
+        else scheduleBudget(clearanceBudget, clearanceTime);
         if (!clearanceBudget.IsCancellationRequested)
         {
             try
@@ -337,7 +340,7 @@ internal sealed class GlobalLandDetourRefiner(
         return result;
     }
 
-    private List<GeoPoint> StraightenOpenWater(
+    internal List<GeoPoint> StraightenOpenWater(
         IReadOnlyList<GeoPoint> original,
         List<GeoPoint> candidate,
         IReadOnlyList<GeoPoint> terminalStops,
@@ -413,7 +416,7 @@ internal sealed class GlobalLandDetourRefiner(
         return shortened;
     }
 
-    private void SmoothTransitions(List<GeoPoint> route, IReadOnlySet<GeoPoint> keep, CancellationToken token)
+    internal void SmoothTransitions(List<GeoPoint> route, IReadOnlySet<GeoPoint> keep, CancellationToken token)
     {
         var target = StrictGeography.PreferredOffshoreClearanceKilometers;
         for (var i = 1; i < route.Count - 1; i++)
@@ -464,7 +467,7 @@ internal sealed class GlobalLandDetourRefiner(
         }
     }
 
-    private bool PreservesOffshoreTransition(
+    internal bool PreservesOffshoreTransition(
         GeoPoint oldTurn,
         GeoPoint offshore,
         GeoPoint approach,
@@ -573,7 +576,7 @@ internal sealed class GlobalLandDetourRefiner(
         }
     }
 
-    private List<GeoPoint>? TryOuterArc(List<GeoPoint> section, double target, CancellationToken token)
+    internal List<GeoPoint>? TryOuterArc(List<GeoPoint> section, double target, CancellationToken token)
     {
         var end = section[^1];
         if (!reference.IsClear(end, end, target, token)) return null;
@@ -646,7 +649,7 @@ internal sealed class GlobalLandDetourRefiner(
         return null;
     }
 
-    private List<GeoPoint> ImproveClearanceSections(
+    internal List<GeoPoint> ImproveClearanceSections(
         IReadOnlyList<GeoPoint> points,
         IReadOnlyList<GeoPoint> terminalStops,
         IReadOnlySet<(GeoPoint, GeoPoint)> protectedLinks,
@@ -748,7 +751,7 @@ internal sealed class GlobalLandDetourRefiner(
         return result;
     }
 
-    private bool IsConstrained(GeoPoint start, GeoPoint end, CancellationToken token)
+    internal bool IsConstrained(GeoPoint start, GeoPoint end, CancellationToken token)
     {
         if (!geography.IsNarrowPassage(start, end, token)) return false;
         var center = Interpolate(start, end, 0.5);
@@ -789,7 +792,7 @@ internal sealed class GlobalLandDetourRefiner(
         }
     }
 
-    private IReadOnlyList<GeoPoint>? ImproveClearanceSection(IReadOnlyList<GeoPoint> section, CancellationToken token)
+    internal IReadOnlyList<GeoPoint>? ImproveClearanceSection(IReadOnlyList<GeoPoint> section, CancellationToken token)
     {
         if (section.Count < 2)
         {
@@ -883,7 +886,7 @@ internal sealed class GlobalLandDetourRefiner(
         .. samples.Skip(last + 1).Where(sample => sample.Original).Select(sample => sample.Point)
     ];
 
-    private IReadOnlyList<GeoPoint>? TryWholeSectionDetour(IReadOnlyList<GeoPoint> section, CancellationToken token)
+    internal IReadOnlyList<GeoPoint>? TryWholeSectionDetour(IReadOnlyList<GeoPoint> section, CancellationToken token)
     {
         var starts = FindSectionExits(section, token);
         // A detour requires two exits. Save the remaining search budget for other
@@ -929,7 +932,17 @@ internal sealed class GlobalLandDetourRefiner(
             if (!reference.IsClear(pair.Start.Anchor, pair.End.Anchor, StrictGeography.PreferredOffshoreClearanceKilometers, token)) continue;
             return JoinExits(pair.Start, pair.End, [pair.Start.Anchor, pair.End.Anchor]);
         }
-        foreach (var pair in pairs.Take(2))
+        var detour = TryIndirectExits(pairs.Take(2).Select(pair => (pair.Start, pair.End)), originalLength, token, ref attempts);
+        if (detour is not null) return detour;
+        Console.Error.WriteLine($"OpenSeaClearance global-detour fallback=no-safe-corridor start={section[0].Latitude:F4},{section[0].Longitude:F4} end={section[^1].Latitude:F4},{section[^1].Longitude:F4} startExits={starts.Count} endExits={ends.Count} attempts={attempts}");
+        return null;
+    }
+
+    internal IReadOnlyList<GeoPoint>? TryIndirectExits(
+        IEnumerable<(OffshoreExit Start, OffshoreExit End)> shortlisted,
+        double originalLength, CancellationToken token, ref int attempts
+    ) {
+        foreach (var pair in shortlisted)
         {
             token.ThrowIfCancellationRequested();
             attempts++;
@@ -951,7 +964,6 @@ internal sealed class GlobalLandDetourRefiner(
             }
             return candidate;
         }
-        Console.Error.WriteLine($"OpenSeaClearance global-detour fallback=no-safe-corridor start={section[0].Latitude:F4},{section[0].Longitude:F4} end={section[^1].Latitude:F4},{section[^1].Longitude:F4} startExits={starts.Count} endExits={ends.Count} attempts={attempts}");
         return null;
     }
 
@@ -1002,7 +1014,7 @@ internal sealed class GlobalLandDetourRefiner(
         return direct;
     }
 
-    private List<OffshoreExit> FindOffshoreExits(
+    internal List<OffshoreExit> FindOffshoreExits(
         GeoPoint origin,
         GeoPoint coursePoint,
         GeoPoint destination,
@@ -1024,34 +1036,14 @@ internal sealed class GlobalLandDetourRefiner(
         {
             return result;
         }
-        const double kilometersPerDegree = Math.PI * GeographicDistance.EarthRadiusKilometers / 180;
-        var course = Math.Atan2(
-            coursePoint.Latitude - origin.Latitude,
-            Antimeridian.ShortestDelta(origin.Longitude, coursePoint.Longitude) * scale
-        );
-        var bearings = new double[] { 0, -15, 15, -30, 30 }.Select(offset => course + offset * Math.PI / 180)
-            .Concat(Enumerable.Range(0, 8).Select(index => index * Math.PI / 4));
-        foreach (var radius in new[]
-            {
-                StrictGeography.PreferredOffshoreClearanceKilometers,
-                28,
-                MaximumOpenSeaTransitionKilometers
-            })
+        foreach (var candidate in ExitCandidates(origin, coursePoint, token))
         {
-            foreach (var angle in bearings)
+            if (!reference.IsClear(candidate, candidate, StrictGeography.PreferredOffshoreClearanceKilometers, token)) continue;
+            if (reference.IsClear(origin, candidate, transitionClearance, token))
             {
-                token.ThrowIfCancellationRequested();
-                var candidate = new GeoPoint(
-                    origin.Latitude + Math.Sin(angle) * radius / kilometersPerDegree,
-                    Antimeridian.Normalize(origin.Longitude + Math.Cos(angle) * radius / kilometersPerDegree / scale)
-                );
-                if (!reference.IsClear(candidate, candidate, StrictGeography.PreferredOffshoreClearanceKilometers, token)) continue;
-                if (reference.IsClear(origin, candidate, transitionClearance, token))
-                {
-                    result.Add(new(candidate, [origin, candidate], GeographicDistance.Kilometers(origin, candidate)));
-                }
-                else indirect.Add(candidate);
+                result.Add(new(candidate, [origin, candidate], GeographicDistance.Kilometers(origin, candidate)));
             }
+            else indirect.Add(candidate);
         }
         if (searchIndirect && result.Count <= 1 && indirect.Count > 0)
         {
@@ -1071,6 +1063,34 @@ internal sealed class GlobalLandDetourRefiner(
             }
         }
         return result;
+    }
+
+    internal static IEnumerable<GeoPoint> ExitCandidates(GeoPoint origin, GeoPoint coursePoint, CancellationToken token)
+    {
+        var scale = Math.Cos(origin.Latitude * Math.PI / 180);
+        const double kilometersPerDegree = Math.PI * GeographicDistance.EarthRadiusKilometers / 180;
+        var course = Math.Atan2(
+            coursePoint.Latitude - origin.Latitude,
+            Antimeridian.ShortestDelta(origin.Longitude, coursePoint.Longitude) * scale
+        );
+        var bearings = new double[] { 0, -15, 15, -30, 30 }.Select(offset => course + offset * Math.PI / 180)
+            .Concat(Enumerable.Range(0, 8).Select(index => index * Math.PI / 4));
+        foreach (var radius in new[]
+            {
+                StrictGeography.PreferredOffshoreClearanceKilometers,
+                28,
+                MaximumOpenSeaTransitionKilometers
+            })
+        {
+            foreach (var angle in bearings)
+            {
+                token.ThrowIfCancellationRequested();
+                yield return new GeoPoint(
+                    origin.Latitude + Math.Sin(angle) * radius / kilometersPerDegree,
+                    Antimeridian.Normalize(origin.Longitude + Math.Cos(angle) * radius / kilometersPerDegree / scale)
+                );
+            }
+        }
     }
 
     internal static bool IsReverse(GeoPoint start, GeoPoint end) => start.Latitude > end.Latitude ||
@@ -1101,7 +1121,7 @@ internal sealed class GlobalLandDetourRefiner(
         Antimeridian.Normalize(start.Longitude + Antimeridian.ShortestDelta(start.Longitude, end.Longitude) * fraction)
     );
 
-    private IReadOnlyList<GeoPoint>? FindDetour(
+    internal IReadOnlyList<GeoPoint>? FindDetour(
         GeoPoint start,
         GeoPoint end,
         double clearanceKilometers,
@@ -1151,7 +1171,7 @@ internal sealed class GlobalLandDetourRefiner(
         );
     }
 
-    private IReadOnlyList<GeoPoint>? TryStraightOffshorePath(
+    internal IReadOnlyList<GeoPoint>? TryStraightOffshorePath(
         GeoPoint start,
         GeoPoint end,
         double distance,

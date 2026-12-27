@@ -36,7 +36,10 @@ with (out / "migration.tsv").open("w") as f:
         path = units[cls]
         previous = ("Passage.Routing/Tests/" if cls in ("PortRegressionTests", "GlobalLandReferenceTests")
                     else "Passage.Routing.Tests/") + path.name
-        if cls in {"FailureBoundaryTests", "ExceptionContractTests", "TestCatalogueTests"}:
+        if cls in {
+            "FailureBoundaryTests", "ExceptionContractTests", "TestCatalogueTests",
+            "NavigationFailureTests", "RepairFailureTests", "ShorelineFaultTests",
+        }:
             previous = "New case"
         if cls in {"PortDirectoryTests", "GulfCrossingTests"}:
             previous = "Concurrent checkout and boundary additions"

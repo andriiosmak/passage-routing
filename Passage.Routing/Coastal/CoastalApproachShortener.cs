@@ -129,7 +129,7 @@ internal static class CoastalApproachShortener
         return shortened;
     }
 
-    private static IReadOnlyList<GeoPoint> ImproveOffshoreDetours(
+    internal static IReadOnlyList<GeoPoint> ImproveOffshoreDetours(
         IReadOnlyList<GeoPoint> points,
         GeoPoint waterStart,
         GeoPoint waterEnd,
@@ -213,7 +213,7 @@ internal static class CoastalApproachShortener
         return extended ? coastline.CanUseExtendedShortcut(a, b) : coastline.CanTravel(a, b);
     }
 
-    private static bool HasOffshoreChordClearance(
+    internal static bool HasOffshoreChordClearance(
         GeoPoint start,
         GeoPoint end,
         StrictGeography geography,

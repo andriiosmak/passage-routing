@@ -70,7 +70,7 @@ internal sealed class GlobalLandReference
         }
     }
 
-    private static GlobalLandReference? CreateDefault(string? verifiedPath = null, string? digest = null)
+    internal static GlobalLandReference? CreateDefault(string? verifiedPath = null, string? digest = null, string? baseDirectory = null)
     {
         var path = verifiedPath ?? Environment.GetEnvironmentVariable("PASSAGE_GLOBAL_LAND_INDEX_PATH");
         if (!string.IsNullOrWhiteSpace(path))
@@ -83,7 +83,7 @@ internal sealed class GlobalLandReference
         }
         else
         {
-            path = FindDefaultPath(AppContext.BaseDirectory);
+            path = FindDefaultPath(baseDirectory ?? AppContext.BaseDirectory);
         }
         if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
         {
@@ -225,7 +225,7 @@ internal sealed class GlobalLandReference
         return result;
     }
 
-    private (SegmentStatus Status, double LandOverlapKilometers) InspectUncached(
+    internal (SegmentStatus Status, double LandOverlapKilometers) InspectUncached(
         GeoPoint start,
         GeoPoint end,
         double clearanceKilometers,

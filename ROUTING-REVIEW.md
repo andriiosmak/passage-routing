@@ -16,7 +16,11 @@ and negative input tests account for 86 additions. Deduplicating reciprocal
 controls removes 84 calculations while retaining credit for both terminals.
 This gives 1,479 discovered cases at the initial review. Three repeated regional
 rows were then consolidated and seven guard cases were added. The updated
-candidate discovers 1,483 rows across 52 test classes.
+candidate discovers 1,585 rows across 55 test classes. The 102 additional
+rows exercise navigation, repair and shoreline failure handling. The eight
+execution suites contain 39 unit, 252 exception, 21 contract, 11 data,
+1 infrastructure, 615 routing, 201 geography and 445 port cases. Each case
+executes in exactly one suite.
 
 Use `python3 scripts/compare-baseline.py ENGINE_LIST SELF_LIST` with the two
 Release `--list-tests` outputs from master for a row-by-row migration map.
@@ -116,6 +120,9 @@ explicit throws, cancellations, catches and selected false and null
 fallbacks. It cannot certify implicit dependency faults, every conditional
 expression, static initialization or branch reachability. CalculationUnavailable
 has no direct emitting source site in the routing library. Do not fabricate
-a constructor result as evidence of an engine failure. The release gate
-requires review of remaining failure sites. Enabling or bypassing a Git
+a constructor result as evidence of an engine failure. The reviewed inventory has 299 test-linked sites and one unreachable
+comparison. In TryOffshoreCorridor the second search starts at left + 1,
+so a returned right index always exceeds left. The adjacent-index test
+checks the shortest valid interval. The release gate rejects new,
+unreviewed or missing sites. Enabling or bypassing a Git
 hook cannot turn an incomplete review into a successful workflow.

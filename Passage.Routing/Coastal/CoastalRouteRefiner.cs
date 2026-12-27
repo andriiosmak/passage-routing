@@ -43,7 +43,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
 
     // A standalone terminal guide can end beside a river already used by the other port.
     // Keep the full terminal guide and join only the main channel beyond the other branch.
-    private IReadOnlyList<GeoPoint>? JoinRiver(
+    internal IReadOnlyList<GeoPoint>? JoinRiver(
         GeoPoint terminal,
         GeoPoint riverPort,
         IReadOnlyList<GeoPoint> approach,
@@ -153,10 +153,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
                 throw;
             }
         }
-        if (points[^1] != waterEnd)
-        {
-            throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.NoPath);
-        }
+        RequireWaterArrival(points, waterEnd);
         if (waterEnd != end)
         {
             points.Add(end with { IsPortReference = true });
@@ -164,7 +161,15 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
         return startIsCoordinate || endIsCoordinate ? points : CoastalApproachShortener.Shorten(points, coastline, token);
     }
 
-    private IReadOnlyList<GeoPoint>? JoinChannel(GeoPoint coordinate, GeoPoint port, IReadOnlyList<GeoPoint> guide, bool exact, CancellationToken token)
+    internal static void RequireWaterArrival(IReadOnlyList<GeoPoint> points, GeoPoint waterEnd)
+    {
+        if (points[^1] != waterEnd)
+        {
+            throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.NoPath);
+        }
+    }
+
+    internal IReadOnlyList<GeoPoint>? JoinChannel(GeoPoint coordinate, GeoPoint port, IReadOnlyList<GeoPoint> guide, bool exact, CancellationToken token)
     {
         var channel = PortApproachCatalog.MainChannel(port);
         if (channel is null)
@@ -275,7 +280,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
         return waypoints;
     }
 
-    private static void ValidateStrictTerminal(GeoPoint endpoint, GeoPoint anchor, IReadOnlyList<GeoPoint>? approach)
+    internal static void ValidateStrictTerminal(GeoPoint endpoint, GeoPoint anchor, IReadOnlyList<GeoPoint>? approach)
     {
         // Distant generic snaps lack the sourced terminal identity carried by explicit harbour guides.
         if ((approach is null && GeographicDistance.Kilometers(endpoint, anchor) > MaximumImplicitPortAnchorKilometers) ||

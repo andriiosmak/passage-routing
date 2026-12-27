@@ -17,29 +17,39 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         // Cold loading shared geography is not part of the per-voyage refinement budget.
         _ = StrictGeography.Shared;
         var started = Stopwatch.GetTimestamp();
+        return SelectPath((token, bypass, found) => CalculatePath(stops, started, token, bypass, found), started, cancellationToken);
+    }
+
+    internal RouteCalculation SelectPath(
+        Func<CancellationToken, IReadOnlyList<GeoPoint>?, Action<IReadOnlyList<GeoPoint>>?, RouteCalculation> calculate,
+        long started,
+        CancellationToken cancellationToken,
+        Action<CancellationTokenSource, TimeSpan>? schedule = null
+    ) {
         IReadOnlyList<GeoPoint>? raw = null;
         RouteCalculation original;
         try
         {
-            original = CalculatePath(stops, started, cancellationToken, null, path => raw = path);
+            original = calculate(cancellationToken, null, path => raw = path);
         }
         catch (MaritimeRouteUnavailableException error) when (raw is not null && error.Reason is MaritimeRouteFailure.ValidationUncertain or MaritimeRouteFailure.NoPath)
         {
             var recovery = OptionalChannel.FindBypass(network, raw, cancellationToken);
             if (recovery is null) throw;
-            return CalculatePath(stops, started, cancellationToken, recovery, null);
+            return calculate(cancellationToken, recovery, null);
         }
         if (raw is null) return original;
         // An optional comparison must not consume the API deadline after a route is available.
         var remaining = TimeSpan.FromSeconds(55) - Stopwatch.GetElapsedTime(started);
         if (remaining <= TimeSpan.Zero) return original;
         using var comparison = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        comparison.CancelAfter(remaining);
+        if (schedule is null) comparison.CancelAfter(remaining);
+        else schedule(comparison, remaining);
         try
         {
             var bypass = OptionalChannel.FindBypass(network, raw, comparison.Token, original.Points);
             if (bypass is null) return original;
-            var alternative = CalculatePath(stops, started, comparison.Token, bypass, null);
+            var alternative = calculate(comparison.Token, bypass, null);
             comparison.Token.ThrowIfCancellationRequested();
             var useBypass = OptionalChannel.PreferBypass(original, alternative);
             OpenSeaClearanceDiagnostics.Record(
@@ -58,7 +68,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         }
     }
 
-    private RouteCalculation CalculatePath(
+    internal RouteCalculation CalculatePath(
         IReadOnlyList<ResolvedRouteStop> stops,
         long started,
         CancellationToken cancellationToken,
@@ -273,7 +283,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         return CoastalApproachShortener.ShortenStrict(points, coastline, protectedPoints, token);
     }
 
-    private RouteCalculation Complete(
+    internal RouteCalculation Complete(
         IReadOnlyList<GeoPoint> points,
         double distance,
         IReadOnlyList<GeoPoint> inputs,
@@ -571,11 +581,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
                         : DescribeGlobalLandViolations(candidate, protectedLinks, global, token, terminalStops, verifiedFairwayLinks, includeProtectedTransitions: true);
                     if (warnOnLandIntersection && global is not null && candidate.Count >= 2 && candidateDistance > 0)
                     {
-                        // Testing mode exposes the indexed candidate without certifying it as checked water.
-                        token.ThrowIfCancellationRequested();
-                        OpenSeaClearanceDiagnostics.Record("indexed-warning", reason, issues, candidate);
-                        Console.Error.WriteLine($"OpenSeaClearance decision=accept-indexed-with-warning reason={reason} intersections={violations.Intersections} unavailable={violations.Unavailable}");
-                        return new RouteCalculation(Array.AsReadOnly(Antimeridian.Unwrap(candidate)), candidateDistance) { ValidationUncertain = true };
+                        return PublishWarning(candidate, candidateDistance, reason, issues, violations.Intersections, violations.Unavailable, token);
                     }
                     else
                     {
@@ -643,7 +649,18 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         return new RouteCalculation(Array.AsReadOnly(Antimeridian.Unwrap(points)), distance);
     }
 
-    private static void LogGlobalClearanceShadow(
+    internal static RouteCalculation PublishWarning(
+        IReadOnlyList<GeoPoint> candidate, double candidateDistance, string reason, string issues,
+        int intersections, int unavailable, CancellationToken token
+    ) {
+        // Testing mode exposes the indexed candidate without certifying it as checked water.
+        token.ThrowIfCancellationRequested();
+        OpenSeaClearanceDiagnostics.Record("indexed-warning", reason, issues, candidate);
+        Console.Error.WriteLine($"OpenSeaClearance decision=accept-indexed-with-warning reason={reason} intersections={intersections} unavailable={unavailable}");
+        return new RouteCalculation(Array.AsReadOnly(Antimeridian.Unwrap(candidate)), candidateDistance) { ValidationUncertain = true };
+    }
+
+    internal static void LogGlobalClearanceShadow(
         IReadOnlyList<GeoPoint> points,
         IReadOnlySet<(GeoPoint, GeoPoint)> protectedLinks,
         IReadOnlyList<GeoPoint> terminalStops,
@@ -703,7 +720,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         return check.Intersections == 0 && check.Unavailable == 0;
     }
 
-    private static (int Intersections, int Unavailable, double OverlapKilometers) CountGlobalLandViolations(
+    internal static (int Intersections, int Unavailable, double OverlapKilometers) CountGlobalLandViolations(
         IReadOnlyList<GeoPoint> points,
         IReadOnlySet<(GeoPoint, GeoPoint)> protectedLinks,
         GlobalLandReference reference,
@@ -738,7 +755,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         return (intersections, unavailable, overlapKilometers);
     }
 
-    private static string DescribeGlobalLandViolations(
+    internal static string DescribeGlobalLandViolations(
         IReadOnlyList<GeoPoint> points,
         IReadOnlySet<(GeoPoint, GeoPoint)> protectedLinks,
         GlobalLandReference reference,
@@ -799,7 +816,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
 
     // A network chord can cross a newly mapped pier even after local refinement.
     // Reconnect only the obstructed reach, retaining coordinates and saved port guides.
-    private static IReadOnlyList<GeoPoint> ReconnectObstructedLegs(
+    internal static IReadOnlyList<GeoPoint> ReconnectObstructedLegs(
         IReadOnlyList<GeoPoint> route,
         IReadOnlySet<GeoPoint> stops,
         Coastline coastline,
@@ -844,7 +861,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         return result;
     }
 
-    private static bool PreservesCheckedWater(
+    internal static bool PreservesCheckedWater(
         IReadOnlyList<GeoPoint> baseline,
         IReadOnlyList<GeoPoint> candidate,
         Coastline coastline,
@@ -865,7 +882,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         return true;
     }
 
-    private static IReadOnlyList<GeoPoint>? RestoreClearanceSection(
+    internal static IReadOnlyList<GeoPoint>? RestoreClearanceSection(
         IReadOnlyList<GeoPoint> baseline,
         IReadOnlyList<GeoPoint> candidate,
         (int Start, int End) run
@@ -894,7 +911,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
             FindClearanceRun(candidate, coastline, token) is not null;
     }
 
-    private static (int Start, int End)? FindClearanceRun(
+    internal static (int Start, int End)? FindClearanceRun(
         IReadOnlyList<GeoPoint> points,
         Coastline coastline,
         CancellationToken token

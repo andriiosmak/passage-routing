@@ -29,6 +29,15 @@ internal static class ProjectedRouteFinder
             return [origin.Point, destination.Point];
         }
 
+        return FindBetweenEdges(network, origin, destination, cancellationToken);
+    }
+
+    internal static IReadOnlyList<GeoPoint> FindBetweenEdges(
+        MaritimeNetwork network,
+        NetworkAttachment origin,
+        NetworkAttachment destination,
+        CancellationToken cancellationToken
+    ) {
         IReadOnlyList<GeoPoint>? best = null;
         var bestDistance = double.PositiveInfinity;
         foreach (var start in new[] { origin.Start, origin.End })

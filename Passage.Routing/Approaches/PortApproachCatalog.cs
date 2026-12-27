@@ -99,6 +99,12 @@ internal static class PortApproachCatalog
         {
             return null;
         }
+        return SharedHarbourApproach(departure, arrival);
+    }
+
+    internal static IReadOnlyList<GeoPoint>? SharedHarbourApproach(PortApproachDefinition departure, PortApproachDefinition arrival)
+    {
+        var waterway = departure.Waterway!;
         var junction = Math.Max(departure.WaterwayStart, arrival.WaterwayStart);
         // A guide can hand off to the sea network before the last estuary waypoint.
         // Count each downstream tail separately so a terminal branch stays intact.

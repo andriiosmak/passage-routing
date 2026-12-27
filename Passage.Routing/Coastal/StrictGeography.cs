@@ -26,6 +26,14 @@ internal sealed class StrictGeography
     private readonly ConditionalWeakTable<IPreparedGeometry, IndexedFacetDistance> shoreDistances = new();
     internal static StrictGeography Shared => Default.Value;
 
+    private readonly Func<Envelope, IEnumerable<IPreparedGeometry>> queryLand;
+
+    internal StrictGeography(Func<Envelope, IEnumerable<IPreparedGeometry>> queryLand)
+    {
+        this.queryLand = queryLand;
+        land.Build();
+    }
+
     internal StrictGeography(IEnumerable<Geometry> geometries)
     {
         foreach (var geometry in geometries)
@@ -33,6 +41,7 @@ internal sealed class StrictGeography
             Add(geometry);
         }
         land.Build();
+        queryLand = land.Query;
     }
 
     private void Add(Geometry geometry)
@@ -318,7 +327,7 @@ internal sealed class StrictGeography
             {
                 continue;
             }
-            foreach (var polygon in land.Query(envelope))
+            foreach (var polygon in queryLand(envelope))
             {
                 yield return (polygon, shift);
             }

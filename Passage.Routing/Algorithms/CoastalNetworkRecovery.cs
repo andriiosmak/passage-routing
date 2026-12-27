@@ -8,8 +8,12 @@ using Passage.Routing.Network;
 namespace Passage.Routing.Algorithms;
 
 // Tries other reachable network junctions when the traditional nearest attachment fails or takes a major detour.
-internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline coastline)
+internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline coastline,
+    Action<CancellationTokenSource, TimeSpan>? schedule = null)
 {
+    private readonly Action<CancellationTokenSource, TimeSpan> scheduleBudget =
+        schedule ?? ((source, delay) => source.CancelAfter(delay));
+
     private const double MaximumAttachmentKilometers = 120;
     private const int MaximumNearbyVertices = 32;
     private const int MaximumAttachments = 4;
@@ -48,7 +52,7 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
 
         // Searches are request-local and bounded. The caller's cancellation is never swallowed.
         using var budget = CancellationTokenSource.CreateLinkedTokenSource(token);
-        budget.CancelAfter(TimeSpan.FromSeconds(2));
+        scheduleBudget(budget, TimeSpan.FromSeconds(2));
         IReadOnlyList<GeoPoint>? best = null;
         try
         {
@@ -126,7 +130,7 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
         return nearby;
     }
 
-    private IReadOnlyList<Attachment> Attachments(
+    internal IReadOnlyList<Attachment> Attachments(
         GeoPoint point,
         IReadOnlyList<CandidateVertex> nearby,
         IReadOnlySet<int> sharedComponents,
@@ -158,7 +162,7 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
             // First consider direct water links; a short local search may reach a vertex around a headland.
             IReadOnlyList<GeoPoint> connector;
             using var localBudget = CancellationTokenSource.CreateLinkedTokenSource(token);
-            localBudget.CancelAfter(TimeSpan.FromMilliseconds(150));
+            scheduleBudget(localBudget, TimeSpan.FromMilliseconds(150));
             try
             {
                 connector = finder.Find(point, vertex, localBudget.Token);
@@ -186,7 +190,7 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
         return (int)Math.Floor((Math.Atan2(vertex.Latitude - center.Latitude, longitude) + Math.PI) / (Math.PI / 4)) % 8;
     }
 
-    private IReadOnlyList<GeoPoint>? Connect(Attachment start, Attachment end, CancellationToken token)
+    internal IReadOnlyList<GeoPoint>? Connect(Attachment start, Attachment end, CancellationToken token)
     {
         if (start.Vertex == end.Vertex)
         {
@@ -210,7 +214,7 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
             return null;
         }
         using var budget = CancellationTokenSource.CreateLinkedTokenSource(token);
-        budget.CancelAfter(TimeSpan.FromMilliseconds(300));
+        scheduleBudget(budget, TimeSpan.FromMilliseconds(300));
         try
         {
             var link = new CoastalPathFinder(coastline).Find(start.Vertex, end.Vertex, budget.Token);
@@ -223,7 +227,7 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
         }
     }
 
-    private bool Valid(
+    internal bool Valid(
         IReadOnlyList<GeoPoint> candidate,
         GeoPoint start,
         GeoPoint end,
@@ -279,8 +283,8 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
     }
 
     // Stores a verified water approach to one real vertex and its navigable cost.
-    private sealed record Attachment(GeoPoint Vertex, IReadOnlyList<GeoPoint> Points, double Length, int Component);
+    internal sealed record Attachment(GeoPoint Vertex, IReadOnlyList<GeoPoint> Points, double Length, int Component);
 
     // A nearby graph vertex with its connected-component identity before water validation.
-    private sealed record CandidateVertex(GeoPoint Point, double Distance, int Component);
+    internal sealed record CandidateVertex(GeoPoint Point, double Distance, int Component);
 }

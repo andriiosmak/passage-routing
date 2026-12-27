@@ -135,7 +135,7 @@ internal sealed class Coastline
         }
     }
 
-    private Coordinate? WaterAnchor(Geometry water, Point location)
+    internal Coordinate? WaterAnchor(Geometry water, Point location)
     {
         var nearest = DistanceOp.NearestPoints(water, location)[0];
         if (IsWater(new(nearest.Y, nearest.X)))

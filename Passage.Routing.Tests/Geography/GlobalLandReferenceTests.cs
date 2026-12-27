@@ -266,7 +266,7 @@ public sealed class GlobalLandReferenceTests
         [[minX, minY], [minX, maxY], [maxX, maxY], [maxX, minY], [minX, minY]];
 
     // Creates a small on-disk R*Tree fixture that uses the production index schema.
-    private sealed class TestIndex : IDisposable
+    internal sealed class TestIndex : IDisposable
     {
         internal string Path { get; }
 

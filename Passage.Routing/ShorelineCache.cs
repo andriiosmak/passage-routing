@@ -110,6 +110,12 @@ internal static class ShorelineCache
         using var response = await Client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
         response.EnsureSuccessStatusCode();
         await using var input = await response.Content.ReadAsStreamAsync(token);
+        await CopyBoundedAsync(input, output, remaining, token);
+    }
+
+    // Count bytes on the actual response stream. A declared Content-Length is insufficient.
+    internal static async Task CopyBoundedAsync(Stream input, Stream output, long remaining, CancellationToken token)
+    {
         var buffer = new byte[131072];
         while (await input.ReadAsync(buffer, token) is var count && count > 0)
         {

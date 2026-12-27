@@ -14,7 +14,8 @@ internal static class StrictCoordinateRouteRefiner
     private static readonly TimeSpan FineRepairBudget = TimeSpan.FromSeconds(4);
     private static readonly TimeSpan OptionalRepairDeadline = TimeSpan.FromSeconds(7.5);
 
-    internal static IReadOnlyList<GeoPoint> Refine(IReadOnlyList<GeoPoint> candidate, CancellationToken token, long? routeStarted = null)
+    internal static IReadOnlyList<GeoPoint> Refine(IReadOnlyList<GeoPoint> candidate, CancellationToken token, long? routeStarted = null,
+        Action<CancellationTokenSource, TimeSpan>? schedule = null)
     {
         token.ThrowIfCancellationRequested();
         var started = routeStarted ?? Stopwatch.GetTimestamp();
@@ -25,7 +26,8 @@ internal static class StrictCoordinateRouteRefiner
             throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.ValidationUncertain);
         }
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
-        deadline.CancelAfter(available);
+        if (schedule is null) deadline.CancelAfter(available);
+        else schedule(deadline, available);
         try
         {
             return RefineCore(candidate, geography, new CoastalPathFinder(geography), deadline.Token);
