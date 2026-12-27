@@ -88,6 +88,8 @@ public sealed class PortRegressionTests(
             using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(25));
             var route = await fixture.Service.GetRouteAsync(stops, deadline.Token);
             stopwatch.Stop();
+            output.WriteLine($"validationUncertain={route.ValidationUncertain} case={code}-{direction}");
+            Assert.False(route.ValidationUncertain, $"{code}-{direction} returned unchecked geometry.");
             Assert.True(
                 route.Points.Count >= 2 && route.DistanceNauticalMiles is > 0 and < double.PositiveInfinity,
                 $"{code} {direction} returned an empty or invalid route."

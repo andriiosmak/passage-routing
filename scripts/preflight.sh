@@ -12,8 +12,22 @@ if [[ ! -f "$index" && -n ${SOL_INDEX_ROOT:-} ]]; then
     cp "$SOL_INDEX_ROOT/$index" "$index"
 fi
 if [[ ! -f "$index" ]]; then
-    echo "Run bash scripts/test-index.sh download then bash scripts/test-index.sh verify" >&2
+    echo "Run bash scripts/test-index.sh download then echo "Starting $1 at $(date -u +%FT%TZ) in $PWD"
+if [[ -n ${SOL_CANDIDATE:-} ]]; then
+    echo "Candidate $SOL_CANDIDATE"
+elif git rev-parse --verify HEAD >/dev/null 2>&1; then
+    git rev-parse HEAD
+    git status --porcelain
+fi
+bash scripts/test-index.sh verify" >&2
     exit 1
+fi
+echo "Starting $1 at $(date -u +%FT%TZ) in $PWD"
+if [[ -n ${SOL_CANDIDATE:-} ]]; then
+    echo "Candidate $SOL_CANDIDATE"
+elif git rev-parse --verify HEAD >/dev/null 2>&1; then
+    git rev-parse HEAD
+    git status --porcelain
 fi
 bash scripts/test-index.sh verify
 python3 Passage.Routing/Network/Data/verify-assets.py
@@ -21,11 +35,13 @@ python3 scripts/port-catalogue.py
 python3 scripts/test-reconciliation.py
 bash scripts/test-pre-push.sh
 unset PASSAGE_GLOBAL_LAND_INDEX_PATH
-export PASSAGE_ROUTING_ALLOW_DOWNLOAD=false
+# Offline creation passes allowDownload=false. The retry tests inject their own in-memory transfer.
+# The package smoke host independently disables all transfers during consumption.
+unset PASSAGE_ROUTING_ALLOW_DOWNLOAD
 mkdir -p artifacts
 SOL_OUTPUT=$(mktemp -d "$PWD/artifacts/preflight.XXXXXXXX")
 export SOL_OUTPUT
-trap 'rm -rf "$SOL_OUTPUT"' EXIT
+trap 'echo "Elapsed ${SECONDS}s for $1"; rm -rf "$SOL_OUTPUT"' EXIT
 dotnet build Passage.Routing.Tests -c Release --artifacts-path "$SOL_OUTPUT" -p:NuGetAudit=false
 bash scripts/discover.sh
 python3 scripts/test-evidence.py

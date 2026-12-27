@@ -90,7 +90,7 @@ if len(sys.argv) > 1 and sys.argv[1].endswith(".trx"):
                    skipped=sum(status=="NotExecuted" for status in outcomes.values()),
                    failures=sum(status=="Failed" for status in outcomes.values()),
                    diagnostics=dict(decisions), gpsControls=len(gps),
-                   warningEvidence="Uncertainty is not exposed by this legacy report. Inspect the indexed clearance diagnostic events separately")
+                   warningEvidence="The catalogue asserts the returned uncertainty flag for every leg. Console diagnostics describe intermediate route attempts.")
     (root / "TestResults" / "port-coverage.json").write_text(json.dumps(summary, indent=2) + "\n")
     print("Arrivals", arrival, "departures",
           departure, "missing", missing)

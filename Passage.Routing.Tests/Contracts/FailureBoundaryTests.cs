@@ -169,4 +169,42 @@ public sealed class FailureBoundaryTests
             Assert.Equal(MaritimeRouteFailure.EndpointOnLand, error.Reason);
         }
     }
+
+    [Fact]
+    public void Coincident_network_vertices_fail_the_graph_engine_without_mutation()
+    {
+        GeoPoint a = new(0, 1);
+        GeoPoint b = new(0, 2);
+        var network = MaritimeGraphBuilder.Build([new NetworkLine([a, b], null)]);
+        var error = Assert.Throws<MaritimeRouteUnavailableException>(() =>
+            MaritimePathFinder.Find(network, a, a, default));
+        Assert.Equal(MaritimeRouteFailure.SameNetworkVertex, error.Reason);
+        Assert.Equal(new[] { a, b }, MaritimePathFinder.Find(network, a, b, default));
+        var first = NetworkSnapper.SnapToSegment(a, network, default);
+        var last = NetworkSnapper.SnapToSegment(b, network, default);
+        var projected = Assert.Throws<MaritimeRouteUnavailableException>(() =>
+            ProjectedRouteFinder.Find(network, first, first, default));
+        Assert.Equal(MaritimeRouteFailure.SameNetworkVertex, projected.Reason);
+        using var caller = new CancellationTokenSource();
+        caller.Cancel();
+        Assert.Equal(caller.Token, Assert.Throws<OperationCanceledException>(() =>
+            ProjectedRouteFinder.Find(network, first, last, caller.Token)).CancellationToken);
+    }
+
+    [Fact]
+    public void Null_stops_and_output_only_coordinate_flags_are_rejected_in_the_middle()
+    {
+        var service = MaritimeRouteService.CreateDefault();
+        var stop = RouteStop.Coordinate(-30, -140);
+        var end = RouteStop.Coordinate(-30, -139);
+        RouteStop[] invalid = [null!, stop with { Position = null! },
+            stop with { Position = stop.Position with { IsCoordinateEndpoint = true } },
+            stop with { Position = stop.Position with { IsPortReference = true } }];
+        foreach (var middle in invalid)
+        {
+            Assert.Equal("stops", Assert.Throws<ArgumentException>(() =>
+                service.CalculateRoute([stop, middle, end])).ParamName);
+        }
+        Assert.True(service.CalculateRoute([stop, end]).DistanceNauticalMiles > 0);
+    }
 }

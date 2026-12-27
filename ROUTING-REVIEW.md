@@ -14,7 +14,9 @@ theory input and compares the exact case names at execution. Public directory
 tests, Gulf cases, the index contract, land controls, catalogue validation
 and negative input tests account for 86 additions. Deduplicating reciprocal
 controls removes 84 calculations while retaining credit for both terminals.
-This gives 1,479 discovered cases before further catalogue reviews.
+This gives 1,479 discovered cases at the initial review. Three repeated regional
+rows were then consolidated and seven guard cases were added. The updated
+candidate discovers 1,483 rows across 52 test classes.
 
 Use `python3 scripts/compare-baseline.py ENGINE_LIST SELF_LIST` with the two
 Release `--list-tests` outputs from master for a row-by-row migration map.
@@ -53,7 +55,7 @@ whether a route was uncertain.
 
 Los Angeles–Long Beach, La Baie–Québec City and Sault Ste. Marie–Thunder Bay
 are represented twice in the regional theory. Each entry already loops over
-both directions. Their reversed entries have equivalent common checks.
+both directions. Their reversed entries had identical checks and were removed. The surviving tests retain both endpoint orders.
 The Los Angeles terminal is an alternate approach pin. The Montréal–Québec
 control shares a regional input, but the regional assertions additionally
 check the entire indexed water path and endpoint proximity. Waterway cases

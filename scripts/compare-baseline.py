@@ -38,6 +38,12 @@ for group, source in zip(["engine", "self"], sys.argv[1:]):
             ordinal = 1 + sum(1 for old, _ in scenarios[method(name)] if old == group)
             target = next(entry for entry in candidate
                           if method(entry) == method(name) and f'case-{ordinal:02}' in entry)
+        if ".NorthAmericanPortTests." in name and target not in candidate:
+            positions = re.findall(r": (-?[0-9.]+)", name)
+            assert len(positions) == 4
+            reverse = tuple(map(float, positions[2:] + positions[:2]))
+            target = next(case for case in candidate if method(case) == method(name)
+                          and tuple(map(float, re.findall(r": (-?[0-9.]+)", case))) == reverse)
         if target not in candidate:
             sys.exit("Lost baseline: " + name)
         scenarios[method(name)].append((group, target))

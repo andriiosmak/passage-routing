@@ -32,7 +32,44 @@ public class IndexTests : IDisposable
     [Fact]
     public async Task CancelledProvisioningDoesNotStartTransfer()
     {
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => GlobalLandIndex.PrepareAsync(cache.FullName, cancellationToken: new CancellationToken(true)));
+        using var caller = new CancellationTokenSource();
+        caller.Cancel();
+        var cancelled = await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            GlobalLandIndex.PrepareAsync(cache.FullName, cancellationToken: caller.Token));
+        Assert.Equal(caller.Token, cancelled.CancellationToken);
+        Assert.Empty(cache.GetFiles("*", SearchOption.AllDirectories));
+    }
+
+    [Trait("Suite", "Exceptions")]
+    [Fact]
+    public async Task Io_failure_inside_transfer_preserves_the_error_and_removes_the_temporary_file()
+    {
+        var failure = new IOException("isolated transfer fixture");
+        var error = await Assert.ThrowsAsync<IOException>(() =>
+            GlobalLandIndex.PrepareAsync(cache.FullName, true, (_, _) => Task.FromException(failure)));
+        Assert.Same(failure, error);
+        Assert.Empty(cache.GetFiles("*.partial", SearchOption.AllDirectories));
+        Assert.Empty(cache.GetFiles("*.sqlite", SearchOption.AllDirectories));
+        var missing = await Assert.ThrowsAsync<FileNotFoundException>(() =>
+            GlobalLandIndex.PrepareAsync(cache.FullName, false));
+        Assert.StartsWith(cache.FullName, missing.FileName);
+    }
+
+    [Trait("Suite", "Exceptions")]
+    [Fact]
+    public async Task Caller_cancellation_after_first_write_prevents_publication()
+    {
+        using var caller = new CancellationTokenSource();
+        var error = await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            GlobalLandIndex.PrepareAsync(cache.FullName, true, async (output, token) =>
+            {
+                await output.WriteAsync(new byte[10], token);
+                caller.Cancel();
+                token.ThrowIfCancellationRequested();
+            }, caller.Token));
+        Assert.Equal(caller.Token, error.CancellationToken);
+        Assert.Empty(cache.GetFiles("*.partial", SearchOption.AllDirectories));
+        Assert.Empty(cache.GetFiles("*.sqlite", SearchOption.AllDirectories));
     }
 
     [Trait("Suite", "Infrastructure")]

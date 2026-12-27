@@ -170,6 +170,9 @@ Passage.Routing.Tests.CountryApproachLoaderTests.Rejects_invalid_country_approac
 Passage.Routing.Tests.CountryApproachLoaderTests.Rejects_invalid_country_approach_definitions(scenario: "case-11", port: "{\"name\":\"Port\",\"aliases\":[[1,2]],\"guide\":["···)
 Passage.Routing.Tests.CountryApproachLoaderTests.Rejects_invalid_country_approach_definitions(scenario: "case-12", port: "{\"name\":\"Port\",\"aliases\":[[1,2]],\"verifiedF"···)
 Passage.Routing.Tests.CountryApproachLoaderTests.Rejects_invalid_country_approach_definitions(scenario: "case-13", port: "{\"name\":\"Port\",\"aliases\":[[1,2]],\"guide\":["···)
+Passage.Routing.Tests.CountryApproachLoaderTests.Rejects_invalid_country_approach_definitions(scenario: "case-14", port: "{\"name\":\"Port\",\"aliases\":[[1,2]],\"additiona"···)
+Passage.Routing.Tests.CountryApproachLoaderTests.Rejects_invalid_country_approach_definitions(scenario: "case-15", port: "{\"name\":\" \",\"aliases\":[[1,2]],\"guide\":[[1,"···)
+Passage.Routing.Tests.CountryApproachLoaderTests.Rejects_invalid_country_approach_definitions(scenario: "case-16", port: "{\"name\":\"Port\",\"aliases\":[[1,2]],\"guide\":["···)
 Passage.Routing.Tests.DubaiTransitCoastlineTests.Transit_clears_the_mapped_Dubai_shoreline(reverse: False, coordinate: False)
 Passage.Routing.Tests.DubaiTransitCoastlineTests.Transit_clears_the_mapped_Dubai_shoreline(reverse: False, coordinate: True)
 Passage.Routing.Tests.DubaiTransitCoastlineTests.Transit_clears_the_mapped_Dubai_shoreline(reverse: True, coordinate: False)
@@ -200,6 +203,7 @@ Passage.Routing.Tests.FailureBoundaryTests.Buffer_must_be_positive_and_finite(in
 Passage.Routing.Tests.FailureBoundaryTests.Buffer_must_be_positive_and_finite(input: "0")
 Passage.Routing.Tests.FailureBoundaryTests.Buffer_must_be_positive_and_finite(input: "1e999")
 Passage.Routing.Tests.FailureBoundaryTests.Coastal_path_finder_checks_land_on_either_end_before_searching
+Passage.Routing.Tests.FailureBoundaryTests.Coincident_network_vertices_fail_the_graph_engine_without_mutation
 Passage.Routing.Tests.FailureBoundaryTests.Empty_and_duplicate_river_catalogues_are_not_published
 Passage.Routing.Tests.FailureBoundaryTests.Indexed_land_rejects_unknown_or_truncated_shapes(shape: 0, parts: 1, points: 1)
 Passage.Routing.Tests.FailureBoundaryTests.Indexed_land_rejects_unknown_or_truncated_shapes(shape: 15, parts: 1, points: 0)
@@ -209,6 +213,7 @@ Passage.Routing.Tests.FailureBoundaryTests.Interior_markers_cannot_hide_a_sailin
 Passage.Routing.Tests.FailureBoundaryTests.Invalid_exclusion_does_not_replace_the_shared_network
 Passage.Routing.Tests.FailureBoundaryTests.Missing_resource_does_not_poison_the_manifest
 Passage.Routing.Tests.FailureBoundaryTests.Non_polygonal_data_is_rejected_by_both_readers
+Passage.Routing.Tests.FailureBoundaryTests.Null_stops_and_output_only_coordinate_flags_are_rejected_in_the_middle
 Passage.Routing.Tests.FailureBoundaryTests.Snap_and_path_search_preserve_cancellation_on_valid_graphs
 Passage.Routing.Tests.FailureBoundaryTests.Unknown_terminal_identifier_preserves_the_requested_position
 Passage.Routing.Tests.FailureBoundaryTests.Unmatched_corrections_do_not_change_the_input(scenario: "blank", json: "{\"operation\":\"addLine\",\"passage\":\" \"}")
@@ -321,7 +326,9 @@ Passage.Routing.Tests.HarbourAccuracyTests.Sydney_route_clears_independent_Bradl
 Passage.Routing.Tests.HarbourAccuracyTests.Sydney_route_clears_independent_Bradleys_Head_land_in_both_directions(inbound: True)
 Passage.Routing.Tests.HarbourAccuracyTests.Tauranga_to_Hauraki_Gulf_coordinate_preserves_clearance_and_exact_water_stop(inbound: False)
 Passage.Routing.Tests.HarbourAccuracyTests.Tauranga_to_Hauraki_Gulf_coordinate_preserves_clearance_and_exact_water_stop(inbound: True)
+Passage.Routing.Tests.IndexTests.Caller_cancellation_after_first_write_prevents_publication
 Passage.Routing.Tests.IndexTests.CancelledProvisioningDoesNotStartTransfer
+Passage.Routing.Tests.IndexTests.Io_failure_inside_transfer_preserves_the_error_and_removes_the_temporary_file
 Passage.Routing.Tests.IndexTests.MissingOfflineCacheFailsBeforeRouting
 Passage.Routing.Tests.IndexTests.Published_index_uses_the_pinned_manifest_version
 Passage.Routing.Tests.IndexTests.TruncatedDownloadCanBeRetried
@@ -523,7 +530,6 @@ Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_w
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 30.216667000000001, lon: -93.25, otherLat: 27.8356213, otherLon: -97.375086100000004)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 30.449999999999999, lon: -91.183333000000005, otherLat: 30.0535751, otherLon: -90.567064500000001)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 33.724724100000003, lon: -118.2424815, otherLat: 33.759231999999997, otherLon: -118.179942)
-Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 33.759231999999997, lon: -118.179942, otherLat: 33.724724100000003, otherLon: -118.2424815)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 40.6781741, lon: -74.141464600000006, otherLat: 39.950000000000003, otherLon: -75.133332999999993)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 42.316667000000002, lon: -83.033332999999999, otherLat: 42.983333000000002, otherLon: -82.416667000000004)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 43.25, lon: -79.849999999999994, otherLat: 42.316667000000002, otherLon: -83.033332999999999)
@@ -533,10 +539,8 @@ Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_w
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 45.515834769000001, lon: -73.546043584000003, otherLat: 46.817, otherLon: -71.197999999999993)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 46.350000000000001, lon: -72.549999999999997, otherLat: 46.817, otherLon: -71.197999999999993)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 46.516666999999998, lon: -84.349999999999994, otherLat: 43.75, otherLon: -81.733333000000002)
-Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 46.516666999999998, lon: -84.349999999999994, otherLat: 48.399999999999999, otherLon: -89.233333000000002)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 46.817, lon: -71.197999999999993, otherLat: 48.333333000000003, otherLon: -70.883332999999993)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 46.817, lon: -71.197999999999993, otherLat: 50.165096200000001, otherLon: -66.474433200000007)
-Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 48.333333000000003, lon: -70.883332999999993, otherLat: 46.817, otherLon: -71.197999999999993)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 48.399999999999999, lon: -89.233333000000002, otherLat: 46.516666999999998, otherLon: -84.349999999999994)
 Passage.Routing.Tests.NorthAmericanPortTests.Harbour_connections_reach_checked_water_in_both_directions(lat: 48.399999999999999, lon: -89.233333000000002, otherLat: 46.766666999999998, otherLon: -92.099999999999994)
 Passage.Routing.Tests.OpenSeaClearanceTests.Clearance_is_measured_across_the_dateline_and_in_nautical_miles

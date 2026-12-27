@@ -99,6 +99,9 @@ public sealed class CountryApproachLoaderTests
     [InlineData("case-11", "{\"name\":\"Port\",\"aliases\":[[1,2]],\"guide\":[[1,2],[2,2]],\"branch\":[[1,3],[2,2]]}")]
     [InlineData("case-12", "{\"name\":\"Port\",\"aliases\":[[1,2]],\"verifiedFairwaySource\":\"https://example.org/fairway\"}")]
     [InlineData("case-13", "{\"name\":\"Port\",\"aliases\":[[1,2]],\"guide\":[[1,2],[2,2]],\"verifiedFairwaySource\":\"file:///tmp/route\"}")]
+    [InlineData("case-14", """{"name":"Port","aliases":[[1,2]],"additionalWaypoint":[2,2],"outerGuide":[[1,2],[2,2]]}""")]
+    [InlineData("case-15", """{"name":" ","aliases":[[1,2]],"guide":[[1,2],[2,2]]}""")]
+    [InlineData("case-16", """{"name":"Port","aliases":[[1,2]],"guide":[[1,2],[2,2]],"identifier":" "}""")]
     public void Rejects_invalid_country_approach_definitions(string scenario, string port)
     {
         Assert.NotEmpty(scenario);
