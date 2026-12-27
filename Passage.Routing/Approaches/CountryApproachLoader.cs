@@ -10,7 +10,11 @@ internal static class CountryApproachLoader
 
     internal static IEnumerable<PortApproachDefinition> Load()
     {
-        var definitions = RoutingData.ResourceNames(ResourcePrefix).SelectMany(ReadResource).ToArray();
+        return Validate(RoutingData.ResourceNames(ResourcePrefix).SelectMany(ReadResource).ToArray());
+    }
+
+    internal static PortApproachDefinition[] Validate(PortApproachDefinition[] definitions)
+    {
         if (definitions.Length == 0)
         {
             throw new InvalidDataException("The bundled port approach catalogue is empty.");

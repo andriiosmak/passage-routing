@@ -36,17 +36,17 @@ regional data.
 From the repository root, run the following command with the .NET 10 SDK.
 
 ```sh
-dotnet test Passage.Routing/Tests --filter Category=PortRegression --logger "trx;LogFileName=ports.trx"
+dotnet test Passage.Routing.Tests --filter Category=Ports --logger "trx;LogFileName=ports.trx"
 ```
 
 In Rider, run the PortRegressionTests class. To check one port from the terminal,
-replace `Category=PortRegression` with `DisplayName~DEKEL` for Kiel, for example.
+replace `Category=Ports` with `DisplayName~DEKEL` for Kiel, for example.
 The runner records individual inbound and outbound results in
-`Passage.Routing/Tests/TestResults/ports.trx` and returns a failing exit code for any failure.
+`Passage.Routing.Tests/TestResults/ports.trx` and returns a failing exit code for any failure.
 
-The repository's `regression list.csv` selects 264 current ports. Historical DEKIE
+The repository's `regression list.csv` names the reviewed primary ports. Historical DEKIE
 is a visible skip. DEKEL covers Kiel. When moving the library, copy the list
-to the parent of the library folder. Each row in Tests/port-controls.csv pairs two directory ports. The controls use archived named voyages from the December 22 country audit
+to the parent of the library folder. Each row in Passage.Routing.Tests/port-controls.csv pairs two directory ports. The controls use archived named voyages from the December 22 country audit
 and December 23 river repairs where available. The remaining pairs use a
 nearby seed port at least 50 km away by approximate straight-line distance.
 These additional pairs measure availability on new voyages. GBLGP uses its historical position because the seed omits it.
@@ -84,32 +84,64 @@ request. Preserve older assets for rollback.
 
 Configure NuGet Trusted Publishing for andriiosmak/passage-routing,
 publish.yml and the nuget environment. NUGET_USER defaults to aosmak.
-Restrict version tag creation to trusted maintainers. After verifying the
-data asset, push a reviewed tag such as `git push origin v0.9.0`.
-Publishing a stable GitHub release with a new vMAJOR.MINOR.PATCH tag also triggers this workflow. Data tags and already published versions skip publication. A version tag starts regression tests and a clean package installation. The
-publish job exchanges the GitHub identity for a temporary NuGet key.
-A fresh runner installs the exact public version and calculates a route
-before creating the GitHub release if needed. If verification needs another attempt,
-rerun failed jobs to preserve the successful publication.
+Limit release tags to trusted maintainers. Pull requests and branch pushes use
+development versions. Tag pushes and manual checks on a version tag must satisfy
+the same build and test jobs. A release event cannot initiate a second publish.
+The protected NuGet environment authorizes package upload after the grouped
+reports reconcile, failure paths are reviewed, the archive checksum is checked and
+a clean consumer has run. A separate public installation check precedes creation
+of the GitHub release. Keep failed or cancelled versions 0.9.4 and 0.9.5 retired.
 
-### Understanding Actions results
+### Running the release checks
 
-Each branch push runs one Passage.Routing CI workflow. It checks unit tests,
-network data and cache behavior before shoreline geometry, routing contracts,
-route regressions and 528 directional checks for 264 ports. The historical
-DEKIE entry lacks a current directory record. Run one group locally with
-`bash scripts/test-group.sh unit` or select `data`, `cache`, `contracts`,
-`shoreline`, `routes` or `ports`. Use `bash scripts/test-index.sh` for all groups.
+Use the .NET 10 SDK, Python 3.9 or later, Git, Bash and the pinned shoreline. Provision a missing
+index explicitly with `bash scripts/test-index.sh download` then
+`bash scripts/test-index.sh verify`. Restore once with
+`dotnet restore Passage.Routing.Tests`. The package smoke check uses the local NuGet
+cache as a dependency feed. A missing dependency fails the offline check.
 
-Every successful build verifies the package in a temporary .NET host.
-Stable version tags also publish to NuGet and verify public installation.
-Open the run
-summary for failed route names, theory parameters, assertion messages and
-stack traces. Download routing-regressions for the complete TRX report.
+Run `bash scripts/preflight.sh release` to reproduce the separate workflow steps,
+or `bash scripts/preflight.sh full` for one unfiltered execution.
+`bash scripts/preflight.sh routes` builds a fresh candidate and runs fast checks and
+routing regressions. Both complete gates check the reviewed inventory before local installation.
+Run `bash scripts/test-group.sh exceptions` after a Release build to select exception
+cases. Select a case with `dotnet test Passage.Routing.Tests -c Release --filter
+"FullyQualifiedName~Rejects_null_code"`. Use `--filter Category=Contracts` to
+include all contract tests, including their exception rows.
 
-Build the two test projects once in Release mode before selecting individual
-groups. Each group uses its own test host and reuses the built DLLs.
-The routing fixture initializes the shared geography and prebuilt index once
-per host before route deadlines begin. The cache, data and unit steps can run
-without a shoreline installation. A failed group still allows the remaining
-groups to report results. Any failure blocks packaging and publication.
+Each test has one Category and one Suite. Suite selects the workflow step.
+Unit, Exceptions, Contracts, Data, Infrastructure, Routing, Geography and Ports
+run independently. Every PR runs all groups, including uncertain changes.
+Discovery must agree with both the reviewed file and the union of the groups.
+Review additions and removals against the named cases in scripts/reviewed-tests.txt.
+For reviewed port changes use `python3 scripts/port-catalogue.py --review`
+and inspect the directional diff. The two endpoint roles keep their reviewed
+coordinates where the current directory differs. Each reciprocal leg credits both
+ports. TestResults contains discovery, TRX and failure reports.
+
+### Local hook
+
+Use `git config --show-origin --get core.hooksPath` and
+`git rev-parse --git-path hooks/pre-push` first. If either identifies existing tooling
+or Git LFS, retain it and integrate the gate in the existing hook manager.
+For a repository without custom hooks, opt in from the permanent checkout
+with `git config --local core.hooksPath .githooks`. Undo that setting with
+`git config --local --unset core.hooksPath`. The hook tests the destination commit
+from an archive. Branches run routes and tags require release. Run
+`bash scripts/test-pre-push.sh` to simulate mixed refs locally.
+
+To inspect branch evidence after a release build, run
+`dotnet test Passage.Routing.Tests -c Release --no-build --filter Suite=Exceptions --collect "XPlat Code Coverage"`.
+Then run `python3 scripts/failure-paths.py` and
+`python3 scripts/coverage-evidence.py Passage.Routing.Tests/TestResults`.
+Review the reported source conditions and assertions before approving an inventory change.
+The source scan intentionally stops publication on an unreviewed path.
+A source-line hit cannot prove a particular catch filter, reason, row or token.
+
+Use `git config --local --add passage.releaseRef refs/heads/stable` for another
+destination requiring the tag gate. Add each exact destination separately.
+The hook writes logs below the Git directory in pre-push-reports. Use the
+commit shown in the log for reproduction. Leave the hook disabled until the
+reviewed gate has passed. Existing custom hooks must retain their current
+commands. When chaining two checks, capture pre-push stdin once and replay it
+to each hook. Check Git LFS configuration before changing hooksPath.

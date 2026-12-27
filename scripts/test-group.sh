@@ -1,29 +1,25 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-project=Passage.Routing.Tests
-# Unclassified engine cases join the route suite by default.
-unit='FullyQualifiedName~.StrictGeographyTests.|FullyQualifiedName~.NetworkCorrectionTests.|FullyQualifiedName~.MaritimeRoutingAlgorithmTests.|FullyQualifiedName~.GeographicBoundaryTests.Longitude_unwrapping|FullyQualifiedName~.GeographicBoundaryTests.Route_requests'
-data='FullyQualifiedName~.CountryApproachLoaderTests.|(FullyQualifiedName~.MaritimeNetworkTests.&FullyQualifiedName!~.MaritimeNetworkTests.Embedded_network)'
-cache='FullyQualifiedName~.IndexTests.'
-contracts='FullyQualifiedName~.PublicRoutingContractTests.'
-excluded="$unit|FullyQualifiedName~.CountryApproachLoaderTests.|FullyQualifiedName~.MaritimeNetworkTests.|$cache|$contracts"
 case "$1" in
-    unit) filter="$unit" ;;
-    data) filter="$data" ;;
-    cache) filter="$cache" ;;
-    contracts) filter="$contracts" ;;
-    routes)
-        others="$(echo "$excluded" | tr '|' '&' | sed 's/Name~/Name!~/g')"
-        filter="($others)|FullyQualifiedName~.MaritimeNetworkTests.Embedded_network"
-        ;;
-    shoreline|ports)
-        project=Passage.Routing/Tests/Passage.Routing.SelfTests.csproj
-        if [[ "$1" == ports ]]; then filter=Category=PortRegression; else filter=Category!=PortRegression; fi ;;
+    exceptions) filter='Suite=Exceptions' ;;
+    unit|contracts|data|infrastructure|routing|geography|ports)
+        filter="Suite=$(echo "$1" | awk '{print toupper(substr($0,1,1)) substr($0,2)}')" ;;
+    routes) filter='Category=Routing|Category=Contracts|Category=Geography' ;;
+    all) filter='' ;;
     *) exit 2 ;;
 esac
-if [[ "${2:-}" == --list ]]; then
-    dotnet test "$project" -c Release --no-build --list-tests --filter "$filter"
+args=()
+if [[ -n $filter ]]; then args+=(--filter "$filter"); fi
+if [[ ${2:-} == --list ]]; then
+    args+=(--list-tests)
 else
-    dotnet test "$project" -c Release --no-build --filter "$filter" --logger "trx;LogFileName=$1.trx" --logger 'console;verbosity=normal'
+    if [[ $1 == exceptions ]]; then
+        args+=(--collect "XPlat Code Coverage")
+    fi
+    args+=(--logger "trx;LogFileName=$1.trx" --logger 'console;verbosity=normal')
 fi
+if [[ -n ${SOL_OUTPUT:-} ]]; then
+    args+=(--artifacts-path "$SOL_OUTPUT" --results-directory "$PWD/Passage.Routing.Tests/TestResults")
+fi
+dotnet test Passage.Routing.Tests -c Release --no-build "${args[@]}"

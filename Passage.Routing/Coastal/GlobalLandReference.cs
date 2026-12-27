@@ -400,7 +400,7 @@ internal sealed class GlobalLandReference
         }
     }
 
-    private static Geometry ReadPolygon(byte[] record)
+    internal static Geometry ReadPolygon(byte[] record)
     {
         var span = record.AsSpan();
         var shapeType = BinaryPrimitives.ReadInt32LittleEndian(span);

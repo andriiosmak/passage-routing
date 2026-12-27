@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Passage.Routing</AssemblyName>
     <RootNamespace>Passage.Routing</RootNamespace>
-    <Version>0.9.5</Version>
+    <Version>0.10.0</Version>
     <Authors>Andrii Osmak</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/andriiosmak/passage-routing</RepositoryUrl>
@@ -16,7 +16,6 @@
   <ItemGroup>
     <EmbeddedResource Include="Network/Data/External/*/*/manifest.json" LogicalName="Passage.Routing.Shoreline" />
     <None Include="../LICENSE" Pack="true" PackagePath="/" />
-    <Compile Remove="Tests/**/*.cs" />
     <EmbeddedResource Include="Network/Data/assets.json" LogicalName="Passage.Routing.AssetManifest" />
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.12" />
     <ProjectReference Include="../Tools/Passage.Routing.Prepare/Passage.Routing.Prepare.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
@@ -27,6 +26,7 @@
     <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.12" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.12" />
     <EmbeddedResource Include="Approaches/Data/*.json" LogicalName="Passage.Routing.Approaches.Data.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Network/Data/Graph/port-coordinates.json" LogicalName="Passage.Routing.PortCoordinates" />
     <EmbeddedResource Include="Network/Data/Graph/network-corrections.json" LogicalName="Passage.Routing.NetworkCorrections" />
     <EmbeddedResource Include="Network/Data/Geography/geographic-layers.json" LogicalName="Passage.Routing.GeographicLayers" />
     <EmbeddedResource Include="Network/Data/Graph/marnet-5km.geojson.gz" LogicalName="Passage.Routing.MaritimeNetwork" />
@@ -191,7 +191,6 @@
     <None Update="Network/Data/THIRD-PARTY-NOTICES.md;Network/Data/README.md;Network/Data/CONTRIBUTING.md;Network/Data/assets.json" Pack="true" PackagePath="Network/Data/%(Filename)%(Extension)" />
     <None Update="Network/Data/Licenses/*.txt" Pack="true" PackagePath="Network/Data/Licenses/%(Filename)%(Extension)" />
     <InternalsVisibleTo Include="Passage.Routing.Tests" />
-    <InternalsVisibleTo Include="Passage.Routing.SelfTests" />
     <InternalsVisibleTo Include="Passage.Routing.Benchmarks" />
     <InternalsVisibleTo Include="Passage.Routing.Audit" />
   </ItemGroup>

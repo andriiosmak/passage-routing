@@ -1,0 +1,85 @@
+import importlib.util
+import tempfile
+import os
+from unittest.mock import patch
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("report", Path(__file__).with_name("test-report.py"))
+report = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(report)
+
+
+class ReportTests(unittest.TestCase):
+    @patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""})
+    def test_fail_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            name = "Passage.Routing.Tests.Example.Case"
+            for file in ["discovery", "unit"]:
+                (root / (file + ".txt")).write_text("    " + name + "\n")
+            path = root / "unit.trx"
+            with self.assertRaises(ValueError):
+                report.reconcile(root, ["unit"])
+            row = f'<UnitTestResult testName="{name}" outcome="Passed"/>'
+            for value in ["", row * 2, row.replace("Passed", "Failed"), row.replace("Passed", "NotExecuted"),
+                          row.replace("Case", "Other"), row]:
+                path.write_text(f'<TestRun><ResultSummary outcome="Completed"/><Results>{value}</Results></TestRun>')
+                if value == row:
+                    report.reconcile(root, ["unit"])
+                else:
+                    with self.assertRaises(ValueError):
+                        report.reconcile(root, ["unit"])
+
+
+    @patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""})
+    def test_stale_or_truncated_run(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            name = "Passage.Routing.Tests.Example.Case"
+            for file in ["discovery", "unit"]:
+                (root / (file + ".txt")).write_text("    " + name + "\n")
+            trx = root / "unit.trx"
+            trx.write_text("<TestRun>")
+            with self.assertRaises(ValueError):
+                report.reconcile(root, ["unit"])
+            trx.write_text(f'<TestRun><ResultSummary outcome="Completed"/><Results><UnitTestResult testName="{name}" outcome="Passed"/></Results></TestRun>')
+            os.utime(trx, (1, 1))
+            with self.assertRaises(ValueError):
+                report.reconcile(root, ["unit"])
+
+
+    @patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""})
+    def test_two_groups_must_not_credit_the_same_row_twice(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            cases = ["Passage.Routing.Tests.Fixture.First", "Passage.Routing.Tests.Fixture.Second"]
+            (directory / "discovery.txt").write_text("".join("    " + name + "\n" for name in cases))
+            for suite in ["unit", "exceptions"]:
+                (directory / f"{suite}.txt").write_text("    " + cases[0] + "\n")
+                (directory / f"{suite}.trx").write_text(
+                    f'<TestRun><ResultSummary outcome="Completed"/><Results><UnitTestResult testName="{cases[0]}" outcome="Passed" testId="1"/></Results></TestRun>')
+            with self.assertRaises(ValueError):
+                report.reconcile(directory, ["unit", "exceptions"])
+
+    def test_aborted_execution_even_with_a_passed_row(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "aborted.trx"
+            path.write_text('<TestRun><ResultSummary outcome="Aborted"/><Results><UnitTestResult testName="A" outcome="Passed"/></Results></TestRun>')
+            with self.assertRaises(ValueError):
+                report.results(path)
+
+    def test_host_specific_infinity_leaves_quoted_data_alone(self):
+        self.assertEqual("Case(lat: -∞, lon: ∞)", report.stable("Case(lat: -Infinity, lon: Infinity)"))
+        self.assertEqual('Case(code: "Infinity")', report.stable('Case(code: "Infinity")'))
+
+    def test_reviewable_theory_ids_are_required(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "theories.txt"
+            path.write_text("    Passage.Routing.Tests.Example.Method(data: 42)\n" * 2)
+            with self.assertRaises(ValueError):
+                report.discovered(path)
+
+
+if __name__ == "__main__":
+    unittest.main()

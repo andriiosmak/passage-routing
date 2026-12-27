@@ -1,0 +1,15 @@
+{
+  "ports": [
+    {
+      "name": "Helsinki West Terminal 2",
+      "notes": "Keep the former city pin as an alias. Approach West Harbour from the Gulf of Finland.",
+      "aliases": [[24.966667, 60.166667], [24.916, 60.149]],
+      "guide": [
+        [24.916, 60.149],
+        [24.907, 60.136],
+        [24.907, 60.115],
+        [24.9, 60.09]
+      ]
+    }
+  ]
+}

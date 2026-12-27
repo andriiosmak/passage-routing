@@ -7,13 +7,20 @@ For planning and reference only. Unsuitable for navigation.
 ## Install
 
 ```sh
-dotnet add package Passage.Routing --version 0.9.5
+dotnet add package Passage.Routing --version 0.10.0
 ```
 
 The first build downloads the [1.47 GB shoreline index](https://github.com/andriiosmak/passage-routing/releases/tag/data-2026.12.22)
 and verifies its SHA-256 checksum. Later builds reuse the same dataset under
 `~/.passage/routing`. Restore alone installs the package. Routing works offline
 once the data is available.
+
+The port-code examples use the current source tree. To try them from a sibling
+console project, reference the local project in place of the packaged dependency.
+
+```sh
+dotnet add reference ../passage-routing/Passage.Routing/Passage.Routing.csproj
+```
 
 ## Calculate a route
 
@@ -36,9 +43,55 @@ and loads the network and geography. Use `RouteStop.Coordinate` for an exact
 position or `RouteStop.Port` for a port that may need a nearby water access point.
 Draw each leg’s `WaterPoints` separately.
 
+## Route through five ports
+
+Pass stops in visit order. The router calculates one leg per consecutive pair.
+If any leg fails, the call throws and the whole itinerary fails.
+
+```csharp
+var voyage = router.CalculateRoute([
+    RouteStop.Port("SESTO"), // Stockholm
+    RouteStop.Port("EETLL"), // Tallinn
+    RouteStop.Port("FIHEL"), // Helsinki
+    RouteStop.Port("EEMUG"), // Muuga
+    RouteStop.Port("FIKTK")  // Kotka
+]);
+Console.WriteLine($"{voyage.Legs.Count} legs, {voyage.DistanceNauticalMiles:F2} NM");
+```
+
+For a return trip from Lisbon to an exact GPS waypoint, repeat the departure port.
+
+```csharp
+var crossing = router.CalculateRoute([
+    RouteStop.Port("PTLIS"),
+    RouteStop.Coordinate(38.68090784903967, -9.201102605223568),
+    RouteStop.Port("PTLIS")
+]);
+```
+
+## Look up a port by code
+
+`RouteStop.Port("AUSYD")` resolves the stored position offline. Pass it to
+`CalculateRoute` alongside other ports or exact coordinate stops. Use two
+uppercase ASCII letters followed by three uppercase letters or digits 2–9.
+Malformed codes throw `ArgumentException`. A well-formed code missing from
+the directory throws `KeyNotFoundException`.
+
+The embedded [directory](Passage.Routing/Network/Data/Graph/port-coordinates.json)
+contains 3,316 mappings based on the local PassageAPI Ports table at migration
+`20261226140000_AlignColneShipApproach`. Values are `[longitude, latitude]`.
+`MaritimeRouteService.CreateAsync()` builds the in-memory index once during startup.
+Calling `RouteStop.Port("AUSYD")` first builds the same index on demand.
+The Helsinki entry uses the West Terminal 2 water position from
+`20261227170000_AlignHelsinkiWestTerminal`. The [Port of Helsinki](https://www.portofhelsinki.fi/en/passengers/passenger-terminals/west-terminal-2/)
+lists Tallinn services at this terminal. The older city position remains an
+approach alias for saved requests. Refresh the snapshot manually when the source
+directory changes. Curated approaches still match the resolved position.
+
 ## ASP.NET Core
 
 ```csharp
+using Microsoft.Extensions.DependencyInjection;
 using Passage.Routing;
 
 builder.Services.AddPassageRouting();

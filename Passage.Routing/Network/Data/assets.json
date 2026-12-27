@@ -55,6 +55,10 @@
     "sha256": "7d65f670ff07a2ba70752578c5272ff3cfa1e19dd5bcc59eba50d12609b99ed2",
     "bytes": 1935
   },
+  "Approaches/Data/fi.json": {
+    "sha256": "9350655bc77d3e5785f11e4b19effd440e6224237468b0a48946162d5e58ccd5",
+    "bytes": 365
+  },
   "Approaches/Data/fr.json": {
     "sha256": "442ea0e5d0d1e272a407e6cd75c5ed0454346b63b5fdf65cae64cb77ec13501a",
     "bytes": 6028
@@ -858,5 +862,9 @@
   "Network/Data/Graph/network-corrections.json": {
     "sha256": "4d406199813c228c05cc22c48fa5fc29db36e2b08931368d216962405f80d24f",
     "bytes": 53541
+  },
+  "Network/Data/Graph/port-coordinates.json": {
+    "sha256": "a8af3fbf6d7ea900e097db52926f3034e72c8b3fc184ef30d5c85a5aebaa4879",
+    "bytes": 110115
   }
 }

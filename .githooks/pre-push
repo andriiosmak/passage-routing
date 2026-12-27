@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+reports=$(git rev-parse --absolute-git-dir)/pre-push-reports
+mkdir -p "$reports"
+reports=$(mktemp -d "$reports/run.XXXXXXXX")
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT
+trap 'exit 130' INT TERM HUP
+while read -r source oid destination old; do
+    [[ $oid =~ ^0+$ ]] && continue
+    sha=$(git rev-parse --verify "$oid^{commit}")
+    case "$destination" in
+        refs/tags/*) strength=2 ;;
+        *) strength=1 ;;
+    esac
+    if git config --get-all passage.releaseRef | grep -Fxq "$destination"; then strength=2; fi
+    echo "$sha $strength" >> "$scratch/refs"
+done
+[[ -s "$scratch/refs" ]] || exit 0
+sort -k1,1 -k2,2nr "$scratch/refs" > "$scratch/order"
+previous=''
+while read -r sha strength; do
+    [[ $sha == "$previous" ]] && continue
+    previous=$sha
+    gate=routes
+    if [[ $strength == 2 ]]; then gate=release; fi
+    candidate="$scratch/$sha"
+    mkdir "$candidate"
+    git archive "$sha" | tar -xf - -C "$candidate"
+    mkdir "$scratch/home-$sha"
+    log="$reports/$sha.log"
+    echo "Testing $sha ($gate), log $log"
+    if ! (cd "$candidate" && env -i PATH="$PATH" HOME="$scratch/home-$sha" NUGET_PACKAGES="${NUGET_PACKAGES:-$HOME/.nuget/packages}" SOL_INDEX_ROOT="$root" bash scripts/preflight.sh "$gate") </dev/null 2>&1 | tee "$log"; then
+        echo "Rejected $sha. See $log. Reproduce in a clean checkout of $sha with bash scripts/preflight.sh $gate" >&2
+        exit 1
+    fi
+done < "$scratch/order"

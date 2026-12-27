@@ -21,6 +21,7 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
             preferPublished: true
         );
         GlobalLandReference.Register(path, hash);
+        PortDirectory.WarmUp();
         return CreateIndexedDefault();
     }
 

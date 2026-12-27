@@ -7,17 +7,17 @@ on:
   push:
     tags: ['v[0-9]*']
     branches: ['**']
-  release:
-    types: [published]
+  pull_request:
+  workflow_dispatch:
 concurrency:
-  group: nuget-${{ github.ref_name }}
+  group: nuget-${{ github.ref }}
   cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   version:
     name: Check version availability
-    if: github.ref_type == 'branch' || (startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease)
+    if: github.event_name == 'pull_request' || github.ref_type == 'branch' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.check.outputs.version }}
@@ -28,13 +28,14 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_REF_TYPE" == branch ]]; then
             echo "version=0.0.0-ci.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
             echo "available=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
           version="${TAG#v}"
+          [[ "$version" != 0.9.4 && "$version" != 0.9.5 ]] || exit 1
           echo "version=$version" >> "$GITHUB_OUTPUT"
           status=$(curl -sSI --retry 3 -o /dev/null -w '%{http_code}' "https://api.nuget.org/v3-flatcontainer/passage.routing/$version/passage.routing.$version.nupkg")
           case "$status" in
@@ -60,38 +61,51 @@ jobs:
         run: bash scripts/test-index.sh download
       - name: Check shoreline hash and SQLite integrity
         run: bash scripts/test-index.sh verify
-      - name: Build engine tests once
-        run: dotnet build Passage.Routing.Tests -c Release
-      - name: Build shoreline and port tests once
+      - name: Build and discover release cases
         id: built
-        run: dotnet build Passage.Routing/Tests/Passage.Routing.SelfTests.csproj -c Release --no-dependencies
-      - name: Run unit tests for geometry and graph algorithms
+        run: |
+          dotnet build Passage.Routing.Tests -c Release -p:PackageVersion="${{ needs.version.outputs.version }}"
+          python3 scripts/port-catalogue.py
+          bash scripts/discover.sh
+          python3 scripts/test-evidence.py
+          python3 scripts/test-reconciliation.py
+          bash scripts/test-pre-push.sh
+      - name: Unit tests
         if: ${{ !cancelled() && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh unit
-      - name: Validate network data and approach definitions
+      - name: Exception tests
         if: ${{ !cancelled() && steps.built.outcome == 'success' }}
-        run: bash scripts/test-group.sh data
-      - name: Check cache integrity and offline startup
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
-        run: bash scripts/test-group.sh cache
-      - name: Check global shoreline and detour geometry
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
-        run: bash scripts/test-group.sh shoreline
-      - name: Check public routing contracts
+        run: bash scripts/test-group.sh exceptions
+      - name: Public contract tests
         if: ${{ !cancelled() && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh contracts
-      - name: Run route regressions
+      - name: Data integrity tests
         if: ${{ !cancelled() && steps.built.outcome == 'success' }}
-        run: bash scripts/test-group.sh routes
-      - name: Test 264 reviewed ports in both directions
+        run: bash scripts/test-group.sh data
+      - name: Infrastructure tests
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: bash scripts/test-group.sh infrastructure
+      - name: Route regressions
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: bash scripts/test-group.sh routing
+      - name: Independent geography tests
+        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        run: bash scripts/test-group.sh geography
+      - name: Port regressions
         if: ${{ !cancelled() && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh ports
-      - name: Verify test counts across all groups
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
-        run: python3 scripts/test-report.py --check
-      - name: Summarize test names, failures and stack traces
+      - name: Reconcile discovery and results
         if: always()
-        run: python3 scripts/test-report.py
+        run: |
+          python3 scripts/test-report.py --check
+          python3 scripts/port-catalogue.py Passage.Routing.Tests/TestResults/ports.trx
+      - name: Review exception coverage
+        if: always()
+        run: |
+          status=0
+          python3 scripts/failure-paths.py || status=1
+          python3 scripts/coverage-evidence.py Passage.Routing.Tests/TestResults
+          exit "$status"
       - name: Save regression test report
         if: always()
         uses: actions/upload-artifact@v7
@@ -99,16 +113,25 @@ jobs:
           name: routing-regressions
           path: |
             Passage.Routing.Tests/TestResults/*.trx
-            Passage.Routing/Tests/TestResults/*.trx
+            Passage.Routing.Tests/TestResults/*.txt
+            Passage.Routing.Tests/TestResults/*.tsv
+            Passage.Routing.Tests/TestResults/*.md
+            Passage.Routing.Tests/TestResults/*.json
+            Passage.Routing.Tests/TestResults/**/coverage.cobertura.xml
           if-no-files-found: warn
+      - name: Verify release version
+        if: github.ref_type == 'tag'
+        run: test "$(dotnet msbuild Passage.Routing -getProperty:Version)" = "${{ needs.version.outputs.version }}"
       - name: Build NuGet package
         env:
           VERSION: ${{ needs.version.outputs.version }}
-        run: dotnet pack Passage.Routing -c Release --no-restore -p:PackageVersion="$VERSION" -o artifacts
+        run: dotnet pack Passage.Routing -c Release --no-build -p:PackageVersion="$VERSION" -o artifacts
       - name: Install into a clean consumer and calculate a route
         env:
           VERSION: ${{ needs.version.outputs.version }}
-        run: bash scripts/verify-package.sh artifacts "$VERSION"
+        run: |
+          export PASSAGE_GLOBAL_LAND_INDEX_PATH="$PWD/$(find Passage.Routing/Network/Data/External -name land-index.sqlite -print -quit)"
+          bash scripts/verify-package.sh artifacts "$VERSION"
       - name: Record package checksum
         working-directory: artifacts
         run: sha256sum *.nupkg > SHA256SUMS

@@ -20,14 +20,7 @@ verify() {
 
 case "${1:-all}" in
     all)
-        download
-        verify
-        dotnet build Passage.Routing.Tests -c Release
-        dotnet build Passage.Routing/Tests/Passage.Routing.SelfTests.csproj -c Release
-        for group in unit data cache contracts shoreline routes ports; do
-            bash scripts/test-group.sh "$group"
-        done
-        python3 scripts/test-report.py --check
+        bash scripts/preflight.sh release
         ;;
     download|verify) "$1" ;;
     *) echo "Expected download, verify or all" >&2; exit 2 ;;

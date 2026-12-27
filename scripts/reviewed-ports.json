@@ -1,0 +1,8804 @@
+{
+  "cases": [
+    {
+      "checks": [
+        "AEAUH-Inbound"
+      ],
+      "end": [
+        "AEAUH",
+        24.5,
+        54.333333
+      ],
+      "id": "AEMBS-AEAUH-legacy",
+      "start": [
+        "AEMBS",
+        24.433333,
+        53.516667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AEAUH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AEAUH-Outbound"
+      ],
+      "end": [
+        "AEMBS",
+        24.433333,
+        53.516667
+      ],
+      "id": "AEAUH-AEMBS-legacy",
+      "start": [
+        "AEAUH",
+        24.5,
+        54.333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AEAUH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AEJEA-Inbound",
+        "IRBND-Outbound"
+      ],
+      "end": [
+        "AEJEA",
+        25.016122,
+        55.044422
+      ],
+      "id": "IRBND-AEJEA-legacy",
+      "start": [
+        "IRBND",
+        27.15,
+        56.202156
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AEJEA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AEJEA-Outbound",
+        "IRBND-Inbound"
+      ],
+      "end": [
+        "IRBND",
+        27.15,
+        56.202156
+      ],
+      "id": "AEJEA-IRBND-legacy",
+      "start": [
+        "AEJEA",
+        25.016122,
+        55.044422
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AEJEA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AEKLF-Inbound"
+      ],
+      "end": [
+        "AEKLF",
+        25.362777778,
+        56.368888889
+      ],
+      "id": "AEJAZ-AEKLF-legacy",
+      "start": [
+        "AEJAZ",
+        25.716667,
+        55.783333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AEKLF\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AEKLF-Outbound"
+      ],
+      "end": [
+        "AEJAZ",
+        25.716667,
+        55.783333
+      ],
+      "id": "AEKLF-AEJAZ-legacy",
+      "start": [
+        "AEKLF",
+        25.362777778,
+        56.368888889
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AEKLF\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ARBUE-Inbound"
+      ],
+      "end": [
+        "ARBUE",
+        -34.6,
+        -58.366667
+      ],
+      "id": "ARLPG-ARBUE-legacy",
+      "start": [
+        "ARLPG",
+        -34.833333,
+        -57.883333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ARBUE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ARBUE-Outbound"
+      ],
+      "end": [
+        "ARLPG",
+        -34.833333,
+        -57.883333
+      ],
+      "id": "ARBUE-ARLPG-legacy",
+      "start": [
+        "ARBUE",
+        -34.6,
+        -58.366667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ARBUE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ARUSH-Inbound"
+      ],
+      "end": [
+        "ARUSH",
+        -54.816667,
+        -68.3
+      ],
+      "id": "ARRGA-ARUSH-legacy",
+      "start": [
+        "ARRGA",
+        -53.783333,
+        -67.683333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ARUSH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ARUSH-Outbound"
+      ],
+      "end": [
+        "ARRGA",
+        -53.783333,
+        -67.683333
+      ],
+      "id": "ARUSH-ARRGA-legacy",
+      "start": [
+        "ARUSH",
+        -54.816667,
+        -68.3
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ARUSH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUALH-Inbound"
+      ],
+      "end": [
+        "AUALH",
+        -35.033333,
+        117.883333
+      ],
+      "id": "AUBUY-AUALH-legacy",
+      "start": [
+        "AUBUY",
+        -33.316667,
+        115.633333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUALH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUALH-Outbound"
+      ],
+      "end": [
+        "AUBUY",
+        -33.316667,
+        115.633333
+      ],
+      "id": "AUALH-AUBUY-legacy",
+      "start": [
+        "AUALH",
+        -35.033333,
+        117.883333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUALH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUARD-Inbound",
+        "AUKLP-Outbound"
+      ],
+      "end": [
+        "AUARD",
+        -34.433333,
+        137.916667
+      ],
+      "id": "AUKLP-AUARD-legacy",
+      "start": [
+        "AUKLP",
+        -34.966667,
+        137.766667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUARD\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUARD-Outbound",
+        "AUKLP-Inbound"
+      ],
+      "end": [
+        "AUKLP",
+        -34.966667,
+        137.766667
+      ],
+      "id": "AUARD-AUKLP-legacy",
+      "start": [
+        "AUARD",
+        -34.433333,
+        137.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUARD\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUBDB-Inbound"
+      ],
+      "end": [
+        "AUBDB",
+        -24.866667,
+        152.35
+      ],
+      "id": "AUGLT-AUBDB-legacy",
+      "start": [
+        "AUGLT",
+        -23.85,
+        151.25
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBDB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUBDB-Outbound"
+      ],
+      "end": [
+        "AUGLT",
+        -23.85,
+        151.25
+      ],
+      "id": "AUBDB-AUGLT-legacy",
+      "start": [
+        "AUBDB",
+        -24.866667,
+        152.35
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBDB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUBME-Inbound"
+      ],
+      "end": [
+        "AUBME",
+        -17.966667,
+        122.233333
+      ],
+      "id": "AUPHE-AUBME-legacy",
+      "start": [
+        "AUPHE",
+        -20.319444,
+        118.572222
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBME\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUBME-Outbound"
+      ],
+      "end": [
+        "AUPHE",
+        -20.319444,
+        118.572222
+      ],
+      "id": "AUBME-AUPHE-legacy",
+      "start": [
+        "AUBME",
+        -17.966667,
+        122.233333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBME\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUBNE-Inbound",
+        "AUBNK-Outbound"
+      ],
+      "end": [
+        "AUBNE",
+        -27.400043,
+        153.151546
+      ],
+      "id": "AUBNK-AUBNE-legacy",
+      "start": [
+        "AUBNK",
+        -28.866667,
+        153.566667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBNE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUBNE-Outbound",
+        "AUBNK-Inbound"
+      ],
+      "end": [
+        "AUBNK",
+        -28.866667,
+        153.566667
+      ],
+      "id": "AUBNE-AUBNK-legacy",
+      "start": [
+        "AUBNE",
+        -27.400043,
+        153.151546
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBNE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUBTB-Inbound",
+        "AUPKL-Outbound"
+      ],
+      "end": [
+        "AUBTB",
+        -34.0,
+        151.233333
+      ],
+      "id": "AUPKL-AUBTB-legacy",
+      "start": [
+        "AUPKL",
+        -34.463384,
+        150.900029
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBTB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUBTB-Outbound",
+        "AUPKL-Inbound"
+      ],
+      "end": [
+        "AUPKL",
+        -34.463384,
+        150.900029
+      ],
+      "id": "AUBTB-AUPKL-legacy",
+      "start": [
+        "AUBTB",
+        -34.0,
+        151.233333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBTB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUBUY-Inbound",
+        "AUFRE-Outbound"
+      ],
+      "end": [
+        "AUBUY",
+        -33.316667,
+        115.633333
+      ],
+      "id": "AUFRE-AUBUY-legacy",
+      "start": [
+        "AUFRE",
+        -32.05,
+        115.75
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBUY\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUBUY-Outbound",
+        "AUFRE-Inbound"
+      ],
+      "end": [
+        "AUFRE",
+        -32.05,
+        115.75
+      ],
+      "id": "AUBUY-AUFRE-legacy",
+      "start": [
+        "AUBUY",
+        -33.316667,
+        115.633333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBUY\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUBWT-Inbound",
+        "AUPLA-Outbound"
+      ],
+      "end": [
+        "AUBWT",
+        -41.05,
+        145.95
+      ],
+      "id": "AUPLA-AUBWT-legacy",
+      "start": [
+        "AUPLA",
+        -40.833333,
+        145.383333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBWT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUBWT-Outbound",
+        "AUPLA-Inbound"
+      ],
+      "end": [
+        "AUPLA",
+        -40.833333,
+        145.383333
+      ],
+      "id": "AUBWT-AUPLA-legacy",
+      "start": [
+        "AUBWT",
+        -41.05,
+        145.95
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBWT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUBYP-Inbound"
+      ],
+      "end": [
+        "AUBYP",
+        -41.15,
+        146.816667
+      ],
+      "id": "AUBWT-AUBYP-legacy",
+      "start": [
+        "AUBWT",
+        -41.05,
+        145.95
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBYP\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUBYP-Outbound"
+      ],
+      "end": [
+        "AUBWT",
+        -41.05,
+        145.95
+      ],
+      "id": "AUBYP-AUBWT-legacy",
+      "start": [
+        "AUBYP",
+        -41.15,
+        146.816667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUBYP\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUCCU-Inbound",
+        "AUUSL-Outbound"
+      ],
+      "end": [
+        "AUCCU",
+        -24.216667,
+        113.383333
+      ],
+      "id": "AUUSL-AUCCU-legacy",
+      "start": [
+        "AUUSL",
+        -26.083333,
+        113.4
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUCCU\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUCCU-Outbound",
+        "AUUSL-Inbound"
+      ],
+      "end": [
+        "AUUSL",
+        -26.083333,
+        113.4
+      ],
+      "id": "AUCCU-AUUSL-legacy",
+      "start": [
+        "AUCCU",
+        -24.216667,
+        113.383333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUCCU\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUCNS-Inbound",
+        "AUMOU-Outbound"
+      ],
+      "end": [
+        "AUCNS",
+        -16.916667,
+        145.783333
+      ],
+      "id": "AUMOU-AUCNS-legacy",
+      "start": [
+        "AUMOU",
+        -17.6,
+        146.133333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUCNS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUCNS-Outbound",
+        "AUMOU-Inbound"
+      ],
+      "end": [
+        "AUMOU",
+        -17.6,
+        146.133333
+      ],
+      "id": "AUCNS-AUMOU-legacy",
+      "start": [
+        "AUCNS",
+        -16.916667,
+        145.783333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUCNS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUCQP-Inbound"
+      ],
+      "end": [
+        "AUCQP",
+        -14.95,
+        145.35
+      ],
+      "id": "AUCNS-AUCQP-legacy",
+      "start": [
+        "AUCNS",
+        -16.916667,
+        145.783333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUCQP\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUCQP-Outbound"
+      ],
+      "end": [
+        "AUCNS",
+        -16.916667,
+        145.783333
+      ],
+      "id": "AUCQP-AUCNS-legacy",
+      "start": [
+        "AUCQP",
+        -14.95,
+        145.35
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUCQP\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUDAM-Inbound"
+      ],
+      "end": [
+        "AUDAM",
+        -20.633333,
+        116.716667
+      ],
+      "id": "AUPHE-AUDAM-legacy",
+      "start": [
+        "AUPHE",
+        -20.319444,
+        118.572222
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUDAM\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUDAM-Outbound"
+      ],
+      "end": [
+        "AUPHE",
+        -20.319444,
+        118.572222
+      ],
+      "id": "AUDAM-AUPHE-legacy",
+      "start": [
+        "AUDAM",
+        -20.633333,
+        116.716667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUDAM\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUDPO-Inbound",
+        "AULST-Outbound"
+      ],
+      "end": [
+        "AUDPO",
+        -41.183333,
+        146.366667
+      ],
+      "id": "AULST-AUDPO-legacy",
+      "start": [
+        "AULST",
+        -41.45,
+        147.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUDPO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUDPO-Outbound",
+        "AULST-Inbound"
+      ],
+      "end": [
+        "AULST",
+        -41.45,
+        147.116667
+      ],
+      "id": "AUDPO-AULST-legacy",
+      "start": [
+        "AUDPO",
+        -41.183333,
+        146.366667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUDPO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUDRW-Inbound",
+        "AUWYN-Outbound"
+      ],
+      "end": [
+        "AUDRW",
+        -12.471388889,
+        130.847777778
+      ],
+      "id": "AUWYN-AUDRW-legacy",
+      "start": [
+        "AUWYN",
+        -15.466667,
+        128.1
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUDRW\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUDRW-Outbound",
+        "AUWYN-Inbound"
+      ],
+      "end": [
+        "AUWYN",
+        -15.466667,
+        128.1
+      ],
+      "id": "AUDRW-AUWYN-legacy",
+      "start": [
+        "AUDRW",
+        -12.471388889,
+        130.847777778
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUDRW\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUEPR-Inbound"
+      ],
+      "end": [
+        "AUEPR",
+        -33.866667,
+        121.9
+      ],
+      "id": "AUALH-AUEPR-legacy",
+      "start": [
+        "AUALH",
+        -35.033333,
+        117.883333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUEPR\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUEPR-Outbound"
+      ],
+      "end": [
+        "AUALH",
+        -35.033333,
+        117.883333
+      ],
+      "id": "AUEPR-AUALH-legacy",
+      "start": [
+        "AUEPR",
+        -33.866667,
+        121.9
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUEPR\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUGET-Inbound"
+      ],
+      "end": [
+        "AUGET",
+        -28.783333,
+        114.6
+      ],
+      "id": "AUUSL-AUGET-legacy",
+      "start": [
+        "AUUSL",
+        -26.083333,
+        113.4
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUGET\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUGET-Outbound"
+      ],
+      "end": [
+        "AUUSL",
+        -26.083333,
+        113.4
+      ],
+      "id": "AUGET-AUUSL-legacy",
+      "start": [
+        "AUGET",
+        -28.783333,
+        114.6
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUGET\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUGEX-Inbound"
+      ],
+      "end": [
+        "AUGEX",
+        -38.15,
+        144.366667
+      ],
+      "id": "AUMEL-AUGEX-legacy",
+      "start": [
+        "AUMEL",
+        -37.833333,
+        144.966667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUGEX\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUGEX-Outbound"
+      ],
+      "end": [
+        "AUMEL",
+        -37.833333,
+        144.966667
+      ],
+      "id": "AUGEX-AUMEL-legacy",
+      "start": [
+        "AUGEX",
+        -38.15,
+        144.366667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUGEX\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUGLT-Inbound",
+        "AUPTL-Outbound"
+      ],
+      "end": [
+        "AUGLT",
+        -23.85,
+        151.25
+      ],
+      "id": "AUPTL-AUGLT-legacy",
+      "start": [
+        "AUPTL",
+        -23.583333,
+        150.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUGLT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUGLT-Outbound",
+        "AUPTL-Inbound"
+      ],
+      "end": [
+        "AUPTL",
+        -23.583333,
+        150.85
+      ],
+      "id": "AUGLT-AUPTL-legacy",
+      "start": [
+        "AUGLT",
+        -23.85,
+        151.25
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUGLT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUGOV-Inbound",
+        "AUMIB-Outbound"
+      ],
+      "end": [
+        "AUGOV",
+        -12.2,
+        136.7
+      ],
+      "id": "AUMIB-AUGOV-legacy",
+      "start": [
+        "AUMIB",
+        -13.866667,
+        136.416667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUGOV\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUGOV-Outbound",
+        "AUMIB-Inbound"
+      ],
+      "end": [
+        "AUMIB",
+        -13.866667,
+        136.416667
+      ],
+      "id": "AUGOV-AUMIB-legacy",
+      "start": [
+        "AUGOV",
+        -12.2,
+        136.7
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUGOV\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUHBA-Inbound"
+      ],
+      "end": [
+        "AUHBA",
+        -42.883333,
+        147.333333
+      ],
+      "id": "AULST-AUHBA-legacy",
+      "start": [
+        "AULST",
+        -41.45,
+        147.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUHBA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUHBA-Outbound"
+      ],
+      "end": [
+        "AULST",
+        -41.45,
+        147.116667
+      ],
+      "id": "AUHBA-AULST-legacy",
+      "start": [
+        "AUHBA",
+        -42.883333,
+        147.333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUHBA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUHPT-Inbound"
+      ],
+      "end": [
+        "AUHPT",
+        -21.283333,
+        149.3
+      ],
+      "id": "AUPTL-AUHPT-legacy",
+      "start": [
+        "AUPTL",
+        -23.583333,
+        150.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUHPT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUHPT-Outbound"
+      ],
+      "end": [
+        "AUPTL",
+        -23.583333,
+        150.85
+      ],
+      "id": "AUHPT-AUPTL-legacy",
+      "start": [
+        "AUHPT",
+        -21.283333,
+        149.3
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUHPT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUJEB-Inbound"
+      ],
+      "end": [
+        "AUJEB",
+        -35.116667,
+        150.8
+      ],
+      "id": "AUPKL-AUJEB-legacy",
+      "start": [
+        "AUPKL",
+        -34.463384,
+        150.900029
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUJEB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUJEB-Outbound"
+      ],
+      "end": [
+        "AUPKL",
+        -34.463384,
+        150.900029
+      ],
+      "id": "AUJEB-AUPKL-legacy",
+      "start": [
+        "AUJEB",
+        -35.116667,
+        150.8
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUJEB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUKGC-Inbound",
+        "AUPGI-Outbound"
+      ],
+      "end": [
+        "AUKGC",
+        -35.633333,
+        137.633333
+      ],
+      "id": "AUPGI-AUKGC-legacy",
+      "start": [
+        "AUPGI",
+        -35.033333,
+        137.766667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUKGC\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUKGC-Outbound",
+        "AUPGI-Inbound"
+      ],
+      "end": [
+        "AUPGI",
+        -35.033333,
+        137.766667
+      ],
+      "id": "AUKGC-AUPGI-legacy",
+      "start": [
+        "AUKGC",
+        -35.633333,
+        137.633333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUKGC\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUKRB-Inbound"
+      ],
+      "end": [
+        "AUKRB",
+        -17.483333,
+        140.833333
+      ],
+      "id": "AUCNS-AUKRB-legacy",
+      "start": [
+        "AUCNS",
+        -16.916667,
+        145.783333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUKRB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUKRB-Outbound"
+      ],
+      "end": [
+        "AUCNS",
+        -16.916667,
+        145.783333
+      ],
+      "id": "AUKRB-AUCNS-legacy",
+      "start": [
+        "AUKRB",
+        -17.483333,
+        140.833333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUKRB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AULUC-Inbound",
+        "AUTSV-Outbound"
+      ],
+      "end": [
+        "AULUC",
+        -18.516667,
+        146.333333
+      ],
+      "id": "AUTSV-AULUC-legacy",
+      "start": [
+        "AUTSV",
+        -19.24782,
+        146.833407
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AULUC\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AULUC-Outbound",
+        "AUTSV-Inbound"
+      ],
+      "end": [
+        "AUTSV",
+        -19.24782,
+        146.833407
+      ],
+      "id": "AULUC-AUTSV-legacy",
+      "start": [
+        "AULUC",
+        -18.516667,
+        146.333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AULUC\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUMEL-Inbound",
+        "AUWEP-Outbound"
+      ],
+      "end": [
+        "AUMEL",
+        -37.833333,
+        144.966667
+      ],
+      "id": "AUWEP-AUMEL-legacy",
+      "start": [
+        "AUWEP",
+        -38.35,
+        145.233333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUMEL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUMEL-Outbound",
+        "AUWEP-Inbound"
+      ],
+      "end": [
+        "AUWEP",
+        -38.35,
+        145.233333
+      ],
+      "id": "AUMEL-AUWEP-legacy",
+      "start": [
+        "AUMEL",
+        -37.833333,
+        144.966667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUMEL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUMKY-Inbound"
+      ],
+      "end": [
+        "AUMKY",
+        -21.116667,
+        149.216667
+      ],
+      "id": "AUPTL-AUMKY-legacy",
+      "start": [
+        "AUPTL",
+        -23.583333,
+        150.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUMKY\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUMKY-Outbound"
+      ],
+      "end": [
+        "AUPTL",
+        -23.583333,
+        150.85
+      ],
+      "id": "AUMKY-AUPTL-legacy",
+      "start": [
+        "AUMKY",
+        -21.116667,
+        149.216667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUMKY\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUNTL-Inbound"
+      ],
+      "end": [
+        "AUNTL",
+        -32.916667,
+        151.783333
+      ],
+      "id": "AUSYD-AUNTL-legacy",
+      "start": [
+        "AUSYD",
+        -33.866667,
+        151.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUNTL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUNTL-Outbound"
+      ],
+      "end": [
+        "AUSYD",
+        -33.866667,
+        151.2
+      ],
+      "id": "AUNTL-AUSYD-legacy",
+      "start": [
+        "AUNTL",
+        -32.916667,
+        151.783333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUNTL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUONS-Inbound"
+      ],
+      "end": [
+        "AUONS",
+        -21.65,
+        115.1
+      ],
+      "id": "AUDAM-AUONS-legacy",
+      "start": [
+        "AUDAM",
+        -20.633333,
+        116.716667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUONS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUONS-Outbound"
+      ],
+      "end": [
+        "AUDAM",
+        -20.633333,
+        116.716667
+      ],
+      "id": "AUONS-AUDAM-legacy",
+      "start": [
+        "AUONS",
+        -21.65,
+        115.1
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUONS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUPAE-Inbound"
+      ],
+      "end": [
+        "AUPAE",
+        -34.85,
+        138.5
+      ],
+      "id": "AUKLP-AUPAE-legacy",
+      "start": [
+        "AUKLP",
+        -34.966667,
+        137.766667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPAE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUPAE-Outbound"
+      ],
+      "end": [
+        "AUKLP",
+        -34.966667,
+        137.766667
+      ],
+      "id": "AUPAE-AUKLP-legacy",
+      "start": [
+        "AUPAE",
+        -34.85,
+        138.5
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPAE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUPBY-Inbound"
+      ],
+      "end": [
+        "AUPBY",
+        -33.016667,
+        137.766667
+      ],
+      "id": "AUWAL-AUPBY-legacy",
+      "start": [
+        "AUWAL",
+        -33.933333,
+        137.616667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPBY\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUPBY-Outbound"
+      ],
+      "end": [
+        "AUWAL",
+        -33.933333,
+        137.616667
+      ],
+      "id": "AUPBY-AUWAL-legacy",
+      "start": [
+        "AUPBY",
+        -33.016667,
+        137.766667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPBY\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUPHE-Inbound",
+        "AUPWL-Outbound"
+      ],
+      "end": [
+        "AUPHE",
+        -20.319444,
+        118.572222
+      ],
+      "id": "AUPWL-AUPHE-legacy",
+      "start": [
+        "AUPWL",
+        -20.65,
+        117.183333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPHE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUPHE-Outbound",
+        "AUPWL-Inbound"
+      ],
+      "end": [
+        "AUPWL",
+        -20.65,
+        117.183333
+      ],
+      "id": "AUPHE-AUPWL-legacy",
+      "start": [
+        "AUPHE",
+        -20.319444,
+        118.572222
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPHE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUPHU-Inbound"
+      ],
+      "end": [
+        "AUPHU",
+        -43.166667,
+        146.983333
+      ],
+      "id": "AULST-AUPHU-legacy",
+      "start": [
+        "AULST",
+        -41.45,
+        147.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPHU\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUPHU-Outbound"
+      ],
+      "end": [
+        "AULST",
+        -41.45,
+        147.116667
+      ],
+      "id": "AUPHU-AULST-legacy",
+      "start": [
+        "AUPHU",
+        -43.166667,
+        146.983333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPHU\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUPLO-Inbound"
+      ],
+      "end": [
+        "AUPLO",
+        -34.716667,
+        135.85
+      ],
+      "id": "AUKLP-AUPLO-legacy",
+      "start": [
+        "AUKLP",
+        -34.966667,
+        137.766667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPLO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUPLO-Outbound"
+      ],
+      "end": [
+        "AUKLP",
+        -34.966667,
+        137.766667
+      ],
+      "id": "AUPLO-AUKLP-legacy",
+      "start": [
+        "AUPLO",
+        -34.716667,
+        135.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPLO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUPPI-Inbound"
+      ],
+      "end": [
+        "AUPPI",
+        -33.183333,
+        138.016667
+      ],
+      "id": "AUWAL-AUPPI-legacy",
+      "start": [
+        "AUWAL",
+        -33.933333,
+        137.616667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPPI\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUPPI-Outbound"
+      ],
+      "end": [
+        "AUWAL",
+        -33.933333,
+        137.616667
+      ],
+      "id": "AUPPI-AUWAL-legacy",
+      "start": [
+        "AUPPI",
+        -33.183333,
+        138.016667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPPI\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUPTD-Inbound"
+      ],
+      "end": [
+        "AUPTD",
+        -41.133333,
+        146.833333
+      ],
+      "id": "AUBWT-AUPTD-legacy",
+      "start": [
+        "AUBWT",
+        -41.05,
+        145.95
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPTD\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUPTD-Outbound"
+      ],
+      "end": [
+        "AUBWT",
+        -41.05,
+        145.95
+      ],
+      "id": "AUPTD-AUBWT-legacy",
+      "start": [
+        "AUPTD",
+        -41.133333,
+        146.833333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPTD\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUPTJ-Inbound",
+        "AUWMB-Outbound"
+      ],
+      "end": [
+        "AUPTJ",
+        -38.333333,
+        141.6
+      ],
+      "id": "AUWMB-AUPTJ-legacy",
+      "start": [
+        "AUWMB",
+        -38.4,
+        142.483333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPTJ\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUPTJ-Outbound",
+        "AUWMB-Inbound"
+      ],
+      "end": [
+        "AUWMB",
+        -38.4,
+        142.483333
+      ],
+      "id": "AUPTJ-AUWMB-legacy",
+      "start": [
+        "AUPTJ",
+        -38.333333,
+        141.6
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUPTJ\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUQBW-Inbound"
+      ],
+      "end": [
+        "AUQBW",
+        -35.7,
+        150.166667
+      ],
+      "id": "AUJEB-AUQBW-legacy",
+      "start": [
+        "AUJEB",
+        -35.116667,
+        150.8
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUQBW\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUQBW-Outbound"
+      ],
+      "end": [
+        "AUJEB",
+        -35.116667,
+        150.8
+      ],
+      "id": "AUQBW-AUJEB-legacy",
+      "start": [
+        "AUQBW",
+        -35.7,
+        150.166667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUQBW\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUQDN-Inbound"
+      ],
+      "end": [
+        "AUQDN",
+        -37.066667,
+        149.916667
+      ],
+      "id": "AUQBW-AUQDN-legacy",
+      "start": [
+        "AUQBW",
+        -35.7,
+        150.166667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUQDN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUQDN-Outbound"
+      ],
+      "end": [
+        "AUQBW",
+        -35.7,
+        150.166667
+      ],
+      "id": "AUQDN-AUQBW-legacy",
+      "start": [
+        "AUQDN",
+        -37.066667,
+        149.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUQDN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUSTA-Inbound"
+      ],
+      "end": [
+        "AUSTA",
+        -40.766667,
+        145.283333
+      ],
+      "id": "AUBWT-AUSTA-legacy",
+      "start": [
+        "AUBWT",
+        -41.05,
+        145.95
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUSTA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUSTA-Outbound"
+      ],
+      "end": [
+        "AUBWT",
+        -41.05,
+        145.95
+      ],
+      "id": "AUSTA-AUBWT-legacy",
+      "start": [
+        "AUSTA",
+        -40.766667,
+        145.283333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUSTA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUSYD-Inbound"
+      ],
+      "end": [
+        "AUSYD",
+        -33.866667,
+        151.2
+      ],
+      "id": "AUPKL-AUSYD-legacy",
+      "start": [
+        "AUPKL",
+        -34.463384,
+        150.900029
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUSYD\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUSYD-Outbound"
+      ],
+      "end": [
+        "AUPKL",
+        -34.463384,
+        150.900029
+      ],
+      "id": "AUSYD-AUPKL-legacy",
+      "start": [
+        "AUSYD",
+        -33.866667,
+        151.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUSYD\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUTHE-Inbound"
+      ],
+      "end": [
+        "AUTHE",
+        -32.166667,
+        133.65
+      ],
+      "id": "AUPLO-AUTHE-legacy",
+      "start": [
+        "AUPLO",
+        -34.716667,
+        135.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUTHE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUTHE-Outbound"
+      ],
+      "end": [
+        "AUPLO",
+        -34.716667,
+        135.85
+      ],
+      "id": "AUTHE-AUPLO-legacy",
+      "start": [
+        "AUTHE",
+        -32.166667,
+        133.65
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUTHE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUTIS-Inbound"
+      ],
+      "end": [
+        "AUTIS",
+        -10.583333,
+        142.216667
+      ],
+      "id": "PGDAU-AUTIS-legacy",
+      "start": [
+        "PGDAU",
+        -9.066667,
+        143.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUTIS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUTIS-Outbound"
+      ],
+      "end": [
+        "PGDAU",
+        -9.066667,
+        143.2
+      ],
+      "id": "AUTIS-PGDAU-legacy",
+      "start": [
+        "AUTIS",
+        -10.583333,
+        142.216667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUTIS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUWAL-Inbound"
+      ],
+      "end": [
+        "AUWAL",
+        -33.933333,
+        137.616667
+      ],
+      "id": "AUARD-AUWAL-legacy",
+      "start": [
+        "AUARD",
+        -34.433333,
+        137.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUWAL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUWAL-Outbound"
+      ],
+      "end": [
+        "AUARD",
+        -34.433333,
+        137.916667
+      ],
+      "id": "AUWAL-AUARD-legacy",
+      "start": [
+        "AUWAL",
+        -33.933333,
+        137.616667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUWAL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUWEI-Inbound"
+      ],
+      "end": [
+        "AUWEI",
+        -12.666667,
+        141.866667
+      ],
+      "id": "AUTIS-AUWEI-legacy",
+      "start": [
+        "AUTIS",
+        -10.583333,
+        142.216667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUWEI\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUWEI-Outbound"
+      ],
+      "end": [
+        "AUTIS",
+        -10.583333,
+        142.216667
+      ],
+      "id": "AUWEI-AUTIS-legacy",
+      "start": [
+        "AUWEI",
+        -12.666667,
+        141.866667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUWEI\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUWHL-Inbound"
+      ],
+      "end": [
+        "AUWHL",
+        -38.7,
+        146.466667
+      ],
+      "id": "AUWEP-AUWHL-legacy",
+      "start": [
+        "AUWEP",
+        -38.35,
+        145.233333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUWHL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUWHL-Outbound"
+      ],
+      "end": [
+        "AUWEP",
+        -38.35,
+        145.233333
+      ],
+      "id": "AUWHL-AUWEP-legacy",
+      "start": [
+        "AUWHL",
+        -38.7,
+        146.466667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUWHL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "AUWYA-Inbound"
+      ],
+      "end": [
+        "AUWYA",
+        -33.033333,
+        137.583333
+      ],
+      "id": "AUWAL-AUWYA-legacy",
+      "start": [
+        "AUWAL",
+        -33.933333,
+        137.616667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUWYA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "AUWYA-Outbound"
+      ],
+      "end": [
+        "AUWAL",
+        -33.933333,
+        137.616667
+      ],
+      "id": "AUWYA-AUWAL-legacy",
+      "start": [
+        "AUWYA",
+        -33.033333,
+        137.583333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"AUWYA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "BDCGP-Inbound"
+      ],
+      "end": [
+        "BDCGP",
+        22.316666667,
+        91.816666667
+      ],
+      "id": "BDMGL-BDCGP-legacy",
+      "start": [
+        "BDMGL",
+        22.466667,
+        89.6
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"BDCGP\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "BDCGP-Outbound"
+      ],
+      "end": [
+        "BDMGL",
+        22.466667,
+        89.6
+      ],
+      "id": "BDCGP-BDMGL-legacy",
+      "start": [
+        "BDCGP",
+        22.316666667,
+        91.816666667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"BDCGP\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "BEANR-Inbound"
+      ],
+      "end": [
+        "BEANR",
+        51.216667,
+        4.4
+      ],
+      "id": "NLVLI-BEANR-legacy",
+      "start": [
+        "NLVLI",
+        51.45,
+        3.6
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"BEANR\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "BEANR-Outbound"
+      ],
+      "end": [
+        "NLVLI",
+        51.45,
+        3.6
+      ],
+      "id": "BEANR-NLVLI-legacy",
+      "start": [
+        "BEANR",
+        51.216667,
+        4.4
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"BEANR\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "BRMAO-Inbound"
+      ],
+      "end": [
+        "BRMAO",
+        -3.145,
+        -60.017
+      ],
+      "id": "BRSTM-BRMAO-legacy",
+      "start": [
+        "BRSTM",
+        -2.4125,
+        -54.739
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"BRMAO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "BRMAO-Outbound"
+      ],
+      "end": [
+        "BRSTM",
+        -2.4125,
+        -54.739
+      ],
+      "id": "BRMAO-BRSTM-legacy",
+      "start": [
+        "BRMAO",
+        -3.145,
+        -60.017
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"BRMAO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "BRREC-Inbound"
+      ],
+      "end": [
+        "BRREC",
+        -8.05,
+        -34.866667
+      ],
+      "id": "BRCDO-BRREC-legacy",
+      "start": [
+        "BRCDO",
+        -6.966667,
+        -34.833333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"BRREC\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "BRREC-Outbound"
+      ],
+      "end": [
+        "BRCDO",
+        -6.966667,
+        -34.833333
+      ],
+      "id": "BRREC-BRCDO-legacy",
+      "start": [
+        "BRREC",
+        -8.05,
+        -34.866667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"BRREC\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "BRSSZ-Inbound"
+      ],
+      "end": [
+        "BRSSZ",
+        -23.95,
+        -46.3
+      ],
+      "id": "BRSSO-BRSSZ-legacy",
+      "start": [
+        "BRSSO",
+        -23.8,
+        -45.4
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"BRSSZ\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "BRSSZ-Outbound"
+      ],
+      "end": [
+        "BRSSO",
+        -23.8,
+        -45.4
+      ],
+      "id": "BRSSZ-BRSSO-legacy",
+      "start": [
+        "BRSSZ",
+        -23.95,
+        -46.3
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"BRSSZ\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CAMTR-Inbound"
+      ],
+      "end": [
+        "CAMTR",
+        45.515834769,
+        -73.546043584
+      ],
+      "id": "CAQUE-CAMTR-legacy",
+      "start": [
+        "CAQUE",
+        46.817,
+        -71.198
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CAMTR\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CAMTR-Outbound"
+      ],
+      "end": [
+        "CAQUE",
+        46.817,
+        -71.198
+      ],
+      "id": "CAMTR-CAQUE-legacy",
+      "start": [
+        "CAMTR",
+        45.515834769,
+        -73.546043584
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CAMTR\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CAVAN-Inbound"
+      ],
+      "end": [
+        "CAVAN",
+        49.283333,
+        -123.116667
+      ],
+      "id": "USCP4-CAVAN-legacy",
+      "start": [
+        "USCP4",
+        48.866667,
+        -122.75
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CAVAN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CAVAN-Outbound"
+      ],
+      "end": [
+        "USCP4",
+        48.866667,
+        -122.75
+      ],
+      "id": "CAVAN-USCP4-legacy",
+      "start": [
+        "CAVAN",
+        49.283333,
+        -123.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CAVAN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CLPUQ-Inbound"
+      ],
+      "end": [
+        "CLPUQ",
+        -53.166667,
+        -70.9
+      ],
+      "id": "CLCLR-CLPUQ-legacy",
+      "start": [
+        "CLCLR",
+        -52.9,
+        -70.1
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CLPUQ\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CLPUQ-Outbound"
+      ],
+      "end": [
+        "CLCLR",
+        -52.9,
+        -70.1
+      ],
+      "id": "CLPUQ-CLCLR-legacy",
+      "start": [
+        "CLPUQ",
+        -53.166667,
+        -70.9
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CLPUQ\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNDAL-Inbound",
+        "CNTGS-Outbound"
+      ],
+      "end": [
+        "CNDAL",
+        38.9348218,
+        121.6758885
+      ],
+      "id": "CNTGS-CNDAL-legacy",
+      "start": [
+        "CNTGS",
+        39.20022261,
+        119.01714957
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNDAL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNDAL-Outbound",
+        "CNTGS-Inbound"
+      ],
+      "end": [
+        "CNTGS",
+        39.20022261,
+        119.01714957
+      ],
+      "id": "CNDAL-CNTGS-legacy",
+      "start": [
+        "CNDAL",
+        38.9348218,
+        121.6758885
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNDAL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNFZG-Inbound"
+      ],
+      "end": [
+        "CNFZG",
+        26.07514342,
+        119.5222026
+      ],
+      "id": "CNSGH-CNFZG-legacy",
+      "start": [
+        "CNSGH",
+        31.216667,
+        121.5
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNFZG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNFZG-Outbound"
+      ],
+      "end": [
+        "CNSGH",
+        31.216667,
+        121.5
+      ],
+      "id": "CNFZG-CNSGH-legacy",
+      "start": [
+        "CNFZG",
+        26.07514342,
+        119.5222026
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNFZG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNGGZ-Inbound"
+      ],
+      "end": [
+        "CNGGZ",
+        23.116667,
+        113.233333
+      ],
+      "id": "CNSHK-CNGGZ-legacy",
+      "start": [
+        "CNSHK",
+        22.466667,
+        113.866667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNGGZ\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNGGZ-Outbound"
+      ],
+      "end": [
+        "CNSHK",
+        22.466667,
+        113.866667
+      ],
+      "id": "CNGGZ-CNSHK-legacy",
+      "start": [
+        "CNGGZ",
+        23.116667,
+        113.233333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNGGZ\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNLYG-Inbound",
+        "CNRZH-Outbound"
+      ],
+      "end": [
+        "CNLYG",
+        34.733333,
+        119.45
+      ],
+      "id": "CNRZH-CNLYG-legacy",
+      "start": [
+        "CNRZH",
+        35.383333,
+        119.566667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNLYG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNLYG-Outbound",
+        "CNRZH-Inbound"
+      ],
+      "end": [
+        "CNRZH",
+        35.383333,
+        119.566667
+      ],
+      "id": "CNLYG-CNRZH-legacy",
+      "start": [
+        "CNLYG",
+        34.733333,
+        119.45
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNLYG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNNBO-Inbound"
+      ],
+      "end": [
+        "CNNBO",
+        29.883333,
+        121.55
+      ],
+      "id": "CNZOS-CNNBO-legacy",
+      "start": [
+        "CNZOS",
+        30.0,
+        122.1
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNNBO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNNBO-Outbound"
+      ],
+      "end": [
+        "CNZOS",
+        30.0,
+        122.1
+      ],
+      "id": "CNNBO-CNZOS-legacy",
+      "start": [
+        "CNNBO",
+        29.883333,
+        121.55
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNNBO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNNJI-Inbound"
+      ],
+      "end": [
+        "CNNJI",
+        32.083333,
+        118.75
+      ],
+      "id": "CNZHE-CNNJI-legacy",
+      "start": [
+        "CNZHE",
+        32.216667,
+        119.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNNJI\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNNJI-Outbound"
+      ],
+      "end": [
+        "CNZHE",
+        32.216667,
+        119.433333
+      ],
+      "id": "CNNJI-CNZHE-legacy",
+      "start": [
+        "CNNJI",
+        32.083333,
+        118.75
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNNJI\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNNTG-Inbound",
+        "CNTAC-Outbound"
+      ],
+      "end": [
+        "CNNTG",
+        32.0,
+        120.8
+      ],
+      "id": "CNTAC-CNNTG-legacy",
+      "start": [
+        "CNTAC",
+        31.65,
+        121.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNNTG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNNTG-Outbound",
+        "CNTAC-Inbound"
+      ],
+      "end": [
+        "CNTAC",
+        31.65,
+        121.2
+      ],
+      "id": "CNNTG-CNTAC-legacy",
+      "start": [
+        "CNNTG",
+        32.0,
+        120.8
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNNTG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNQIN-Inbound"
+      ],
+      "end": [
+        "CNQIN",
+        36.033333,
+        120.266667
+      ],
+      "id": "CNRZH-CNQIN-legacy",
+      "start": [
+        "CNRZH",
+        35.383333,
+        119.566667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNQIN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNQIN-Outbound"
+      ],
+      "end": [
+        "CNRZH",
+        35.383333,
+        119.566667
+      ],
+      "id": "CNQIN-CNRZH-legacy",
+      "start": [
+        "CNQIN",
+        36.033333,
+        120.266667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNQIN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNQZH-Inbound"
+      ],
+      "end": [
+        "CNQZH",
+        21.733333,
+        108.583333
+      ],
+      "id": "CNBIH-CNQZH-legacy",
+      "start": [
+        "CNBIH",
+        21.483333,
+        109.066667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNQZH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNQZH-Outbound"
+      ],
+      "end": [
+        "CNBIH",
+        21.483333,
+        109.066667
+      ],
+      "id": "CNQZH-CNBIH-legacy",
+      "start": [
+        "CNQZH",
+        21.733333,
+        108.583333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNQZH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNQZL-Inbound"
+      ],
+      "end": [
+        "CNQZL",
+        24.883333,
+        118.6
+      ],
+      "id": "CNZZU-CNQZL-legacy",
+      "start": [
+        "CNZZU",
+        24.683333,
+        118.15
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNQZL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNQZL-Outbound"
+      ],
+      "end": [
+        "CNZZU",
+        24.683333,
+        118.15
+      ],
+      "id": "CNQZL-CNZZU-legacy",
+      "start": [
+        "CNQZL",
+        24.883333,
+        118.6
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNQZL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNSGH-Inbound"
+      ],
+      "end": [
+        "CNSGH",
+        31.216667,
+        121.5
+      ],
+      "id": "CNTAC-CNSGH-legacy",
+      "start": [
+        "CNTAC",
+        31.65,
+        121.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNSGH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNSGH-Outbound"
+      ],
+      "end": [
+        "CNTAC",
+        31.65,
+        121.2
+      ],
+      "id": "CNSGH-CNTAC-legacy",
+      "start": [
+        "CNSGH",
+        31.216667,
+        121.5
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNSGH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNSHK-Inbound"
+      ],
+      "end": [
+        "CNSHK",
+        22.466667,
+        113.866667
+      ],
+      "id": "CNHUI-CNSHK-legacy",
+      "start": [
+        "CNHUI",
+        22.716667,
+        114.516667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNSHK\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNSHK-Outbound"
+      ],
+      "end": [
+        "CNHUI",
+        22.716667,
+        114.516667
+      ],
+      "id": "CNSHK-CNHUI-legacy",
+      "start": [
+        "CNSHK",
+        22.466667,
+        113.866667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNSHK\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNTXG-Inbound"
+      ],
+      "end": [
+        "CNTXG",
+        38.966667,
+        117.833333
+      ],
+      "id": "CNTGS-CNTXG-legacy",
+      "start": [
+        "CNTGS",
+        39.2,
+        119.016667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNTXG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNTXG-Outbound"
+      ],
+      "end": [
+        "CNTGS",
+        39.2,
+        119.016667
+      ],
+      "id": "CNTXG-CNTGS-legacy",
+      "start": [
+        "CNTXG",
+        38.966667,
+        117.833333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNTXG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNXMG-Inbound"
+      ],
+      "end": [
+        "CNXMG",
+        24.45,
+        118.066667
+      ],
+      "id": "CNQZL-CNXMG-legacy",
+      "start": [
+        "CNQZL",
+        24.883333,
+        118.6
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNXMG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNXMG-Outbound"
+      ],
+      "end": [
+        "CNQZL",
+        24.883333,
+        118.6
+      ],
+      "id": "CNXMG-CNQZL-legacy",
+      "start": [
+        "CNXMG",
+        24.45,
+        118.066667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNXMG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNYIK-Inbound"
+      ],
+      "end": [
+        "CNYIK",
+        40.683333,
+        122.233333
+      ],
+      "id": "CNJNZ-CNYIK-legacy",
+      "start": [
+        "CNJNZ",
+        40.75,
+        121.1
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNYIK\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNYIK-Outbound"
+      ],
+      "end": [
+        "CNJNZ",
+        40.75,
+        121.1
+      ],
+      "id": "CNYIK-CNJNZ-legacy",
+      "start": [
+        "CNYIK",
+        40.683333,
+        122.233333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNYIK\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNYPG-Inbound"
+      ],
+      "end": [
+        "CNYPG",
+        19.733333,
+        109.183333
+      ],
+      "id": "CNBSP-CNYPG-legacy",
+      "start": [
+        "CNBSP",
+        19.1,
+        108.616667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNYPG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNYPG-Outbound"
+      ],
+      "end": [
+        "CNBSP",
+        19.1,
+        108.616667
+      ],
+      "id": "CNYPG-CNBSP-legacy",
+      "start": [
+        "CNYPG",
+        19.733333,
+        109.183333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNYPG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNYTG-Inbound"
+      ],
+      "end": [
+        "CNYTG",
+        37.55,
+        121.45
+      ],
+      "id": "CNWEG-CNYTG-legacy",
+      "start": [
+        "CNWEG",
+        37.5,
+        122.1
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNYTG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNYTG-Outbound"
+      ],
+      "end": [
+        "CNWEG",
+        37.5,
+        122.1
+      ],
+      "id": "CNYTG-CNWEG-legacy",
+      "start": [
+        "CNYTG",
+        37.55,
+        121.45
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNYTG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNYTN-Inbound"
+      ],
+      "end": [
+        "CNYTN",
+        22.5848267,
+        114.2764533
+      ],
+      "id": "HKHKG-CNYTN-legacy",
+      "start": [
+        "HKHKG",
+        22.266667,
+        114.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNYTN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNYTN-Outbound"
+      ],
+      "end": [
+        "HKHKG",
+        22.266667,
+        114.2
+      ],
+      "id": "CNYTN-HKHKG-legacy",
+      "start": [
+        "CNYTN",
+        22.5848267,
+        114.2764533
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNYTN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CNZPU-Inbound"
+      ],
+      "end": [
+        "CNZPU",
+        30.583333,
+        121.083333
+      ],
+      "id": "CNSGH-CNZPU-legacy",
+      "start": [
+        "CNSGH",
+        31.216667,
+        121.5
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNZPU\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CNZPU-Outbound"
+      ],
+      "end": [
+        "CNSGH",
+        31.216667,
+        121.5
+      ],
+      "id": "CNZPU-CNSGH-legacy",
+      "start": [
+        "CNZPU",
+        30.583333,
+        121.083333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CNZPU\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "COCTG-Inbound"
+      ],
+      "end": [
+        "COCTG",
+        10.416667,
+        -75.533333
+      ],
+      "id": "COBAQ-COCTG-legacy",
+      "start": [
+        "COBAQ",
+        10.966667,
+        -74.766667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"COCTG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "COCTG-Outbound"
+      ],
+      "end": [
+        "COBAQ",
+        10.966667,
+        -74.766667
+      ],
+      "id": "COCTG-COBAQ-legacy",
+      "start": [
+        "COCTG",
+        10.416667,
+        -75.533333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"COCTG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CRPMN-Inbound",
+        "GTPBR-Outbound"
+      ],
+      "end": [
+        "CRPMN",
+        10.0151,
+        -83.0924
+      ],
+      "id": "GTPBR-CRPMN-legacy",
+      "start": [
+        "GTPBR",
+        15.7366,
+        -88.6098
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CRPMN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CRPMN-Outbound",
+        "GTPBR-Inbound"
+      ],
+      "end": [
+        "GTPBR",
+        15.7366,
+        -88.6098
+      ],
+      "id": "CRPMN-GTPBR-legacy",
+      "start": [
+        "CRPMN",
+        10.0151,
+        -83.0924
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CRPMN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "CYLMS-Inbound"
+      ],
+      "end": [
+        "CYLMS",
+        34.648889,
+        33.019722
+      ],
+      "id": "CYKAR-CYLMS-legacy",
+      "start": [
+        "CYKAR",
+        35.133333,
+        32.833333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CYLMS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "CYLMS-Outbound"
+      ],
+      "end": [
+        "CYKAR",
+        35.133333,
+        32.833333
+      ],
+      "id": "CYLMS-CYKAR-legacy",
+      "start": [
+        "CYLMS",
+        34.648889,
+        33.019722
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"CYLMS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "DEBRV-Inbound"
+      ],
+      "end": [
+        "DEBRV",
+        53.533333,
+        8.583333
+      ],
+      "id": "DEOLO-DEBRV-legacy",
+      "start": [
+        "DEOLO",
+        53.116667,
+        8.216667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"DEBRV\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "DEBRV-Outbound"
+      ],
+      "end": [
+        "DEOLO",
+        53.116667,
+        8.216667
+      ],
+      "id": "DEBRV-DEOLO-legacy",
+      "start": [
+        "DEBRV",
+        53.533333,
+        8.583333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"DEBRV\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "DEHAM-Inbound"
+      ],
+      "end": [
+        "DEHAM",
+        53.55,
+        9.933333
+      ],
+      "id": "DEBRB-DEHAM-legacy",
+      "start": [
+        "DEBRB",
+        53.883333,
+        9.166667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"DEHAM\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "DEHAM-Outbound"
+      ],
+      "end": [
+        "DEBRB",
+        53.883333,
+        9.166667
+      ],
+      "id": "DEHAM-DEBRB-legacy",
+      "start": [
+        "DEHAM",
+        53.55,
+        9.933333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"DEHAM\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "DEKEL-Inbound"
+      ],
+      "end": [
+        "DEKEL",
+        54.3284,
+        10.1499
+      ],
+      "id": "NLAMS-DEKEL-legacy",
+      "start": [
+        "NLAMS",
+        52.37955335,
+        4.91036138
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"DEKEL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "DEKEL-Outbound"
+      ],
+      "end": [
+        "NLAMS",
+        52.37955335,
+        4.91036138
+      ],
+      "id": "DEKEL-NLAMS-legacy",
+      "start": [
+        "DEKEL",
+        54.3284,
+        10.1499
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"DEKEL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ECGYE-Inbound"
+      ],
+      "end": [
+        "ECGYE",
+        -2.2,
+        -79.883333
+      ],
+      "id": "ECLLD-ECGYE-legacy",
+      "start": [
+        "ECLLD",
+        -2.216667,
+        -80.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ECGYE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ECGYE-Outbound"
+      ],
+      "end": [
+        "ECLLD",
+        -2.216667,
+        -80.916667
+      ],
+      "id": "ECGYE-ECLLD-legacy",
+      "start": [
+        "ECGYE",
+        -2.2,
+        -79.883333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ECGYE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "EGALY-Inbound"
+      ],
+      "end": [
+        "EGALY",
+        31.166667,
+        29.833333
+      ],
+      "id": "ILASH-EGALY-legacy",
+      "start": [
+        "ILASH",
+        31.82281568,
+        34.64021163
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"EGALY\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "EGALY-Outbound"
+      ],
+      "end": [
+        "ILASH",
+        31.82281568,
+        34.64021163
+      ],
+      "id": "EGALY-ILASH-legacy",
+      "start": [
+        "EGALY",
+        31.166667,
+        29.833333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"EGALY\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "EGPSD-Inbound"
+      ],
+      "end": [
+        "EGPSD",
+        31.266667,
+        32.3
+      ],
+      "id": "EGDAM-EGPSD-legacy",
+      "start": [
+        "EGDAM",
+        31.483333,
+        31.75
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"EGPSD\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "EGPSD-Outbound"
+      ],
+      "end": [
+        "EGDAM",
+        31.483333,
+        31.75
+      ],
+      "id": "EGPSD-EGDAM-legacy",
+      "start": [
+        "EGPSD",
+        31.266667,
+        32.3
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"EGPSD\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ESAGP-Inbound"
+      ],
+      "end": [
+        "ESAGP",
+        36.716667,
+        -4.416667
+      ],
+      "id": "ESMOT-ESAGP-legacy",
+      "start": [
+        "ESMOT",
+        36.75,
+        -3.516667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESAGP\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ESAGP-Outbound"
+      ],
+      "end": [
+        "ESMOT",
+        36.75,
+        -3.516667
+      ],
+      "id": "ESAGP-ESMOT-legacy",
+      "start": [
+        "ESAGP",
+        36.716667,
+        -4.416667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESAGP\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ESALG-Inbound"
+      ],
+      "end": [
+        "ESALG",
+        36.133333,
+        -5.433333
+      ],
+      "id": "MATNG-ESALG-legacy",
+      "start": [
+        "MATNG",
+        35.783333,
+        -5.816667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESALG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ESALG-Outbound"
+      ],
+      "end": [
+        "MATNG",
+        35.783333,
+        -5.816667
+      ],
+      "id": "ESALG-MATNG-legacy",
+      "start": [
+        "ESALG",
+        36.133333,
+        -5.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESALG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ESBCN-Inbound"
+      ],
+      "end": [
+        "ESBCN",
+        41.35,
+        2.166667
+      ],
+      "id": "ESTAR-ESBCN-legacy",
+      "start": [
+        "ESTAR",
+        41.1,
+        1.233333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESBCN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ESBCN-Outbound"
+      ],
+      "end": [
+        "ESTAR",
+        41.1,
+        1.233333
+      ],
+      "id": "ESBCN-ESTAR-legacy",
+      "start": [
+        "ESBCN",
+        41.35,
+        2.166667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESBCN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ESCAD-Inbound",
+        "MACAS-Outbound"
+      ],
+      "end": [
+        "ESCAD",
+        36.5343,
+        -6.2874
+      ],
+      "id": "MACAS-ESCAD-legacy",
+      "start": [
+        "MACAS",
+        33.6146,
+        -7.598
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESCAD\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ESCAD-Outbound",
+        "MACAS-Inbound"
+      ],
+      "end": [
+        "MACAS",
+        33.6146,
+        -7.598
+      ],
+      "id": "ESCAD-MACAS-legacy",
+      "start": [
+        "ESCAD",
+        36.5343,
+        -6.2874
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESCAD\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ESIBZ-Inbound",
+        "ESVLC-Outbound"
+      ],
+      "end": [
+        "ESIBZ",
+        38.9072,
+        1.4475
+      ],
+      "id": "ESVLC-ESIBZ-legacy",
+      "start": [
+        "ESVLC",
+        39.4486957,
+        -0.3195366
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESIBZ\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ESIBZ-Outbound",
+        "ESVLC-Inbound"
+      ],
+      "end": [
+        "ESVLC",
+        39.4486957,
+        -0.3195366
+      ],
+      "id": "ESIBZ-ESVLC-legacy",
+      "start": [
+        "ESIBZ",
+        38.9072,
+        1.4475
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESIBZ\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ESLPA-Inbound"
+      ],
+      "end": [
+        "ESLPA",
+        28.1385,
+        -15.41
+      ],
+      "id": "MACAS-ESLPA-legacy",
+      "start": [
+        "MACAS",
+        33.6146,
+        -7.598
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESLPA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ESLPA-Outbound"
+      ],
+      "end": [
+        "MACAS",
+        33.6146,
+        -7.598
+      ],
+      "id": "ESLPA-MACAS-legacy",
+      "start": [
+        "ESLPA",
+        28.1385,
+        -15.41
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ESLPA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "FRCER-Inbound"
+      ],
+      "end": [
+        "FRCER",
+        49.65,
+        -1.633333
+      ],
+      "id": "JESTH-FRCER-legacy",
+      "start": [
+        "JESTH",
+        49.183333,
+        -2.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"FRCER\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "FRCER-Outbound"
+      ],
+      "end": [
+        "JESTH",
+        49.183333,
+        -2.116667
+      ],
+      "id": "FRCER-JESTH-legacy",
+      "start": [
+        "FRCER",
+        49.65,
+        -1.633333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"FRCER\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "FRLEH-Inbound"
+      ],
+      "end": [
+        "FRLEH",
+        49.483333,
+        0.116667
+      ],
+      "id": "FRURO-FRLEH-legacy",
+      "start": [
+        "FRURO",
+        49.45,
+        1.066667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"FRLEH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "FRLEH-Outbound"
+      ],
+      "end": [
+        "FRURO",
+        49.45,
+        1.066667
+      ],
+      "id": "FRLEH-FRURO-legacy",
+      "start": [
+        "FRLEH",
+        49.483333,
+        0.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"FRLEH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "FRNCE-Inbound"
+      ],
+      "end": [
+        "FRNCE",
+        43.7,
+        7.283333
+      ],
+      "id": "FRSRL-FRNCE-legacy",
+      "start": [
+        "FRSRL",
+        43.416667,
+        6.766667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"FRNCE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "FRNCE-Outbound"
+      ],
+      "end": [
+        "FRSRL",
+        43.416667,
+        6.766667
+      ],
+      "id": "FRNCE-FRSRL-legacy",
+      "start": [
+        "FRNCE",
+        43.7,
+        7.283333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"FRNCE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GBBEL-Inbound"
+      ],
+      "end": [
+        "GBBEL",
+        54.616667,
+        -5.9
+      ],
+      "id": "GBWPT-GBBEL-legacy",
+      "start": [
+        "GBWPT",
+        54.1,
+        -6.25
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBBEL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GBBEL-Outbound"
+      ],
+      "end": [
+        "GBWPT",
+        54.1,
+        -6.25
+      ],
+      "id": "GBBEL-GBWPT-legacy",
+      "start": [
+        "GBBEL",
+        54.616667,
+        -5.9
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBBEL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GBDVR-Inbound"
+      ],
+      "end": [
+        "GBDVR",
+        51.116667,
+        1.333333
+      ],
+      "id": "GBSHS-GBDVR-legacy",
+      "start": [
+        "GBSHS",
+        51.45,
+        0.75
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBDVR\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GBDVR-Outbound"
+      ],
+      "end": [
+        "GBSHS",
+        51.45,
+        0.75
+      ],
+      "id": "GBDVR-GBSHS-legacy",
+      "start": [
+        "GBDVR",
+        51.116667,
+        1.333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBDVR\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GBFXT-Inbound",
+        "NLRTM-Outbound"
+      ],
+      "end": [
+        "GBFXT",
+        51.9494905,
+        1.3088462
+      ],
+      "id": "NLRTM-GBFXT-legacy",
+      "start": [
+        "NLRTM",
+        51.90365,
+        4.47762
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBFXT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GBFXT-Outbound",
+        "NLRTM-Inbound"
+      ],
+      "end": [
+        "NLRTM",
+        51.90365,
+        4.47762
+      ],
+      "id": "GBFXT-NLRTM-legacy",
+      "start": [
+        "GBFXT",
+        51.9494905,
+        1.3088462
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBFXT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GBLGP-Inbound"
+      ],
+      "end": [
+        "GBLGP",
+        51.5045,
+        0.505833333
+      ],
+      "id": "GBCOL-GBLGP-legacy",
+      "start": [
+        "GBCOL",
+        51.883333,
+        0.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBLGP\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GBLGP-Outbound"
+      ],
+      "end": [
+        "GBCOL",
+        51.883333,
+        0.916667
+      ],
+      "id": "GBLGP-GBCOL-legacy",
+      "start": [
+        "GBLGP",
+        51.5045,
+        0.505833333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBLGP\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GBLIV-Inbound"
+      ],
+      "end": [
+        "GBLIV",
+        53.416667,
+        -3.0
+      ],
+      "id": "GBFLE-GBLIV-legacy",
+      "start": [
+        "GBFLE",
+        53.916667,
+        -3.016667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBLIV\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GBLIV-Outbound"
+      ],
+      "end": [
+        "GBFLE",
+        53.916667,
+        -3.016667
+      ],
+      "id": "GBLIV-GBFLE-legacy",
+      "start": [
+        "GBLIV",
+        53.416667,
+        -3.0
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBLIV\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GBLON-Inbound"
+      ],
+      "end": [
+        "GBLON",
+        51.5,
+        -0.0833329999999
+      ],
+      "id": "GBIOG-GBLON-legacy",
+      "start": [
+        "GBIOG",
+        51.433333,
+        0.7
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBLON\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GBLON-Outbound"
+      ],
+      "end": [
+        "GBIOG",
+        51.433333,
+        0.7
+      ],
+      "id": "GBLON-GBIOG-legacy",
+      "start": [
+        "GBLON",
+        51.5,
+        -0.0833329999999
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBLON\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GBSOU-Inbound"
+      ],
+      "end": [
+        "GBSOU",
+        50.9,
+        -1.4
+      ],
+      "id": "GBLIT-GBSOU-legacy",
+      "start": [
+        "GBLIT",
+        50.783333,
+        -0.533333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBSOU\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GBSOU-Outbound"
+      ],
+      "end": [
+        "GBLIT",
+        50.783333,
+        -0.533333
+      ],
+      "id": "GBSOU-GBLIT-legacy",
+      "start": [
+        "GBSOU",
+        50.9,
+        -1.4
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBSOU\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GBTIL-Inbound"
+      ],
+      "end": [
+        "GBTIL",
+        51.4497,
+        0.3642
+      ],
+      "id": "NLRTM-GBTIL-legacy",
+      "start": [
+        "NLRTM",
+        51.90365,
+        4.47762
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBTIL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GBTIL-Outbound"
+      ],
+      "end": [
+        "NLRTM",
+        51.90365,
+        4.47762
+      ],
+      "id": "GBTIL-NLRTM-legacy",
+      "start": [
+        "GBTIL",
+        51.4497,
+        0.3642
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBTIL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GHTEM-Inbound",
+        "TGLFW-Outbound"
+      ],
+      "end": [
+        "GHTEM",
+        5.631944444,
+        0.015555556
+      ],
+      "id": "TGLFW-GHTEM-legacy",
+      "start": [
+        "TGLFW",
+        6.136228238095,
+        1.286771095238
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GHTEM\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GHTEM-Outbound",
+        "TGLFW-Inbound"
+      ],
+      "end": [
+        "TGLFW",
+        6.136228238095,
+        1.286771095238
+      ],
+      "id": "GHTEM-TGLFW-legacy",
+      "start": [
+        "GHTEM",
+        5.631944444,
+        0.015555556
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GHTEM\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GRPIR-Inbound"
+      ],
+      "end": [
+        "GRPIR",
+        37.933333,
+        23.65
+      ],
+      "id": "GRLVR-GRPIR-legacy",
+      "start": [
+        "GRLVR",
+        38.383333,
+        24.05
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GRPIR\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GRPIR-Outbound"
+      ],
+      "end": [
+        "GRLVR",
+        38.383333,
+        24.05
+      ],
+      "id": "GRPIR-GRLVR-legacy",
+      "start": [
+        "GRPIR",
+        37.933333,
+        23.65
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GRPIR\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "GRRHO-Inbound"
+      ],
+      "end": [
+        "GRRHO",
+        36.4456,
+        28.2356
+      ],
+      "id": "EGALY-GRRHO-legacy",
+      "start": [
+        "EGALY",
+        31.166667,
+        29.833333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GRRHO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "GRRHO-Outbound"
+      ],
+      "end": [
+        "EGALY",
+        31.166667,
+        29.833333
+      ],
+      "id": "GRRHO-EGALY-legacy",
+      "start": [
+        "GRRHO",
+        36.4456,
+        28.2356
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GRRHO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "HKHKG-Inbound"
+      ],
+      "end": [
+        "HKHKG",
+        22.266667,
+        114.2
+      ],
+      "id": "CNHUI-HKHKG-legacy",
+      "start": [
+        "CNHUI",
+        22.716667,
+        114.516667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"HKHKG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "HKHKG-Outbound"
+      ],
+      "end": [
+        "CNHUI",
+        22.716667,
+        114.516667
+      ],
+      "id": "HKHKG-CNHUI-legacy",
+      "start": [
+        "HKHKG",
+        22.266667,
+        114.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"HKHKG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "IDBOA-Inbound"
+      ],
+      "end": [
+        "IDBOA",
+        -8.75,
+        115.216667
+      ],
+      "id": "IDCEB-IDBOA-legacy",
+      "start": [
+        "IDCEB",
+        -8.183333,
+        114.833333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"IDBOA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "IDBOA-Outbound"
+      ],
+      "end": [
+        "IDCEB",
+        -8.183333,
+        114.833333
+      ],
+      "id": "IDBOA-IDCEB-legacy",
+      "start": [
+        "IDBOA",
+        -8.75,
+        115.216667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"IDBOA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "IDGRE-Inbound",
+        "IDSRG-Outbound"
+      ],
+      "end": [
+        "IDGRE",
+        -7.154,
+        112.6651
+      ],
+      "id": "IDSRG-IDGRE-legacy",
+      "start": [
+        "IDSRG",
+        -6.941,
+        110.4217
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"IDGRE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "IDGRE-Outbound",
+        "IDSRG-Inbound"
+      ],
+      "end": [
+        "IDSRG",
+        -6.941,
+        110.4217
+      ],
+      "id": "IDGRE-IDSRG-legacy",
+      "start": [
+        "IDGRE",
+        -7.154,
+        112.6651
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"IDGRE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "IDJKT-Inbound"
+      ],
+      "end": [
+        "IDJKT",
+        -6.094,
+        106.8815
+      ],
+      "id": "IDSRG-IDJKT-legacy",
+      "start": [
+        "IDSRG",
+        -6.941,
+        110.4217
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"IDJKT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "IDJKT-Outbound"
+      ],
+      "end": [
+        "IDSRG",
+        -6.941,
+        110.4217
+      ],
+      "id": "IDJKT-IDSRG-legacy",
+      "start": [
+        "IDJKT",
+        -6.094,
+        106.8815
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"IDJKT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "IDSUB-Inbound"
+      ],
+      "end": [
+        "IDSUB",
+        -7.2,
+        112.733333
+      ],
+      "id": "IDPOL-IDSUB-legacy",
+      "start": [
+        "IDPOL",
+        -6.65,
+        112.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"IDSUB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "IDSUB-Outbound"
+      ],
+      "end": [
+        "IDPOL",
+        -6.65,
+        112.916667
+      ],
+      "id": "IDSUB-IDPOL-legacy",
+      "start": [
+        "IDSUB",
+        -7.2,
+        112.733333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"IDSUB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "IECOB-Inbound",
+        "IEMTL-Outbound"
+      ],
+      "end": [
+        "IECOB",
+        51.8472,
+        -8.2998
+      ],
+      "id": "IEMTL-IECOB-legacy",
+      "start": [
+        "IEMTL",
+        53.34422,
+        -6.209
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"IECOB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "IECOB-Outbound",
+        "IEMTL-Inbound"
+      ],
+      "end": [
+        "IEMTL",
+        53.34422,
+        -6.209
+      ],
+      "id": "IECOB-IEMTL-legacy",
+      "start": [
+        "IECOB",
+        51.8472,
+        -8.2998
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"IECOB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ILASH-Inbound",
+        "ILHFA-Outbound"
+      ],
+      "end": [
+        "ILASH",
+        31.82281568,
+        34.64021163
+      ],
+      "id": "ILHFA-ILASH-legacy",
+      "start": [
+        "ILHFA",
+        32.823,
+        35.0145
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ILASH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ILASH-Outbound",
+        "ILHFA-Inbound"
+      ],
+      "end": [
+        "ILHFA",
+        32.823,
+        35.0145
+      ],
+      "id": "ILASH-ILHFA-legacy",
+      "start": [
+        "ILASH",
+        31.82281568,
+        34.64021163
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ILASH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "INMUN-Inbound"
+      ],
+      "end": [
+        "INMUN",
+        22.728333333,
+        69.706666667
+      ],
+      "id": "INIXY-INMUN-legacy",
+      "start": [
+        "INIXY",
+        23.033333,
+        70.216667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"INMUN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "INMUN-Outbound"
+      ],
+      "end": [
+        "INIXY",
+        23.033333,
+        70.216667
+      ],
+      "id": "INMUN-INIXY-legacy",
+      "start": [
+        "INMUN",
+        22.728333333,
+        69.706666667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"INMUN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "INNSA-Inbound"
+      ],
+      "end": [
+        "INNSA",
+        18.95,
+        72.95
+      ],
+      "id": "INDHP-INNSA-legacy",
+      "start": [
+        "INDHP",
+        17.583333333,
+        73.166666667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"INNSA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "INNSA-Outbound"
+      ],
+      "end": [
+        "INDHP",
+        17.583333333,
+        73.166666667
+      ],
+      "id": "INNSA-INDHP-legacy",
+      "start": [
+        "INNSA",
+        18.95,
+        72.95
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"INNSA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ISAKU-Inbound"
+      ],
+      "end": [
+        "ISAKU",
+        65.683333,
+        -18.083333
+      ],
+      "id": "ISHUS-ISAKU-legacy",
+      "start": [
+        "ISHUS",
+        66.033333,
+        -17.333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ISAKU\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ISAKU-Outbound"
+      ],
+      "end": [
+        "ISHUS",
+        66.033333,
+        -17.333333
+      ],
+      "id": "ISAKU-ISHUS-legacy",
+      "start": [
+        "ISAKU",
+        65.683333,
+        -18.083333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ISAKU\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ITGIT-Inbound"
+      ],
+      "end": [
+        "ITGIT",
+        38.444,
+        15.89
+      ],
+      "id": "ITMLZ-ITGIT-legacy",
+      "start": [
+        "ITMLZ",
+        38.216667,
+        15.25
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ITGIT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ITGIT-Outbound"
+      ],
+      "end": [
+        "ITMLZ",
+        38.216667,
+        15.25
+      ],
+      "id": "ITGIT-ITMLZ-legacy",
+      "start": [
+        "ITGIT",
+        38.444,
+        15.89
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ITGIT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ITGOA-Inbound"
+      ],
+      "end": [
+        "ITGOA",
+        44.406667,
+        8.861389
+      ],
+      "id": "ESIBZ-ITGOA-legacy",
+      "start": [
+        "ESIBZ",
+        38.9072,
+        1.4475
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ITGOA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ITGOA-Outbound"
+      ],
+      "end": [
+        "ESIBZ",
+        38.9072,
+        1.4475
+      ],
+      "id": "ITGOA-ESIBZ-legacy",
+      "start": [
+        "ITGOA",
+        44.406667,
+        8.861389
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ITGOA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ITVCE-Inbound"
+      ],
+      "end": [
+        "ITVCE",
+        45.416667,
+        12.433333
+      ],
+      "id": "ITPNG-ITVCE-legacy",
+      "start": [
+        "ITPNG",
+        45.759,
+        13.167
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ITVCE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ITVCE-Outbound"
+      ],
+      "end": [
+        "ITPNG",
+        45.759,
+        13.167
+      ],
+      "id": "ITVCE-ITPNG-legacy",
+      "start": [
+        "ITVCE",
+        45.416667,
+        12.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ITVCE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "JMKIN-Inbound"
+      ],
+      "end": [
+        "JMKIN",
+        17.966667,
+        -76.783333
+      ],
+      "id": "JMOCJ-JMKIN-legacy",
+      "start": [
+        "JMOCJ",
+        18.416667,
+        -77.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JMKIN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "JMKIN-Outbound"
+      ],
+      "end": [
+        "JMOCJ",
+        18.416667,
+        -77.116667
+      ],
+      "id": "JMKIN-JMOCJ-legacy",
+      "start": [
+        "JMKIN",
+        17.966667,
+        -76.783333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JMKIN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "JPHKD-Inbound"
+      ],
+      "end": [
+        "JPHKD",
+        41.783333,
+        140.716667
+      ],
+      "id": "JPESI-JPHKD-legacy",
+      "start": [
+        "JPESI",
+        41.866667,
+        140.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPHKD\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "JPHKD-Outbound"
+      ],
+      "end": [
+        "JPESI",
+        41.866667,
+        140.116667
+      ],
+      "id": "JPHKD-JPESI-legacy",
+      "start": [
+        "JPHKD",
+        41.783333,
+        140.716667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPHKD\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "JPHKT-Inbound"
+      ],
+      "end": [
+        "JPHKT",
+        33.65,
+        130.39
+      ],
+      "id": "JPOSA-JPHKT-legacy",
+      "start": [
+        "JPOSA",
+        34.64865,
+        135.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPHKT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "JPHKT-Outbound"
+      ],
+      "end": [
+        "JPOSA",
+        34.64865,
+        135.433333
+      ],
+      "id": "JPHKT-JPOSA-legacy",
+      "start": [
+        "JPHKT",
+        33.65,
+        130.39
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPHKT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "JPMOJ-Inbound"
+      ],
+      "end": [
+        "JPMOJ",
+        33.9688,
+        131.009
+      ],
+      "id": "JPOSA-JPMOJ-legacy",
+      "start": [
+        "JPOSA",
+        34.64865,
+        135.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPMOJ\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "JPMOJ-Outbound"
+      ],
+      "end": [
+        "JPOSA",
+        34.64865,
+        135.433333
+      ],
+      "id": "JPMOJ-JPOSA-legacy",
+      "start": [
+        "JPMOJ",
+        33.9688,
+        131.009
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPMOJ\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "JPNGO-Inbound"
+      ],
+      "end": [
+        "JPNGO",
+        35.066667,
+        136.866667
+      ],
+      "id": "JPMKW-JPNGO-legacy",
+      "start": [
+        "JPMKW",
+        34.716667,
+        137.3
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPNGO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "JPNGO-Outbound"
+      ],
+      "end": [
+        "JPMKW",
+        34.716667,
+        137.3
+      ],
+      "id": "JPNGO-JPMKW-legacy",
+      "start": [
+        "JPNGO",
+        35.066667,
+        136.866667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPNGO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "JPOSA-Inbound",
+        "JPYOK-Outbound"
+      ],
+      "end": [
+        "JPOSA",
+        34.64865,
+        135.433333
+      ],
+      "id": "JPYOK-JPOSA-legacy",
+      "start": [
+        "JPYOK",
+        35.4608775,
+        139.6409458
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPOSA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "JPOSA-Outbound",
+        "JPYOK-Inbound"
+      ],
+      "end": [
+        "JPYOK",
+        35.4608775,
+        139.6409458
+      ],
+      "id": "JPOSA-JPYOK-legacy",
+      "start": [
+        "JPOSA",
+        34.64865,
+        135.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPOSA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "JPSMZ-Inbound"
+      ],
+      "end": [
+        "JPSMZ",
+        35.016667,
+        138.5
+      ],
+      "id": "JPOMZ-JPSMZ-legacy",
+      "start": [
+        "JPOMZ",
+        34.6,
+        138.233333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPSMZ\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "JPSMZ-Outbound"
+      ],
+      "end": [
+        "JPOMZ",
+        34.6,
+        138.233333
+      ],
+      "id": "JPSMZ-JPOMZ-legacy",
+      "start": [
+        "JPSMZ",
+        35.016667,
+        138.5
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPSMZ\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "JPTYO-Inbound"
+      ],
+      "end": [
+        "JPTYO",
+        35.65159957254847,
+        139.76385305852574
+      ],
+      "id": "JPOSA-JPTYO-legacy",
+      "start": [
+        "JPOSA",
+        34.64865,
+        135.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPTYO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "JPTYO-Outbound"
+      ],
+      "end": [
+        "JPOSA",
+        34.64865,
+        135.433333
+      ],
+      "id": "JPTYO-JPOSA-legacy",
+      "start": [
+        "JPTYO",
+        35.65159957254847,
+        139.76385305852574
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPTYO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "JPUKB-Inbound"
+      ],
+      "end": [
+        "JPUKB",
+        34.65,
+        135.183333
+      ],
+      "id": "JPWAK-JPUKB-legacy",
+      "start": [
+        "JPWAK",
+        34.2,
+        135.133333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPUKB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "JPUKB-Outbound"
+      ],
+      "end": [
+        "JPWAK",
+        34.2,
+        135.133333
+      ],
+      "id": "JPUKB-JPWAK-legacy",
+      "start": [
+        "JPUKB",
+        34.65,
+        135.183333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"JPUKB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "KEMBA-Inbound"
+      ],
+      "end": [
+        "KEMBA",
+        -4.066667,
+        39.666667
+      ],
+      "id": "KEKLF-KEMBA-legacy",
+      "start": [
+        "KEKLF",
+        -3.633333,
+        39.866667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"KEMBA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "KEMBA-Outbound"
+      ],
+      "end": [
+        "KEKLF",
+        -3.633333,
+        39.866667
+      ],
+      "id": "KEMBA-KEKLF-legacy",
+      "start": [
+        "KEMBA",
+        -4.066667,
+        39.666667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"KEMBA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "KNBAS-Inbound"
+      ],
+      "end": [
+        "KNBAS",
+        17.3,
+        -62.716667
+      ],
+      "id": "BLGUS-KNBAS-legacy",
+      "start": [
+        "BLGUS",
+        17.9,
+        -62.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"KNBAS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "KNBAS-Outbound"
+      ],
+      "end": [
+        "BLGUS",
+        17.9,
+        -62.85
+      ],
+      "id": "KNBAS-BLGUS-legacy",
+      "start": [
+        "KNBAS",
+        17.3,
+        -62.716667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"KNBAS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "KRINC-Inbound"
+      ],
+      "end": [
+        "KRINC",
+        37.466667,
+        126.616667
+      ],
+      "id": "KRTSN-KRINC-legacy",
+      "start": [
+        "KRTSN",
+        37.016667,
+        126.4
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"KRINC\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "KRINC-Outbound"
+      ],
+      "end": [
+        "KRTSN",
+        37.016667,
+        126.4
+      ],
+      "id": "KRINC-KRTSN-legacy",
+      "start": [
+        "KRINC",
+        37.466667,
+        126.616667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"KRINC\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "KRPUS-Inbound"
+      ],
+      "end": [
+        "KRPUS",
+        35.1,
+        129.033333
+      ],
+      "id": "KRUSN-KRPUS-legacy",
+      "start": [
+        "KRUSN",
+        35.45,
+        129.4
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"KRPUS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "KRPUS-Outbound"
+      ],
+      "end": [
+        "KRUSN",
+        35.45,
+        129.4
+      ],
+      "id": "KRPUS-KRUSN-legacy",
+      "start": [
+        "KRPUS",
+        35.1,
+        129.033333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"KRPUS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "LKCMB-Inbound"
+      ],
+      "end": [
+        "LKCMB",
+        6.95,
+        79.85
+      ],
+      "id": "LKGAL-LKCMB-legacy",
+      "start": [
+        "LKGAL",
+        6.033055556,
+        80.228333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"LKCMB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "LKCMB-Outbound"
+      ],
+      "end": [
+        "LKGAL",
+        6.033055556,
+        80.228333333
+      ],
+      "id": "LKCMB-LKGAL-legacy",
+      "start": [
+        "LKCMB",
+        6.95,
+        79.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"LKCMB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "LTKLJ-Inbound",
+        "LVRIX-Outbound"
+      ],
+      "end": [
+        "LTKLJ",
+        55.665,
+        21.145
+      ],
+      "id": "LVRIX-LTKLJ-legacy",
+      "start": [
+        "LVRIX",
+        56.9583,
+        24.0916
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"LTKLJ\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "LTKLJ-Outbound",
+        "LVRIX-Inbound"
+      ],
+      "end": [
+        "LVRIX",
+        56.9583,
+        24.0916
+      ],
+      "id": "LTKLJ-LVRIX-legacy",
+      "start": [
+        "LTKLJ",
+        55.665,
+        21.145
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"LTKLJ\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "MAPTM-Inbound"
+      ],
+      "end": [
+        "MAPTM",
+        35.9,
+        -5.516667
+      ],
+      "id": "ESCAD-MAPTM-legacy",
+      "start": [
+        "ESCAD",
+        36.533333,
+        -6.3
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MAPTM\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "MAPTM-Outbound"
+      ],
+      "end": [
+        "ESCAD",
+        36.533333,
+        -6.3
+      ],
+      "id": "MAPTM-ESCAD-legacy",
+      "start": [
+        "MAPTM",
+        35.9,
+        -5.516667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MAPTM\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "MTMAR-Inbound"
+      ],
+      "end": [
+        "MTMAR",
+        35.826667,
+        14.548333
+      ],
+      "id": "ITPZL-MTMAR-legacy",
+      "start": [
+        "ITPZL",
+        36.716667,
+        14.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MTMAR\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "MTMAR-Outbound"
+      ],
+      "end": [
+        "ITPZL",
+        36.716667,
+        14.85
+      ],
+      "id": "MTMAR-ITPZL-legacy",
+      "start": [
+        "MTMAR",
+        35.826667,
+        14.548333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MTMAR\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "MXCZM-Inbound"
+      ],
+      "end": [
+        "MXCZM",
+        20.5,
+        -86.966667
+      ],
+      "id": "MXCOM-MXCZM-legacy",
+      "start": [
+        "MXCOM",
+        18.733333333,
+        -87.683333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MXCZM\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "MXCZM-Outbound"
+      ],
+      "end": [
+        "MXCOM",
+        18.733333333,
+        -87.683333333
+      ],
+      "id": "MXCZM-MXCOM-legacy",
+      "start": [
+        "MXCZM",
+        20.5,
+        -86.966667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MXCZM\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "MXLZC-Inbound"
+      ],
+      "end": [
+        "MXLZC",
+        17.929513457143,
+        -102.169692004762
+      ],
+      "id": "GTPBR-MXLZC-legacy",
+      "start": [
+        "GTPBR",
+        15.7366,
+        -88.6098
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MXLZC\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "MXLZC-Outbound"
+      ],
+      "end": [
+        "GTPBR",
+        15.7366,
+        -88.6098
+      ],
+      "id": "MXLZC-GTPBR-legacy",
+      "start": [
+        "MXLZC",
+        17.929513457143,
+        -102.169692004762
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MXLZC\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "MXZLO-Inbound"
+      ],
+      "end": [
+        "MXZLO",
+        19.05,
+        -104.316667
+      ],
+      "id": "MXPVR-MXZLO-legacy",
+      "start": [
+        "MXPVR",
+        20.616667,
+        -105.266667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MXZLO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "MXZLO-Outbound"
+      ],
+      "end": [
+        "MXPVR",
+        20.616667,
+        -105.266667
+      ],
+      "id": "MXZLO-MXPVR-legacy",
+      "start": [
+        "MXZLO",
+        19.05,
+        -104.316667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MXZLO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "MYPEN-Inbound"
+      ],
+      "end": [
+        "MYPEN",
+        5.416667,
+        100.35
+      ],
+      "id": "MYLGK-MYPEN-legacy",
+      "start": [
+        "MYLGK",
+        6.433333,
+        99.766667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MYPEN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "MYPEN-Outbound"
+      ],
+      "end": [
+        "MYLGK",
+        6.433333,
+        99.766667
+      ],
+      "id": "MYPEN-MYLGK-legacy",
+      "start": [
+        "MYPEN",
+        5.416667,
+        100.35
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MYPEN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "MYPKG-Inbound"
+      ],
+      "end": [
+        "MYPKG",
+        3.0,
+        101.4
+      ],
+      "id": "MYPDI-MYPKG-legacy",
+      "start": [
+        "MYPDI",
+        2.533333,
+        101.783333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MYPKG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "MYPKG-Outbound"
+      ],
+      "end": [
+        "MYPDI",
+        2.533333,
+        101.783333
+      ],
+      "id": "MYPKG-MYPDI-legacy",
+      "start": [
+        "MYPKG",
+        3.0,
+        101.4
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MYPKG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "MYTPP-Inbound"
+      ],
+      "end": [
+        "MYTPP",
+        1.34945913,
+        103.54913739
+      ],
+      "id": "IDJKT-MYTPP-legacy",
+      "start": [
+        "IDJKT",
+        -6.094,
+        106.8815
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MYTPP\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "MYTPP-Outbound"
+      ],
+      "end": [
+        "IDJKT",
+        -6.094,
+        106.8815
+      ],
+      "id": "MYTPP-IDJKT-legacy",
+      "start": [
+        "MYTPP",
+        1.34945913,
+        103.54913739
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"MYTPP\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NLAMS-Inbound"
+      ],
+      "end": [
+        "NLAMS",
+        52.37955335,
+        4.91036138
+      ],
+      "id": "GBFXT-NLAMS-legacy",
+      "start": [
+        "GBFXT",
+        51.9494905,
+        1.3088462
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NLAMS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NLAMS-Outbound"
+      ],
+      "end": [
+        "GBFXT",
+        51.9494905,
+        1.3088462
+      ],
+      "id": "NLAMS-GBFXT-legacy",
+      "start": [
+        "NLAMS",
+        52.37955335,
+        4.91036138
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NLAMS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZAKA-Inbound"
+      ],
+      "end": [
+        "NZAKA",
+        -43.8,
+        172.966667
+      ],
+      "id": "NZTIU-NZAKA-legacy",
+      "start": [
+        "NZTIU",
+        -44.4,
+        171.25
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZAKA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZAKA-Outbound"
+      ],
+      "end": [
+        "NZTIU",
+        -44.4,
+        171.25
+      ],
+      "id": "NZAKA-NZTIU-legacy",
+      "start": [
+        "NZAKA",
+        -43.8,
+        172.966667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZAKA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZAKL-Inbound"
+      ],
+      "end": [
+        "NZAKL",
+        -36.83851,
+        174.77164
+      ],
+      "id": "NZWRE-NZAKL-legacy",
+      "start": [
+        "NZWRE",
+        -35.8,
+        174.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZAKL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZAKL-Outbound"
+      ],
+      "end": [
+        "NZWRE",
+        -35.8,
+        174.433333
+      ],
+      "id": "NZAKL-NZWRE-legacy",
+      "start": [
+        "NZAKL",
+        -36.83851,
+        174.77164
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZAKL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZBLU-Inbound"
+      ],
+      "end": [
+        "NZBLU",
+        -46.6,
+        168.333333
+      ],
+      "id": "NZORR-NZBLU-legacy",
+      "start": [
+        "NZORR",
+        -45.816667,
+        170.633333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZBLU\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZBLU-Outbound"
+      ],
+      "end": [
+        "NZORR",
+        -45.816667,
+        170.633333
+      ],
+      "id": "NZBLU-NZORR-legacy",
+      "start": [
+        "NZBLU",
+        -46.6,
+        168.333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZBLU\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZGIS-Inbound",
+        "NZNPE-Outbound"
+      ],
+      "end": [
+        "NZGIS",
+        -38.666667,
+        178.033333
+      ],
+      "id": "NZNPE-NZGIS-legacy",
+      "start": [
+        "NZNPE",
+        -39.483333,
+        176.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZGIS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZGIS-Outbound",
+        "NZNPE-Inbound"
+      ],
+      "end": [
+        "NZNPE",
+        -39.483333,
+        176.916667
+      ],
+      "id": "NZGIS-NZNPE-legacy",
+      "start": [
+        "NZGIS",
+        -38.666667,
+        178.033333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZGIS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZGMN-Inbound",
+        "NZWSZ-Outbound"
+      ],
+      "end": [
+        "NZGMN",
+        -42.433333,
+        171.216667
+      ],
+      "id": "NZWSZ-NZGMN-legacy",
+      "start": [
+        "NZWSZ",
+        -41.75,
+        171.6
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZGMN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZGMN-Outbound",
+        "NZWSZ-Inbound"
+      ],
+      "end": [
+        "NZWSZ",
+        -41.75,
+        171.6
+      ],
+      "id": "NZGMN-NZWSZ-legacy",
+      "start": [
+        "NZGMN",
+        -42.433333,
+        171.216667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZGMN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZLYT-Inbound",
+        "NZTIU-Outbound"
+      ],
+      "end": [
+        "NZLYT",
+        -43.606668,
+        172.717975
+      ],
+      "id": "NZTIU-NZLYT-legacy",
+      "start": [
+        "NZTIU",
+        -44.4,
+        171.25
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZLYT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZLYT-Outbound",
+        "NZTIU-Inbound"
+      ],
+      "end": [
+        "NZTIU",
+        -44.4,
+        171.25
+      ],
+      "id": "NZLYT-NZTIU-legacy",
+      "start": [
+        "NZLYT",
+        -43.606668,
+        172.717975
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZLYT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZMCY-Inbound"
+      ],
+      "end": [
+        "NZMCY",
+        -36.9345,
+        174.7833
+      ],
+      "id": "NZAKL-NZMCY-legacy",
+      "start": [
+        "NZAKL",
+        -36.83851,
+        174.77164
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZMCY\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZMCY-Outbound"
+      ],
+      "end": [
+        "NZAKL",
+        -36.83851,
+        174.77164
+      ],
+      "id": "NZMCY-NZAKL-legacy",
+      "start": [
+        "NZMCY",
+        -36.9345,
+        174.7833
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZMCY\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZNPL-Inbound",
+        "NZWAG-Outbound"
+      ],
+      "end": [
+        "NZNPL",
+        -39.066667,
+        174.033333
+      ],
+      "id": "NZWAG-NZNPL-legacy",
+      "start": [
+        "NZWAG",
+        -39.95,
+        175.033333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZNPL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZNPL-Outbound",
+        "NZWAG-Inbound"
+      ],
+      "end": [
+        "NZWAG",
+        -39.95,
+        175.033333
+      ],
+      "id": "NZNPL-NZWAG-legacy",
+      "start": [
+        "NZNPL",
+        -39.066667,
+        174.033333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZNPL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZNSN-Inbound",
+        "NZTKH-Outbound"
+      ],
+      "end": [
+        "NZNSN",
+        -41.266667,
+        173.266667
+      ],
+      "id": "NZTKH-NZNSN-legacy",
+      "start": [
+        "NZTKH",
+        -40.85,
+        172.9
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZNSN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZNSN-Outbound",
+        "NZTKH-Inbound"
+      ],
+      "end": [
+        "NZTKH",
+        -40.85,
+        172.9
+      ],
+      "id": "NZNSN-NZTKH-legacy",
+      "start": [
+        "NZNSN",
+        -41.266667,
+        173.266667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZNSN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZOPX-Inbound",
+        "NZWRE-Outbound"
+      ],
+      "end": [
+        "NZOPX",
+        -35.316667,
+        174.116667
+      ],
+      "id": "NZWRE-NZOPX-legacy",
+      "start": [
+        "NZWRE",
+        -35.8,
+        174.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZOPX\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZOPX-Outbound",
+        "NZWRE-Inbound"
+      ],
+      "end": [
+        "NZWRE",
+        -35.8,
+        174.433333
+      ],
+      "id": "NZOPX-NZWRE-legacy",
+      "start": [
+        "NZOPX",
+        -35.316667,
+        174.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZOPX\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZORR-Inbound"
+      ],
+      "end": [
+        "NZORR",
+        -45.816667,
+        170.633333
+      ],
+      "id": "NZTIU-NZORR-legacy",
+      "start": [
+        "NZTIU",
+        -44.4,
+        171.25
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZORR\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZORR-Outbound"
+      ],
+      "end": [
+        "NZTIU",
+        -44.4,
+        171.25
+      ],
+      "id": "NZORR-NZTIU-legacy",
+      "start": [
+        "NZORR",
+        -45.816667,
+        170.633333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZORR\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZPCN-Inbound"
+      ],
+      "end": [
+        "NZPCN",
+        -41.283333,
+        174.016667
+      ],
+      "id": "NZNSN-NZPCN-legacy",
+      "start": [
+        "NZNSN",
+        -41.266667,
+        173.266667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZPCN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZPCN-Outbound"
+      ],
+      "end": [
+        "NZNSN",
+        -41.266667,
+        173.266667
+      ],
+      "id": "NZPCN-NZNSN-legacy",
+      "start": [
+        "NZPCN",
+        -41.283333,
+        174.016667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZPCN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZTRG-Inbound"
+      ],
+      "end": [
+        "NZTRG",
+        -37.633333,
+        176.166667
+      ],
+      "id": "NZMCY-NZTRG-legacy",
+      "start": [
+        "NZMCY",
+        -36.933333,
+        174.783333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZTRG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZTRG-Outbound"
+      ],
+      "end": [
+        "NZMCY",
+        -36.933333,
+        174.783333
+      ],
+      "id": "NZTRG-NZMCY-legacy",
+      "start": [
+        "NZTRG",
+        -37.633333,
+        176.166667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZTRG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZWHR-Inbound"
+      ],
+      "end": [
+        "NZWHR",
+        -35.05,
+        173.766667
+      ],
+      "id": "NZWRE-NZWHR-legacy",
+      "start": [
+        "NZWRE",
+        -35.8,
+        174.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZWHR\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZWHR-Outbound"
+      ],
+      "end": [
+        "NZWRE",
+        -35.8,
+        174.433333
+      ],
+      "id": "NZWHR-NZWRE-legacy",
+      "start": [
+        "NZWHR",
+        -35.05,
+        173.766667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZWHR\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "NZWLG-Inbound"
+      ],
+      "end": [
+        "NZWLG",
+        -41.283333,
+        174.783333
+      ],
+      "id": "NZPCN-NZWLG-legacy",
+      "start": [
+        "NZPCN",
+        -41.283333,
+        174.016667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZWLG\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "NZWLG-Outbound"
+      ],
+      "end": [
+        "NZPCN",
+        -41.283333,
+        174.016667
+      ],
+      "id": "NZWLG-NZPCN-legacy",
+      "start": [
+        "NZWLG",
+        -41.283333,
+        174.783333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"NZWLG\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "OMSLL-Inbound"
+      ],
+      "end": [
+        "OMSLL",
+        16.951111111,
+        54.029166667
+      ],
+      "id": "YENIS-OMSLL-legacy",
+      "start": [
+        "YENIS",
+        15.816667,
+        52.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"OMSLL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "OMSLL-Outbound"
+      ],
+      "end": [
+        "YENIS",
+        15.816667,
+        52.2
+      ],
+      "id": "OMSLL-YENIS-legacy",
+      "start": [
+        "OMSLL",
+        16.951111111,
+        54.029166667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"OMSLL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "PABLB-Inbound"
+      ],
+      "end": [
+        "PABLB",
+        8.95,
+        -79.566667
+      ],
+      "id": "PAMNP-PABLB-legacy",
+      "start": [
+        "PAMNP",
+        9.4,
+        -79.816667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PABLB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "PABLB-Outbound"
+      ],
+      "end": [
+        "PAMNP",
+        9.4,
+        -79.816667
+      ],
+      "id": "PABLB-PAMNP-legacy",
+      "start": [
+        "PABLB",
+        8.95,
+        -79.566667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PABLB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "PACTB-Inbound"
+      ],
+      "end": [
+        "PACTB",
+        9.35,
+        -79.916667
+      ],
+      "id": "PABLB-PACTB-legacy",
+      "start": [
+        "PABLB",
+        8.95,
+        -79.566667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PACTB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "PACTB-Outbound"
+      ],
+      "end": [
+        "PABLB",
+        8.95,
+        -79.566667
+      ],
+      "id": "PACTB-PABLB-legacy",
+      "start": [
+        "PACTB",
+        9.35,
+        -79.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PACTB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "PECLL-Inbound"
+      ],
+      "end": [
+        "PECLL",
+        -12.05,
+        -77.15
+      ],
+      "id": "PECHY-PECLL-legacy",
+      "start": [
+        "PECHY",
+        -11.583333,
+        -77.25
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PECLL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "PECLL-Outbound"
+      ],
+      "end": [
+        "PECHY",
+        -11.583333,
+        -77.25
+      ],
+      "id": "PECLL-PECHY-legacy",
+      "start": [
+        "PECLL",
+        -12.05,
+        -77.15
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PECLL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "PFPPT-Inbound"
+      ],
+      "end": [
+        "PFPPT",
+        -17.533333,
+        -149.583333
+      ],
+      "id": "PFUTU-PFPPT-legacy",
+      "start": [
+        "PFUTU",
+        -16.733333,
+        -151.45
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PFPPT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "PFPPT-Outbound"
+      ],
+      "end": [
+        "PFUTU",
+        -16.733333,
+        -151.45
+      ],
+      "id": "PFPPT-PFUTU-legacy",
+      "start": [
+        "PFPPT",
+        -17.533333,
+        -149.583333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PFPPT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "PHMNL-Inbound"
+      ],
+      "end": [
+        "PHMNL",
+        14.583333,
+        120.966667
+      ],
+      "id": "PHMVS-PHMNL-legacy",
+      "start": [
+        "PHMVS",
+        14.433333,
+        120.483333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PHMNL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "PHMNL-Outbound"
+      ],
+      "end": [
+        "PHMVS",
+        14.433333,
+        120.483333
+      ],
+      "id": "PHMNL-PHMVS-legacy",
+      "start": [
+        "PHMNL",
+        14.583333,
+        120.966667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PHMNL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "PKKHI-Inbound"
+      ],
+      "end": [
+        "PKKHI",
+        24.783333,
+        66.983333
+      ],
+      "id": "INMDV-PKKHI-legacy",
+      "start": [
+        "INMDV",
+        22.833333,
+        69.35
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PKKHI\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "PKKHI-Outbound"
+      ],
+      "end": [
+        "INMDV",
+        22.833333,
+        69.35
+      ],
+      "id": "PKKHI-INMDV-legacy",
+      "start": [
+        "PKKHI",
+        24.783333,
+        66.983333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PKKHI\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "PLGDN-Inbound"
+      ],
+      "end": [
+        "PLGDN",
+        54.35,
+        18.666667
+      ],
+      "id": "RUBLT-PLGDN-legacy",
+      "start": [
+        "RUBLT",
+        54.633333,
+        19.9
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PLGDN\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "PLGDN-Outbound"
+      ],
+      "end": [
+        "RUBLT",
+        54.633333,
+        19.9
+      ],
+      "id": "PLGDN-RUBLT-legacy",
+      "start": [
+        "PLGDN",
+        54.35,
+        18.666667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PLGDN\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "PRSJU-Inbound"
+      ],
+      "end": [
+        "PRSJU",
+        18.466667,
+        -66.116667
+      ],
+      "id": "PRHUC-PRSJU-legacy",
+      "start": [
+        "PRHUC",
+        18.166667,
+        -65.75
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PRSJU\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "PRSJU-Outbound"
+      ],
+      "end": [
+        "PRHUC",
+        18.166667,
+        -65.75
+      ],
+      "id": "PRSJU-PRHUC-legacy",
+      "start": [
+        "PRSJU",
+        18.466667,
+        -66.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PRSJU\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "PTLEI-Inbound"
+      ],
+      "end": [
+        "PTLEI",
+        41.1775,
+        -8.70645
+      ],
+      "id": "ESCAD-PTLEI-legacy",
+      "start": [
+        "ESCAD",
+        36.5343,
+        -6.2874
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PTLEI\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "PTLEI-Outbound"
+      ],
+      "end": [
+        "ESCAD",
+        36.5343,
+        -6.2874
+      ],
+      "id": "PTLEI-ESCAD-legacy",
+      "start": [
+        "PTLEI",
+        41.1775,
+        -8.70645
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PTLEI\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "PTLIS-Inbound"
+      ],
+      "end": [
+        "PTLIS",
+        38.7,
+        -9.166667
+      ],
+      "id": "PTSIE-PTLIS-legacy",
+      "start": [
+        "PTSIE",
+        37.95,
+        -8.866667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PTLIS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "PTLIS-Outbound"
+      ],
+      "end": [
+        "PTSIE",
+        37.95,
+        -8.866667
+      ],
+      "id": "PTLIS-PTSIE-legacy",
+      "start": [
+        "PTLIS",
+        38.7,
+        -9.166667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"PTLIS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "RUVVO-Inbound"
+      ],
+      "end": [
+        "RUVVO",
+        43.108888889,
+        131.888333333
+      ],
+      "id": "RUZAR-RUVVO-legacy",
+      "start": [
+        "RUZAR",
+        42.633333,
+        131.083333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"RUVVO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "RUVVO-Outbound"
+      ],
+      "end": [
+        "RUZAR",
+        42.633333,
+        131.083333
+      ],
+      "id": "RUVVO-RUZAR-legacy",
+      "start": [
+        "RUVVO",
+        43.108888889,
+        131.888333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"RUVVO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "SADMM-Inbound"
+      ],
+      "end": [
+        "SADMM",
+        26.5,
+        50.2
+      ],
+      "id": "SAJUT-SADMM-legacy",
+      "start": [
+        "SAJUT",
+        26.933333,
+        50.033333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"SADMM\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "SADMM-Outbound"
+      ],
+      "end": [
+        "SAJUT",
+        26.933333,
+        50.033333
+      ],
+      "id": "SADMM-SAJUT-legacy",
+      "start": [
+        "SADMM",
+        26.5,
+        50.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"SADMM\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "SAJED-Inbound"
+      ],
+      "end": [
+        "SAJED",
+        21.483333,
+        39.183333
+      ],
+      "id": "SARAB-SAJED-legacy",
+      "start": [
+        "SARAB",
+        22.733333,
+        38.983333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"SAJED\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "SAJED-Outbound"
+      ],
+      "end": [
+        "SARAB",
+        22.733333,
+        38.983333
+      ],
+      "id": "SAJED-SARAB-legacy",
+      "start": [
+        "SAJED",
+        21.483333,
+        39.183333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"SAJED\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "SESTO-Inbound"
+      ],
+      "end": [
+        "SESTO",
+        59.3168,
+        18.10425
+      ],
+      "id": "LVRIX-SESTO-legacy",
+      "start": [
+        "LVRIX",
+        56.9583,
+        24.0916
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"SESTO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "SESTO-Outbound"
+      ],
+      "end": [
+        "LVRIX",
+        56.9583,
+        24.0916
+      ],
+      "id": "SESTO-LVRIX-legacy",
+      "start": [
+        "SESTO",
+        59.3168,
+        18.10425
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"SESTO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "SGKEP-Inbound"
+      ],
+      "end": [
+        "SGKEP",
+        1.283333,
+        103.85
+      ],
+      "id": "IDTJB-SGKEP-legacy",
+      "start": [
+        "IDTJB",
+        0.983333,
+        103.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"SGKEP\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "SGKEP-Outbound"
+      ],
+      "end": [
+        "IDTJB",
+        0.983333,
+        103.433333
+      ],
+      "id": "SGKEP-IDTJB-legacy",
+      "start": [
+        "SGKEP",
+        1.283333,
+        103.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"SGKEP\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "THBKK-Inbound"
+      ],
+      "end": [
+        "THBKK",
+        13.75,
+        100.5
+      ],
+      "id": "THKSI-THBKK-legacy",
+      "start": [
+        "THKSI",
+        13.166667,
+        100.816667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"THBKK\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "THBKK-Outbound"
+      ],
+      "end": [
+        "THKSI",
+        13.166667,
+        100.816667
+      ],
+      "id": "THBKK-THKSI-legacy",
+      "start": [
+        "THBKK",
+        13.75,
+        100.5
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"THBKK\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "THLCH-Inbound"
+      ],
+      "end": [
+        "THLCH",
+        13.06805713498,
+        100.877773989107
+      ],
+      "id": "VNSGN-THLCH-legacy",
+      "start": [
+        "VNSGN",
+        10.7662757,
+        106.7101453
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"THLCH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "THLCH-Outbound"
+      ],
+      "end": [
+        "VNSGN",
+        10.7662757,
+        106.7101453
+      ],
+      "id": "THLCH-VNSGN-legacy",
+      "start": [
+        "THLCH",
+        13.06805713498,
+        100.877773989107
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"THLCH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "THSBP-Inbound"
+      ],
+      "end": [
+        "THSBP",
+        13.1365,
+        100.8754
+      ],
+      "id": "VNSGN-THSBP-legacy",
+      "start": [
+        "VNSGN",
+        10.7662757,
+        106.7101453
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"THSBP\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "THSBP-Outbound"
+      ],
+      "end": [
+        "VNSGN",
+        10.7662757,
+        106.7101453
+      ],
+      "id": "THSBP-VNSGN-legacy",
+      "start": [
+        "THSBP",
+        13.1365,
+        100.8754
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"THSBP\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "TRAMR-Inbound"
+      ],
+      "end": [
+        "TRAMR",
+        40.966667,
+        28.7
+      ],
+      "id": "TRMUD-TRAMR-legacy",
+      "start": [
+        "TRMUD",
+        40.383333,
+        28.883333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TRAMR\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "TRAMR-Outbound"
+      ],
+      "end": [
+        "TRMUD",
+        40.383333,
+        28.883333
+      ],
+      "id": "TRAMR-TRMUD-legacy",
+      "start": [
+        "TRAMR",
+        40.966667,
+        28.7
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TRAMR\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "TRIZT-Inbound"
+      ],
+      "end": [
+        "TRIZT",
+        40.766667,
+        29.916667
+      ],
+      "id": "TRGEM-TRIZT-legacy",
+      "start": [
+        "TRGEM",
+        40.416667,
+        29.116667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TRIZT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "TRIZT-Outbound"
+      ],
+      "end": [
+        "TRGEM",
+        40.416667,
+        29.116667
+      ],
+      "id": "TRIZT-TRGEM-legacy",
+      "start": [
+        "TRIZT",
+        40.766667,
+        29.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TRIZT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "TRTEK-Inbound"
+      ],
+      "end": [
+        "TRTEK",
+        40.983333,
+        27.516667
+      ],
+      "id": "TRKRB-TRTEK-legacy",
+      "start": [
+        "TRKRB",
+        40.4,
+        27.316667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TRTEK\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "TRTEK-Outbound"
+      ],
+      "end": [
+        "TRKRB",
+        40.4,
+        27.316667
+      ],
+      "id": "TRTEK-TRKRB-legacy",
+      "start": [
+        "TRTEK",
+        40.983333,
+        27.516667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TRTEK\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "TWKEL-Inbound"
+      ],
+      "end": [
+        "TWKEL",
+        25.151,
+        121.7528
+      ],
+      "id": "TWTXG-TWKEL-legacy",
+      "start": [
+        "TWTXG",
+        24.281,
+        120.517
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TWKEL\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "TWKEL-Outbound"
+      ],
+      "end": [
+        "TWTXG",
+        24.281,
+        120.517
+      ],
+      "id": "TWKEL-TWTXG-legacy",
+      "start": [
+        "TWKEL",
+        25.151,
+        121.7528
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TWKEL\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "TWKHH-Inbound"
+      ],
+      "end": [
+        "TWKHH",
+        22.616667,
+        120.25
+      ],
+      "id": "TWMLI-TWKHH-legacy",
+      "start": [
+        "TWMLI",
+        23.783333,
+        120.166667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TWKHH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "TWKHH-Outbound"
+      ],
+      "end": [
+        "TWMLI",
+        23.783333,
+        120.166667
+      ],
+      "id": "TWKHH-TWMLI-legacy",
+      "start": [
+        "TWKHH",
+        22.616667,
+        120.25
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TWKHH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "TWTPE-Inbound",
+        "TWTXG-Outbound"
+      ],
+      "end": [
+        "TWTPE",
+        25.1575,
+        121.367
+      ],
+      "id": "TWTXG-TWTPE-legacy",
+      "start": [
+        "TWTXG",
+        24.281,
+        120.517
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TWTPE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "TWTPE-Outbound",
+        "TWTXG-Inbound"
+      ],
+      "end": [
+        "TWTXG",
+        24.281,
+        120.517
+      ],
+      "id": "TWTPE-TWTXG-legacy",
+      "start": [
+        "TWTPE",
+        25.1575,
+        121.367
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"TWTPE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UABGD-Inbound",
+        "UAYZE-Outbound"
+      ],
+      "end": [
+        "UABGD",
+        46.181944,
+        30.376389
+      ],
+      "id": "UAYZE-UABGD-legacy",
+      "start": [
+        "UAYZE",
+        46.6,
+        31.016667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UABGD\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UABGD-Outbound",
+        "UAYZE-Inbound"
+      ],
+      "end": [
+        "UAYZE",
+        46.6,
+        31.016667
+      ],
+      "id": "UABGD-UAYZE-legacy",
+      "start": [
+        "UABGD",
+        46.181944,
+        30.376389
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UABGD\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UAERD-Inbound"
+      ],
+      "end": [
+        "UAERD",
+        46.75,
+        36.783333
+      ],
+      "id": "UAMPW-UAERD-legacy",
+      "start": [
+        "UAMPW",
+        47.083333,
+        37.566667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAERD\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UAERD-Outbound"
+      ],
+      "end": [
+        "UAMPW",
+        47.083333,
+        37.566667
+      ],
+      "id": "UAERD-UAMPW-legacy",
+      "start": [
+        "UAERD",
+        46.75,
+        36.783333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAERD\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UAFEO-Inbound"
+      ],
+      "end": [
+        "UAFEO",
+        45.016667,
+        35.433333
+      ],
+      "id": "UAKEH-UAFEO-legacy",
+      "start": [
+        "UAKEH",
+        45.35,
+        36.483333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAFEO\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UAFEO-Outbound"
+      ],
+      "end": [
+        "UAKEH",
+        45.35,
+        36.483333
+      ],
+      "id": "UAFEO-UAKEH-legacy",
+      "start": [
+        "UAFEO",
+        45.016667,
+        35.433333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAFEO\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UAILK-Inbound"
+      ],
+      "end": [
+        "UAILK",
+        46.3,
+        30.65
+      ],
+      "id": "UAOCT-UAILK-legacy",
+      "start": [
+        "UAOCT",
+        46.833333,
+        31.933333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAILK\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UAILK-Outbound"
+      ],
+      "end": [
+        "UAOCT",
+        46.833333,
+        31.933333
+      ],
+      "id": "UAILK-UAOCT-legacy",
+      "start": [
+        "UAILK",
+        46.3,
+        30.65
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAILK\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UAIZM-Inbound"
+      ],
+      "end": [
+        "UAIZM",
+        45.333333,
+        28.85
+      ],
+      "id": "ROGAL-UAIZM-legacy",
+      "start": [
+        "ROGAL",
+        45.416667,
+        28.083333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAIZM\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UAIZM-Outbound"
+      ],
+      "end": [
+        "ROGAL",
+        45.416667,
+        28.083333
+      ],
+      "id": "UAIZM-ROGAL-legacy",
+      "start": [
+        "UAIZM",
+        45.333333,
+        28.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAIZM\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UAKEH-Inbound"
+      ],
+      "end": [
+        "UAKEH",
+        45.35,
+        36.483333
+      ],
+      "id": "RUTMR-UAKEH-legacy",
+      "start": [
+        "RUTMR",
+        45.35,
+        37.35
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAKEH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UAKEH-Outbound"
+      ],
+      "end": [
+        "RUTMR",
+        45.35,
+        37.35
+      ],
+      "id": "UAKEH-RUTMR-legacy",
+      "start": [
+        "UAKEH",
+        45.35,
+        36.483333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAKEH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UAKHE-Inbound",
+        "UAOCT-Outbound"
+      ],
+      "end": [
+        "UAKHE",
+        46.616667,
+        32.6
+      ],
+      "id": "UAOCT-UAKHE-legacy",
+      "start": [
+        "UAOCT",
+        46.833333,
+        31.933333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAKHE\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UAKHE-Outbound",
+        "UAOCT-Inbound"
+      ],
+      "end": [
+        "UAOCT",
+        46.833333,
+        31.933333
+      ],
+      "id": "UAKHE-UAOCT-legacy",
+      "start": [
+        "UAKHE",
+        46.616667,
+        32.6
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAKHE\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UAMPW-Inbound"
+      ],
+      "end": [
+        "UAMPW",
+        47.083333,
+        37.566667
+      ],
+      "id": "RUYEY-UAMPW-legacy",
+      "start": [
+        "RUYEY",
+        46.733333,
+        38.266667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAMPW\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UAMPW-Outbound"
+      ],
+      "end": [
+        "RUYEY",
+        46.733333,
+        38.266667
+      ],
+      "id": "UAMPW-RUYEY-legacy",
+      "start": [
+        "UAMPW",
+        47.083333,
+        37.566667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAMPW\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UANLV-Inbound"
+      ],
+      "end": [
+        "UANLV",
+        46.95,
+        31.983333
+      ],
+      "id": "UAKHE-UANLV-legacy",
+      "start": [
+        "UAKHE",
+        46.616667,
+        32.6
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UANLV\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UANLV-Outbound"
+      ],
+      "end": [
+        "UAKHE",
+        46.616667,
+        32.6
+      ],
+      "id": "UANLV-UAKHE-legacy",
+      "start": [
+        "UANLV",
+        46.95,
+        31.983333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UANLV\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UAODS-Inbound"
+      ],
+      "end": [
+        "UAODS",
+        46.483333,
+        30.733333
+      ],
+      "id": "UAOCT-UAODS-legacy",
+      "start": [
+        "UAOCT",
+        46.833333,
+        31.933333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAODS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UAODS-Outbound"
+      ],
+      "end": [
+        "UAOCT",
+        46.833333,
+        31.933333
+      ],
+      "id": "UAODS-UAOCT-legacy",
+      "start": [
+        "UAODS",
+        46.483333,
+        30.733333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAODS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UARNI-Inbound"
+      ],
+      "end": [
+        "UARNI",
+        45.433333,
+        28.3
+      ],
+      "id": "UAUDY-UARNI-legacy",
+      "start": [
+        "UAUDY",
+        45.466667,
+        29.7
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UARNI\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UARNI-Outbound"
+      ],
+      "end": [
+        "UAUDY",
+        45.466667,
+        29.7
+      ],
+      "id": "UARNI-UAUDY-legacy",
+      "start": [
+        "UARNI",
+        45.433333,
+        28.3
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UARNI\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UASKD-Inbound"
+      ],
+      "end": [
+        "UASKD",
+        46.1,
+        32.916667
+      ],
+      "id": "UAKHE-UASKD-legacy",
+      "start": [
+        "UAKHE",
+        46.616667,
+        32.6
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UASKD\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UASKD-Outbound"
+      ],
+      "end": [
+        "UAKHE",
+        46.616667,
+        32.6
+      ],
+      "id": "UASKD-UAKHE-legacy",
+      "start": [
+        "UASKD",
+        46.1,
+        32.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UASKD\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UASVP-Inbound",
+        "UAYAL-Outbound"
+      ],
+      "end": [
+        "UASVP",
+        44.616667,
+        33.533333
+      ],
+      "id": "UAYAL-UASVP-legacy",
+      "start": [
+        "UAYAL",
+        44.483333,
+        34.166667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UASVP\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UASVP-Outbound",
+        "UAYAL-Inbound"
+      ],
+      "end": [
+        "UAYAL",
+        44.483333,
+        34.166667
+      ],
+      "id": "UASVP-UAYAL-legacy",
+      "start": [
+        "UASVP",
+        44.616667,
+        33.533333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UASVP\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UAUDY-Inbound"
+      ],
+      "end": [
+        "UAUDY",
+        45.466667,
+        29.7
+      ],
+      "id": "UAIZM-UAUDY-legacy",
+      "start": [
+        "UAIZM",
+        45.333333,
+        28.85
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAUDY\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UAUDY-Outbound"
+      ],
+      "end": [
+        "UAIZM",
+        45.333333,
+        28.85
+      ],
+      "id": "UAUDY-UAIZM-legacy",
+      "start": [
+        "UAUDY",
+        45.466667,
+        29.7
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAUDY\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "UAZKA-Inbound"
+      ],
+      "end": [
+        "UAZKA",
+        45.2,
+        33.383333
+      ],
+      "id": "UASVP-UAZKA-legacy",
+      "start": [
+        "UASVP",
+        44.616667,
+        33.533333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAZKA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "UAZKA-Outbound"
+      ],
+      "end": [
+        "UASVP",
+        44.616667,
+        33.533333
+      ],
+      "id": "UAZKA-UASVP-legacy",
+      "start": [
+        "UAZKA",
+        45.2,
+        33.383333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"UAZKA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USBOS-Inbound"
+      ],
+      "end": [
+        "USBOS",
+        42.35651927,
+        -71.038676684
+      ],
+      "id": "USNYC-USBOS-legacy",
+      "start": [
+        "USNYC",
+        40.7,
+        -74.016667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USBOS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USBOS-Outbound"
+      ],
+      "end": [
+        "USNYC",
+        40.7,
+        -74.016667
+      ],
+      "id": "USBOS-USNYC-legacy",
+      "start": [
+        "USBOS",
+        42.35651927,
+        -71.038676684
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USBOS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USCHS-Inbound"
+      ],
+      "end": [
+        "USCHS",
+        32.783333,
+        -79.916667
+      ],
+      "id": "USBFT-USCHS-legacy",
+      "start": [
+        "USBFT",
+        32.433333,
+        -80.666667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USCHS\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USCHS-Outbound"
+      ],
+      "end": [
+        "USBFT",
+        32.433333,
+        -80.666667
+      ],
+      "id": "USCHS-USBFT-legacy",
+      "start": [
+        "USCHS",
+        32.783333,
+        -79.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USCHS\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USHOU-Inbound"
+      ],
+      "end": [
+        "USHOU",
+        29.75,
+        -95.283333
+      ],
+      "id": "USTXT-USHOU-legacy",
+      "start": [
+        "USTXT",
+        29.383333,
+        -94.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USHOU\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USHOU-Outbound"
+      ],
+      "end": [
+        "USTXT",
+        29.383333,
+        -94.916667
+      ],
+      "id": "USHOU-USTXT-legacy",
+      "start": [
+        "USHOU",
+        29.75,
+        -95.283333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USHOU\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USJAX-Inbound",
+        "USSAV-Outbound"
+      ],
+      "end": [
+        "USJAX",
+        30.3138656,
+        -81.6306094
+      ],
+      "id": "USSAV-USJAX-legacy",
+      "start": [
+        "USSAV",
+        32.080333,
+        -81.0826808
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USJAX\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USJAX-Outbound",
+        "USSAV-Inbound"
+      ],
+      "end": [
+        "USSAV",
+        32.080333,
+        -81.0826808
+      ],
+      "id": "USJAX-USSAV-legacy",
+      "start": [
+        "USJAX",
+        30.3138656,
+        -81.6306094
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USJAX\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USKWH-Inbound"
+      ],
+      "end": [
+        "USKWH",
+        20.033333,
+        -155.833333
+      ],
+      "id": "USHNM-USKWH-legacy",
+      "start": [
+        "USHNM",
+        20.75,
+        -155.983333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USKWH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USKWH-Outbound"
+      ],
+      "end": [
+        "USHNM",
+        20.75,
+        -155.983333
+      ],
+      "id": "USKWH-USHNM-legacy",
+      "start": [
+        "USKWH",
+        20.033333,
+        -155.833333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USKWH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USLAX-Inbound"
+      ],
+      "end": [
+        "USLAX",
+        33.75,
+        -118.25
+      ],
+      "id": "USNTD-USLAX-legacy",
+      "start": [
+        "USNTD",
+        34.15,
+        -119.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USLAX\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USLAX-Outbound"
+      ],
+      "end": [
+        "USNTD",
+        34.15,
+        -119.2
+      ],
+      "id": "USLAX-USNTD-legacy",
+      "start": [
+        "USLAX",
+        33.75,
+        -118.25
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USLAX\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USLGB-Inbound"
+      ],
+      "end": [
+        "USLGB",
+        33.766667,
+        -118.183333
+      ],
+      "id": "USNTD-USLGB-legacy",
+      "start": [
+        "USNTD",
+        34.15,
+        -119.2
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USLGB\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USLGB-Outbound"
+      ],
+      "end": [
+        "USNTD",
+        34.15,
+        -119.2
+      ],
+      "id": "USLGB-USNTD-legacy",
+      "start": [
+        "USLGB",
+        33.766667,
+        -118.183333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USLGB\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USMSY-Inbound"
+      ],
+      "end": [
+        "USMSY",
+        29.94,
+        -90.06
+      ],
+      "id": "USHOU-USMSY-legacy",
+      "start": [
+        "USHOU",
+        29.75,
+        -95.283333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USMSY\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USMSY-Outbound"
+      ],
+      "end": [
+        "USHOU",
+        29.75,
+        -95.283333
+      ],
+      "id": "USMSY-USHOU-legacy",
+      "start": [
+        "USMSY",
+        29.94,
+        -90.06
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USMSY\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USNYC-Inbound"
+      ],
+      "end": [
+        "USNYC",
+        40.7,
+        -74.016667
+      ],
+      "id": "USXLX-USNYC-legacy",
+      "start": [
+        "USXLX",
+        41.033333,
+        -73.55
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USNYC\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USNYC-Outbound"
+      ],
+      "end": [
+        "USXLX",
+        41.033333,
+        -73.55
+      ],
+      "id": "USNYC-USXLX-legacy",
+      "start": [
+        "USNYC",
+        40.7,
+        -74.016667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USNYC\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USOAK-Inbound"
+      ],
+      "end": [
+        "USOAK",
+        37.816667,
+        -122.333333
+      ],
+      "id": "USANZ-USOAK-legacy",
+      "start": [
+        "USANZ",
+        38.016667,
+        -121.8
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USOAK\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USOAK-Outbound"
+      ],
+      "end": [
+        "USANZ",
+        38.016667,
+        -121.8
+      ],
+      "id": "USOAK-USANZ-legacy",
+      "start": [
+        "USOAK",
+        37.816667,
+        -122.333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USOAK\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USORF-Inbound"
+      ],
+      "end": [
+        "USORF",
+        36.85,
+        -76.3
+      ],
+      "id": "USCCJ-USORF-legacy",
+      "start": [
+        "USCCJ",
+        37.266667,
+        -76.016667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USORF\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USORF-Outbound"
+      ],
+      "end": [
+        "USCCJ",
+        37.266667,
+        -76.016667
+      ],
+      "id": "USORF-USCCJ-legacy",
+      "start": [
+        "USORF",
+        36.85,
+        -76.3
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USORF\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USPCV-Inbound"
+      ],
+      "end": [
+        "USPCV",
+        28.410001634,
+        -80.61679249
+      ],
+      "id": "USJAX-USPCV-legacy",
+      "start": [
+        "USJAX",
+        30.3138656,
+        -81.6306094
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USPCV\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USPCV-Outbound"
+      ],
+      "end": [
+        "USJAX",
+        30.3138656,
+        -81.6306094
+      ],
+      "id": "USPCV-USJAX-legacy",
+      "start": [
+        "USPCV",
+        28.410001634,
+        -80.61679249
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USPCV\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USPEF-Inbound"
+      ],
+      "end": [
+        "USPEF",
+        26.0885,
+        -80.1185
+      ],
+      "id": "USPCV-USPEF-legacy",
+      "start": [
+        "USPCV",
+        28.410001634,
+        -80.61679249
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USPEF\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USPEF-Outbound"
+      ],
+      "end": [
+        "USPCV",
+        28.410001634,
+        -80.61679249
+      ],
+      "id": "USPEF-USPCV-legacy",
+      "start": [
+        "USPEF",
+        26.0885,
+        -80.1185
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USPEF\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USSEA-Inbound"
+      ],
+      "end": [
+        "USSEA",
+        47.6,
+        -122.333333
+      ],
+      "id": "US9WA-USSEA-legacy",
+      "start": [
+        "US9WA",
+        47.416667,
+        -123.133333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USSEA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USSEA-Outbound"
+      ],
+      "end": [
+        "US9WA",
+        47.416667,
+        -123.133333
+      ],
+      "id": "USSEA-US9WA-legacy",
+      "start": [
+        "USSEA",
+        47.6,
+        -122.333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USSEA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "USTPA-Inbound"
+      ],
+      "end": [
+        "USTPA",
+        27.916667,
+        -82.45
+      ],
+      "id": "USBCG-USTPA-legacy",
+      "start": [
+        "USBCG",
+        26.7,
+        -82.333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USTPA\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "USTPA-Outbound"
+      ],
+      "end": [
+        "USBCG",
+        26.7,
+        -82.333333
+      ],
+      "id": "USTPA-USBCG-legacy",
+      "start": [
+        "USTPA",
+        27.916667,
+        -82.45
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"USTPA\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "VNDAD-Inbound",
+        "VNSGN-Outbound"
+      ],
+      "end": [
+        "VNDAD",
+        16.123,
+        108.21
+      ],
+      "id": "VNSGN-VNDAD-legacy",
+      "start": [
+        "VNSGN",
+        10.7662757,
+        106.7101453
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"VNDAD\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "VNDAD-Outbound",
+        "VNSGN-Inbound"
+      ],
+      "end": [
+        "VNSGN",
+        10.7662757,
+        106.7101453
+      ],
+      "id": "VNDAD-VNSGN-legacy",
+      "start": [
+        "VNDAD",
+        16.123,
+        108.21
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"VNDAD\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "VNHPH-Inbound"
+      ],
+      "end": [
+        "VNHPH",
+        20.916667,
+        106.683333
+      ],
+      "id": "VNCPH-VNHPH-legacy",
+      "start": [
+        "VNCPH",
+        21.033333,
+        107.366667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"VNHPH\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "VNHPH-Outbound"
+      ],
+      "end": [
+        "VNCPH",
+        21.033333,
+        107.366667
+      ],
+      "id": "VNHPH-VNCPH-legacy",
+      "start": [
+        "VNHPH",
+        20.916667,
+        106.683333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"VNHPH\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "VNPHU-Inbound"
+      ],
+      "end": [
+        "VNPHU",
+        10.583333,
+        107.033333
+      ],
+      "id": "VNBNO-VNPHU-legacy",
+      "start": [
+        "VNBNO",
+        11.883333,
+        109.166667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"VNPHU\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "VNPHU-Outbound"
+      ],
+      "end": [
+        "VNBNO",
+        11.883333,
+        109.166667
+      ],
+      "id": "VNPHU-VNBNO-legacy",
+      "start": [
+        "VNPHU",
+        10.583333,
+        107.033333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"VNPHU\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ZACPT-Inbound"
+      ],
+      "end": [
+        "ZACPT",
+        -33.916667,
+        18.416667
+      ],
+      "id": "ZASDB-ZACPT-legacy",
+      "start": [
+        "ZASDB",
+        -33.033333,
+        17.966667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ZACPT\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ZACPT-Outbound"
+      ],
+      "end": [
+        "ZASDB",
+        -33.033333,
+        17.966667
+      ],
+      "id": "ZACPT-ZASDB-legacy",
+      "start": [
+        "ZACPT",
+        -33.916667,
+        18.416667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ZACPT\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ZADUR-Inbound"
+      ],
+      "end": [
+        "ZADUR",
+        -29.866667,
+        31.066667
+      ],
+      "id": "ZARCB-ZADUR-legacy",
+      "start": [
+        "ZARCB",
+        -28.81,
+        32.098333333
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ZADUR\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ZADUR-Outbound"
+      ],
+      "end": [
+        "ZARCB",
+        -28.81,
+        32.098333333
+      ],
+      "id": "ZADUR-ZARCB-legacy",
+      "start": [
+        "ZADUR",
+        -29.866667,
+        31.066667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ZADUR\", direction: \"Outbound\")"
+    },
+    {
+      "checks": [
+        "ZAPLZ-Inbound"
+      ],
+      "end": [
+        "ZAPLZ",
+        -33.951944444,
+        25.6425
+      ],
+      "id": "ZAELS-ZAPLZ-legacy",
+      "start": [
+        "ZAELS",
+        -33.033333,
+        27.916667
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ZAPLZ\", direction: \"Inbound\")"
+    },
+    {
+      "checks": [
+        "ZAPLZ-Outbound"
+      ],
+      "end": [
+        "ZAELS",
+        -33.033333,
+        27.916667
+      ],
+      "id": "ZAPLZ-ZAELS-legacy",
+      "start": [
+        "ZAPLZ",
+        -33.951944444,
+        25.6425
+      ],
+      "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"ZAPLZ\", direction: \"Outbound\")"
+    }
+  ],
+  "excluded": {
+    "DEKIE": "No current directory record. Preserve the independent Kiel fjord regression."
+  },
+  "gpsControls": [
+    "AEJEA-GPS",
+    "AUSYD-GPS",
+    "CAVAN-GPS",
+    "CNSGH-GPS",
+    "DEHAM-GPS",
+    "GBFXT-GPS",
+    "GRPIR-GPS",
+    "ITGIT-GPS",
+    "JPTYO-GPS",
+    "MYTPP-GPS",
+    "NZTRG-GPS",
+    "USLAX-GPS",
+    "USNYC-GPS",
+    "USORF-GPS"
+  ],
+  "overrides": {
+    "ARBUE": [
+      [
+        -34.6,
+        -58.366667
+      ]
+    ],
+    "ARUSH": [
+      [
+        -54.816667,
+        -68.3
+      ]
+    ],
+    "AUARD": [
+      [
+        -34.433333,
+        137.916667
+      ]
+    ],
+    "AUBDB": [
+      [
+        -24.866667,
+        152.35
+      ]
+    ],
+    "AUBME": [
+      [
+        -17.966667,
+        122.233333
+      ]
+    ],
+    "AUBNE": [
+      [
+        -27.400043,
+        153.151546
+      ]
+    ],
+    "AUBNK": [
+      [
+        -28.866667,
+        153.566667
+      ]
+    ],
+    "AUBUY": [
+      [
+        -33.316667,
+        115.633333
+      ]
+    ],
+    "AUBYP": [
+      [
+        -41.15,
+        146.816667
+      ]
+    ],
+    "AUDPO": [
+      [
+        -41.183333,
+        146.366667
+      ]
+    ],
+    "AUDRW": [
+      [
+        -12.471388889,
+        130.847777778
+      ]
+    ],
+    "AUFRE": [
+      [
+        -32.05,
+        115.75
+      ]
+    ],
+    "AUGET": [
+      [
+        -28.783333,
+        114.6
+      ]
+    ],
+    "AUGEX": [
+      [
+        -38.15,
+        144.366667
+      ]
+    ],
+    "AUGLT": [
+      [
+        -23.85,
+        151.25
+      ]
+    ],
+    "AUHBA": [
+      [
+        -42.883333,
+        147.333333
+      ]
+    ],
+    "AUKLP": [
+      [
+        -34.966667,
+        137.766667
+      ]
+    ],
+    "AUKRB": [
+      [
+        -17.483333,
+        140.833333
+      ]
+    ],
+    "AULST": [
+      [
+        -41.45,
+        147.116667
+      ]
+    ],
+    "AUMEL": [
+      [
+        -37.833333,
+        144.966667
+      ]
+    ],
+    "AUMKY": [
+      [
+        -21.116667,
+        149.216667
+      ]
+    ],
+    "AUNTL": [
+      [
+        -32.916667,
+        151.783333
+      ]
+    ],
+    "AUONS": [
+      [
+        -21.65,
+        115.1
+      ]
+    ],
+    "AUPAE": [
+      [
+        -34.85,
+        138.5
+      ]
+    ],
+    "AUPGI": [
+      [
+        -35.033333,
+        137.766667
+      ]
+    ],
+    "AUPLO": [
+      [
+        -34.716667,
+        135.85
+      ]
+    ],
+    "AUPPI": [
+      [
+        -33.183333,
+        138.016667
+      ]
+    ],
+    "AUPTD": [
+      [
+        -41.133333,
+        146.833333
+      ]
+    ],
+    "AUPTJ": [
+      [
+        -38.333333,
+        141.6
+      ]
+    ],
+    "AUPTL": [
+      [
+        -23.583333,
+        150.85
+      ]
+    ],
+    "AUSTA": [
+      [
+        -40.766667,
+        145.283333
+      ]
+    ],
+    "AUSYD": [
+      [
+        -33.866667,
+        151.2
+      ]
+    ],
+    "AUTIS": [
+      [
+        -10.583333,
+        142.216667
+      ]
+    ],
+    "AUWAL": [
+      [
+        -33.933333,
+        137.616667
+      ]
+    ],
+    "AUWEI": [
+      [
+        -12.666667,
+        141.866667
+      ]
+    ],
+    "AUWHL": [
+      [
+        -38.7,
+        146.466667
+      ]
+    ],
+    "AUWMB": [
+      [
+        -38.4,
+        142.483333
+      ]
+    ],
+    "AUWYA": [
+      [
+        -33.033333,
+        137.583333
+      ]
+    ],
+    "AUWYN": [
+      [
+        -15.466667,
+        128.1
+      ]
+    ],
+    "BEANR": [
+      [
+        51.216667,
+        4.4
+      ]
+    ],
+    "BLGUS": [
+      [
+        17.9,
+        -62.85
+      ]
+    ],
+    "BRSSO": [
+      [
+        -23.8,
+        -45.4
+      ]
+    ],
+    "CAVAN": [
+      [
+        49.283333,
+        -123.116667
+      ]
+    ],
+    "CLCLR": [
+      [
+        -52.9,
+        -70.1
+      ]
+    ],
+    "CNLYG": [
+      [
+        34.733333,
+        119.45
+      ]
+    ],
+    "CNQZH": [
+      [
+        21.733333,
+        108.583333
+      ]
+    ],
+    "CNSGH": [
+      [
+        31.216667,
+        121.5
+      ]
+    ],
+    "CNTAC": [
+      [
+        31.65,
+        121.2
+      ]
+    ],
+    "CNTGS": [
+      [
+        39.2,
+        119.016667
+      ],
+      [
+        39.20022261,
+        119.01714957
+      ]
+    ],
+    "COCTG": [
+      [
+        10.416667,
+        -75.533333
+      ]
+    ],
+    "CYKAR": [
+      [
+        35.133333,
+        32.833333
+      ]
+    ],
+    "DEBRV": [
+      [
+        53.533333,
+        8.583333
+      ]
+    ],
+    "EGPSD": [
+      [
+        31.266667,
+        32.3
+      ]
+    ],
+    "ESBCN": [
+      [
+        41.35,
+        2.166667
+      ]
+    ],
+    "ESCAD": [
+      [
+        36.533333,
+        -6.3
+      ],
+      [
+        36.5343,
+        -6.2874
+      ]
+    ],
+    "ESMOT": [
+      [
+        36.75,
+        -3.516667
+      ]
+    ],
+    "FRCER": [
+      [
+        49.65,
+        -1.633333
+      ]
+    ],
+    "FRNCE": [
+      [
+        43.7,
+        7.283333
+      ]
+    ],
+    "FRURO": [
+      [
+        49.45,
+        1.066667
+      ]
+    ],
+    "GBCOL": [
+      [
+        51.883333,
+        0.916667
+      ]
+    ],
+    "GBIOG": [
+      [
+        51.433333,
+        0.7
+      ]
+    ],
+    "GBLIV": [
+      [
+        53.416667,
+        -3.0
+      ]
+    ],
+    "GBSOU": [
+      [
+        50.9,
+        -1.4
+      ]
+    ],
+    "GBWPT": [
+      [
+        54.1,
+        -6.25
+      ]
+    ],
+    "HKHKG": [
+      [
+        22.266667,
+        114.2
+      ]
+    ],
+    "INMDV": [
+      [
+        22.833333,
+        69.35
+      ]
+    ],
+    "INNSA": [
+      [
+        18.95,
+        72.95
+      ]
+    ],
+    "JPMKW": [
+      [
+        34.716667,
+        137.3
+      ]
+    ],
+    "JPOMZ": [
+      [
+        34.6,
+        138.233333
+      ]
+    ],
+    "KNBAS": [
+      [
+        17.3,
+        -62.716667
+      ]
+    ],
+    "KRPUS": [
+      [
+        35.1,
+        129.033333
+      ]
+    ],
+    "MXZLO": [
+      [
+        19.05,
+        -104.316667
+      ]
+    ],
+    "NLRTM": [
+      [
+        51.90365,
+        4.47762
+      ]
+    ],
+    "NZAKA": [
+      [
+        -43.8,
+        172.966667
+      ]
+    ],
+    "NZBLU": [
+      [
+        -46.6,
+        168.333333
+      ]
+    ],
+    "NZGIS": [
+      [
+        -38.666667,
+        178.033333
+      ]
+    ],
+    "NZGMN": [
+      [
+        -42.433333,
+        171.216667
+      ]
+    ],
+    "NZLYT": [
+      [
+        -43.606668,
+        172.717975
+      ]
+    ],
+    "NZMCY": [
+      [
+        -36.9345,
+        174.7833
+      ],
+      [
+        -36.933333,
+        174.783333
+      ]
+    ],
+    "NZNPE": [
+      [
+        -39.483333,
+        176.916667
+      ]
+    ],
+    "NZNPL": [
+      [
+        -39.066667,
+        174.033333
+      ]
+    ],
+    "NZNSN": [
+      [
+        -41.266667,
+        173.266667
+      ]
+    ],
+    "NZOPX": [
+      [
+        -35.316667,
+        174.116667
+      ]
+    ],
+    "NZPCN": [
+      [
+        -41.283333,
+        174.016667
+      ]
+    ],
+    "NZTIU": [
+      [
+        -44.4,
+        171.25
+      ]
+    ],
+    "NZTKH": [
+      [
+        -40.85,
+        172.9
+      ]
+    ],
+    "NZTRG": [
+      [
+        -37.633333,
+        176.166667
+      ]
+    ],
+    "NZWAG": [
+      [
+        -39.95,
+        175.033333
+      ]
+    ],
+    "NZWHR": [
+      [
+        -35.05,
+        173.766667
+      ]
+    ],
+    "NZWLG": [
+      [
+        -41.283333,
+        174.783333
+      ]
+    ],
+    "NZWSZ": [
+      [
+        -41.75,
+        171.6
+      ]
+    ],
+    "PFPPT": [
+      [
+        -17.533333,
+        -149.583333
+      ]
+    ],
+    "PLGDN": [
+      [
+        54.35,
+        18.666667
+      ]
+    ],
+    "PRHUC": [
+      [
+        18.166667,
+        -65.75
+      ]
+    ],
+    "PTLIS": [
+      [
+        38.7,
+        -9.166667
+      ]
+    ],
+    "RUZAR": [
+      [
+        42.633333,
+        131.083333
+      ]
+    ],
+    "SADMM": [
+      [
+        26.5,
+        50.2
+      ]
+    ],
+    "SAJED": [
+      [
+        21.483333,
+        39.183333
+      ]
+    ],
+    "SGKEP": [
+      [
+        1.283333,
+        103.85
+      ]
+    ],
+    "TRIZT": [
+      [
+        40.766667,
+        29.916667
+      ]
+    ],
+    "UABGD": [
+      [
+        46.181944,
+        30.376389
+      ]
+    ],
+    "UAERD": [
+      [
+        46.75,
+        36.783333
+      ]
+    ],
+    "UAFEO": [
+      [
+        45.016667,
+        35.433333
+      ]
+    ],
+    "UAILK": [
+      [
+        46.3,
+        30.65
+      ]
+    ],
+    "UAIZM": [
+      [
+        45.333333,
+        28.85
+      ]
+    ],
+    "UAKEH": [
+      [
+        45.35,
+        36.483333
+      ]
+    ],
+    "UAKHE": [
+      [
+        46.616667,
+        32.6
+      ]
+    ],
+    "UAMPW": [
+      [
+        47.083333,
+        37.566667
+      ]
+    ],
+    "UANLV": [
+      [
+        46.95,
+        31.983333
+      ]
+    ],
+    "UAOCT": [
+      [
+        46.833333,
+        31.933333
+      ]
+    ],
+    "UAODS": [
+      [
+        46.483333,
+        30.733333
+      ]
+    ],
+    "UARNI": [
+      [
+        45.433333,
+        28.3
+      ]
+    ],
+    "UASKD": [
+      [
+        46.1,
+        32.916667
+      ]
+    ],
+    "UASVP": [
+      [
+        44.616667,
+        33.533333
+      ]
+    ],
+    "UAUDY": [
+      [
+        45.466667,
+        29.7
+      ]
+    ],
+    "UAYAL": [
+      [
+        44.483333,
+        34.166667
+      ]
+    ],
+    "UAYZE": [
+      [
+        46.6,
+        31.016667
+      ]
+    ],
+    "UAZKA": [
+      [
+        45.2,
+        33.383333
+      ]
+    ],
+    "US9WA": [
+      [
+        47.416667,
+        -123.133333
+      ]
+    ],
+    "USANZ": [
+      [
+        38.016667,
+        -121.8
+      ]
+    ],
+    "USCCJ": [
+      [
+        37.266667,
+        -76.016667
+      ]
+    ],
+    "USCP4": [
+      [
+        48.866667,
+        -122.75
+      ]
+    ],
+    "USLAX": [
+      [
+        33.75,
+        -118.25
+      ]
+    ],
+    "USLGB": [
+      [
+        33.766667,
+        -118.183333
+      ]
+    ],
+    "USNTD": [
+      [
+        34.15,
+        -119.2
+      ]
+    ],
+    "USSEA": [
+      [
+        47.6,
+        -122.333333
+      ]
+    ],
+    "USTPA": [
+      [
+        27.916667,
+        -82.45
+      ]
+    ]
+  },
+  "partnerOnly": [
+    "AEJAZ",
+    "AEMBS",
+    "ARLPG",
+    "ARRGA",
+    "BDMGL",
+    "BLGUS",
+    "BRCDO",
+    "BRSSO",
+    "BRSTM",
+    "CAQUE",
+    "CLCLR",
+    "CNBIH",
+    "CNBSP",
+    "CNHUI",
+    "CNJNZ",
+    "CNWEG",
+    "CNZHE",
+    "CNZOS",
+    "CNZZU",
+    "COBAQ",
+    "CYKAR",
+    "DEBRB",
+    "DEOLO",
+    "ECLLD",
+    "EGDAM",
+    "ESMOT",
+    "ESTAR",
+    "FRSRL",
+    "FRURO",
+    "GBCOL",
+    "GBFLE",
+    "GBIOG",
+    "GBLIT",
+    "GBSHS",
+    "GBWPT",
+    "GRLVR",
+    "IDCEB",
+    "IDPOL",
+    "IDTJB",
+    "INDHP",
+    "INIXY",
+    "INMDV",
+    "ISHUS",
+    "ITMLZ",
+    "ITPNG",
+    "ITPZL",
+    "JESTH",
+    "JMOCJ",
+    "JPESI",
+    "JPMKW",
+    "JPOMZ",
+    "JPWAK",
+    "KEKLF",
+    "KRTSN",
+    "KRUSN",
+    "LKGAL",
+    "MATNG",
+    "MXCOM",
+    "MXPVR",
+    "MYLGK",
+    "MYPDI",
+    "NLVLI",
+    "PAMNP",
+    "PECHY",
+    "PFUTU",
+    "PGDAU",
+    "PHMVS",
+    "PRHUC",
+    "PTSIE",
+    "ROGAL",
+    "RUBLT",
+    "RUTMR",
+    "RUYEY",
+    "RUZAR",
+    "SAJUT",
+    "SARAB",
+    "THKSI",
+    "TRGEM",
+    "TRKRB",
+    "TRMUD",
+    "TWMLI",
+    "US9WA",
+    "USANZ",
+    "USBCG",
+    "USBFT",
+    "USCCJ",
+    "USCP4",
+    "USHNM",
+    "USNTD",
+    "USTXT",
+    "USXLX",
+    "VNBNO",
+    "VNCPH",
+    "YENIS",
+    "ZAELS",
+    "ZARCB",
+    "ZASDB"
+  ],
+  "primary": [
+    "AEAUH",
+    "AEJEA",
+    "AEKLF",
+    "ARBUE",
+    "ARUSH",
+    "AUALH",
+    "AUARD",
+    "AUBDB",
+    "AUBME",
+    "AUBNE",
+    "AUBNK",
+    "AUBTB",
+    "AUBUY",
+    "AUBWT",
+    "AUBYP",
+    "AUCCU",
+    "AUCNS",
+    "AUCQP",
+    "AUDAM",
+    "AUDPO",
+    "AUDRW",
+    "AUEPR",
+    "AUFRE",
+    "AUGET",
+    "AUGEX",
+    "AUGLT",
+    "AUGOV",
+    "AUHBA",
+    "AUHPT",
+    "AUJEB",
+    "AUKGC",
+    "AUKLP",
+    "AUKRB",
+    "AULST",
+    "AULUC",
+    "AUMEL",
+    "AUMIB",
+    "AUMKY",
+    "AUMOU",
+    "AUNTL",
+    "AUONS",
+    "AUPAE",
+    "AUPBY",
+    "AUPGI",
+    "AUPHE",
+    "AUPHU",
+    "AUPKL",
+    "AUPLA",
+    "AUPLO",
+    "AUPPI",
+    "AUPTD",
+    "AUPTJ",
+    "AUPTL",
+    "AUPWL",
+    "AUQBW",
+    "AUQDN",
+    "AUSTA",
+    "AUSYD",
+    "AUTHE",
+    "AUTIS",
+    "AUTSV",
+    "AUUSL",
+    "AUWAL",
+    "AUWEI",
+    "AUWEP",
+    "AUWHL",
+    "AUWMB",
+    "AUWYA",
+    "AUWYN",
+    "BDCGP",
+    "BEANR",
+    "BRMAO",
+    "BRREC",
+    "BRSSZ",
+    "CAMTR",
+    "CAVAN",
+    "CLPUQ",
+    "CNDAL",
+    "CNFZG",
+    "CNGGZ",
+    "CNLYG",
+    "CNNBO",
+    "CNNJI",
+    "CNNTG",
+    "CNQIN",
+    "CNQZH",
+    "CNQZL",
+    "CNRZH",
+    "CNSGH",
+    "CNSHK",
+    "CNTAC",
+    "CNTGS",
+    "CNTXG",
+    "CNXMG",
+    "CNYIK",
+    "CNYPG",
+    "CNYTG",
+    "CNYTN",
+    "CNZPU",
+    "COCTG",
+    "CRPMN",
+    "CYLMS",
+    "DEBRV",
+    "DEHAM",
+    "DEKEL",
+    "ECGYE",
+    "EGALY",
+    "EGPSD",
+    "ESAGP",
+    "ESALG",
+    "ESBCN",
+    "ESCAD",
+    "ESIBZ",
+    "ESLPA",
+    "ESVLC",
+    "FRCER",
+    "FRLEH",
+    "FRNCE",
+    "GBBEL",
+    "GBDVR",
+    "GBFXT",
+    "GBLGP",
+    "GBLIV",
+    "GBLON",
+    "GBSOU",
+    "GBTIL",
+    "GHTEM",
+    "GRPIR",
+    "GRRHO",
+    "GTPBR",
+    "HKHKG",
+    "IDBOA",
+    "IDGRE",
+    "IDJKT",
+    "IDSRG",
+    "IDSUB",
+    "IECOB",
+    "IEMTL",
+    "ILASH",
+    "ILHFA",
+    "INMUN",
+    "INNSA",
+    "IRBND",
+    "ISAKU",
+    "ITGIT",
+    "ITGOA",
+    "ITVCE",
+    "JMKIN",
+    "JPHKD",
+    "JPHKT",
+    "JPMOJ",
+    "JPNGO",
+    "JPOSA",
+    "JPSMZ",
+    "JPTYO",
+    "JPUKB",
+    "JPYOK",
+    "KEMBA",
+    "KNBAS",
+    "KRINC",
+    "KRPUS",
+    "LKCMB",
+    "LTKLJ",
+    "LVRIX",
+    "MACAS",
+    "MAPTM",
+    "MTMAR",
+    "MXCZM",
+    "MXLZC",
+    "MXZLO",
+    "MYPEN",
+    "MYPKG",
+    "MYTPP",
+    "NLAMS",
+    "NLRTM",
+    "NZAKA",
+    "NZAKL",
+    "NZBLU",
+    "NZGIS",
+    "NZGMN",
+    "NZLYT",
+    "NZMCY",
+    "NZNPE",
+    "NZNPL",
+    "NZNSN",
+    "NZOPX",
+    "NZORR",
+    "NZPCN",
+    "NZTIU",
+    "NZTKH",
+    "NZTRG",
+    "NZWAG",
+    "NZWHR",
+    "NZWLG",
+    "NZWRE",
+    "NZWSZ",
+    "OMSLL",
+    "PABLB",
+    "PACTB",
+    "PECLL",
+    "PFPPT",
+    "PHMNL",
+    "PKKHI",
+    "PLGDN",
+    "PRSJU",
+    "PTLEI",
+    "PTLIS",
+    "RUVVO",
+    "SADMM",
+    "SAJED",
+    "SESTO",
+    "SGKEP",
+    "TGLFW",
+    "THBKK",
+    "THLCH",
+    "THSBP",
+    "TRAMR",
+    "TRIZT",
+    "TRTEK",
+    "TWKEL",
+    "TWKHH",
+    "TWTPE",
+    "TWTXG",
+    "UABGD",
+    "UAERD",
+    "UAFEO",
+    "UAILK",
+    "UAIZM",
+    "UAKEH",
+    "UAKHE",
+    "UAMPW",
+    "UANLV",
+    "UAOCT",
+    "UAODS",
+    "UARNI",
+    "UASKD",
+    "UASVP",
+    "UAUDY",
+    "UAYAL",
+    "UAYZE",
+    "UAZKA",
+    "USBOS",
+    "USCHS",
+    "USHOU",
+    "USJAX",
+    "USKWH",
+    "USLAX",
+    "USLGB",
+    "USMSY",
+    "USNYC",
+    "USOAK",
+    "USORF",
+    "USPCV",
+    "USPEF",
+    "USSAV",
+    "USSEA",
+    "USTPA",
+    "VNDAD",
+    "VNHPH",
+    "VNPHU",
+    "VNSGN",
+    "ZACPT",
+    "ZADUR",
+    "ZAPLZ"
+  ],
+  "profile": {
+    "checks": "water endpoints, geometry markers, distance, fairway and clearance diagnostics",
+    "coordinateOrder": "code, latitude, longitude",
+    "coordinateSource": "port-controls.csv with exact directory matches resolved by code",
+    "endpointKind": "port",
+    "entry": "GetRouteAsync",
+    "options": "default"
+  }
+}

@@ -15,7 +15,7 @@ internal static class CoastalData
     private static GeographicLayers Layers => Default.Value;
 
     // A regional layer applies only inside its declared verified spatial window.
-    private sealed record GeographicWindow(Envelope Bounds, string Resource, bool AdaptiveClearance);
+    internal sealed record GeographicWindow(Envelope Bounds, string Resource, bool AdaptiveClearance);
 
     // Resource roles remain distinct so port-route allowances cannot leak into strict validation.
     private sealed record GeographicLayers(
@@ -144,7 +144,7 @@ internal static class CoastalData
         }
     }
 
-    private static GeographicWindow ReadWindow(JsonElement replacement)
+    internal static GeographicWindow ReadWindow(JsonElement replacement)
     {
         var bounds = replacement.GetProperty("bounds").EnumerateArray().Select(value => value.GetDouble()).ToArray();
         if (bounds.Length != 4 || bounds.Any(value => !double.IsFinite(value)) ||
@@ -160,7 +160,7 @@ internal static class CoastalData
         );
     }
 
-    private static double ReadPositiveBuffer(JsonElement value)
+    internal static double ReadPositiveBuffer(JsonElement value)
     {
         var buffer = value.GetDouble();
         return double.IsFinite(buffer) && buffer > 0 ? buffer : throw new InvalidDataException("Invalid geographic corridor buffer.");

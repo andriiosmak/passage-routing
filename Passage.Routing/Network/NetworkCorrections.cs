@@ -10,13 +10,17 @@ internal static class NetworkCorrections
     private static readonly Lazy<NetworkDefinition> Default = new(LoadDefinition);
 
     // The source graph corrections and passage exclusions share the same pinned network data.
-    private sealed record NetworkDefinition(JsonElement Corrections, IReadOnlySet<string> ExcludedPassages);
+    internal sealed record NetworkDefinition(JsonElement Corrections, IReadOnlySet<string> ExcludedPassages);
 
     private static NetworkDefinition LoadDefinition()
     {
         using var stream = RoutingData.Open("Passage.Routing.NetworkCorrections");
         using var document = JsonDocument.Parse(stream);
-        var data = document.RootElement;
+        return ReadDefinition(document.RootElement);
+    }
+
+    internal static NetworkDefinition ReadDefinition(JsonElement data)
+    {
         var excluded = data.GetProperty("excludedPassages").EnumerateArray()
             .Select(value => value.GetString() ?? throw new InvalidDataException("Invalid excluded network passage."))
             .ToFrozenSet(StringComparer.Ordinal);
