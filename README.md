@@ -101,8 +101,11 @@ Malformed codes throw `ArgumentException`. A well-formed code missing from
 the directory throws `KeyNotFoundException`.
 
 The embedded [directory](Passage.Routing/Network/Data/Graph/port-coordinates.json)
-contains 3,316 mappings based on the local PassageAPI Ports table at migration
-`20261226140000_AlignColneShipApproach`. Values are `[longitude, latitude]`.
+contains 3,342 mappings sourced from the PassageAPI Ports table after
+`20261226160000_AlignGlobalCargoPorts`, before coordinate removal. Values are
+`[longitude, latitude]`. Verify both sets of codes by piping a one-code-per-line
+export of `SELECT "Unlocode" FROM "Ports"` to `python3 scripts/verify-port-codes.py`.
+Singapore (SGSIN) and Keppel (SGKEP) have separate water positions.
 `MaritimeRouteService.CreateAsync()` builds the in-memory index once during startup.
 Calling `RouteStop.Port("AUSYD")` first builds the same index on demand.
 The Liepaja entry uses the water endpoint from the indexed Liepaja–Ventspils route.
@@ -138,7 +141,9 @@ var router = await MaritimeRouteService.CreateAsync(compareAlternativeRoutes: tr
 ```
 
 For hosted applications use `builder.Services.AddPassageRouting(compareAlternativeRoutes: true)`.
-The comparison shares the 55-second budget with the initial calculation.
+A first route carrying a validation warning can be returned in default mode.
+Comparison can replace it with a clear bypass. The comparison uses whatever
+time remains in the 55-second window after the first calculation.
 The setting forms part of `ValidationIdentity` for cached routes.
 
 ## Deployment and offline use

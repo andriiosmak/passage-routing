@@ -62,7 +62,8 @@ public sealed class PortRegressionTests(
     [Fact]
     public void Singapore_to_Ust_Luga_keeps_a_continuous_checked_offshore_run_after_refinement()
     {
-        var from = RouteStop.Port(1.2549245, 103.7802752);
+        var from = RouteStop.Port("SGSIN");
+        Assert.Equal(RouteStop.Port(1.2549245, 103.7802752), from);
         var to = RouteStop.Port(59.6774934, 28.4096179);
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         var leg = fixture.Service.CalculateRoute([from, to], deadline.Token).Legs.Single();

@@ -86,6 +86,13 @@ public sealed class PortDirectoryTests
 
     [Xunit.Trait("Suite", "Contracts")]
     [Theory]
+    [InlineData("SGSIN", 1.2549245, 103.7802752)]
+    [InlineData("SGKEP", 1.2655, 103.837)]
+    [InlineData("INKRI", 14.2495041, 80.1264043)]
+    [InlineData("INKTP", 13.306944444, 80.352222222)]
+    [InlineData("USPIE", 27.766667, -82.616667)]
+    [InlineData("RULED", 59.8806316, 30.2182511)]
+    [InlineData("GBLON", 51.46585093609587, 0.2542664923003742)]
     [InlineData("AUSYD", -33.854167, 151.2)]
     [InlineData("CA345", 46.733333, -84.5)]
     public void Code_resolves_to_the_stored_port(string code, double latitude, double longitude)

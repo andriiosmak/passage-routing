@@ -629,8 +629,16 @@ Passage.Routing.Tests.PortApproachRegressionTests.Satellite_audit_regressions_co
 Passage.Routing.Tests.PortApproachRegressionTests.Yangtze_ports_share_the_river_without_an_offshore_detour
 Passage.Routing.Tests.PortDirectoryTests.Code_resolves_to_the_stored_port(code: "AUSYD", latitude: -33.854166999999997, longitude: 151.19999999999999)
 Passage.Routing.Tests.PortDirectoryTests.Code_resolves_to_the_stored_port(code: "CA345", latitude: 46.733333000000002, longitude: -84.5)
+Passage.Routing.Tests.PortDirectoryTests.Code_resolves_to_the_stored_port(code: "GBLON", latitude: 51.465850936095869, longitude: 0.25426649230037418)
+Passage.Routing.Tests.PortDirectoryTests.Code_resolves_to_the_stored_port(code: "INKRI", latitude: 14.249504099999999, longitude: 80.126404300000004)
+Passage.Routing.Tests.PortDirectoryTests.Code_resolves_to_the_stored_port(code: "INKTP", latitude: 13.306944444000001, longitude: 80.352222221999995)
+Passage.Routing.Tests.PortDirectoryTests.Code_resolves_to_the_stored_port(code: "RULED", latitude: 59.880631600000001, longitude: 30.2182511)
+Passage.Routing.Tests.PortDirectoryTests.Code_resolves_to_the_stored_port(code: "SGKEP", latitude: 1.2655000000000001, longitude: 103.837)
+Passage.Routing.Tests.PortDirectoryTests.Code_resolves_to_the_stored_port(code: "SGSIN", latitude: 1.2549245, longitude: 103.78027520000001)
+Passage.Routing.Tests.PortDirectoryTests.Code_resolves_to_the_stored_port(code: "USPIE", latitude: 27.766667000000002, longitude: -82.616667000000007)
 Passage.Routing.Tests.PortDirectoryTests.Coordinate_identifier_is_metadata
 Passage.Routing.Tests.PortDirectoryTests.Five_ports_produce_four_ordered_legs
+Passage.Routing.Tests.PortDirectoryTests.Latvian_ports_use_the_reviewed_water_points
 Passage.Routing.Tests.PortDirectoryTests.Rejects_malformed_codes(code: " ")
 Passage.Routing.Tests.PortDirectoryTests.Rejects_malformed_codes(code: " AUSYD")
 Passage.Routing.Tests.PortDirectoryTests.Rejects_malformed_codes(code: "!@#$%")
