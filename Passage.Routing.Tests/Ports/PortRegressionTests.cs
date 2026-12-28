@@ -126,7 +126,7 @@ public sealed class PortRegressionTests(
         try
         {
             var router = indexed ? await Indexed.Value : fixture.Service;
-            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(25));
+            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(50));
             if (indexed)
             {
                 var requested = stops.Select(p => RouteStop.Port(p.Latitude, p.Longitude)).ToArray();

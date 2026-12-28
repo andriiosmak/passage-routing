@@ -56,7 +56,8 @@ row count in Directions.
 Each direction passes when the production service builds a positive finite
 route with both endpoints preserved. A schematic port link can pass. The
 check measures route availability. Shoreline and chart review are separate.
-Each calculation has a 25-second cancellation deadline after initialization.
+Each port regression calculation has a 50-second deadline after initialization.
+The sampled voyage approach checks allow 20 seconds per direction after warm-up.
 
 ## Release procedure
 

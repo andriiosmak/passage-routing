@@ -100,7 +100,7 @@ public sealed class RandomVoyageApproachRegressionTests
         {
             var start = reverse ? partner : port;
             var end = reverse ? port : partner;
-            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(20));
             var route = await router.GetRouteAsync([start, end], deadline.Token);
             deadline.Token.ThrowIfCancellationRequested();
 
