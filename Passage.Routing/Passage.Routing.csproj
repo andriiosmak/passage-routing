@@ -1,11 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <PrepareOutput Condition="'$(ArtifactsPath)' == ''">../Tools/Passage.Routing.Prepare/bin/$(Configuration)/$(TargetFramework)</PrepareOutput>
+    <PrepareOutput Condition="'$(ArtifactsPath)' != ''">$(ArtifactsPath)/bin/Passage.Routing.Prepare/$(Configuration.ToLowerInvariant())</PrepareOutput>
     <Nullable>enable</Nullable>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**</DefaultItemExcludes>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Passage.Routing</AssemblyName>
     <RootNamespace>Passage.Routing</RootNamespace>
-    <Version>0.10.0</Version>
+    <Version>0.11.0</Version>
     <Authors>Andrii Osmak</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/andriiosmak/passage-routing</RepositoryUrl>
@@ -20,7 +23,7 @@
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.12" />
     <ProjectReference Include="../Tools/Passage.Routing.Prepare/Passage.Routing.Prepare.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
     <None Update="buildTransitive/Passage.Routing.targets" Pack="true" PackagePath="buildTransitive/Passage.Routing.targets" />
-    <None Include="../Tools/Passage.Routing.Prepare/bin/$(Configuration)/net10.0/Passage.Routing.Prepare.dll;../Tools/Passage.Routing.Prepare/bin/$(Configuration)/net10.0/Passage.Routing.Prepare.runtimeconfig.json" Pack="true" PackagePath="tools/" />
+    <None Include="$(PrepareOutput)/Passage.Routing.Prepare.dll;$(PrepareOutput)/Passage.Routing.Prepare.runtimeconfig.json" Pack="true" PackagePath="tools/" />
     <None Update="Network/Data/External/*/*/manifest.json" Pack="true" PackagePath="tools/manifest.json" />
     <PackageReference Include="NetTopologySuite" Version="2.6.0" />
     <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.12" />
@@ -164,6 +167,7 @@
     <EmbeddedResource Include="Network/Data/Geography/Water/water-jinjiang-osm.wkb.gz" LogicalName="Passage.Routing.JinjiangWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-dniester-osm.wkb.gz" LogicalName="Passage.Routing.DniesterWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-pasur-osm.wkb.gz" LogicalName="Passage.Routing.PasurWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-mapped-estuaries.wkb.gz" LogicalName="Passage.Routing.MappedEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-hampton-noaa.wkb.gz" LogicalName="Passage.Routing.HamptonWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-st-lawrence-osm.wkb.gz" LogicalName="Passage.Routing.SaintLawrenceWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-haiphong-osm.wkb.gz" LogicalName="Passage.Routing.HaiphongWater" />

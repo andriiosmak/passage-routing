@@ -8,7 +8,7 @@ namespace Passage.Routing.Coastal;
 // Connects actual ports and replaces unsafe network chords with checked coastal detours.
 internal sealed class CoastalRouteRefiner(Coastline coastline)
 {
-    private const double MaximumImplicitPortAnchorKilometers = 5;
+    internal const double MaximumImplicitPortAnchorKilometers = 5;
 
     internal IReadOnlyList<GeoPoint> Refine(IReadOnlyList<GeoPoint> network, GeoPoint start, GeoPoint end, CancellationToken token, bool startIsCoordinate = false, bool endIsCoordinate = false)
     {
@@ -62,7 +62,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
         if (junction is null || GeographicDistance.Kilometers(exit, junction) > MaximumImplicitPortAnchorKilometers ||
             !coastline.CanTravel(exit, junction) || !coastline.PreservesMappedRestrictions(exit, junction) ||
             !StrictGeography.Shared.CanTravel(exit, junction, token) ||
-            GlobalLandReference.Shared?.IsClear(exit, junction, 0, token) != true)
+            OpenSeaClearanceConfiguration.RoutingIndex?.IsClear(exit, junction, 0, token) != true)
         {
             return null;
         }
@@ -188,7 +188,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
                     !coastline.CanTravel(coordinate, projection) ||
                     !coastline.PreservesMappedRestrictions(coordinate, projection) ||
                     !StrictGeography.Shared.CanTravel(coordinate, projection, token) ||
-                    GlobalLandReference.Shared?.IsClear(coordinate, projection, 0, token) != true)
+                    OpenSeaClearanceConfiguration.RoutingIndex?.IsClear(coordinate, projection, 0, token) != true)
                 {
                     continue;
                 }
@@ -206,7 +206,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
                     GeographicDistance.Kilometers(coordinate, gateway) < attachment &&
                     coastline.CanTravel(exit, coordinate) && coastline.PreservesMappedRestrictions(exit, coordinate) &&
                     StrictGeography.Shared.CanTravel(exit, coordinate, token) &&
-                    GlobalLandReference.Shared?.IsClear(exit, coordinate, 0, token) == true)
+                    OpenSeaClearanceConfiguration.RoutingIndex?.IsClear(exit, coordinate, 0, token) == true)
                 {
                     return guide.Reverse().ToArray();
                 }
@@ -217,7 +217,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
         if (junction is null || GeographicDistance.Kilometers(coordinate, junction) > MaximumImplicitPortAnchorKilometers ||
             !coastline.CanTravel(coordinate, junction) || !coastline.PreservesMappedRestrictions(coordinate, junction) ||
             !StrictGeography.Shared.CanTravel(coordinate, junction, token) ||
-            GlobalLandReference.Shared?.IsClear(coordinate, junction, 0, token) != true)
+            OpenSeaClearanceConfiguration.RoutingIndex?.IsClear(coordinate, junction, 0, token) != true)
         {
             return null;
         }
@@ -263,8 +263,13 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
                 }
             }
         }
-        if (strict) throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.ValidationUncertain);
-        return coastline.ResolvePort(marker, shorelineOnly);
+        if (!strict)
+        {
+            var fallback = coastline.ResolvePort(marker, shorelineOnly);
+            if (GeographicDistance.Kilometers(marker, fallback) <= MaximumImplicitPortAnchorKilometers)
+                return fallback;
+        }
+        throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.ValidationUncertain);
     }
 
     private IEnumerable<GeoPoint> ApplyPortApproaches(IEnumerable<GeoPoint> waypoints, GeoPoint start, GeoPoint end)

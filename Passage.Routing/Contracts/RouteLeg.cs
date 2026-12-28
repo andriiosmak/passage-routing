@@ -8,5 +8,7 @@ public sealed record RouteLeg(
     double DistanceNauticalMiles
 )
 {
+    /// <summary>Historical payloads default to Unknown. Only IndexedClear certifies full index checks.</summary>
+    public RouteValidationStatus ValidationStatus { get; init; }
     public bool ValidationUncertain { get; init; }
 }

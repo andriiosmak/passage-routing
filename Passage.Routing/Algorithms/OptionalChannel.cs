@@ -22,7 +22,7 @@ internal static class OptionalChannel
         CancellationToken token,
         IReadOnlyList<GeoPoint>? refined = null
     ) {
-        if (path.Count < 2 || GlobalLandReference.Shared is not { } index) return null;
+        if (path.Count < 2 || OpenSeaClearanceConfiguration.RoutingIndex is not { } index) return null;
         var shore = index.ForSearch();
         var firstOpen = 0;
         var lastOpen = path.Count - 1;

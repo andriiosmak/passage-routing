@@ -5,7 +5,6 @@ using NetTopologySuite.Geometries.Utilities;
 using NetTopologySuite.Operation.Union;
 using Passage.Routing.Contracts;
 using Passage.Routing.Geography;
-using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -26,8 +25,6 @@ internal sealed class GlobalLandReference
 
     private const double CoverageNorth = 83.665;
     private const double BufferKilometersPerDegree = 110;
-    private static readonly object Sync = new();
-    private static GlobalLandReference? active;
     private static readonly Lazy<bool> NativeProvider = new(
         () =>
         {
@@ -46,27 +43,59 @@ internal sealed class GlobalLandReference
     // Reuse complete inspections for final validation and diagnostics within this search only.
     private readonly Dictionary<(GeoPoint Start, GeoPoint End), (SegmentStatus Status, double LandOverlapKilometers)> landChecks = [];
     private int cachedBytes;
+    internal int CachedPolygonCount => searchPolygons?.Count ?? 0;
+    private bool polygonLimitReached;
 
-    internal GlobalLandReference(string path) => this.path = path;
+    private string? verifiedDigest;
+    internal string? VerifiedDigest => verifiedDigest?.ToLowerInvariant();
+    internal GlobalLandReference(string path) => this.path = Path.GetFullPath(path);
 
     // Only used by a single route search. The shared reference never retains polygons.
     internal GlobalLandReference ForSearch(Coastline? coastline = null, bool strict = false) =>
-        new(path) { searchPolygons = [], regionalWater = coastline, requireStrictWater = strict };
+        new(path) { searchPolygons = [], regionalWater = coastline, requireStrictWater = strict, verifiedDigest = verifiedDigest };
 
-    internal static GlobalLandReference? Shared
+
+    private static readonly Registry ProcessIndex = new();
+    internal static GlobalLandReference? Shared => ProcessIndex.Shared;
+    internal static void Register(string path, string digest) => ProcessIndex.Register(path, digest);
+
+    // Services snapshot a verified reference. Index registration can be tested in isolation.
+    internal sealed class Registry(Func<GlobalLandReference?>? probe = null)
     {
-        get
+        private readonly object sync = new();
+        private GlobalLandReference? active;
+        private long retryAfter = long.MinValue;
+        private string? failedOverride;
+
+        internal GlobalLandReference? Shared
         {
-            lock (Sync) return active ??= CreateDefault();
+            get
+            {
+                lock (sync)
+                {
+                    if (active is not null) return active;
+                    var configured = Environment.GetEnvironmentVariable("PASSAGE_GLOBAL_LAND_INDEX_PATH");
+                    if (configured == failedOverride && Environment.TickCount64 < retryAfter) return null;
+                    active = probe is null ? CreateDefault() : probe();
+                    failedOverride = configured;
+                    retryAfter = Environment.TickCount64 + 30_000;
+                    return active;
+                }
+            }
         }
-    }
 
-    internal static void Register(string path, string digest)
-    {
-        lock (Sync)
+        internal void Register(string path, string digest)
         {
-            if (active != null && active.path != path) throw new InvalidOperationException("Another shoreline is active.");
-            active ??= CreateDefault(path, digest) ?? throw new InvalidDataException("Unsupported shoreline.");
+            lock (sync)
+            {
+                if (active is not null)
+                {
+                    if (!string.Equals(active.verifiedDigest, digest, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidOperationException("Another shoreline digest is active.");
+                    if (active.path == Path.GetFullPath(path)) return;
+                }
+                active = CreateDefault(path, digest) ?? throw new InvalidDataException("Unsupported shoreline.");
+            }
         }
     }
 
@@ -77,7 +106,7 @@ internal sealed class GlobalLandReference
         {
             if (!File.Exists(path))
             {
-                Console.Error.WriteLine($"OpenSeaClearance global reference unavailable: configured index was not found at {path}.");
+                OpenSeaClearanceDiagnostics.Trace($"OpenSeaClearance global reference unavailable: configured index was not found at {path}.");
                 return null;
             }
         }
@@ -87,7 +116,7 @@ internal sealed class GlobalLandReference
         }
         if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
         {
-            Console.Error.WriteLine($"OpenSeaClearance global reference unavailable: index was not found at {path}.");
+            OpenSeaClearanceDiagnostics.Trace($"OpenSeaClearance global reference unavailable: index was not found at {path}.");
             return null;
         }
         try
@@ -103,9 +132,10 @@ internal sealed class GlobalLandReference
                 using var manifest = JsonDocument.Parse(File.ReadAllBytes(manifestPath));
                 using var index = File.OpenRead(path);
                 var expected = manifest.RootElement.GetProperty("index_sha256").GetString();
-                if (!string.Equals(Convert.ToHexString(SHA256.HashData(index)), expected, StringComparison.OrdinalIgnoreCase))
+                digest = Convert.ToHexString(SHA256.HashData(index));
+                if (!string.Equals(digest, expected, StringComparison.OrdinalIgnoreCase))
                 {
-                    Console.Error.WriteLine("OpenSeaClearance global reference unavailable: index checksum mismatch.");
+                    OpenSeaClearanceDiagnostics.Trace("OpenSeaClearance global reference unavailable: index checksum mismatch.");
                     return null;
                 }
             }
@@ -121,28 +151,29 @@ internal sealed class GlobalLandReference
                 """;
             if (!string.Equals(command.ExecuteScalar() as string, "1", StringComparison.Ordinal))
             {
-                Console.Error.WriteLine("OpenSeaClearance global reference unavailable: unsupported schema or incomplete coverage metadata.");
+                OpenSeaClearanceDiagnostics.Trace("OpenSeaClearance global reference unavailable: unsupported schema or incomplete coverage metadata.");
                 return null;
             }
-            return new(path);
+            return new(path) { verifiedDigest = digest };
         }
-        catch (Exception exception)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or SqliteException
+            or JsonException or InvalidDataException or KeyNotFoundException)
         {
-            Console.Error.WriteLine($"OpenSeaClearance global reference unavailable: {exception.Message}");
+            OpenSeaClearanceDiagnostics.Trace($"OpenSeaClearance global reference unavailable: {exception.Message}");
             return null;
         }
     }
 
     internal static string FindDefaultPath(string baseDirectory)
     {
-        var hostPath = Path.Combine(baseDirectory, "data", "open-sea", "2026-12-22", "land-index.sqlite");
+        var hostPath = Path.Combine(baseDirectory, "data", "open-sea", ShorelineCache.Version, "land-index.sqlite");
         if (File.Exists(hostPath)) return hostPath;
 
         for (var directory = new DirectoryInfo(baseDirectory); directory is not null; directory = directory.Parent)
         {
-            var projectPath = Path.Combine(directory.FullName, "Passage.Routing", "Network", "Data", "External", "land-polygons-split-4326", "2026-12-22", "land-index.sqlite");
+            var projectPath = Path.Combine(directory.FullName, "Passage.Routing", "Network", "Data", "External", "land-polygons-split-4326", ShorelineCache.Version, "land-index.sqlite");
             if (File.Exists(projectPath)) return projectPath;
-            var movedLibraryPath = Path.Combine(directory.FullName, "Network", "Data", "External", "land-polygons-split-4326", "2026-12-22", "land-index.sqlite");
+            var movedLibraryPath = Path.Combine(directory.FullName, "Network", "Data", "External", "land-polygons-split-4326", ShorelineCache.Version, "land-index.sqlite");
             if (File.Exists(movedLibraryPath)) return movedLibraryPath;
         }
         return hostPath;
@@ -263,8 +294,10 @@ internal sealed class GlobalLandReference
             var clearanceDeficient = false;
             var landIntersection = false;
             var landIntersections = new List<Geometry>();
-            using var connection = Open(path);
-            foreach (var shift in new[] { -360d, 0d, 360d })
+            // A hit in every spatial window needs no native handle. Share one read-only
+            // connection across cache misses on both sides of the antimeridian.
+            using var connection = new InspectionConnection(path);
+            for (var shift = -360d; shift <= 360d; shift += 360d)
             {
                 if (minLon + shift > 180 || maxLon + shift < -180) continue;
                 var shiftedLine = shift == 0 ? line : AffineTransformation.TranslationInstance(shift, 0).Transform(line);
@@ -312,8 +345,9 @@ internal sealed class GlobalLandReference
         {
             throw;
         }
-        catch (Exception)
+        catch (Exception error) when (error is SqliteException or IOException or InvalidDataException or UnauthorizedAccessException)
         {
+            OpenSeaClearanceDiagnostics.Record("inspection-failed", details: error.GetType().Name);
             return (SegmentStatus.Unavailable, 0);
         }
     }
@@ -341,16 +375,28 @@ internal sealed class GlobalLandReference
         if (searchPolygons?.TryGetValue(id, out var cached) == true) return cached;
         var record = reader.GetFieldValue<byte[]>(1);
         var polygon = ReadPolygon(record);
-        if (searchPolygons is not null && record.Length <= 8_000_000 - cachedBytes)
+        if (searchPolygons is not null && searchPolygons.Count < 4096 && record.Length <= 8_000_000 - cachedBytes)
         {
             searchPolygons.Add(id, polygon);
             cachedBytes += record.Length;
         }
+        else if (searchPolygons is not null)
+        {
+            // Keep uncached geometry out of retained windows even on subsequent misses.
+            polygonLimitReached = true;
+        }
         return polygon;
     }
 
+    private sealed class InspectionConnection(string path) : IDisposable
+    {
+        private SqliteConnection? active;
+        internal SqliteConnection Value => active ??= Open(path);
+        public void Dispose() => active?.Dispose();
+    }
+
     private IEnumerable<Geometry> NearbyPolygons(
-        SqliteConnection connection,
+        InspectionConnection connection,
         double west,
         double east,
         double south,
@@ -358,21 +404,21 @@ internal sealed class GlobalLandReference
         CancellationToken token
     ) {
         var reuseWindow = searchPolygons is not null && east - west < 0.7 && north - south < 0.7;
-        if (!reuseWindow) return ReadPolygons(connection, west, east, south, north, token);
+        if (!reuseWindow) return ReadPolygons(connection.Value, west, east, south, north, token);
         const int divisions = 4;
         var key = ((int)Math.Floor(west * divisions), (int)Math.Ceiling(east * divisions),
             (int)Math.Floor(south * divisions), (int)Math.Ceiling(north * divisions));
         if (!searchWindows.TryGetValue(key, out var polygons))
         {
             polygons = ReadPolygons(
-                connection,
+                connection.Value,
                 (double)key.Item1 / divisions,
                 (double)key.Item2 / divisions,
                 (double)key.Item3 / divisions,
                 (double)key.Item4 / divisions,
                 token
             ).ToArray();
-            if (searchWindows.Count < 128 && polygons.Length < 256 && cachedBytes < 6_000_000) searchWindows[key] = polygons;
+            if (!polygonLimitReached && searchWindows.Count < 128 && polygons.Length < 256 && cachedBytes < 6_000_000) searchWindows[key] = polygons;
         }
         var exactBounds = new Envelope(west, east, south, north);
         return polygons.Where(polygon => polygon.EnvelopeInternal.Intersects(exactBounds));
@@ -400,52 +446,6 @@ internal sealed class GlobalLandReference
         }
     }
 
-    internal static Geometry ReadPolygon(byte[] record)
-    {
-        var span = record.AsSpan();
-        var shapeType = BinaryPrimitives.ReadInt32LittleEndian(span);
-        if (shapeType is not (5 or 15 or 25)) throw new InvalidDataException("Unsupported indexed land shape.");
-        var parts = BinaryPrimitives.ReadInt32LittleEndian(span[36..]);
-        var points = BinaryPrimitives.ReadInt32LittleEndian(span[40..]);
-        var offsetsAt = 44;
-        var pointsAt = checked(offsetsAt + parts * 4);
-        if (parts <= 0 || points <= 0 || pointsAt + points * 16 > span.Length) throw new InvalidDataException("Malformed indexed land polygon.");
-        var rings = new List<LinearRing>(parts);
-        var factory = new GeometryFactory();
-        for (var part = 0; part < parts; part++)
-        {
-            var first = BinaryPrimitives.ReadInt32LittleEndian(span[(offsetsAt + part * 4)..]);
-            var last = part + 1 < parts ? BinaryPrimitives.ReadInt32LittleEndian(span[(offsetsAt + (part + 1) * 4)..]) : points;
-            var coordinates = new Coordinate[last - first];
-            for (var i = first; i < last; i++)
-            {
-                var offset = pointsAt + i * 16;
-                coordinates[i - first] = new(BitConverter.Int64BitsToDouble(BinaryPrimitives.ReadInt64LittleEndian(span[offset..])), BitConverter.Int64BitsToDouble(BinaryPrimitives.ReadInt64LittleEndian(span[(offset + 8)..])));
-            }
-            rings.Add(factory.CreateLinearRing(coordinates));
-        }
-        // Shapefile ring winding is clockwise for shells and counter-clockwise for holes.
-        var shells = rings.Where(ring => SignedArea(ring.Coordinates) < 0).ToList();
-        var holes = rings.Where(ring => SignedArea(ring.Coordinates) >= 0).ToList();
-        if (shells.Count == 0) shells.AddRange(holes);
-        var polygons = shells.Select(shell => factory.CreatePolygon(shell)).ToArray();
-        foreach (var hole in holes)
-        {
-            if (polygons.Any(polygon => polygon.ExteriorRing.EqualsTopologically(hole))) continue;
-            var owner = polygons.Where(polygon => polygon.Covers(hole.InteriorPoint)).OrderBy(polygon => polygon.Area).FirstOrDefault();
-            if (owner is not null)
-            {
-                var index = Array.IndexOf(polygons, owner);
-                polygons[index] = factory.CreatePolygon((LinearRing)owner.ExteriorRing, owner.InteriorRings.Cast<LinearRing>().Append(hole).ToArray());
-            }
-        }
-        return polygons.Length == 1 ? polygons[0] : factory.CreateMultiPolygon(polygons);
-    }
+    internal static Geometry ReadPolygon(byte[] record) => ShorelinePolygonReader.ReadPolygon(record);
 
-    private static double SignedArea(Coordinate[] coordinates)
-    {
-        double area = 0;
-        for (var i = 0; i < coordinates.Length - 1; i++) area += coordinates[i].X * coordinates[i + 1].Y - coordinates[i + 1].X * coordinates[i].Y;
-        return area / 2;
-    }
 }

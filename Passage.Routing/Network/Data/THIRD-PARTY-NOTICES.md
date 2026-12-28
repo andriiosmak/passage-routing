@@ -370,3 +370,13 @@ The Belém and Nueva Palmira approaches use © OpenStreetMap contributors,
 water polygons clipped to the approach neighbourhoods (zoom 12, water layer).
 The clip limits coverage. Only the mapped water inside the clip contributes
 to the shoreline check.
+
+## Mapped estuaries and harbour approaches
+
+The water layer `water-mapped-estuaries.wkb.gz`, the retained source feature
+`mapped-estuaries.geojson` and corresponding approach coordinates derive from
+[OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [OpenMapTiles](https://openmaptiles.org/) water layer was supplied by
+[OpenFreeMap](https://openfreemap.org/). The geographic feature and source tile
+hashes accompany the data tools. See the data README for regeneration instructions.

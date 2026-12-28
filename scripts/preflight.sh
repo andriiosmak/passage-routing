@@ -6,20 +6,13 @@ case "${1:-}" in
     *) echo "Usage: bash scripts/preflight.sh routes|release|full" >&2; exit 2 ;;
 esac
 trap 'echo "Failed $1 at line $LINENO. Reproduce with bash scripts/preflight.sh $1. See Passage.Routing.Tests/TestResults." >&2' ERR
-index=Passage.Routing/Network/Data/External/land-polygons-split-4326/2026-12-22/land-index.sqlite
+index=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); from shoreline import manifest; print(manifest.parent / "land-index.sqlite")')
 if [[ ! -f "$index" && -n ${SOL_INDEX_ROOT:-} ]]; then
     mkdir -p "$(dirname "$index")"
     cp "$SOL_INDEX_ROOT/$index" "$index"
 fi
 if [[ ! -f "$index" ]]; then
-    echo "Run bash scripts/test-index.sh download then echo "Starting $1 at $(date -u +%FT%TZ) in $PWD"
-if [[ -n ${SOL_CANDIDATE:-} ]]; then
-    echo "Candidate $SOL_CANDIDATE"
-elif git rev-parse --verify HEAD >/dev/null 2>&1; then
-    git rev-parse HEAD
-    git status --porcelain
-fi
-bash scripts/test-index.sh verify" >&2
+    echo "Missing shoreline index. Run bash scripts/test-index.sh download then bash scripts/test-index.sh verify" >&2
     exit 1
 fi
 echo "Starting $1 at $(date -u +%FT%TZ) in $PWD"
@@ -33,6 +26,7 @@ bash scripts/test-index.sh verify
 python3 Passage.Routing/Network/Data/verify-assets.py
 python3 scripts/port-catalogue.py
 python3 scripts/test-reconciliation.py
+python3 scripts/test-port-results.py
 bash scripts/test-pre-push.sh
 unset PASSAGE_GLOBAL_LAND_INDEX_PATH
 # Offline creation passes allowDownload=false. The retry tests inject their own in-memory transfer.
@@ -68,12 +62,6 @@ else
     [[ $failed == 0 ]] || exit 1
 fi
 version=$(dotnet msbuild Passage.Routing/Passage.Routing.csproj -getProperty:Version)
-# The package includes the preparation utility from its conventional Release path.
-# Copy the exact tool built for this run instead of accepting an old bin directory.
-prepare=Tools/Passage.Routing.Prepare/bin/Release/net10.0
-mkdir -p "$prepare"
-cp "$SOL_OUTPUT/bin/Passage.Routing.Prepare/release/Passage.Routing.Prepare.dll" "$prepare/"
-cp "$SOL_OUTPUT/bin/Passage.Routing.Prepare/release/Passage.Routing.Prepare.runtimeconfig.json" "$prepare/"
 dotnet pack Passage.Routing -c Release --artifacts-path "$SOL_OUTPUT" --no-build -o "$SOL_OUTPUT/feed"
 PASSAGE_GLOBAL_LAND_INDEX_PATH="$PWD/$index" bash scripts/verify-package.sh "$SOL_OUTPUT/feed" "$version"
 status=0

@@ -8,8 +8,8 @@
     "bytes": 6441
   },
   "Approaches/Data/au.json": {
-    "sha256": "42b19c9aad99e38efef06e798cc158a3903fc27bc90e94875214907355bcae66",
-    "bytes": 5186
+    "sha256": "5034935c7733073a084a8742163697e3d8576b85ee552b27f5dc2ee35aafa0bc",
+    "bytes": 7735
   },
   "Approaches/Data/bd.json": {
     "sha256": "144f0dbfb09f63b9cb2746516a570e56c2b2d8089d4b74f4adee6cf7a3ccb2b4",
@@ -28,8 +28,8 @@
     "bytes": 10323
   },
   "Approaches/Data/cn.json": {
-    "sha256": "6c33a46fd5d30282f139eb332a9bba0b96adfee3309abb9d81562f7327d75ee7",
-    "bytes": 19447
+    "sha256": "9490dec38cf7dc6c8ae3070d947a6bac56ef2070026ac4b9e55759625bf1a15c",
+    "bytes": 19954
   },
   "Approaches/Data/co.json": {
     "sha256": "5d3d737aa5624ba2a389a0c354a412cc7072455d88028dba543007675de6d3e6",
@@ -40,8 +40,8 @@
     "bytes": 273
   },
   "Approaches/Data/de.json": {
-    "sha256": "4cc0407011f82535e5c3e09d129efa1c58bfc421252c53be891f4d3c82f7f3f5",
-    "bytes": 1550
+    "sha256": "b6695e9c298c3145ed4bc98094f5e8340f331e4e0177e5e1a0581c3b11b12c3f",
+    "bytes": 3454
   },
   "Approaches/Data/ec.json": {
     "sha256": "8996b6038429c5f2e3f8632a4c70262e54c7b814a707d9886ede480652941a5d",
@@ -52,8 +52,8 @@
     "bytes": 1034
   },
   "Approaches/Data/es.json": {
-    "sha256": "7d65f670ff07a2ba70752578c5272ff3cfa1e19dd5bcc59eba50d12609b99ed2",
-    "bytes": 1935
+    "sha256": "91b918686eabd8e15fe87d161c11de29f70c412c294b4ae8ae3293650d4ade55",
+    "bytes": 2351
   },
   "Approaches/Data/fi.json": {
     "sha256": "9350655bc77d3e5785f11e4b19effd440e6224237468b0a48946162d5e58ccd5",
@@ -72,8 +72,8 @@
     "bytes": 440
   },
   "Approaches/Data/gr.json": {
-    "sha256": "680ddef64a2e4eb8d4cb210d9498fe0f9edf4014fd52d34995ba7ff0393137fa",
-    "bytes": 286
+    "sha256": "b272334b136c773083222ec0287d6840f70a6122d0766117431ed5468447404b",
+    "bytes": 572
   },
   "Approaches/Data/gt.json": {
     "sha256": "6c45f725ce8c2a94e2741091e7094184ae503b47e5d660c277e4d68e98acfa03",
@@ -104,16 +104,16 @@
     "bytes": 405
   },
   "Approaches/Data/ir.json": {
-    "sha256": "6d17e4bb162c2e4e3c00339c9b2eaf51aafbda3182ab505fd6ec735b2027910a",
-    "bytes": 451
+    "sha256": "3e193388cf5a32294bf239035ef0bbcb711dec07925b4634a6530f5e1fd8aa43",
+    "bytes": 449
   },
   "Approaches/Data/is.json": {
     "sha256": "c6eb2f5177d2c86a42d7bf8c7cbc9681d248f60f3cf7d6446ee34e4b1973b978",
     "bytes": 604
   },
   "Approaches/Data/it.json": {
-    "sha256": "fe8171293792d7d8f1b0a6e6508b5e5f9801a84404a8b713b26bab9ef283b2e6",
-    "bytes": 459
+    "sha256": "26c46a2d373136b122d266baea184229d9d3a1356d23f7aff777b52e48ac0850",
+    "bytes": 900
   },
   "Approaches/Data/jp.json": {
     "sha256": "bd2346c1f16d8eac39104b531db8d77f54d238ba91f82361ff22bb167f63f966",
@@ -124,8 +124,8 @@
     "bytes": 357
   },
   "Approaches/Data/kr.json": {
-    "sha256": "eeecbbaa8ac7e97a586389ee3f10c1d4e345840796128df0465a4e82d8b80396",
-    "bytes": 1328
+    "sha256": "b62c02f9e934c2d4b0a307b51c4c73b0588e29cd2ea9f03810f91e0da0871ca1",
+    "bytes": 2020
   },
   "Approaches/Data/lt.json": {
     "sha256": "a5100fe6345b2cb2a94b45f4bda7e70b52bad5cb03b86375ec24aa6c737dcbfd",
@@ -144,8 +144,8 @@
     "bytes": 936
   },
   "Approaches/Data/my.json": {
-    "sha256": "abc1f4f113abcbd50a3fdbc141849febf40c3bfab9f68bc4c9d91d4fd7717f37",
-    "bytes": 811
+    "sha256": "1a4821822a303e5a92896337ba6313bb8b9c96c3d85ef750b4c1ab78aec87995",
+    "bytes": 1630
   },
   "Approaches/Data/nl.json": {
     "sha256": "7d2fd1620f3a5f3e7b7247b08799b122a2e0b5a1166f1cc8a6bcef717cb036c6",
@@ -208,12 +208,12 @@
     "bytes": 533
   },
   "Approaches/Data/ua.json": {
-    "sha256": "36ae738824c19db777a49b329e3d4d36d5160c0ff806d903ca8d3e92e43be8ce",
-    "bytes": 44367
+    "sha256": "873358b99333667403d42cdd9f1b851fd1adc7c54ee85c22c26210daa5d320e6",
+    "bytes": 44459
   },
   "Approaches/Data/us.json": {
-    "sha256": "030050a1525a409dd39fc6981aa113e25b2d66d4d745082470693c186b3f2961",
-    "bytes": 24809
+    "sha256": "2bb101b0a9622857b291114bf8cbe15fb98b49435d70264fcb5770c68af9e24a",
+    "bytes": 25646
   },
   "Approaches/Data/uy.json": {
     "sha256": "eff5d72edc29702cce56e1c1026973529ac560d6ce8e006cb87e262c3b3f2f37",
@@ -695,6 +695,10 @@
     "sha256": "b52d69bfc3f40c1c96a0ca3f17c13eb8f5c66476b920ea2fad1a1f3d8cf07a73",
     "bytes": 18682
   },
+  "Network/Data/Geography/Water/water-mapped-estuaries.wkb.gz": {
+    "sha256": "5e54fcf3cc8fe1ed50ed346003b69e5329be91bf392ca68aa3a73607e97ef63e",
+    "bytes": 1556091
+  },
   "Network/Data/Geography/Water/water-minjiang-osm.wkb.gz": {
     "sha256": "995bf07cf8304ce9609610807d4ecc79065127226764b3a0a193e6753dcab196",
     "bytes": 41432
@@ -824,8 +828,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "05a67c466c335b671c061ab1f89bd1a81b605e56d0ecf4b48138f59e2ebafe4f",
-    "bytes": 22310
+    "sha256": "90eb1f45f541b7cf1ece6c01fcbb100b9319cdb83b272df6e873860bcd3d112c",
+    "bytes": 22584
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",

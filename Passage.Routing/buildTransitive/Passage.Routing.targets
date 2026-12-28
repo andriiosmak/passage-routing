@@ -9,12 +9,16 @@
   </Target>
   <Target Name="PassagePublishShoreline" AfterTargets="ComputeFilesToPublish"
           Condition="'$(_PassageIndexPath)' != '' and '$(PassageRoutingPublishIndex)' != 'false'">
+    <PropertyGroup>
+      <_PassageDatasetDate>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../tools/manifest.json')), '&quot;dataset_version&quot;\s*:\s*&quot;([0-9]{4}-[0-9]{2}-[0-9]{2})').Groups[1].Value)</_PassageDatasetDate>
+    </PropertyGroup>
+    <Error Condition="'$(_PassageDatasetDate)' == ''" Text="Invalid published dataset date." />
     <ItemGroup>
       <ResolvedFileToPublish Include="$(_PassageIndexPath)"
-                             RelativePath="data/open-sea/2026-12-22/land-index.sqlite"
+                             RelativePath="data/open-sea/$(_PassageDatasetDate)/land-index.sqlite"
                              CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
       <ResolvedFileToPublish Include="$(MSBuildThisFileDirectory)../tools/manifest.json"
-                             RelativePath="data/open-sea/2026-12-22/manifest.json"
+                             RelativePath="data/open-sea/$(_PassageDatasetDate)/manifest.json"
                              CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     </ItemGroup>
   </Target>

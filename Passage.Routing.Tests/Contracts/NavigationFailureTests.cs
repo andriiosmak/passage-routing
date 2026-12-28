@@ -20,6 +20,31 @@ public sealed class NavigationFailureTests
     private static readonly CancellationToken Stopped = new(true);
 
     [Fact]
+    public void Harbour_joins_preserve_both_ends_and_recheck_every_new_edge()
+    {
+        GeoPoint start = new(0, 0);
+        GeoPoint end = new(0, 0.02);
+        bool Clear(GeoPoint a, GeoPoint b, CancellationToken token)
+        {
+            token.ThrowIfCancellationRequested();
+            return a == b || a.Latitude != 0 || b.Latitude != 0;
+        }
+        var path = CheckedHarbourJoin.Find(start, end, Clear, default);
+        Assert.NotNull(path);
+        Assert.Equal(start, path[0]);
+        Assert.Equal(end, path[^1]);
+        Assert.True(path.Count > 2);
+        Assert.All(path.Zip(path.Skip(1)), edge => Assert.True(Clear(edge.First, edge.Second, default)));
+        Assert.Equal(path, CheckedHarbourJoin.Find(end, start, Clear, default)!.Reverse());
+        Assert.Null(CheckedHarbourJoin.Find(start, start, Clear, default));
+        Assert.Null(CheckedHarbourJoin.Find(start, end, (_, _, _) => false, default));
+        using var cancelled = new CancellationTokenSource();
+        cancelled.Cancel();
+        var error = Assert.Throws<OperationCanceledException>(() => CheckedHarbourJoin.Find(start, end, Clear, cancelled.Token));
+        Assert.Equal(cancelled.Token, error.CancellationToken);
+    }
+
+    [Fact]
     public void Missing_nodes_are_separate_from_disconnected_components()
     {
         var network = MaritimeGraphBuilder.Build([new NetworkLine([A, B], null), new NetworkLine([C, C], null)]);
@@ -310,19 +335,19 @@ public sealed class NavigationFailureTests
         var sea = new Coastline([]);
         var block = new GeometryFactory().ToGeometry(new Envelope(0.09, 0.11, -0.01, 0.01));
         GeoPoint[] baseline = [A, B, C];
-        Assert.False(RouteCalculator.PreservesCheckedWater(baseline, [A, B with { IsPortReference = true }, C], sea, false, default));
-        Assert.False(RouteCalculator.PreservesCheckedWater(baseline, [A, C], new Coastline([block]), false, default));
-        Assert.True(RouteCalculator.PreservesCheckedWater(baseline, [A, C], sea, false, default));
+        Assert.False(RouteFinalizer.PreservesCheckedWater(baseline, [A, B with { IsPortReference = true }, C], sea, false, default));
+        Assert.False(RouteFinalizer.PreservesCheckedWater(baseline, [A, C], new Coastline([block]), false, default));
+        Assert.True(RouteFinalizer.PreservesCheckedWater(baseline, [A, C], sea, false, default));
         var city = new GeoPoint(51.51, -0.12);
-        Assert.False(RouteCalculator.PreservesCheckedWater(baseline, [A, city], sea, true, default));
+        Assert.False(RouteFinalizer.PreservesCheckedWater(baseline, [A, city], sea, true, default));
         Assert.Equal(Stopped, Assert.Throws<OperationCanceledException>(() =>
-            RouteCalculator.PreservesCheckedWater(baseline, baseline, sea, false, Stopped)).CancellationToken);
-        Assert.Null(RouteCalculator.RestoreClearanceSection(baseline, [C, A], (0, 2)));
-        Assert.Equal(baseline, RouteCalculator.RestoreClearanceSection(baseline, [A, C], (0, 2)));
-        Assert.Null(RouteCalculator.FindClearanceRun([A, B], sea, default));
-        Assert.Equal((0, 2), RouteCalculator.FindClearanceRun(baseline, sea, default));
+            RouteFinalizer.PreservesCheckedWater(baseline, baseline, sea, false, Stopped)).CancellationToken);
+        Assert.Null(RouteFinalizer.RestoreClearanceSection(baseline, [C, A], (0, 2)));
+        Assert.Equal(baseline, RouteFinalizer.RestoreClearanceSection(baseline, [A, C], (0, 2)));
+        Assert.Null(RouteFinalizer.FindClearanceRun([A, B], sea, default));
+        Assert.Equal((0, 2), RouteFinalizer.FindClearanceRun(baseline, sea, default));
         Assert.Equal(Stopped, Assert.Throws<OperationCanceledException>(() =>
-            RouteCalculator.FindClearanceRun(baseline, sea, Stopped)).CancellationToken);
+            RouteFinalizer.FindClearanceRun(baseline, sea, Stopped)).CancellationToken);
     }
 
     [Fact]
@@ -332,12 +357,12 @@ public sealed class NavigationFailureTests
         var links = new HashSet<(GeoPoint, GeoPoint)>();
         GeoPoint[] leg = [A, B];
         Assert.Equal(Stopped, Assert.Throws<OperationCanceledException>(() =>
-            RouteCalculator.CountGlobalLandViolations(leg, links, reference, Stopped, null, links)).CancellationToken);
+            RouteFinalizer.CountGlobalLandViolations(leg, links, reference, Stopped, null, links)).CancellationToken);
         Assert.Equal(Stopped, Assert.Throws<OperationCanceledException>(() =>
-            RouteCalculator.DescribeGlobalLandViolations(leg, links, reference, Stopped, null, links)).CancellationToken);
+            RouteFinalizer.DescribeGlobalLandViolations(leg, links, reference, Stopped, null, links)).CancellationToken);
         Assert.Equal(Stopped, Assert.Throws<OperationCanceledException>(() =>
-            RouteCalculator.ReconnectObstructedLegs(leg, new HashSet<GeoPoint>(), new Coastline([]), reference, Stopped)).CancellationToken);
-        Assert.Equal(1, RouteCalculator.CountGlobalLandViolations(leg, links, reference, default, null, links).Unavailable);
+            RouteFinalizer.ReconnectObstructedLegs(leg, new HashSet<GeoPoint>(), new Coastline([]), reference, Stopped)).CancellationToken);
+        Assert.Equal(1, RouteFinalizer.CountGlobalLandViolations(leg, links, reference, default, null, links).Unavailable);
     }
 
     [Fact]
@@ -456,6 +481,7 @@ public sealed class NavigationFailureTests
         using var request = new CancellationTokenSource();
         foreach (var failSearch in new[] { false, true })
         {
+            using var timeout = new CancellationTokenSource();
             var attempts = 0;
             RouteCalculation Compute(CancellationToken token, IReadOnlyList<GeoPoint>? alternative, Action<IReadOnlyList<GeoPoint>>? found)
             {
@@ -468,9 +494,12 @@ public sealed class NavigationFailureTests
                 Assert.Equal(new[] { A, C, B }, alternative);
                 Assert.NotEqual(request.Token, token);
                 if (failSearch) throw failure;
-                throw new OperationCanceledException(Stopped);
+                timeout.Cancel();
+                token.ThrowIfCancellationRequested();
+                throw new InvalidOperationException("The comparison budget was not linked.");
             }
-            Assert.Same(original, router.SelectPath(Compute, System.Diagnostics.Stopwatch.GetTimestamp(), request.Token));
+            Assert.Same(original, router.SelectPath(Compute, System.Diagnostics.Stopwatch.GetTimestamp(), request.Token,
+                (comparison, _) => timeout.Token.Register(comparison.Cancel)));
             Assert.Equal(2, attempts);
             Assert.False(request.IsCancellationRequested);
         }
@@ -546,10 +575,10 @@ public sealed class NavigationFailureTests
     {
         using var scope = OpenSeaClearanceDiagnostics.BeginCase("cancel-warning");
         var error = Assert.Throws<OperationCanceledException>(() =>
-            RouteCalculator.PublishWarning([A, B], 6, "missing-coverage", "polar", 0, 1, Stopped));
+            RouteFinalizer.PublishWarning([A, B], 6, "missing-coverage", "polar", 0, 1, Stopped));
         Assert.Equal(Stopped, error.CancellationToken);
         Assert.Empty(OpenSeaClearanceDiagnostics.CurrentEvents);
-        var retry = RouteCalculator.PublishWarning([A, B], 6, "missing-coverage", "polar", 0, 1, default);
+        var retry = RouteFinalizer.PublishWarning([A, B], 6, "missing-coverage", "polar", 0, 1, default);
         Assert.True(retry.ValidationUncertain);
         Assert.Equal("indexed-warning", Assert.Single(OpenSeaClearanceDiagnostics.CurrentEvents).Decision);
     }
@@ -573,7 +602,7 @@ public sealed class NavigationFailureTests
                 Assert.Null(GlobalLandReference.Shared);
                 var startup = Assert.Throws<InvalidOperationException>(() => MaritimeRouteService.CreateIndexedDefault());
                 Assert.Contains("global shoreline index", startup.Message);
-                var route = Assert.Throws<InvalidOperationException>(() => calculator.Complete([A, B], 6, [A, B], now, default));
+                var route = Assert.Throws<InvalidOperationException>(() => calculator.Finalizer.Complete([A, B], 6, [A, B], now, default));
                 Assert.Equal("Global shoreline index unavailable.", route.Message);
             }
             else
@@ -581,7 +610,7 @@ public sealed class NavigationFailureTests
                 Assert.NotNull(GlobalLandReference.Shared);
                 GeoPoint[] uncovered = [new(85, 1), new(85, 2)];
                 var error = Assert.Throws<InvalidOperationException>(() =>
-                    calculator.Complete(uncovered, 6, uncovered, now, default));
+                    calculator.Finalizer.Complete(uncovered, 6, uncovered, now, default));
                 Assert.Equal("Land intersection or missing coverage", error.Message);
             }
             return;

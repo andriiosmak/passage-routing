@@ -8,7 +8,7 @@ public sealed class WarmedRoutingCollection : ICollectionFixture<PortRoutingFixt
 {
 }
 
-// Use the same startup path as the API before timing each port calculation.
+// Legacy warmed startup for compatibility cases. Indexed controls exercise verified provisioning.
 public sealed class PortRoutingFixture
 {
     private static readonly Lazy<MaritimeRouteService> Router = new(MaritimeRouteService.CreateWarmedDefault);

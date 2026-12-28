@@ -13,7 +13,7 @@ namespace Passage.Routing.Coastal;
 // Checks GSHHG and pinned regional land corrections with a conservative review band, without port anchoring.
 internal sealed class StrictGeography
 {
-    internal const string Version = "gshhg-2.3.7-hf-8ce65e53-adaptive-clearance-river-canal-transit-v23";
+    internal const string Version = "gshhg-2.3.7-hf-8ce65e53-adaptive-clearance-river-canal-transit-v24";
     private static readonly Lazy<StrictGeography> Default = new(
         () => new(
             CoastalData.ReadBaseLand()
@@ -103,13 +103,16 @@ internal sealed class StrictGeography
         }
     }
 
-    internal void ValidateCoordinateEndpoint(GeoPoint point)
+    internal void ValidateCoordinateEndpoint(GeoPoint point, CancellationToken token = default)
     {
+        token.ThrowIfCancellationRequested();
         var placement = ClassifyExact(point);
         if (placement != GeographicPlacement.Water)
         {
             throw new MaritimeRouteUnavailableException(placement == GeographicPlacement.Land ? MaritimeRouteFailure.PointOnLand : MaritimeRouteFailure.ValidationUncertain);
         }
+        if (!CanTravel(point, point, token))
+            throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.ValidationUncertain);
     }
 
     internal bool CanTravel(GeoPoint start, GeoPoint end) => CanTravel(start, end, default);

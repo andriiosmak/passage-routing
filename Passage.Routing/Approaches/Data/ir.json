@@ -1,21 +1,5 @@
 {
   "ports": [
-    {
-      "name": "Bandar Abbas",
-      "notes": "Leave Shahid Bahonar through the charted approach, then pass east of Qeshm and west of Larak.",
-      "aliases": [
-        [56.2, 27.15]
-      ],
-      "guide": [
-        [56.202156, 27.15],
-        [56.205, 27.12],
-        [56.235, 27.1175],
-        [56.263, 27.105],
-        [56.31, 27.075],
-        [56.34, 26.99],
-        [56.32, 26.92],
-        [56.3, 26.78]
-      ]
-    }
+    {"name": "Bandar Abbas", "notes": "Leave Shahid Bahonar through the charted approach, then pass east of Qeshm and west of Larak. Terminal joins checked against inset OpenStreetMap water. See mapped-estuaries.geojson (ODbL).", "aliases": [[56.2, 27.15]], "guide": [[56.2043, 27.1495], [56.20496, 27.1237], [56.205, 27.12], [56.235, 27.1175], [56.263, 27.105], [56.31, 27.075], [56.34, 26.99], [56.32, 26.92], [56.3, 26.78]]}
   ]
 }

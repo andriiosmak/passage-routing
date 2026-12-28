@@ -550,14 +550,16 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
 
     internal IReadOnlyList<GeoPoint>? TryOffshoreCorridor(IReadOnlyList<Sample> samples, CancellationToken token)
     {
+        token.ThrowIfCancellationRequested();
+        if (samples.Count < 3) return null;
         var length = samples[^1].Distance;
         var transition = StrictGeography.PreferredOffshoreClearanceKilometers;
-        var left = Enumerable.Range(1, samples.Count - 1).First(index => samples[index].Distance >= transition);
-        var right = Enumerable.Range(left + 1, samples.Count - left - 1).First(index => samples[index].Distance >= length - transition);
-        if (left >= right)
-        {
-            return null;
-        }
+        if (length <= 2 * transition) return null;
+        var left = 1;
+        while (left < samples.Count && samples[left].Distance < transition) left++;
+        var right = left + 1;
+        while (right < samples.Count && samples[right].Distance < length - transition) right++;
+        if (right >= samples.Count) return null;
         GeoPoint Anchor(int index, double distance) => Interpolate(
             samples[index - 1].Point,
             samples[index].Point,
@@ -938,6 +940,6 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
         return samples;
     }
 
-    private static GeoPoint Interpolate(GeoPoint a, GeoPoint b, double ratio) =>
-        new(a.Latitude + (b.Latitude - a.Latitude) * ratio, a.Longitude + Antimeridian.ShortestDelta(a.Longitude, b.Longitude) * ratio);
+    private static GeoPoint Interpolate(GeoPoint start, GeoPoint end, double fraction) =>
+        Antimeridian.Interpolate(start, end, fraction, normalizeLongitude: false);
 }

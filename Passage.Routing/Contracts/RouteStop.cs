@@ -1,7 +1,7 @@
 namespace Passage.Routing.Contracts;
 
 // A requested maritime stop with an explicit endpoint policy.
-public sealed record RouteStop(GeoPoint Position, RouteStopKind Kind)
+public sealed record RouteStop(GeoPoint Position, [property: System.Text.Json.Serialization.JsonRequired] RouteStopKind Kind)
 {
     // An explicit curated terminal identifier overrides coordinate alias matching when supplied.
     public string? PortIdentifier { get; init; }

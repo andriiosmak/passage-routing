@@ -11,14 +11,21 @@ namespace Passage.Routing;
 public sealed class MaritimeRouteService : IMaritimeRouteService
 {
     private readonly RouteCalculator calculator;
+    private readonly bool indexed;
+    private readonly bool warnings;
 
     // Prefer a deployed database, then provision the per-user cache.
-    public static async Task<MaritimeRouteService> CreateAsync(CancellationToken cancellationToken = default)
+    public static Task<MaritimeRouteService> CreateAsync(CancellationToken cancellationToken = default) =>
+        CreateWithPublishedIndexAsync(null, cancellationToken);
+
+    internal static async Task<MaritimeRouteService> CreateWithPublishedIndexAsync(
+        string? deploymentOverride, CancellationToken cancellationToken = default)
     {
+        OpenSeaClearanceConfiguration.RequireEnabled();
         var (path, hash) = await ShorelineCache.PrepareAsync(
             ShorelineCache.DefaultDirectory,
             cancellationToken: cancellationToken,
-            preferPublished: true
+            preferPublished: true, deploymentOverride: deploymentOverride
         );
         GlobalLandReference.Register(path, hash);
         PortDirectory.WarmUp();
@@ -30,13 +37,19 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
         bool allowDownload = true,
         CancellationToken cancellationToken = default
     ) {
+        OpenSeaClearanceConfiguration.RequireEnabled();
         await GlobalLandIndex.PrepareAsync(cacheDirectory, allowDownload, cancellationToken: cancellationToken);
         return CreateIndexedDefault();
     }
 
     internal MaritimeRouteService(MaritimeNetwork network, bool requireGlobalIndex = false, bool warnOnLandIntersection = false)
     {
-        calculator = new RouteCalculator(network, requireGlobalIndex, warnOnLandIntersection);
+        indexed = requireGlobalIndex;
+        warnings = warnOnLandIntersection;
+        calculator = new RouteCalculator(network, requireGlobalIndex, warnOnLandIntersection)
+        {
+            Policy = OpenSeaClearanceConfiguration.Policy.Capture(requireGlobalIndex)
+        };
     }
 
     // Creates a calculator using the bundled production network and geography.
@@ -72,6 +85,11 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
         return service;
     }
 
+    /// <summary>Identity for consumer caches using the currently registered shoreline and policy.</summary>
+    public string ValidationIdentity => string.Join("/", RoutingData.EngineVersion, RoutingData.Version,
+        MaritimeGeography.ValidationVersion, indexed, warnings, calculator.Policy!.Mode, calculator.Policy.RequireGlobalRoute,
+        calculator.Policy.Index?.VerifiedDigest ?? "regional");
+
     // Calculates independent water legs. Each leg preserves exact coordinate stops and may anchor ports.
     public CalculatedRoute CalculateRoute(IReadOnlyList<RouteStop> stops, CancellationToken cancellationToken = default)
     {
@@ -87,7 +105,7 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
             {
                 throw new ArgumentException("Route stops require a plain geographic position and a valid endpoint kind.", nameof(stops));
             }
-            inputs[index] = new(PortApproachCatalog.ResolvePosition(stop), stop.Kind == RouteStopKind.Coordinate);
+            inputs[index] = ResolvedRouteStop.Resolve(stop);
         }
         var legs = new List<RouteLeg>(inputs.Length - 1);
         for (var i = 1; i < inputs.Length; i++)
@@ -98,7 +116,10 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
             {
                 throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.NoPath);
             }
-            legs.Add(new(requested[i - 1], requested[i], water, result.DistanceNauticalMiles) { ValidationUncertain = result.ValidationUncertain });
+            legs.Add(new(inputs[i - 1].Requested!, inputs[i].Requested!, water, result.DistanceNauticalMiles) {
+                ValidationUncertain = result.ValidationUncertain,
+                ValidationStatus = result.PublicStatus
+            });
         }
         return new(legs.AsReadOnly(), legs.Sum(leg => leg.DistanceNauticalMiles), RoutingData.Version);
     }
@@ -115,6 +136,10 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
         RouteInputValidation.ValidateLegacyStops(inputs);
         var resolved = inputs.Select(point => new ResolvedRouteStop(point with { IsCoordinateEndpoint = false }, point.IsCoordinateEndpoint)).ToArray();
         var result = calculator.Calculate(resolved, cancellationToken);
-        return new MaritimeRouteResult(result.Points, result.DistanceNauticalMiles) { ValidationUncertain = result.ValidationUncertain };
+        return new MaritimeRouteResult(result.Points, result.DistanceNauticalMiles)
+        {
+            ValidationUncertain = result.ValidationUncertain,
+            ValidationStatus = result.PublicStatus
+        };
     }
 }

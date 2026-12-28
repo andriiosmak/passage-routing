@@ -22,6 +22,13 @@ fi
 if [[ -n ${SOL_OUTPUT:-} ]]; then
     args+=(--artifacts-path "$SOL_OUTPUT" --results-directory "$PWD/Passage.Routing.Tests/TestResults")
 fi
+if [[ $1 == ports && ${2:-} != --list ]]; then
+    export PASSAGE_ROUTING_ALLOW_DOWNLOAD=false
+    if [[ -z ${PASSAGE_GLOBAL_LAND_INDEX_PATH:-} ]]; then
+        PASSAGE_GLOBAL_LAND_INDEX_PATH=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); from shoreline import manifest; print(manifest.parent / "land-index.sqlite")')
+        export PASSAGE_GLOBAL_LAND_INDEX_PATH
+    fi
+fi
 dotnet test Passage.Routing.Tests -c Release --no-build "${args[@]}" || {
     status=$?
     report="Passage.Routing.Tests/TestResults/$1.trx"

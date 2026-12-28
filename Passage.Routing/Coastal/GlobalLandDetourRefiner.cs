@@ -11,18 +11,52 @@ internal sealed class GlobalLandDetourRefiner(
     StrictGeography geography,
     Coastline? coastline = null,
     bool strict = false,
-    Action<CancellationTokenSource, TimeSpan>? schedule = null
+    Action<CancellationTokenSource, TimeSpan>? schedule = null,
+    Action<RepairStage>? onStage = null
 )
 {
     private readonly Action<CancellationTokenSource, TimeSpan> scheduleBudget =
         schedule ?? ((source, delay) => source.CancelAfter(delay));
-    private readonly GlobalLandReference reference = landReference.ForSearch(coastline, strict);
+    internal GlobalLandReference SearchIndex { get; } = landReference.ForSearch(coastline, strict);
+    private GlobalLandReference reference => SearchIndex;
     private const double TerminalTransitionKilometers = StrictGeography.PreferredOffshoreClearanceKilometers;
     private const double MaximumOpenSeaTransitionKilometers = 3 * StrictGeography.PreferredOffshoreClearanceKilometers;
     private const double MaximumDetourRatio = 1.5;
     private const double MaximumDetourExtraKilometers = 150;
     private const double PreferredWindowKilometers = 300;
     internal sealed record OffshoreExit(GeoPoint Anchor, IReadOnlyList<GeoPoint> Transition, double Length);
+
+    private static void CommitRepair(List<GeoPoint> result, IReadOnlyList<GeoPoint> candidate,
+        bool replaceStart, int endIndex, ref int index)
+    {
+        if (replaceStart) result.RemoveAt(result.Count - 1);
+        for (var point = 1; point < candidate.Count; point++) result.Add(candidate[point]);
+        index = endIndex;
+    }
+
+    private int ExpandBlockedSpan(
+        IReadOnlyList<GeoPoint> points,
+        int index,
+        ref double length,
+        IReadOnlySet<GeoPoint>? protectedPoints,
+        IReadOnlySet<(GeoPoint, GeoPoint)> protectedLinks,
+        IReadOnlyList<GeoPoint> terminalStops,
+        CancellationToken token
+    ) {
+        var end = points[index];
+        var endIndex = index;
+        while (!reference.IsClear(end, end, 0, token) &&
+            endIndex + 1 < points.Count &&
+            protectedPoints?.Contains(end) != true &&
+            !IsProtected(end, points[endIndex + 1], protectedLinks) &&
+            !IsTerminalTransition(end, points[endIndex + 1], terminalStops))
+        {
+            length += GeographicDistance.Kilometers(end, points[endIndex + 1]);
+            end = points[++endIndex];
+            if (length > 80) break;
+        }
+        return endIndex;
+    }
 
     internal IReadOnlyList<GeoPoint> Refine(
         IReadOnlyList<GeoPoint> points,
@@ -55,16 +89,10 @@ internal sealed class GlobalLandDetourRefiner(
             var route = points.ToList();
             // A directory reference is only needed when a separate water anchor can be
             // substituted. Saved edges cannot move and still undergo final chord validation.
-            // A global ocean mask can close an entire harbour. Keep a locally checked
-            // inland join intact, but still check the full route during final validation.
-            bool HasCheckedJoin(GeoPoint point, GeoPoint adjacent) =>
-                coastline?.IsWater(point) == true && coastline.CanTravel(point, adjacent) &&
-                StrictGeography.Shared.CanTravel(point, adjacent, budget.Token) &&
-                (protectedPoints?.Contains(adjacent) == true || GeographicDistance.Kilometers(point, adjacent) <= 2);
-
+            // A regional water check cannot certify a terminal that intersects the
+            // active shoreline. Keep named pins as references and search from the pin.
             bool NeedsReference(GeoPoint point, GeoPoint adjacent) => !point.IsCoordinateEndpoint && !point.IsPortReference &&
                 terminalStops.Contains(point) && !protectedLinks.Contains((point, adjacent)) && !protectedLinks.Contains((adjacent, point)) &&
-                !HasCheckedJoin(point, adjacent) &&
                 reference.Check(point, point, 0, budget.Token) == GlobalLandReference.SegmentStatus.LandIntersection;
             if (NeedsReference(route[0], route[1])) route.Insert(0, route[0] with { IsPortReference = true });
             if (NeedsReference(route[^1], route[^2])) route.Add(route[^1] with { IsPortReference = true });
@@ -83,13 +111,12 @@ internal sealed class GlobalLandDetourRefiner(
                 // search at an already displaced coastal snap can compound the offset.
                 var marker = adjusted[i - 1].IsPortReference ? adjusted[i - 1] :
                     adjusted[i + 1].IsPortReference ? adjusted[i + 1] : point;
-                // A remote directory alias can be outside the local search altogether.
-                // In that case refine the existing harbour attachment within the same budget.
-                var origin = GeographicDistance.Kilometers(marker, point) > 8 ? point : marker;
+                if (GeographicDistance.Kilometers(marker, point) > CoastalRouteRefiner.MaximumImplicitPortAnchorKilometers) continue;
+                var origin = marker;
                 GeoPoint? partialAnchor = null;
                 double[] radii = origin == point
-                    ? [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0]
-                    : [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 1.9, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0];
+                    ? [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0]
+                    : [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 1.9, 2.0, 3.0, 4.0, 5.0];
                 foreach (var radius in radii)
                 {
                     var found = false;
@@ -100,7 +127,8 @@ internal sealed class GlobalLandDetourRefiner(
                             origin.Latitude + radius * Math.Sin(angle) / 111.2,
                             origin.Longitude + radius * Math.Cos(angle) / (111.2 * Math.Cos(origin.Latitude * Math.PI / 180))
                         );
-                        if (!reference.IsClear(next, next, 0, budget.Token) || coastline?.IsWater(next) == false ||
+                        if (GeographicDistance.Kilometers(marker, next) > CoastalRouteRefiner.MaximumImplicitPortAnchorKilometers ||
+                            !reference.IsClear(next, next, 0, budget.Token) || coastline?.IsWater(next) == false ||
                             (strict && !StrictGeography.Shared.CanTravel(next, next, budget.Token))) continue;
                         bool Connects(GeoPoint other) => other.IsPortReference ||
                             (reference.IsClear(next, other, 0, budget.Token) &&
@@ -190,17 +218,9 @@ internal sealed class GlobalLandDetourRefiner(
                     continue;
                 }
 
-                var endIndex = index;
-                while (!reference.IsClear(end, end, 0, budget.Token) &&
-                    endIndex + 1 < points.Count &&
-                    protectedPoints?.Contains(end) != true &&
-                    !IsProtected(end, points[endIndex + 1], protectedLinks) &&
-                    !IsTerminalTransition(end, points[endIndex + 1], terminalStops))
-                {
-                    length += GeographicDistance.Kilometers(end, points[endIndex + 1]);
-                    end = points[++endIndex];
-                    if (length > 80) break;
-                }
+                var endIndex = ExpandBlockedSpan(points, index, ref length, protectedPoints, protectedLinks,
+                    terminalStops, budget.Token);
+                end = points[endIndex];
 
                 // A 10 NM corridor can only join endpoints that already clear 10 NM. For a
                 // land intersection, route a land-free detour and let section search improve it.
@@ -250,15 +270,14 @@ internal sealed class GlobalLandDetourRefiner(
                 }
                 if (candidate is null || !IsAcceptable(candidate, length, target, budget.Token))
                 {
-                    Console.Error.WriteLine($"OpenSeaClearance global-detour fallback=land-repair-unresolved spanKm={length:F2} vertices={endIndex - index + 2} targetKm={target:F2}");
+                    OpenSeaClearanceDiagnostics.Trace($"OpenSeaClearance global-detour fallback=land-repair-unresolved spanKm={length:F2} vertices={endIndex - index + 2} targetKm={target:F2}");
                     unresolved++;
-                    result.Add(end);
+                    // Only consume the original edge when the expanded repair failed.
+                    result.Add(points[index]);
                     continue;
                 }
 
-                if (replaceStart) result.RemoveAt(result.Count - 1);
-                result.AddRange(candidate.Skip(1));
-                index = endIndex;
+                CommitRepair(result, candidate, replaceStart, endIndex, ref index);
                 repaired++;
             }
         }
@@ -291,7 +310,7 @@ internal sealed class GlobalLandDetourRefiner(
             catch (OperationCanceledException) when (!token.IsCancellationRequested)
             {
                 unresolved++;
-                Console.Error.WriteLine("OpenSeaClearance global-detour fallback=global-clearance-budget");
+                OpenSeaClearanceDiagnostics.Trace("OpenSeaClearance global-detour fallback=global-clearance-budget");
             }
         }
 
@@ -299,6 +318,7 @@ internal sealed class GlobalLandDetourRefiner(
         {
             try
             {
+                onStage?.Invoke(RepairStage.JoinedCorridor);
                 ExtendOffshoreCorridors(result, terminalStops, protectedLinks, protectedPoints, clearanceBudget.Token);
             }
             catch (OperationCanceledException) when (!token.IsCancellationRequested)
@@ -312,6 +332,7 @@ internal sealed class GlobalLandDetourRefiner(
         {
             try
             {
+                onStage?.Invoke(RepairStage.LocalClearance);
                 result = ImproveClearanceSections(result, terminalStops, protectedLinks, protectedPoints, clearanceBudget.Token, ref repaired, out _, localOnly: true);
             }
             catch (OperationCanceledException) when (!token.IsCancellationRequested)
@@ -328,14 +349,14 @@ internal sealed class GlobalLandDetourRefiner(
             }
             catch (OperationCanceledException) when (!token.IsCancellationRequested)
             {
-                Console.Error.WriteLine("OpenSeaClearance global-detour fallback=straightening-budget");
+                OpenSeaClearanceDiagnostics.Trace("OpenSeaClearance global-detour fallback=straightening-budget");
             }
         }
         token.ThrowIfCancellationRequested();
 
         if (repaired > 0 || unresolved > 0)
         {
-            Console.Error.WriteLine($"OpenSeaClearance global-detour repairedSegments={repaired} unresolvedSegments={unresolved} budgetMs={workTime.TotalMilliseconds:F0}");
+            OpenSeaClearanceDiagnostics.Trace($"OpenSeaClearance global-detour repairedSegments={repaired} unresolvedSegments={unresolved} budgetMs={workTime.TotalMilliseconds:F0}");
         }
         return result;
     }
@@ -649,6 +670,13 @@ internal sealed class GlobalLandDetourRefiner(
         return null;
     }
 
+    private static GeoPoint[] CopySection(IReadOnlyList<GeoPoint> points, int first, int last)
+    {
+        var section = new GeoPoint[last - first + 1];
+        for (var i = 0; i < section.Length; i++) section[i] = points[first + i];
+        return section;
+    }
+
     internal List<GeoPoint> ImproveClearanceSections(
         IReadOnlyList<GeoPoint> points,
         IReadOnlyList<GeoPoint> terminalStops,
@@ -730,7 +758,7 @@ internal sealed class GlobalLandDetourRefiner(
                 break;
             }
             // Share the voyage deadline. A long section may need most of the search time.
-            var replacement = ImproveClearanceSection(points.Skip(section.Start).Take(section.End - section.Start + 1).ToArray(), token);
+            var replacement = ImproveClearanceSection(CopySection(points, section.Start, section.End), token);
             if (replacement is not null)
             {
                 replacements.Add(section.Start, (section.End, replacement));
@@ -893,16 +921,17 @@ internal sealed class GlobalLandDetourRefiner(
         // sections when the first shore has no checked connection to open water.
         if (starts.Count == 0)
         {
-            Console.Error.WriteLine($"OpenSeaClearance global-detour fallback=no-offshore-exits start={section[0].Latitude:F4},{section[0].Longitude:F4} end={section[^1].Latitude:F4},{section[^1].Longitude:F4} startExits=0 endExits=unchecked");
+            OpenSeaClearanceDiagnostics.Trace($"OpenSeaClearance global-detour fallback=no-offshore-exits start={section[0].Latitude:F4},{section[0].Longitude:F4} end={section[^1].Latitude:F4},{section[^1].Longitude:F4} startExits=0 endExits=unchecked");
             return null;
         }
         var ends = FindSectionExits(section.Reverse().ToArray(), token);
         if (ends.Count == 0)
         {
-            Console.Error.WriteLine($"OpenSeaClearance global-detour fallback=no-offshore-exits start={section[0].Latitude:F4},{section[0].Longitude:F4} end={section[^1].Latitude:F4},{section[^1].Longitude:F4} startExits={starts.Count} endExits={ends.Count}");
+            OpenSeaClearanceDiagnostics.Trace($"OpenSeaClearance global-detour fallback=no-offshore-exits start={section[0].Latitude:F4},{section[0].Longitude:F4} end={section[^1].Latitude:F4},{section[^1].Longitude:F4} startExits={starts.Count} endExits={ends.Count}");
             return null;
         }
 
+        onStage?.Invoke(RepairStage.RankExits);
         var pairs = (
             from start in starts
             from end in ends
@@ -934,7 +963,7 @@ internal sealed class GlobalLandDetourRefiner(
         }
         var detour = TryIndirectExits(pairs.Take(2).Select(pair => (pair.Start, pair.End)), originalLength, token, ref attempts);
         if (detour is not null) return detour;
-        Console.Error.WriteLine($"OpenSeaClearance global-detour fallback=no-safe-corridor start={section[0].Latitude:F4},{section[0].Longitude:F4} end={section[^1].Latitude:F4},{section[^1].Longitude:F4} startExits={starts.Count} endExits={ends.Count} attempts={attempts}");
+        OpenSeaClearanceDiagnostics.Trace($"OpenSeaClearance global-detour fallback=no-safe-corridor start={section[0].Latitude:F4},{section[0].Longitude:F4} end={section[^1].Latitude:F4},{section[^1].Longitude:F4} startExits={starts.Count} endExits={ends.Count} attempts={attempts}");
         return null;
     }
 
@@ -1116,10 +1145,8 @@ internal sealed class GlobalLandDetourRefiner(
         return result;
     }
 
-    private static GeoPoint Interpolate(GeoPoint start, GeoPoint end, double fraction) => new(
-        start.Latitude + (end.Latitude - start.Latitude) * fraction,
-        Antimeridian.Normalize(start.Longitude + Antimeridian.ShortestDelta(start.Longitude, end.Longitude) * fraction)
-    );
+    private static GeoPoint Interpolate(GeoPoint start, GeoPoint end, double fraction) =>
+        Antimeridian.Interpolate(start, end, fraction, normalizeLongitude: true);
 
     internal IReadOnlyList<GeoPoint>? FindDetour(
         GeoPoint start,
@@ -1249,3 +1276,5 @@ internal sealed class GlobalLandDetourRefiner(
                 GeographicDistance.Kilometers(terminal, end) < TerminalTransitionKilometers
         );
 }
+
+internal enum RepairStage { RankExits, JoinedCorridor, LocalClearance }

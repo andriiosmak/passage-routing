@@ -144,7 +144,7 @@ internal sealed class CoastalNetworkRecovery(MaritimeNetwork network, Coastline 
             .Take(MaximumNearbyVertices);
         var result = new List<Attachment>();
         // Reject obstructed connections before they occupy a slot in the bounded candidate set.
-        var finder = strict && GlobalLandReference.Shared is { } reference
+        var finder = strict && OpenSeaClearanceConfiguration.RoutingIndex is { } reference
             ? new CoastalPathFinder(reference.ForSearch(coastline, strict: true))
             : new CoastalPathFinder(coastline);
         foreach (var (candidate, _) in ordered)

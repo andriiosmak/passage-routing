@@ -14,11 +14,13 @@ out.mkdir(exist_ok=True)
 verify = runpy.run_path(str(Path(__file__).with_name("test-report.py")))
 test_names = Path("scripts/reviewed-tests.txt").read_text().splitlines()
 units = {}
-for folder in root.iterdir():
+for folder in sorted(root.iterdir()):
     if not folder.is_dir() or folder.name in ("obj", "bin", "TestResults"):
         continue
-    for f in folder.glob("*.cs"):
+    for f in folder.rglob("*.cs"):
         for cls in re.findall(r"public (?:sealed )?class (\w+Tests)\b", f.read_text()):
+            if cls in units:
+                raise SystemExit(f"Ambiguous test class {cls} in {units[cls]} and {f}")
             units[cls] = f
 
 with (out / "migration.tsv").open("w") as f:
@@ -53,9 +55,9 @@ usage = {}
 for file in sorted((root / "Fixtures").rglob("*")):
     if not file.is_file():
         continue
-    readers = [str(code) for code in root.glob("*/*.cs") if file.name + '"' in code.read_text()]
+    readers = [str(code) for code in root.rglob("*.cs") if file.name + '"' in code.read_text()]
     if file.name.endswith("-review-coastline.geojson"):
-        readers += [str(code) for code in root.glob("*/*.cs") if "{portName}-review-coastline.geojson" in code.read_text()]
+        readers += [str(code) for code in root.rglob("*.cs") if "{portName}-review-coastline.geojson" in code.read_text()]
     usage[file.name] = dict(sha256=hashlib.sha256(file.read_bytes()).hexdigest(), readers=readers)
 (out / "fixture-consumers.json").write_text(json.dumps(usage, indent=2) + "\n")
 print(len(units), "classes,", len(test_names), "scenario rows,", len(usage), "resources")

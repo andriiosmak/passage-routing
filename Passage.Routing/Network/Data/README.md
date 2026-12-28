@@ -447,6 +447,8 @@ additional Shenzhen terminal is explicitly marked instead. This is **not** an ex
 one-to-one reproduction of the ranking or a claim to rank all ports by popularity.
 
 ```sh
+# Historical commands require the external RouteAudit checkout.
+# Current directional checks use bash scripts/test-group.sh ports after a Release build.
 dotnet run --project Tools/RouteAudit -c Release -- \
   Passage.Routing.Tests/Fixtures/busy-ports-100.json \
   /tmp/port-audit.json
@@ -907,7 +909,7 @@ only after no server process uses it. Keep both values server-side; never add
 the database to the mobile package or routing DLL.
 
 The clearance tests travel with the library under `Passage.Routing/Tests` and
-run with `dotnet test Passage.Routing/Tests/Passage.Routing.SelfTests.csproj`.
+run with `dotnet test Passage.Routing.Tests -c Release`.
 
 ### Inland corridors and lock approaches · December 2026
 
@@ -1000,3 +1002,39 @@ The Belém and Nueva Palmira approaches use © OpenStreetMap contributors,
 water polygons clipped to the approach neighbourhoods (zoom 12, water layer).
 The clip limits coverage. Only the mapped water inside the clip contributes
 to the shoreline check.
+
+### Olvia fairway validation
+
+The global shoreline marks 11 saved UAOCT guide links as conflicting near the Southern Bug.
+All 21 chords of the 22-point Olvia directory guide are covered by the retained UAOCT mapped
+water and disjoint from its land polygons in the Ukrainian river controls. These checks
+use the historical E40-02 fairway relation 10991560 v2, Southern Bug water relation 12380714
+v41 and Dnipro-Bug estuary relation 9419998. See the regional input and its role metadata.
+The source-backed rule requires exact adjacent guide vertices in either order and the mapped
+structure check. It gives no credit to a replacement chord or an arbitrary point in the river.
+Run the offline polygon export tests before updating this geometry or its evidence.
+
+### Mapped estuaries and harbour approaches
+
+The [retained feature](../../../Tools/maritime-routing-data/regions/mapped-estuaries.geojson)
+includes the source template, SHA-256 tile hashes and geographic windows.
+These are zoom 12 OpenMapTiles water polygons from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+ODbL 1.0, via [OpenFreeMap](https://openfreemap.org/). Coordinates are longitude and
+latitude in degrees. Union neighbouring tiles in each window, clip, inset by
+0.000022 degrees and discard components smaller than or equal to 0.000001
+square degrees. In the Hunte window keep the connected river entering the Weser.
+Normalize and union the components before exporting.
+
+Regional checks and zero-clearance shoreline intersection checks share these water
+polygons. Directory markers stay separate from the returned water line. Explicit
+approaches follow the mapped channel, including the Hunte and Weser connection
+and the Beaufort River reach to Port Royal Sound. No guide buffer provides
+independent shoreline evidence. Retain island holes and verify harbour structures
+on each update. Mapped surface water gives no depth, tide or bridge clearance.
+
+Regenerate the embedded geometry from the repository root with Shapely 2.
+
+```sh
+PYTHONPATH=Tools/maritime-routing-data python3 -c 'from pathlib import Path; from polygon_export import export_polygons; export_polygons(Path("Tools/maritime-routing-data/regions/mapped-estuaries.geojson"), Path("Passage.Routing/Network/Data/Geography/Water/water-mapped-estuaries.wkb.gz"))'
+python3 -O Passage.Routing/Network/Data/verify-assets.py
+```

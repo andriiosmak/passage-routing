@@ -1,9 +1,10 @@
-# Passage.Routing 0.10.0 candidate
+# Passage.Routing 0.11.0 candidate
 
-The corrected master route baseline includes the Seaway water junction and the
-Sorel channel gate. The primary checkout supplied the directory, Gulf crossing
-and Finnish approach changes. The test version is 0.10.0. No external package,
-API or mobile references are changed here.
+The branch preserves the existing service methods and adds validation status to
+the route and its legs. Older stored stops must include the original endpoint
+kind. Retire any entry whose stop intent is unavailable. Strict hosts require a
+verified shoreline, while compatibility callers can inspect uncertain results.
+The package README describes marker handling, migration and warm-up.
 
 ## Migration
 
@@ -15,12 +16,11 @@ tests, Gulf cases, the index contract, land controls, catalogue validation
 and negative input tests account for 86 additions. Deduplicating reciprocal
 controls removes 84 calculations while retaining credit for both terminals.
 This gives 1,479 discovered cases at the initial review. Three repeated regional
-rows were then consolidated and seven guard cases were added. The updated
-candidate discovers 1,585 rows across 55 test classes. The 102 additional
-rows exercise navigation, repair and shoreline failure handling. The eight
-execution suites contain 39 unit, 252 exception, 21 contract, 11 data,
-1 infrastructure, 615 routing, 201 geography and 445 port cases. Each case
-executes in exactly one suite.
+rows were then consolidated and seven guard cases were added. The current inventory contains 2,033 cases in 55 test classes.
+The eight suites contain 39 unit, 256 exception, 21 contract, 11 data,
+1 infrastructure, 615 routing, 201 geography and 889 port cases.
+The ports suite covers each of 444 directions through both factories and
+checks the catalogue once. The exception suite includes the malformed shoreline record check. Each case belongs to exactly one suite.
 
 Use `python3 scripts/compare-baseline.py ENGINE_LIST SELF_LIST` with the two
 Release `--list-tests` outputs from master for a row-by-row migration map.
@@ -120,9 +120,54 @@ explicit throws, cancellations, catches and selected false and null
 fallbacks. It cannot certify implicit dependency faults, every conditional
 expression, static initialization or branch reachability. CalculationUnavailable
 has no direct emitting source site in the routing library. Do not fabricate
-a constructor result as evidence of an engine failure. The reviewed inventory has 299 test-linked sites and one unreachable
-comparison. In TryOffshoreCorridor the second search starts at left + 1,
-so a returned right index always exceeds left. The adjacent-index test
-checks the shortest valid interval. The release gate rejects new,
+a constructor result as evidence of an engine failure. The reviewed inventory links 329 sites to scenarios.
+The impossible comparison in TryOffshoreCorridor was removed. Its second
+search starts at left + 1, so a returned right index always exceeds left.
+The adjacent-index test checks the shortest valid interval. The release gate rejects new,
 unreviewed or missing sites. Enabling or bypassing a Git
 hook cannot turn an incomplete review into a successful workflow.
+
+## Shoreline and historical controls
+
+Keep scripts/inputs.json as the active data and scripts/request.json as the proposed update.
+Equal content selects reuse. Review changed inputs, stage the candidate and promote only after
+independent inventory, version and geometry checks. The regression list preserves historical
+membership. Passage.Routing.Tests/port-controls.csv specifies executable pins and directions.
+DEKIE has its own Kiel test. See scripts/port-catalogue.py for reverse-direction credit.
+
+The Antwerp main fairway, Dubai transit, Lianyungang, Seattle and Vancouver review fixtures
+are frozen same-source regression controls. They detect changed processing and routing.
+Independent geographic claims require a separate reviewed survey or exclusions. Keep each
+fixture digest pinned and review it separately from any generator update.
+
+A passing mapped scenario, an executed line and a covered condition are separate observations.
+Check branch-evidence.tsv against the behavior assertion before crediting a failure path.
+
+
+### Independent harbour controls
+
+The retained copies for Antwerp, Dubai, Lianyungang, Seattle and Vancouver share
+source geometry with production. Their exact digests detect a changed snapshot.
+The independent observations in
+[landsat-harbour-checks.json](Tools/maritime-routing-data/regions/landsat-harbour-checks.json)
+come from EC JRC/Google Global Surface Water v1.5, 1984–2024, derived from Landsat.
+The [JRC download catalogue](https://global-surface-water.appspot.com/download)
+describes the occurrence product. Source: EC JRC/Google. See also
+[Pekel et al., Nature (2016)](https://doi.org/10.1038/nature20584).
+
+Each control contains the raw occurrence percentages of nine adjacent raster
+cells. A dry neighbourhood requires all zeros. A persistent-water neighbourhood
+requires all nine values between 89 and 100 inclusive. Values of 255 are missing
+data and give neither classification. Antwerp represents the water boundary.
+The other four masks represent land. Check the entire neighbourhood on the
+expected side of the frozen polygon. These are selected interior controls.
+They establish a local contradiction if the coastline flips, with limited evidence
+near a pier, recent reclamation or the mouth of a tidal channel.
+
+For an independent reread use the published TIFF matching each record's tile.
+Read the zero-based 1024-pixel block in row-major order, check its compressed
+SHA-256, apply the TIFF horizontal predictor if present and sample the 3×3
+window centred on the saved block column and row. Columns increase east and
+rows increase south at 0.00025 degrees per cell. Treat occurrence counts as
+historical observations. Obtain the corresponding depth and current navigation
+restrictions separately wherever those claims are needed.

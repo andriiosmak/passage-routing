@@ -1,6 +1,7 @@
 """Pin reviewed inputs and calculate directional credit from actual xUnit results."""
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 from collections import defaultdict
@@ -53,6 +54,10 @@ if "--review" in sys.argv:
 if review.read_text() != contents:
     sys.exit("Port inputs changed. Inspect the diff from python3 scripts/port-catalogue.py --review")
 planned = {line for line in Path("scripts/reviewed-tests.txt").read_text().splitlines() if ".PortBuildsBothWays(" in line}
+reviewed_all = Path("scripts/reviewed-tests.txt").read_text().splitlines()
+indexed_names = {line for line in reviewed_all if ".IndexedPortBuildsBothWays(" in line}
+if {line.replace(".PortBuildsBothWays(", ".IndexedPortBuildsBothWays(") for line in planned} != indexed_names:
+    sys.exit("Indexed port discovery differs from reviewed directions")
 if planned != set(credit):
     sys.exit("Port discovery differs from reviewed directions")
 print(f"{len(primary)} primary, {len(partners-primary)} partner only, {len(primary|partners)} codes, "
@@ -60,39 +65,63 @@ print(f"{len(primary)} primary, {len(partners-primary)} partner only, {len(prima
       f"{len(plan['overrides'])} codes with alternate pins")
 if len(sys.argv) > 1 and sys.argv[1].endswith(".trx"):
     results = ET.parse(sys.argv[1]).findall(".//{*}UnitTestResult")
-    decisions = defaultdict(int)
-    for result in results:
-        if result.get("testName") not in credit:
-            continue
-        for line in (result.findtext(".//{*}StdOut") or "").splitlines():
-            if "decision=" in line:
-                decisions[line.split("decision=", 1)[1].split()[0]] += 1
-    passed = {row.get("testName") for row in results if row.get("outcome") == "Passed"}
-    covered = {item for name in passed for item in credit.get(name, [])}
-    missing = sorted({item for values in credit.values() for item in values} - covered)
-    outcomes = {row.get("testName"): row.get("outcome") for row in results if row.get("testName") in credit}
-    arrival = sum(i.endswith("-Inbound") for i in covered)
-    departure = sum(i.endswith("-Outbound") for i in covered)
-    fallback = 0
-    warned = set()
-    for row in results:
-        name = row.get("testName")
-        if name not in credit:
-            continue
-        lines = row.findtext(".//{*}StdOut") or ""
-        if "decision=fallback" in lines:
-            fallback += 1
-        if "warning=true" in lines.lower() or "validationuncertain=true" in lines.lower():
-            warned.add(name)
-    summary = dict(planned=len(credit), executed=len(outcomes), passed=len(passed & set(credit)),
-                   explicitWarnings=sorted(warned), fallbackCases=fallback,
-                   arrivals=arrival, departures=departure, missing=missing,
-                   skipped=sum(status=="NotExecuted" for status in outcomes.values()),
-                   failures=sum(status=="Failed" for status in outcomes.values()),
-                   diagnostics=dict(decisions), gpsControls=len(gps),
-                   warningEvidence="The catalogue asserts the returned uncertainty flag for every leg. Console diagnostics describe intermediate route attempts.")
+    summary = {}
+    for profile in ("legacy", "indexed"):
+        expected = {name.replace(".PortBuildsBothWays(", ".IndexedPortBuildsBothWays(") if profile == "indexed" else name: checks
+                    for name, checks in credit.items()}
+        identity = re.compile(r'\(code: "([^"]+)", direction: "([^"]+)"\)$')
+        seen = set()
+        final = defaultdict(int)
+        failures = []
+        clean = set()
+        fallback = 0
+        for row in results:
+            name = row.get("testName")
+            if not name:
+                sys.exit("Port evidence requires a test name")
+            if name not in expected:
+                if (".IndexedPortBuildsBothWays(" in name or ".PortBuildsBothWays(" in name) and (
+                        (".IndexedPortBuildsBothWays(" in name) == (profile == "indexed")):
+                    sys.exit(f"Unexpected directional row {name}")
+                continue
+            if name in seen:
+                sys.exit(f"Duplicate port row {name}")
+            seen.add(name)
+            records = [json.loads(line.strip()[12:]) for line in (row.findtext(".//{*}StdOut") or "").splitlines()
+                       if line.strip().startswith("PORT_RESULT ")]
+            if len(records) != 1:
+                sys.exit(f"Expected one port record for {name}")
+            record = records[0]
+            pin = identity.search(name)
+            if not isinstance(record, dict) or not pin or pin.groups() != (record.get("code"), record.get("direction")):
+                sys.exit(f"Port record has the wrong control or direction for {name}")
+            if (type(record["schema"]) is not int or record["schema"] != 1 or record["profile"] != profile or
+                    f'{record["code"]}-{record["direction"]}' not in expected[name] or
+                    type(record["fallbackAttempted"]) is not bool):
+                sys.exit(f"Invalid port evidence for {name}")
+            if type(record["returned"]) is not bool:
+                sys.exit(f"Missing return outcome for {name}")
+            if record["returned"]:
+                if type(record["uncertain"]) is not bool or not isinstance(record["status"], str):
+                    sys.exit(f"Missing final validation for {name}")
+                if record["status"] == "IndexedClear" and record["uncertain"]:
+                    sys.exit(f"Conflicting final evidence for {name}")
+            elif record["uncertain"] is not None or record["status"] is not None:
+                sys.exit(f"Evidence without a route for {name}")
+            final[record["status"] or "Rejected"] += 1
+            if row.get("outcome") != "Passed":
+                failures.append(name)
+            fallback += record["fallbackAttempted"]
+            if row.get("outcome") == "Passed" and record["returned"] is True and record["uncertain"] is False and record["status"] == "IndexedClear":
+                clean.update(expected[name])
+        missing = sorted(set(rows_key for values in expected.values() for rows_key in values) - clean)
+        summary[profile] = dict(planned=len(expected), executed=len(seen), fallbackCases=fallback,
+                                outcomes=dict(sorted(final.items())), failedTests=sorted(failures),
+                                arrivals=sum(key.endswith("-Inbound") for key in clean),
+                                departures=sum(key.endswith("-Outbound") for key in clean), missing=missing)
     (root / "TestResults" / "port-coverage.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print("Arrivals", arrival, "departures",
-          departure, "missing", missing)
-    if missing or warned:
+    for profile, result in summary.items():
+        print(profile, "planned", result["planned"], "executed", result["executed"], "outcomes", result["outcomes"],
+              "missing checks", len(result["missing"]))
+    if any(group["missing"] for group in summary.values()):
         sys.exit(1)

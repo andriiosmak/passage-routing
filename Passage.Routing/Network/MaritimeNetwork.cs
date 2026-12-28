@@ -42,6 +42,9 @@ internal sealed class MaritimeNetwork
         _components = new(BuildComponents);
     }
 
+    internal bool CanAttach(GeoPoint point) =>
+        _identities.TryGetValue(Identity(point), out var node) && _source.ContainsKey(node);
+
     internal int GetNode(GeoPoint point)
     {
         return _identities[Identity(point)];
@@ -93,6 +96,10 @@ internal sealed class MaritimeNetwork
     {
         return _source[start][end];
     }
+
+    // Only the two endpoint rows and their neighbors can change during attachment.
+    internal OrderedDictionary<int, OrderedDictionary<int, NetworkEdge>> SearchGraph(int start, int end) =>
+        _compacted.ContainsKey(start) && _compacted.ContainsKey(end) ? _compacted : new(_compacted);
 
     internal OrderedDictionary<int, OrderedDictionary<int, NetworkEdge>> CopyGraph()
     {

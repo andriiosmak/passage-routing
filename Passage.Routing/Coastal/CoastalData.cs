@@ -57,7 +57,14 @@ internal static class CoastalData
         );
     }
 
-    internal static IEnumerable<Geometry> ReadBaseLand()
+    // Shared only before policy-specific overlays. Consumers prepare read-only indexes
+    // or obtain new geometries from Difference/Buffer. Never edit coordinates in place.
+    private static readonly Lazy<IReadOnlyList<Geometry>> BaseLand = new(
+        () => Array.AsReadOnly(ClipBaseLand().ToArray()));
+
+    internal static IEnumerable<Geometry> ReadBaseLand() => BaseLand.Value;
+
+    private static IEnumerable<Geometry> ClipBaseLand()
     {
         // Clip each continental polygon once. Later, more detailed windows still take
         // precedence over earlier resources wherever their verified bounds overlap.

@@ -14,6 +14,45 @@ namespace Passage.Routing.Tests;
 [Xunit.Trait("Category", "Geography")]
 public sealed class GlobalLandReferenceTests
 {
+    [Xunit.Trait("Suite", "Exceptions")]
+    [Fact]
+    public void Malformed_shoreline_headers_and_counts_have_a_data_failure()
+    {
+        foreach (var length in new[] { 0, 3, 36, 43 })
+            Assert.Throws<InvalidDataException>(() => GlobalLandReference.ReadPolygon(new byte[length]));
+        var polygon = new byte[44 + 4 + 4 * 16];
+        BinaryPrimitives.WriteInt32LittleEndian(polygon, 5);
+        BinaryPrimitives.WriteInt32LittleEndian(polygon.AsSpan(36), 1);
+        BinaryPrimitives.WriteInt32LittleEndian(polygon.AsSpan(40), 4);
+        BinaryPrimitives.WriteInt32LittleEndian(polygon.AsSpan(44), -1);
+        Assert.Throws<InvalidDataException>(() => GlobalLandReference.ReadPolygon(polygon));
+        BinaryPrimitives.WriteInt32LittleEndian(polygon.AsSpan(44), 0);
+        Assert.Throws<InvalidDataException>(() => GlobalLandReference.ReadPolygon(polygon));
+        BinaryPrimitives.WriteDoubleLittleEndian(polygon.AsSpan(48 + 16), double.NaN);
+        Assert.Throws<InvalidDataException>(() => GlobalLandReference.ReadPolygon(polygon));
+        // A correctly wound interior ring without a containing shell must fail as corrupt.
+        var orphan = new byte[44 + 8 + 8 * 16];
+        BinaryPrimitives.WriteInt32LittleEndian(orphan, 5);
+        BinaryPrimitives.WriteInt32LittleEndian(orphan.AsSpan(36), 2);
+        BinaryPrimitives.WriteInt32LittleEndian(orphan.AsSpan(40), 8);
+        BinaryPrimitives.WriteInt32LittleEndian(orphan.AsSpan(48), 4);
+        (double X, double Y)[] coordinates =
+            [(0,0), (0,1), (1,0), (0,0), (2,2), (3,2), (2,3), (2,2)];
+        for (var i = 0; i < coordinates.Length; i++)
+        {
+            BinaryPrimitives.WriteDoubleLittleEndian(orphan.AsSpan(52 + i * 16), coordinates[i].X);
+            BinaryPrimitives.WriteDoubleLittleEndian(orphan.AsSpan(60 + i * 16), coordinates[i].Y);
+        }
+        var invalid = Assert.Throws<InvalidDataException>(() => GlobalLandReference.ReadPolygon(orphan));
+        Assert.Contains("hole", invalid.Message, StringComparison.OrdinalIgnoreCase);
+
+        var record = new byte[44];
+        BinaryPrimitives.WriteInt32LittleEndian(record, 5);
+        BinaryPrimitives.WriteInt32LittleEndian(record.AsSpan(36), int.MaxValue);
+        BinaryPrimitives.WriteInt32LittleEndian(record.AsSpan(40), int.MaxValue);
+        Assert.Throws<InvalidDataException>(() => GlobalLandReference.ReadPolygon(record));
+    }
+
     [Xunit.Trait("Suite", "Geography")]
     [Fact]
     public void Clearance_mode_defaults_to_enabled_and_supports_explicit_rollback()
@@ -39,11 +78,11 @@ public sealed class GlobalLandReferenceTests
         bool PreservesRestrictions(GeoPoint start, GeoPoint end) =>
             restrictionsPreserved.Contains((start, end)) || restrictionsPreserved.Contains((end, start));
 
-        Assert.True(RouteCalculator.CanUseVerifiedFairwayLinks("https://authority.example/fairway", guideLinks, PreservesRestrictions));
-        Assert.False(RouteCalculator.CanUseVerifiedFairwayLinks(null, guideLinks, PreservesRestrictions));
-        Assert.False(RouteCalculator.CanUseVerifiedFairwayLinks("https://authority.example/fairway", guideLinks, (_, _) => false));
-        Assert.True(RouteCalculator.IsVerifiedFairwayLink(first, second, new HashSet<(GeoPoint, GeoPoint)>(guideLinks)));
-        Assert.False(RouteCalculator.IsVerifiedFairwayLink(first, third, new HashSet<(GeoPoint, GeoPoint)>(guideLinks)));
+        Assert.True(RouteFinalizer.CanUseVerifiedFairwayLinks("https://authority.example/fairway", guideLinks, PreservesRestrictions));
+        Assert.False(RouteFinalizer.CanUseVerifiedFairwayLinks(null, guideLinks, PreservesRestrictions));
+        Assert.False(RouteFinalizer.CanUseVerifiedFairwayLinks("https://authority.example/fairway", guideLinks, (_, _) => false));
+        Assert.True(RouteFinalizer.IsVerifiedFairwayLink(first, second, new HashSet<(GeoPoint, GeoPoint)>(guideLinks)));
+        Assert.False(RouteFinalizer.IsVerifiedFairwayLink(first, third, new HashSet<(GeoPoint, GeoPoint)>(guideLinks)));
     }
 
     [Xunit.Trait("Suite", "Geography")]

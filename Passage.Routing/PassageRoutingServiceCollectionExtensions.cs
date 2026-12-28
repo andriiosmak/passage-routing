@@ -8,6 +8,8 @@ public static class PassageRoutingServiceCollectionExtensions
 {
     public static IServiceCollection AddPassageRouting(this IServiceCollection services)
     {
+        ArgumentNullException.ThrowIfNull(services);
+        if (services.Any(entry => entry.ServiceType == typeof(RouterStartup))) return services;
         services.AddSingleton<RouterStartup>();
         services.AddHostedService(provider => provider.GetRequiredService<RouterStartup>());
         services.AddSingleton(provider => provider.GetRequiredService<RouterStartup>().Router);

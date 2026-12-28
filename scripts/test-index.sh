@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-directory=Passage.Routing/Network/Data/External/land-polygons-split-4326/2026-12-22
+directory=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); from shoreline import manifest; print(manifest.parent)')
+version=${directory##*/}
 index="$directory/land-index.sqlite"
 download() {
     if [[ ! -f "$index" ]]; then
-        curl --fail --location --retry 3 --output "$index.partial" https://github.com/andriiosmak/passage-routing/releases/download/data-2026.12.22/land-index.sqlite
+        curl --fail --location --retry 3 --output "$index.partial" "https://github.com/andriiosmak/passage-routing/releases/download/data-${version//-/.}/land-index.sqlite"
     fi
 }
 

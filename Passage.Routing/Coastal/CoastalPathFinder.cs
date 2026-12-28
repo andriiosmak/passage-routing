@@ -9,7 +9,7 @@ namespace Passage.Routing.Coastal;
 internal sealed class CoastalPathFinder
 {
     private readonly int maximumVisited;
-    private readonly Func<GeoPoint, bool> isWater;
+    private readonly Func<GeoPoint, CancellationToken, bool> isWater;
     private readonly Func<GeoPoint, GeoPoint, CancellationToken, bool> canTravel;
     private readonly Func<GeoPoint, GeoPoint, CancellationToken, double>? weightedDistance;
     private readonly double[] spacings;
@@ -20,7 +20,7 @@ internal sealed class CoastalPathFinder
     // Use the same strict and indexed edge tests during search and chord shortening.
     internal CoastalPathFinder(GlobalLandReference reference)
     {
-        isWater = point => StrictGeography.Shared.ClassifyExact(point) == GeographicPlacement.Water;
+        isWater = (point, token) => StrictGeography.Shared.ClassifyExact(point) == GeographicPlacement.Water;
         canTravel = (a, b, token) => reference.IsClear(a, b, 0, token);
         spacings = [0.0025, 0.001, 0.0005, 0.00025];
         maximumVisited = 2400;
@@ -74,7 +74,7 @@ internal sealed class CoastalPathFinder
 
     internal CoastalPathFinder(Coastline coastline)
     {
-        isWater = coastline.IsWater;
+        isWater = (point, _) => coastline.IsWater(point);
         canTravel = (start, end, _) => coastline.CanTravel(start, end);
         spacings = [0.01, 0.0025, 0.0005, 0.0001];
         maximumVisited = 100_000;
@@ -82,7 +82,7 @@ internal sealed class CoastalPathFinder
 
     internal CoastalPathFinder(StrictGeography geography, bool fineHarbours = false)
     {
-        isWater = point => geography.ClassifyExact(point) == GeographicPlacement.Water;
+        isWater = (point, token) => geography.ClassifyExact(point) == GeographicPlacement.Water;
         canTravel = geography.CanTravel;
         // Offshore clearance repairs need ocean-scale steps before the local coastal grid.
         // All edges and shortcuts use the same strict predicate, regardless of grid spacing.
@@ -93,7 +93,7 @@ internal sealed class CoastalPathFinder
 
     internal CoastalPathFinder(Func<GeoPoint, GeoPoint, CancellationToken, bool> preferredClearance)
     {
-        isWater = point => preferredClearance(point, point, default);
+        isWater = (point, token) => preferredClearance(point, point, token);
         canTravel = preferredClearance;
         spacings = [0.1, 0.2];
         maximumVisited = 2_000;
@@ -105,7 +105,7 @@ internal sealed class CoastalPathFinder
         int maximumVisited,
         bool refineHeadland = false
     ) {
-        isWater = point => preferredClearance(point, point, default);
+        isWater = (point, token) => preferredClearance(point, point, token);
         canTravel = preferredClearance;
         // A coarse grid can overshoot an island group and exceed the detour limit.
         // Headland repairs use the finer offshore grid with room for a full turn.
@@ -118,7 +118,7 @@ internal sealed class CoastalPathFinder
         Func<GeoPoint, GeoPoint, CancellationToken, bool> checkedWater,
         Func<GeoPoint, GeoPoint, CancellationToken, double> cost
     ) {
-        isWater = point => checkedWater(point, point, default);
+        isWater = (point, token) => checkedWater(point, point, token);
         canTravel = checkedWater;
         weightedDistance = cost;
         spacings = [0.1, 0.05];
@@ -132,7 +132,7 @@ internal sealed class CoastalPathFinder
         {
             return start == end ? [start] : [start, end];
         }
-        if (!isWater(start) || !isWater(end))
+        if (!isWater(start, token) || !isWater(end, token))
         {
             throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.EndpointOnLand);
         }
@@ -232,23 +232,15 @@ internal sealed class CoastalPathFinder
         var targetX = longitudeDelta / longitudeSpacing;
         var targetY = (end.Latitude - start.Latitude) / spacing;
         var separation = GeographicDistance.Kilometers(start, end);
-        // The clearance search must have room to go around an island group outside the direct coastal corridor.
-        var margin = weightedDistance is null ? Math.Clamp(separation * 0.5, 10, 100) : Math.Clamp(separation, 120, 180);
-        if ((regionalMargin ?? searchMarginKilometers) is { } expandedMargin)
-        {
-            margin = expandedMargin;
-        }
-        var marginY = margin / (spacing * 111);
-        var marginX = marginY;
-        // Fine harbour grids favour reaching the endpoint within the work budget; all returned edges remain water-checked.
-        var heuristicWeight = spacing <= 0.0001 || spacing >= 0.5 ? 1.5 : 1;
+        var bounds = GridSearchBounds.Create(targetX, targetY, spacing, separation,
+            weightedDistance is not null, regionalMargin ?? searchMarginKilometers);
         var frontier = new PriorityQueue<(int X, int Y), double>();
         var costs = new Dictionary<(int X, int Y), double> { [(0, 0)] = 0 };
         var previous = new Dictionary<(int X, int Y), (int X, int Y)>();
         var closed = new HashSet<(int X, int Y)>();
         (int X, int Y)? bestGoal = null;
         var bestGoalCost = double.PositiveInfinity;
-        frontier.Enqueue((0, 0), GeographicDistance.Kilometers(start, end));
+        frontier.Enqueue((0, 0), separation);
         GeoPoint Point((int X, int Y) node) => new(start.Latitude + node.Y * spacing, start.Longitude + node.X * longitudeSpacing);
         List<GeoPoint> Route((int X, int Y) node)
         {
@@ -296,8 +288,7 @@ internal sealed class CoastalPathFinder
                 {
                     var next = (X: current.X + x, Y: current.Y + y);
                     if ((x == 0 && y == 0) || closed.Contains(next) ||
-                        next.X < Math.Min(0, targetX) - marginX || next.X > Math.Max(0, targetX) + marginX ||
-                        next.Y < Math.Min(0, targetY) - marginY || next.Y > Math.Max(0, targetY) + marginY)
+                        !bounds.Contains(next))
                     {
                         continue;
                     }
@@ -319,7 +310,7 @@ internal sealed class CoastalPathFinder
                         }
                         costs[next] = cost;
                         previous[next] = current;
-                        frontier.Enqueue(next, cost + heuristicWeight * GeographicDistance.Kilometers(point, end));
+                        frontier.Enqueue(next, cost + bounds.HeuristicWeight * GeographicDistance.Kilometers(point, end));
                     }
                 }
             }

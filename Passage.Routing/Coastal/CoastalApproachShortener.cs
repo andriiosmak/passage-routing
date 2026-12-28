@@ -156,14 +156,15 @@ internal static class CoastalApproachShortener
                 }
                 var a = points[i];
                 var c = points[j];
-                var original = points.Skip(i).Take(j - i + 1).ToArray();
                 var direct = GeographicDistance.Kilometers(a, c);
+                if (direct > OffshoreAttachmentKilometers) continue;
+                var original = points.Skip(i).Take(j - i + 1).ToArray();
                 var travelled = GeographicDistance.NauticalMiles(original) * 1.852;
                 var reversal = ReversalExcess(original);
                 var nearApproach = GeographicDistance.Kilometers(waterStart, a) <= OffshoreAttachmentKilometers ||
                     GeographicDistance.Kilometers(waterEnd, c) <= OffshoreAttachmentKilometers ||
                     PortApproachCatalog.IsApproachWaypoint(a) || PortApproachCatalog.IsApproachWaypoint(c);
-                if (nearApproach && direct <= OffshoreAttachmentKilometers && travelled - direct >= minimumSaving &&
+                if (nearApproach && travelled - direct >= minimumSaving &&
                     reversal >= minimumSaving && coastline.HasShortcutCoverage(a, c))
                 {
                     var shortcut = strict is null ? pathfinder.TryFindOffshoreShortcut(a, c, token) :

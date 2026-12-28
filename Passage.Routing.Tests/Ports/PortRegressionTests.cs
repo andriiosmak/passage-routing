@@ -3,6 +3,7 @@ using Passage.Routing.Approaches;
 using Passage.Routing.Coastal;
 using Passage.Routing.Contracts;
 using Passage.Routing.Network;
+using Passage.Routing.Geography;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json;
@@ -59,7 +60,7 @@ public sealed class PortRegressionTests(
 
     [Xunit.Trait("Suite", "Ports")]
     [Fact]
-    public void Singapore_to_Ust_Luga_keeps_the_checked_offshore_section_after_refinement()
+    public void Singapore_to_Ust_Luga_keeps_a_continuous_checked_offshore_run_after_refinement()
     {
         var from = RouteStop.Port(1.2549245, 103.7802752);
         var to = RouteStop.Port(59.6774934, 28.4096179);
@@ -68,12 +69,50 @@ public sealed class PortRegressionTests(
         Assert.False(leg.ValidationUncertain);
         Assert.Equal(from.Position, leg.WaterPoints[0]);
         Assert.Equal(to.Position, leg.WaterPoints[^1]);
+        var reverseLeg = fixture.Service.CalculateRoute([to, from], deadline.Token).Legs.Single();
+        Assert.False(reverseLeg.ValidationUncertain);
+        Assert.Equal(to.Position, reverseLeg.WaterPoints[0]);
+        Assert.Equal(from.Position, reverseLeg.WaterPoints[^1]);
+        CheckContinuousClearance(leg.WaterPoints);
+        CheckContinuousClearance(reverseLeg.WaterPoints);
+    }
+
+    private static void CheckContinuousClearance(IReadOnlyList<GeoPoint> points)
+    {
+        var coast = MaritimeNetworkLoader.LoadDefault().Coastline!;
+        var run = 0d;
+        var longest = 0d;
+        foreach (var (a, b) in points.Zip(points.Skip(1)))
+        {
+            run = coast.HasShortcutCoverage(a, b) && coast.HasReferenceClearance(a, b, 18.52)
+                ? run + GeographicDistance.Kilometers(a, b) : 0;
+            longest = Math.Max(longest, run);
+        }
+        Assert.True(longest >= 18.52, $"Only {longest} km of continuous offshore clearance.");
     }
 
     [Xunit.Trait("Suite", "Ports")]
     [Theory]
     [MemberData(nameof(Directions))]
-    public async Task PortBuildsBothWays(string code, string direction)
+    public Task PortBuildsBothWays(string code, string direction) => CheckDirection(code, direction, false);
+
+    [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [MemberData(nameof(Directions))]
+    public Task IndexedPortBuildsBothWays(string code, string direction) => CheckDirection(code, direction, true);
+
+    private static readonly Lazy<Task<MaritimeRouteService>> Indexed = new(CreateVerifiedRouterAsync);
+
+    private static async Task<MaritimeRouteService> CreateVerifiedRouterAsync()
+    {
+        var configured = Environment.GetEnvironmentVariable("PASSAGE_GLOBAL_LAND_INDEX_PATH");
+        var fallback = GlobalLandReference.FindDefaultPath(AppContext.BaseDirectory);
+        if (string.IsNullOrWhiteSpace(configured) && !File.Exists(ShorelineCache.PublishedPath) && File.Exists(fallback))
+            return await MaritimeRouteService.CreateWithPublishedIndexAsync(Path.GetFullPath(fallback));
+        return await MaritimeRouteService.CreateAsync();
+    }
+
+    private async Task CheckDirection(string code, string direction, bool indexed)
     {
         var fields = Controls.Value[code];
         var port = Pin(code, fields[1], fields[2]);
@@ -83,12 +122,28 @@ public sealed class PortRegressionTests(
         using var auditCase = OpenSeaClearanceDiagnostics.BeginCase($"{code}:{direction}");
         var stopwatch = Stopwatch.StartNew();
         var captureEnabled = Environment.GetEnvironmentVariable("PASSAGE_PORT_REGRESSION_CAPTURE") == "1";
+        MaritimeRouteResult? result = null;
         try
         {
+            var router = indexed ? await Indexed.Value : fixture.Service;
             using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(25));
-            var route = await fixture.Service.GetRouteAsync(stops, deadline.Token);
+            if (indexed)
+            {
+                var requested = stops.Select(p => RouteStop.Port(p.Latitude, p.Longitude)).ToArray();
+                var leg = router.CalculateRoute(requested, deadline.Token).Legs.Single();
+                result = new MaritimeRouteResult(leg.WaterPoints, leg.DistanceNauticalMiles)
+                    { ValidationUncertain = leg.ValidationUncertain, ValidationStatus = leg.ValidationStatus };
+                Assert.Equal(requested[0], leg.Departure);
+                Assert.Equal(requested[1], leg.Arrival);
+            }
+            else
+            {
+                result = await router.GetRouteAsync(stops, deadline.Token);
+            }
+            var route = result;
             stopwatch.Stop();
             output.WriteLine($"validationUncertain={route.ValidationUncertain} case={code}-{direction}");
+            if (indexed) Assert.Equal(RouteValidationStatus.IndexedClear, route.ValidationStatus);
             Assert.False(route.ValidationUncertain, $"{code}-{direction} returned unchecked geometry.");
             Assert.True(
                 route.Points.Count >= 2 && route.DistanceNauticalMiles is > 0 and < double.PositiveInfinity,
@@ -96,12 +151,15 @@ public sealed class PortRegressionTests(
             );
             var water = WaterRouteGeometry.Points(route.Points);
             Assert.True(water.Count >= 2);
-            Assert.Equal(stops[0].Latitude, route.Points[0].Latitude, 7);
-            Assert.Equal(stops[0].Longitude, route.Points[0].Longitude, 7);
-            Assert.Equal(stops[1].Latitude, route.Points[^1].Latitude, 7);
-            Assert.Equal(stops[1].Longitude, route.Points[^1].Longitude, 7);
-            Assert.Equal(route.Points[route.Points[0].IsPortReference ? 1 : 0], water[0]);
-            Assert.Equal(route.Points[route.Points[^1].IsPortReference ? ^2 : ^1], water[^1]);
+            if (!indexed)
+            {
+                Assert.Equal(stops[0].Latitude, route.Points[0].Latitude, 7);
+                Assert.Equal(stops[0].Longitude, route.Points[0].Longitude, 7);
+                Assert.Equal(stops[1].Latitude, route.Points[^1].Latitude, 7);
+                Assert.Equal(stops[1].Longitude, route.Points[^1].Longitude, 7);
+                Assert.Equal(route.Points[route.Points[0].IsPortReference ? 1 : 0], water[0]);
+                Assert.Equal(route.Points[route.Points[^1].IsPortReference ? ^2 : ^1], water[^1]);
+            }
             Assert.False(water[0].IsPortReference);
             Assert.False(water[^1].IsPortReference);
             if (OpenSeaClearanceConfiguration.Mode == OpenSeaClearanceConfiguration.ModeValue.Enabled)
@@ -176,6 +234,15 @@ public sealed class PortRegressionTests(
                 );
             }
             throw;
+        }
+        finally
+        {
+            output.WriteLine("PORT_RESULT " + JsonSerializer.Serialize(new
+            {
+                schema = 1, code, direction, profile = indexed ? "indexed" : "legacy",
+                returned = result is not null, uncertain = result?.ValidationUncertain, status = result?.ValidationStatus.ToString(),
+                fallbackAttempted = OpenSeaClearanceDiagnostics.CurrentEvents.Any(e => e.Decision == "fallback")
+            }));
         }
     }
 

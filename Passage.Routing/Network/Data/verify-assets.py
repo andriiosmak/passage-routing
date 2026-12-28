@@ -14,13 +14,18 @@ resources = [
     for path in project.glob(item.attrib["Include"])
 ]
 roots = (data / "Graph", data / "Geography", project / "Approaches" / "Data")
-assert all(root.is_dir() for root in roots), "Missing routing data directory"
+if not (all(root.is_dir() for root in roots)):
+    raise SystemExit("Missing routing data directory")
 expected = {path.resolve() for root in roots for path in root.rglob("*") if path.is_file()}
-assert set(resources) == expected and len(set(resources)) == len(resources), "Unused or duplicate runtime data resource"
+if not (set(resources) == expected and len(set(resources)) == len(resources)):
+    raise SystemExit("Unused or duplicate runtime data resource")
 keys = {path.relative_to(project).as_posix(): path for path in resources}
-assert set(keys) == set(manifest), "Manifest inventory differs from project"
+if not (set(keys) == set(manifest)):
+    raise SystemExit("Manifest inventory differs from project")
 for key, path in keys.items():
     content = path.read_bytes()
-    assert manifest[key]["bytes"] == len(content), key
-    assert manifest[key]["sha256"] == hashlib.sha256(content).hexdigest(), key
+    if not (manifest[key]["bytes"] == len(content)):
+        raise SystemExit(key)
+    if not (manifest[key]["sha256"] == hashlib.sha256(content).hexdigest()):
+        raise SystemExit(key)
 print(f"Verified {len(resources)} routing assets.")

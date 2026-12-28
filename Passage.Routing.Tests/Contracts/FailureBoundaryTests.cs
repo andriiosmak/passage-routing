@@ -152,6 +152,12 @@ public sealed class FailureBoundaryTests
     [Fact]
     public void A_service_resolved_before_host_startup_reports_a_lifecycle_error()
     {
+        Assert.Throws<ArgumentNullException>(() => PassageRoutingServiceCollectionExtensions.AddPassageRouting(null!));
+        var services = new ServiceCollection();
+        services.AddPassageRouting();
+        var initial = services.Count;
+        services.AddPassageRouting();
+        Assert.Equal(initial, services.Count);
         using var provider = new ServiceCollection().AddPassageRouting().BuildServiceProvider();
         Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IMaritimeRouteService>());
         Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<MaritimeRouteService>());

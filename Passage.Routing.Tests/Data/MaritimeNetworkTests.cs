@@ -50,10 +50,9 @@ public sealed class MaritimeNetworkTests(ITestOutputHelper output)
         Assert.Contains(network.Coordinates, p => p.Longitude > 180);
         Assert.Contains(network.Lines, line => line.Passage == "northwest");
         var router = new MaritimeRouteService(network);
-        await router.GetRouteAsync([new(44.406667, 8.861389), new(37.933333, 23.65)], default);
-        watch.Restart();
-        for (var i = 0; i < 10; i++) await router.GetRouteAsync([new(44.406667, 8.861389), new(37.933333, 23.65)], default);
-        output.WriteLine($"Warm Atlantic route mean: {watch.Elapsed.TotalMilliseconds / 10:F1} ms.");
+        var crossing = await router.GetRouteAsync([new(44.406667, 8.861389), new(37.933333, 23.65)], default);
+        Assert.True(crossing.DistanceNauticalMiles is > 0);
+        Assert.True(crossing.Points.Count >= 2);
     }
 
     [Xunit.Trait("Suite", "Data")]

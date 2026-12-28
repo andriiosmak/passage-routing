@@ -23,7 +23,7 @@ internal static class MaritimePathFinder
         {
             throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.NoPath);
         }
-        var graph = network.CopyGraph();
+        var graph = network.SearchGraph(start, end);
         AddEndpoint(start, network, graph, cancellationToken);
         AddEndpoint(end, network, graph, cancellationToken);
         var queue = new RouteQueue();
@@ -33,6 +33,7 @@ internal static class MaritimePathFinder
         {
             cancellationToken.ThrowIfCancellationRequested();
             var current = queue.Pop();
+            if (current.Cost > costs[current.Node]) continue;
             if (current.Node == end)
             {
                 var nodes = new List<int>();
@@ -122,7 +123,12 @@ internal static class MaritimePathFinder
             }
         }
         graph.Add(node, outgoing);
-        foreach (var (neighbor, edge) in incoming) graph[neighbor][node] = edge;
+        foreach (var (neighbor, edge) in incoming)
+        {
+            var adjacent = new OrderedDictionary<int, NetworkEdge>(graph[neighbor]);
+            adjacent[node] = edge;
+            graph[neighbor] = adjacent;
+        }
     }
 
     // Retains the exact predecessor chain associated with each queued cost.

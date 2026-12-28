@@ -1,0 +1,297 @@
+{
+  "dataset": "EC JRC/Google, Global Surface Water occurrence 1984\u20132024, v1.5",
+  "source": "https://global-surface-water.appspot.com/download",
+  "template": "https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/Aggregated/VER1-5/occurrence/occurrence_{tile}_v1_5_2024.tif",
+  "controls": [
+    {
+      "area": "Seattle",
+      "fixture": "seattle-review-coastline.geojson",
+      "classification": "water",
+      "longitude": -122.350625,
+      "latitude": 47.599625,
+      "tile": "130W_50N",
+      "block": 389,
+      "blockSha256": "5b9e4d19dbe4b72fa73decdb3066c94d057448b382235a839177e86764f21532",
+      "column": 901,
+      "row": 385,
+      "neighbourhood": [
+        [
+          97,
+          96,
+          97
+        ],
+        [
+          97,
+          97,
+          96
+        ],
+        [
+          98,
+          97,
+          97
+        ]
+      ]
+    },
+    {
+      "area": "Seattle",
+      "fixture": "seattle-review-coastline.geojson",
+      "classification": "land",
+      "longitude": -122.335625,
+      "latitude": 47.594625,
+      "tile": "130W_50N",
+      "block": 389,
+      "blockSha256": "5b9e4d19dbe4b72fa73decdb3066c94d057448b382235a839177e86764f21532",
+      "column": 961,
+      "row": 405,
+      "neighbourhood": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "area": "Vancouver",
+      "fixture": "vancouver-review-coastline.geojson",
+      "classification": "water",
+      "longitude": -123.154625,
+      "latitude": 49.319625,
+      "tile": "130W_50N",
+      "block": 106,
+      "blockSha256": "a8cdef582fb3223b3b53b7af217cdc3b4074bb00c8ad0eba1c5ae4969af2342d",
+      "column": 757,
+      "row": 673,
+      "neighbourhood": [
+        [
+          99,
+          99,
+          99
+        ],
+        [
+          99,
+          99,
+          99
+        ],
+        [
+          99,
+          99,
+          99
+        ]
+      ]
+    },
+    {
+      "area": "Vancouver",
+      "fixture": "vancouver-review-coastline.geojson",
+      "classification": "land",
+      "longitude": -123.142625,
+      "latitude": 49.325625,
+      "tile": "130W_50N",
+      "block": 106,
+      "blockSha256": "a8cdef582fb3223b3b53b7af217cdc3b4074bb00c8ad0eba1c5ae4969af2342d",
+      "column": 805,
+      "row": 649,
+      "neighbourhood": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "area": "Lianyungang",
+      "fixture": "lianyungang-review-coastline.geojson",
+      "classification": "water",
+      "longitude": 119.407375,
+      "latitude": 34.802625,
+      "tile": "110E_40N",
+      "block": 836,
+      "blockSha256": "adc2f378111953c911ad393115822e5defef1d1a0b35ef5a0520ac79c8ff009d",
+      "column": 765,
+      "row": 309,
+      "neighbourhood": [
+        [
+          99,
+          99,
+          99
+        ],
+        [
+          99,
+          99,
+          99
+        ],
+        [
+          99,
+          99,
+          99
+        ]
+      ]
+    },
+    {
+      "area": "Lianyungang",
+      "fixture": "lianyungang-review-coastline.geojson",
+      "classification": "land",
+      "longitude": 119.382375,
+      "latitude": 34.736625,
+      "tile": "110E_40N",
+      "block": 836,
+      "blockSha256": "adc2f378111953c911ad393115822e5defef1d1a0b35ef5a0520ac79c8ff009d",
+      "column": 665,
+      "row": 573,
+      "neighbourhood": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "area": "Dubai",
+      "fixture": "dubai-transit-coastline.json",
+      "classification": "water",
+      "longitude": 55.222375,
+      "latitude": 25.263625,
+      "tile": "50E_30N",
+      "block": 740,
+      "blockSha256": "2ad023b9a812f10aa0032c9036faf7ec16564166d32018a3fee2d8645d987a50",
+      "column": 409,
+      "row": 513,
+      "neighbourhood": [
+        [
+          99,
+          99,
+          99
+        ],
+        [
+          100,
+          99,
+          99
+        ],
+        [
+          99,
+          99,
+          99
+        ]
+      ]
+    },
+    {
+      "area": "Dubai",
+      "fixture": "dubai-transit-coastline.json",
+      "classification": "land",
+      "longitude": 55.270375,
+      "latitude": 25.213625,
+      "tile": "50E_30N",
+      "block": 740,
+      "blockSha256": "2ad023b9a812f10aa0032c9036faf7ec16564166d32018a3fee2d8645d987a50",
+      "column": 601,
+      "row": 713,
+      "neighbourhood": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "area": "Antwerp",
+      "fixture": "antwerp-main-fairway.geojson",
+      "classification": "water",
+      "longitude": 3.939375,
+      "latitude": 51.378625,
+      "tile": "0E_60N",
+      "block": 1335,
+      "blockSha256": "29e786609542d54c9db64a05ed48316abbab375c252db55c3c44d1cc2752e82e",
+      "column": 397,
+      "row": 693,
+      "neighbourhood": [
+        [
+          99,
+          99,
+          99
+        ],
+        [
+          99,
+          98,
+          98
+        ],
+        [
+          98,
+          99,
+          99
+        ]
+      ]
+    },
+    {
+      "area": "Antwerp",
+      "fixture": "antwerp-main-fairway.geojson",
+      "classification": "land",
+      "longitude": 3.903375,
+      "latitude": 51.402625,
+      "tile": "0E_60N",
+      "block": 1335,
+      "blockSha256": "29e786609542d54c9db64a05ed48316abbab375c252db55c3c44d1cc2752e82e",
+      "column": 253,
+      "row": 597,
+      "neighbourhood": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

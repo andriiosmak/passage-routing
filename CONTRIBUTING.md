@@ -60,8 +60,15 @@ Each calculation has a 25-second cancellation deadline after initialization.
 
 ## Release procedure
 
-Run `dotnet pack Passage.Routing -c Release -o artifacts` and
-`bash scripts/verify-package.sh artifacts 0.9.0` for a clean consumer.
+Use a fresh package directory so the offline host consumes exactly the candidate.
+
+```sh
+out=$(mktemp -d)
+version=$(dotnet msbuild Passage.Routing/Passage.Routing.csproj -nologo -getProperty:Version)
+dotnet pack Passage.Routing -c Release -o "$out"
+bash scripts/verify-package.sh "$out" "$version"
+```
+
 Run `bash scripts/test-index.sh` with the pinned database at the path
 beside the tracked manifest. A missing copy requires a published data asset.
 
@@ -145,3 +152,25 @@ commit shown in the log for reproduction. Leave the hook disabled until the
 reviewed gate has passed. Existing custom hooks must retain their current
 commands. When chaining two checks, capture pre-push stdin once and replay it
 to each hook. Check Git LFS configuration before changing hooksPath.
+
+## Complete an interrupted package release
+
+For a version that has reached NuGet, choose the reviewed version tag in Passage.Routing CI
+and set recovery_run to the original tag push run ID. The protected recovery job verifies the
+source commit, retained archive checksum, registry signatures and package payload before the
+public consumer run. It can complete a missing release. Retired versions remain blocked.
+Missing evidence or divergent content requires manual investigation. Keep the retained
+package and checksum together until the release is complete.
+
+## Shoreline and historical controls
+
+Keep scripts/inputs.json as the active data and scripts/request.json as the proposed update.
+Equal content selects reuse. Review changed inputs, stage the candidate and promote only after
+independent inventory, version and geometry checks. The regression list preserves historical
+membership. Passage.Routing.Tests/port-controls.csv specifies executable pins and directions.
+DEKIE has its own Kiel test. See scripts/port-catalogue.py for reverse-direction credit.
+
+Run bash scripts/test-index.sh download followed by bash scripts/test-index.sh verify on a fresh
+checkout. The default script invocation runs release verification. Use the canonical
+Passage.Routing/Tools/build-global-land-index.py for reviewed updates. Retain the Tools wrapper
+and the external audit assembly compatibility grant until the owners confirm retirement.

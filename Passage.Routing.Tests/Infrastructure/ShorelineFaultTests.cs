@@ -1,5 +1,3 @@
-using System.Reflection;
-using System.Runtime.Loader;
 using System.Security.Cryptography;
 using Microsoft.Data.Sqlite;
 using Passage.Routing.Coastal;
@@ -16,8 +14,7 @@ public sealed class ShorelineFaultTests : IDisposable
     [Fact]
     public async Task Contended_writer_lock_can_be_cancelled_then_reacquired_without_an_extra_transfer()
     {
-        var enter = typeof(ShorelineCache).GetMethod("LockAsync", BindingFlags.NonPublic | BindingFlags.Static)!
-            .CreateDelegate<Func<string, CancellationToken, Task<FileStream>>>();
+        Func<string, CancellationToken, Task<FileStream>> enter = ShorelineCache.LockAsync;
         using var cancelled = new CancellationTokenSource();
         cancelled.Cancel();
         var initial = await Assert.ThrowsAsync<OperationCanceledException>(() => enter(home.FullName, cancelled.Token));
@@ -81,25 +78,31 @@ public sealed class ShorelineFaultTests : IDisposable
     [Fact]
     public void Registration_rejects_corruption_then_keeps_only_the_validated_identity()
     {
-        // Use a fresh copy of the library so this test cannot register a synthetic global reference for another test.
-        var context = new AssemblyLoadContext(null, isCollectible: true);
-        try
+        Assert.Throws<InvalidDataException>(() => ShorelineCache.RequirePinnedVersion("2001-01-01T12:00:00Z"));
+        Assert.Throws<InvalidDataException>(() => ShorelineCache.RequirePinnedVersion(null));
+        var checks = 0;
+        var registry = new GlobalLandReference.Registry(() =>
         {
-            var production = context.LoadFromAssemblyPath(typeof(GlobalLandReference).Assembly.Location);
-            var type = production.GetType(typeof(GlobalLandReference).FullName!, throwOnError: true)!;
-            var register = type.GetMethod("Register", BindingFlags.NonPublic | BindingFlags.Static)!.CreateDelegate<Action<string,string>>();
-            var invalid = Path.Combine(home.FullName, "absent.sqlite");
-            Assert.Throws<InvalidDataException>(() => register(invalid, "missing"));
-            using var fixture = GlobalLandReferenceTests.TestIndex.Create([]);
-            Populate(fixture.Path);
-            register(fixture.Path, "checked");
-            Assert.Throws<InvalidOperationException>(() => register(invalid, "missing"));
-            register(fixture.Path, "checked");
-        }
-        finally
-        {
-            context.Unload();
-        }
+            checks++;
+            return null;
+        });
+        Assert.Null(registry.Shared);
+        Assert.Null(registry.Shared);
+        Assert.Equal(1, checks);
+        var invalid = Path.Combine(home.FullName, "absent.sqlite");
+        Assert.Throws<InvalidDataException>(() => registry.Register(invalid, "invalid"));
+        using var fixture = GlobalLandReferenceTests.TestIndex.Create([]);
+        Populate(fixture.Path);
+        registry.Register(fixture.Path, "verified");
+        var selected = Assert.IsType<GlobalLandReference>(registry.Shared);
+        Assert.Throws<InvalidOperationException>(() => registry.Register(invalid, "invalid"));
+        registry.Register(Path.GetRelativePath(Environment.CurrentDirectory, fixture.Path), "VERIFIED");
+        Assert.Same(selected, registry.Shared);
+        var alternate = Path.Combine(home.FullName, "equivalent-index.sqlite");
+        File.Copy(fixture.Path, alternate);
+        registry.Register(alternate, "verified");
+        Assert.Equal(selected.VerifiedDigest, registry.Shared!.VerifiedDigest);
+        Assert.NotSame(selected, registry.Shared);
     }
 
     private static void Populate(string path)

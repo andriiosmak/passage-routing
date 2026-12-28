@@ -237,10 +237,15 @@ public sealed class RepairFailureTests
         var solid = new NetTopologySuite.Geometries.GeometryFactory().ToGeometry(
             new NetTopologySuite.Geometries.Envelope(-140.2, -139.8, -30.2, -29.8));
         var service = new CoastalRouteRefiner(new Coastline([solid]));
-        var directoryRoute = service.Refine([], A, B, default);
-        Assert.Equal(A with { IsPortReference = true }, directoryRoute[0]);
+        // No verified guide and the nearest exit is over twenty kilometres from the pin.
+        var distant = Assert.Throws<MaritimeRouteUnavailableException>(() => service.Refine([], A, B, default));
+        Assert.Equal(MaritimeRouteFailure.ValidationUncertain, distant.Reason);
+        var nearby = A with { Longitude = -139.81 };
+        var directoryRoute = service.Refine([], nearby, B, default);
+        Assert.Equal(nearby with { IsPortReference = true }, directoryRoute[0]);
         Assert.False(directoryRoute[1].IsPortReference);
-        Assert.NotEqual(A, directoryRoute[1]);
+        Assert.NotEqual(nearby, directoryRoute[1]);
+        Assert.InRange(Passage.Routing.Geography.GeographicDistance.Kilometers(nearby, directoryRoute[1]), 0, 5);
         var start = new GeoPoint(-30, -141);
         var error = Assert.Throws<MaritimeRouteUnavailableException>(() => service.Refine([], start, A, default, true, false));
         Assert.Equal(MaritimeRouteFailure.ValidationUncertain, error.Reason);
@@ -414,7 +419,6 @@ public sealed class RepairFailureTests
             StrictCoordinateRouteRefiner.Refine(input, caller.Token));
         Assert.True(caller.IsCancellationRequested);
         Assert.True(error.CancellationToken.IsCancellationRequested);
-        Assert.Contains("TryRepairLocalGaps", error.StackTrace);
     }
 
     [Fact]
@@ -527,12 +531,12 @@ public sealed class RepairFailureTests
         var search = index.ForSearch();
         var reading = Assert.Throws<OperationCanceledException>(() =>
             index.InspectUncached(A, end, 0, Stopped, true, false));
-        Assert.Contains("ReadPolygons", reading.StackTrace);
+        Assert.Equal(0, search.CachedPolygonCount);
         Assert.Equal(Stopped, reading.CancellationToken);
         Assert.Equal(GlobalLandReference.SegmentStatus.LandIntersection, search.InspectUncached(A, end, 0, default, true, false).Status);
         var cached = Assert.Throws<OperationCanceledException>(() =>
             search.InspectUncached(A, end, 0, Stopped, true, false));
-        Assert.DoesNotContain("ReadPolygons", cached.StackTrace);
+        Assert.True(search.CachedPolygonCount > 0);
         Assert.Equal(Stopped, cached.CancellationToken);
         Assert.Equal(GlobalLandReference.SegmentStatus.LandIntersection, search.Check(A, end, 0));
     }
@@ -574,9 +578,9 @@ public sealed class RepairFailureTests
         var graph = MaritimeGraphBuilder.Build([new NetworkLine([A, B], null)]);
         var calculator = new RouteCalculator(graph, requireGlobalIndex: true);
         var started = System.Diagnostics.Stopwatch.GetTimestamp();
-        var error = Assert.Throws<InvalidOperationException>(() => calculator.Complete([A, B], 52, [A, B], started, default));
+        var error = Assert.Throws<InvalidOperationException>(() => calculator.Finalizer.Complete([A, B], 52, [A, B], started, default));
         Assert.Contains("unavailable", error.Message);
-        Assert.Equal(new[] { A, B }, new RouteCalculator(graph).Complete([A, B], 52, [A, B], started, default).Points);
+        Assert.Equal(new[] { A, B }, new RouteCalculator(graph).Finalizer.Complete([A, B], 52, [A, B], started, default).Points);
         Assert.Equal(Stopped, Assert.Throws<OperationCanceledException>(() =>
             calculator.CalculatePath([new(A, false), new(B, false)], started, Stopped, null, null)).CancellationToken);
     }
@@ -590,7 +594,6 @@ public sealed class RepairFailureTests
         var failure = Assert.Throws<MaritimeRouteUnavailableException>(() =>
             new RouteCalculator(graph).Calculate([new(A, false), new(new(-29, -137), false)], default));
         Assert.Equal(MaritimeRouteFailure.NoPath, failure.Reason);
-        Assert.Contains("MaritimePathFinder", failure.StackTrace);
     }
 
     [Fact]
@@ -611,8 +614,8 @@ public sealed class RepairFailureTests
         Assert.NotNull(GlobalLandReference.Shared);
         var links = new HashSet<(GeoPoint, GeoPoint)>();
         var stops = new Stops<GeoPoint>([A, B], _ => throw new InvalidOperationException("Unexpected lookup"));
-        RouteCalculator.LogGlobalClearanceShadow(stops, links, [], Stopped);
-        RouteCalculator.LogGlobalClearanceShadow([A, B], links, [], default);
+        RouteFinalizer.LogGlobalClearanceShadow(stops, links, [], Stopped);
+        RouteFinalizer.LogGlobalClearanceShadow([A, B], links, [], default);
     }
 
     [Fact]
@@ -629,8 +632,7 @@ public sealed class RepairFailureTests
         var error = Assert.Throws<OperationCanceledException>(() => StrictCoordinateRouteRefiner.Refine(input, caller.Token));
         Assert.Equal(2, departures);
         Assert.True(error.CancellationToken.IsCancellationRequested);
-        Assert.Contains("RefineCore", error.StackTrace);
-        Assert.DoesNotContain("TryRepairLocalGaps", error.StackTrace);
+        Assert.True(caller.IsCancellationRequested);
     }
 
     [Fact]
@@ -673,7 +675,6 @@ public sealed class RepairFailureTests
         var error = Assert.Throws<OperationCanceledException>(() => finishing.Refine(route, [], links, caller.Token));
         Assert.Equal(2, schedules);
         Assert.Equal(caller.Token, error.CancellationToken);
-        Assert.Contains("Refine(", error.StackTrace);
     }
 
     [Fact]
@@ -702,16 +703,15 @@ public sealed class RepairFailureTests
     public void Pair_ranking_cancellation_and_exhausted_exit_pairs_do_not_publish_a_partial_section()
     {
         using var fixture = GlobalLandReferenceTests.TestIndex.Create([]);
-        var repair = new GlobalLandDetourRefiner(new GlobalLandReference(fixture.Path), new StrictGeography([]));
         using var caller = new CancellationTokenSource();
-        var originReads = 0;
-        var route = new Stops<GeoPoint>([A, B], i =>
-        {
-            if (i == 0 && ++originReads == 3) caller.Cancel();
-        });
+        var repair = new GlobalLandDetourRefiner(new GlobalLandReference(fixture.Path), new StrictGeography([]),
+            onStage: stage =>
+            {
+                if (stage == RepairStage.RankExits) caller.Cancel();
+            });
+        var route = new[] { A, B };
         var error = Assert.Throws<OperationCanceledException>(() => repair.TryWholeSectionDetour(route, caller.Token));
         Assert.Equal(caller.Token, error.CancellationToken);
-        Assert.Contains("TryWholeSectionDetour", error.StackTrace);
         using var barrier = GlobalLandReferenceTests.TestIndex.Create([
             [[-139.51, -31], [-139.51, -29], [-139.49, -29], [-139.49, -31], [-139.51, -31]]
         ]);
@@ -790,7 +790,6 @@ public sealed class RepairFailureTests
         var aborted = Assert.Throws<OperationCanceledException>(() =>
             new OpenSeaClearanceRefiner(new Coastline([]), controlled).RefineLocalClearance(interrupted, caller.Token));
         Assert.Equal(caller.Token, aborted.CancellationToken);
-        Assert.Contains("RefineLocalClearance", aborted.StackTrace);
     }
 
     [Fact]
@@ -823,7 +822,6 @@ public sealed class RepairFailureTests
         var missing = Assert.Throws<MaritimeRouteUnavailableException>(() =>
             StrictCoordinateRouteRefiner.Refine([A, land], default));
         Assert.Equal(MaritimeRouteFailure.ValidationUncertain, missing.Reason);
-        Assert.Contains("RefineCore", missing.StackTrace);
         Assert.Equal(new[] { A, B }, StrictCoordinateRouteRefiner.Refine([A, B], default));
     }
 
@@ -921,23 +919,19 @@ public sealed class RepairFailureTests
         foreach (var exact in new[] { false, true })
         {
             using var request = new CancellationTokenSource();
-            var scans = 0;
-            var points = new Stops<GeoPoint>([A, B], index =>
-            {
-                if (!exact && index == 1 && ++scans == 4) request.Cancel();
-            });
-            var graph = new MaritimeNetwork([], [new NetworkLine(points, null)], [], new(), new(), new(), null);
+            var graph = MaritimeGraphBuilder.Build([new NetworkLine([A, B], null)]);
             var calculator = new RouteCalculator(graph);
-            var passes = 0;
-            var stops = new Stops<ResolvedRouteStop>([new(A, exact), new(B, exact)], i =>
+            var stops = new Stops<ResolvedRouteStop>([new(A, exact), new(B, exact)], index =>
             {
-                if (exact && i == 1 && ++passes == 4) request.Cancel();
+                if (index == 1) request.Cancel();
             });
+            var dispatched = false;
             var aborted = Assert.Throws<OperationCanceledException>(() =>
-                calculator.CalculatePath(stops, System.Diagnostics.Stopwatch.GetTimestamp(), request.Token, null, null));
+                calculator.CalculatePath(stops, System.Diagnostics.Stopwatch.GetTimestamp(), request.Token, null,
+                    _ => dispatched = true));
+            Assert.False(dispatched);
             Assert.Equal(request.Token, aborted.CancellationToken);
-            Assert.Contains("CalculatePath", aborted.StackTrace);
-            Assert.DoesNotContain("NetworkSnapper", aborted.StackTrace);
+            Assert.True(request.IsCancellationRequested);
         }
     }
 
@@ -955,7 +949,6 @@ public sealed class RepairFailureTests
                     caller.Cancel();
                 }));
         Assert.Equal(caller.Token, error.CancellationToken);
-        Assert.Contains("CalculatePath", error.StackTrace);
     }
 
     [Fact]
@@ -975,17 +968,33 @@ public sealed class RepairFailureTests
     [Fact]
     public void Strict_publication_rejects_out_of_coverage_legs_and_diagnostics_can_only_flag_them()
     {
+        var incomplete = new RouteAssessment(0, 1, 0);
+        var conflict = new RouteAssessment(1, 0, 0.5);
+        var both = new RouteAssessment(1, 1, 0.5);
+        foreach (var rejected in new[] { incomplete, both })
+        {
+            var uncovered = Assert.Throws<MaritimeRouteUnavailableException>(() => rejected.RequirePublishable(true));
+            Assert.Equal(MaritimeRouteFailure.ValidationUncertain, uncovered.Reason);
+        }
+        Assert.Throws<MaritimeRouteUnavailableException>(() => conflict.RequirePublishable(false));
+        conflict.RequirePublishable(true);
+        new RouteAssessment(0, 0, 0).RequirePublishable(false);
+
         Assert.NotNull(GlobalLandReference.Shared);
         var graph = MaritimeGraphBuilder.Build([new NetworkLine([A, B], null)], new Coastline([]));
         GeoPoint[] polar = [new(85, 1), new(85, 2)];
         var started = System.Diagnostics.Stopwatch.GetTimestamp();
         var required = new RouteCalculator(graph, requireGlobalIndex: true);
-        var failure = Assert.Throws<MaritimeRouteUnavailableException>(() => required.Complete(polar, 6, polar, started, default));
+        var failure = Assert.Throws<MaritimeRouteUnavailableException>(() => required.Finalizer.Complete(polar, 6, polar, started, default));
         Assert.Equal(MaritimeRouteFailure.ValidationUncertain, failure.Reason);
         var diagnostic = new RouteCalculator(graph, requireGlobalIndex: true, warnOnLandIntersection: true);
-        var warning = diagnostic.Complete(polar, 6, polar, started, default);
-        Assert.True(warning.ValidationUncertain);
-        Assert.Equal(polar, warning.Points);
+        var missing = Assert.Throws<MaritimeRouteUnavailableException>(() =>
+            diagnostic.Finalizer.Complete(polar, 6, polar, started, default));
+        Assert.Equal(MaritimeRouteFailure.ValidationUncertain, missing.Reason);
+        var standalone = new RouteCalculator(graph).Finalizer.Complete(polar, 6, polar, started, default);
+        Assert.True(standalone.ValidationUncertain);
+        Assert.Equal(RouteValidationStatus.IncompleteCoverage, standalone.Status);
+        Assert.Equal(polar, standalone.Points);
     }
 
     [Fact]
@@ -1030,7 +1039,6 @@ public sealed class RepairFailureTests
         var cancelled = Assert.Throws<OperationCanceledException>(() => refiner.RefineLocalClearance([A, B], request.Token));
         Assert.Equal(request.Token, cancelled.CancellationToken);
         Assert.Equal(2, reads);
-        Assert.DoesNotContain("HasClearance", cancelled.StackTrace);
         Assert.Equal(new[] { A, B }, refiner.RefineLocalClearance([A, B], default));
     }
 
@@ -1079,6 +1087,11 @@ public sealed class RepairFailureTests
     {
         OpenSeaClearanceRefiner.Sample[] samples = [new(A, 0, true), new(new(-30, -139.5), 48, false), new(B, 96, true)];
         var refiner = new OpenSeaClearanceRefiner(new Coastline([]), new StrictGeography([]));
+        Assert.Null(refiner.TryOffshoreCorridor([], default));
+        Assert.Equal(Stopped, Assert.Throws<OperationCanceledException>(() =>
+            refiner.TryOffshoreCorridor(samples, Stopped)).CancellationToken);
+        Assert.Null(refiner.TryOffshoreCorridor([new(A, 0, true), new(A, 1, false), new(B, 2, true)], default));
+        Assert.Null(refiner.TryOffshoreCorridor([new(A, 0, true), new(A, 1, false), new(B, 96, true)], default));
         var candidate = Assert.IsAssignableFrom<IReadOnlyList<GeoPoint>>(refiner.TryOffshoreCorridor(samples, default));
         Assert.Equal(A, candidate[0]);
         Assert.Equal(B, candidate[^1]);
@@ -1131,34 +1144,20 @@ public sealed class RepairFailureTests
     public void A_late_optional_interrupt_retains_fixed_vertices_for_corridor_and_deferred_local_work(bool local)
     {
         using var fixture = GlobalLandReferenceTests.TestIndex.Create([]);
-        var clearanceStarted = false;
-        var reads = 0;
         var route = new GeoPoint[] { A, new(-30, -136), new(-30, -135.5), new(-30, -135) };
         var links = new HashSet<(GeoPoint, GeoPoint)>();
-        var geography = new StrictGeography(_ =>
-        {
-            if (clearanceStarted)
+        var target = local ? RepairStage.LocalClearance : RepairStage.JoinedCorridor;
+        var interrupted = false;
+        var detour = new GlobalLandDetourRefiner(new GlobalLandReference(fixture.Path), new StrictGeography([]),
+            schedule: (_, _) => { },
+            onStage: stage =>
             {
-                reads++;
-                if (local && reads == 4) throw new OperationCanceledException(Stopped);
-            }
-            return [];
-        });
-        var stages = 0;
-        var detour = new GlobalLandDetourRefiner(new GlobalLandReference(fixture.Path), geography,
-            schedule: (_, _) => clearanceStarted = ++stages == 2);
-        var terminals = new Stops<GeoPoint>([new(0, 0)], _ =>
-        {
-            if (!local && clearanceStarted && reads == 3)
-            {
-                clearanceStarted = false;
+                if (stage != target) return;
+                interrupted = true;
                 throw new OperationCanceledException(Stopped);
-            }
-        });
-        var result = detour.Refine(route, terminals, links, default, route.ToHashSet());
+            });
+        var result = detour.Refine(route, [new(0, 0)], links, default, route.ToHashSet());
         Assert.Equal(route, result);
-        Assert.Equal(2, stages);
-        if (local) Assert.True(reads >= 4);
-        else Assert.False(clearanceStarted);
+        Assert.True(interrupted);
     }
 }

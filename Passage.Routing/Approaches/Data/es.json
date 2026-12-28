@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Tarragona", "aliases": [[1.233333, 41.1]], "notes": "Directory reference to mapped water in Ria de Tarragona. OpenStreetMap contributors, ODbL. Source bounds and checksums are in mapped-estuaries.geojson.", "guide": [[1.233333, 41.1], [1.22834, 41.0955], [1.2233, 41.09052], [1.21976, 41.08674], [1.21298, 41.07894], [1.2131, 41.07876], [1.21346, 41.07846], [1.2375, 41.085]]},
     {"name": "Cartagena – cargo approach", "aliases": [[-0.9620167, 37.5674276]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[-0.9620167, 37.5674276], [-0.97160496, 37.5714276], [-0.98068857, 37.5666276], [-0.9723, 37.5545]]},
     {
       "name": "Cádiz",
@@ -64,7 +65,8 @@
       "guide": [
         [2.168228089, 41.34897493],
         [2.168228089, 41.31897493],
-        [2.181548995, 41.30897493]
+        [2.181548995, 41.30897493],
+        [2.16, 41.288]
       ]
     }
   ]

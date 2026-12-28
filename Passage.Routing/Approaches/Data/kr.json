@@ -1,5 +1,7 @@
 {
   "ports": [
+    {"name": "Pyeongtaek – Asan Bay", "aliases": [[126.4, 37.016667]], "notes": "Directory reference to mapped water in Pyeongtaek. OpenStreetMap contributors, ODbL. Source bounds and checksums are in mapped-estuaries.geojson.", "guide": [[126.3997822, 37.0178993], [126.3977, 37.0172245], [126.3928581, 37.0121978]]},
+    {"name": "Incheon – western channel", "aliases": [[126.616667, 37.466667]], "notes": "Directory reference to mapped water in Incheon. OpenStreetMap contributors, ODbL. Source bounds and checksums are in mapped-estuaries.geojson.", "guide": [[126.6113872, 37.4528425], [126.60118, 37.43742], [126.46358, 37.42558], [126.44182, 37.42014], [126.4399645, 37.419784]]},
     {"name": "Busan – cargo approach", "aliases": [[128.8221727, 35.0764549]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[128.8221727, 35.0764549], [128.78509973, 35.0616949], [128.78810564, 35.0387349]]},
     {"name": "Incheon – cargo approach", "aliases": [[126.6132243, 37.4459237]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[126.6132243, 37.4459237], [126.60698947, 37.4432237], [126.59508662, 37.4328737], [126.44, 37.42]]},
     {"name": "Masan – harbour approach", "aliases": [[128.566667, 35.183333]], "notes": "Keep the directory reference separate from the water approach.", "guide": [[128.568667, 35.178333], [128.591137, 35.173333]]},

@@ -19,8 +19,17 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
+      - name: Verify embedded resources and offline builders
+        run: |
+          python3 -m pip install -r Tools/maritime-routing-data/requirements.txt
+          bash scripts/test-index-workflow.sh
+          python3 Passage.Routing/Network/Data/verify-assets.py
+          python3 -O Passage.Routing/Network/Data/verify-assets.py
+          python3 -m unittest discover -s Tools/maritime-routing-data -p 'test_*.py'
       - if: ${{ !inputs.rebuild }}
-        run: bash scripts/test-index.sh
+        run: |
+          bash scripts/test-index.sh download
+          bash scripts/test-index.sh verify
       - if: inputs.rebuild
         run: |
           python3 scripts/build-update.py

@@ -1,3 +1,5 @@
+using Passage.Routing.Algorithms;
+using Passage.Routing.Coastal;
 using Passage.Routing.Contracts;
 using Passage.Routing.Exceptions;
 using Xunit;
@@ -33,6 +35,52 @@ public sealed class ExceptionContractTests
         using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(json));
         Assert.Throws<InvalidDataException>(() => PortDirectory.Parse(stream));
         Assert.Equal(RouteStop.Port(-33.854167, 151.2), RouteStop.Port("AUSYD"));
+    }
+
+    [Fact]
+    public void Publication_distinguishes_observer_deadline_from_request_and_preserves_original_token()
+    {
+        using var caller = new CancellationTokenSource();
+        var selected = new RouteCalculation([new(-30, -139), new(-30, -138)], 52);
+        using var scope = OpenSeaClearanceDiagnostics.BeginCase("publication-contract");
+        RoutePublication.Observe(token =>
+        {
+            Assert.True(token.WaitHandle.WaitOne(TimeSpan.FromSeconds(5)));
+            token.ThrowIfCancellationRequested();
+        }, caller.Token, TimeSpan.Zero);
+        Assert.Equal("shadow-timeout", Assert.Single(OpenSeaClearanceDiagnostics.CurrentEvents).Decision);
+        Assert.Same(selected, RoutePublication.Publish(selected, caller.Token));
+        var child = Assert.Throws<OperationCanceledException>(() => RoutePublication.Observe(token =>
+        {
+            caller.Cancel();
+            token.ThrowIfCancellationRequested();
+        }, caller.Token, Timeout.InfiniteTimeSpan));
+        Assert.Equal(caller.Token, child.CancellationToken);
+        var stopped = Assert.Throws<OperationCanceledException>(() =>
+            RoutePublication.Select(() => throw new OperationCanceledException(new CancellationToken(true)), caller.Token));
+        Assert.Equal(caller.Token, stopped.CancellationToken);
+        Assert.Equal(caller.Token, Assert.Throws<OperationCanceledException>(() =>
+            RoutePublication.Select(() => selected, caller.Token)).CancellationToken);
+        Assert.Throws<OperationCanceledException>(() => RoutePublication.Publish(selected, caller.Token));
+        Assert.Single(OpenSeaClearanceDiagnostics.CurrentEvents, step => step.Decision == "published-clear");
+
+    }
+
+    [Fact]
+    public void Stored_stop_kind_survives_round_trip_without_changing_legacy_flags()
+    {
+        var exact = RouteStop.Coordinate(46.3, 30.65);
+        var port = RouteStop.Port(46.3, 30.65, "UAILK");
+        var serialized = System.Text.Json.JsonSerializer.Serialize(new[] { exact, port });
+        Assert.Equal(new[] { exact, port }, System.Text.Json.JsonSerializer.Deserialize<RouteStop[]>(serialized));
+        var legacy = System.Text.Json.JsonSerializer.Serialize(exact.Position with { IsCoordinateEndpoint = true });
+        Assert.DoesNotContain("IsCoordinateEndpoint", legacy);
+        Assert.Throws<System.Text.Json.JsonException>(() =>
+            System.Text.Json.JsonSerializer.Deserialize<RouteStop>("""{"Position":{"Latitude":1,"Longitude":2}}"""));
+        Assert.Equal(7, (int)MaritimeRouteFailure.CalculationUnavailable);
+        Assert.Throws<ArgumentNullException>(() => PassageRoutingServiceCollectionExtensions.AddPassageRouting(null!));
+        Assert.Equal(RouteValidationStatus.Unknown,
+            System.Text.Json.JsonSerializer.Deserialize<MaritimeRouteResult>("""{"Points":[],"DistanceNauticalMiles":0}""")!.ValidationStatus);
     }
 
     [Fact]

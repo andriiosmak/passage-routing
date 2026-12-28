@@ -15,6 +15,13 @@ internal static class Antimeridian
         return delta > 180 ? delta - 360 : delta < -180 ? delta + 360 : delta;
     }
 
+    internal static GeoPoint Interpolate(GeoPoint start, GeoPoint end, double fraction, bool normalizeLongitude)
+    {
+        var longitude = start.Longitude + ShortestDelta(start.Longitude, end.Longitude) * fraction;
+        return new(start.Latitude + (end.Latitude - start.Latitude) * fraction,
+            normalizeLongitude ? Normalize(longitude) : longitude);
+    }
+
     internal static bool CheckSegment(GeoPoint start, GeoPoint end, Func<Coordinate, Coordinate, bool> check)
     {
         var a = new Coordinate(Normalize(start.Longitude), start.Latitude);

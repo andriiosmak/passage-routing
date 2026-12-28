@@ -11,5 +11,6 @@ public enum MaritimeRouteFailure
     EndpointOnLand,
     PointOnLand,
     ValidationUncertain,
+    /// <summary>Reserved for provider-level calculation failures. Preserve its numeric identity.</summary>
     CalculationUnavailable
 }

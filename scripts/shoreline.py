@@ -10,8 +10,10 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 builder = root / "Passage.Routing/Tools/build-global-land-index.py"
-manifest = next((root / "Passage.Routing/Network/Data/External").glob("*/*/manifest.json"))
+manifest, = (root / "Passage.Routing/Network/Data/External").glob("*/*/manifest.json")
 pin = json.loads(manifest.read_text())
+if manifest.parent.name != pin["dataset_version"][:10]:
+    raise ValueError("Manifest date differs from the selected directory")
 
 
 def digest(path):

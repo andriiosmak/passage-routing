@@ -17,7 +17,9 @@ internal static class ShorelineCache
 
     internal static string PublishedPath => Path.Combine(AppContext.BaseDirectory, "data", "open-sea", Version, "land-index.sqlite");
 
-    private static readonly SemaphoreSlim Gate = new(1);
+    // Keep only simultaneous checks. A later independent open still rehashes the complete file.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<Task<bool>>> Verifications =
+        new(StringComparer.Ordinal);
     private static readonly HttpClient Client = new() { Timeout = TimeSpan.FromMinutes(30) };
 
     public static async Task<(string Path, string Hash)> PrepareAsync(
@@ -25,59 +27,81 @@ internal static class ShorelineCache
         bool allowDownload = true,
         Func<Stream, CancellationToken, Task>? download = null,
         CancellationToken cancellationToken = default,
-        bool preferPublished = false
+        bool preferPublished = false,
+        string? deploymentOverride = null
     ) {
-        await Gate.WaitAsync(cancellationToken);
-        try
+        cancellationToken.ThrowIfCancellationRequested();
+        using var resource = typeof(ShorelineCache).Assembly.GetManifestResourceStream("Passage.Routing.Shoreline")!;
+        using var manifest = JsonDocument.Parse(resource);
+        RequirePinnedVersion(manifest.RootElement.GetProperty("dataset_version").GetString());
+        var hash = manifest.RootElement.GetProperty("index_sha256").GetString()!;
+        var size = manifest.RootElement.GetProperty("index_bytes").GetInt64();
+        var configured = deploymentOverride ?? Environment.GetEnvironmentVariable("PASSAGE_GLOBAL_LAND_INDEX_PATH");
+        if (string.IsNullOrWhiteSpace(configured))
         {
-            using var resource = typeof(ShorelineCache).Assembly.GetManifestResourceStream("Passage.Routing.Shoreline")!;
-            using var manifest = JsonDocument.Parse(resource);
-            var hash = manifest.RootElement.GetProperty("index_sha256").GetString()!;
-            var size = manifest.RootElement.GetProperty("index_bytes").GetInt64();
-            var configured = Environment.GetEnvironmentVariable("PASSAGE_GLOBAL_LAND_INDEX_PATH");
-            if (string.IsNullOrWhiteSpace(configured))
+            configured = preferPublished && File.Exists(PublishedPath) ? PublishedPath : null;
+        }
+        var directory = Path.GetFullPath(Path.Combine(cacheDirectory, Version, hash));
+        var path = configured is null ? Path.Combine(directory, "land-index.sqlite") : Path.GetFullPath(configured);
+        if (configured is null)
+        {
+            Directory.CreateDirectory(directory);
+            // Immutable published files need no writer lease, and cache hits avoid lock contention.
+            if (await VerifyExistingAsync(path, size, hash, cancellationToken))
+                return (path, hash);
+        }
+        await using var lease = configured is null ? await LockAsync(directory, cancellationToken) : null;
+        if (!await VerifyExistingAsync(path, size, hash, cancellationToken))
+        {
+            if (configured != null || !allowDownload || !DownloadsEnabled) throw new FileNotFoundException($"Missing or invalid shoreline at {path}.", path);
+            var temporary = path + "." + Guid.NewGuid() + ".partial";
+            try
             {
-                configured = preferPublished && File.Exists(PublishedPath) ? PublishedPath : null;
-            }
-            var directory = Path.GetFullPath(Path.Combine(cacheDirectory, Version, hash));
-            var path = configured is null ? Path.Combine(directory, "land-index.sqlite") : Path.GetFullPath(configured);
-            if (configured is null)
-            {
-                Directory.CreateDirectory(directory);
-            }
-            await using var lease = configured is null ? await LockAsync(directory, cancellationToken) : null;
-            if (!await ValidAsync(path, size, hash, cancellationToken))
-            {
-                if (configured != null || !allowDownload || !DownloadsEnabled) throw new FileNotFoundException($"Missing or invalid shoreline at {path}.", path);
-                var temporary = path + "." + Guid.NewGuid() + ".partial";
-                try
+                await using (var output = File.Open(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {
-                    await using (var output = File.Open(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                    {
-                        if (download != null) await download(output, cancellationToken);
-                        else await FetchAsync(output, size, cancellationToken);
-                    }
-                    if (!await ValidAsync(temporary, size, hash, cancellationToken))
-                    {
-                        throw new InvalidDataException("Invalid shoreline download.");
-                    }
-                    File.Move(temporary, path, true);
+                    if (download != null) await download(output, cancellationToken);
+                    else await FetchAsync(output, size, cancellationToken);
                 }
-                finally
+                if (!await ValidAsync(temporary, size, hash, cancellationToken))
                 {
-                    File.Delete(temporary);
+                    throw new InvalidDataException("Invalid shoreline download.");
                 }
+                File.Move(temporary, path, true);
             }
+            finally
+            {
+                File.Delete(temporary);
+            }
+        }
 
-            return (path, hash);
-        }
-        finally
-        {
-            Gate.Release();
-        }
+        return (path, hash);
     }
 
-    private static async Task<FileStream> LockAsync(string directory, CancellationToken token)
+    private static async Task<bool> VerifyExistingAsync(string path, long size, string hash, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        if (!File.Exists(path)) return false;
+        // The hash belongs to the file. Each waiter owns only its wait and can leave independently.
+        var pending = Verifications.GetOrAdd(path, key =>
+            new Lazy<Task<bool>>(() => ValidAsync(key, size, hash, default), LazyThreadSafetyMode.ExecutionAndPublication));
+        var verification = pending.Value;
+        _ = verification.ContinueWith(completed =>
+        {
+            // Observe errors even if all callers cancelled their waits.
+            _ = completed.Exception;
+            Verifications.TryRemove(new KeyValuePair<string, Lazy<Task<bool>>>(path, pending));
+        }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+        return await verification.WaitAsync(token);
+    }
+
+    internal static void RequirePinnedVersion(string? datasetVersion)
+    {
+        if (datasetVersion is not { Length: >= 10 } timestamp ||
+            timestamp[..10] != Version)
+            throw new InvalidDataException("Embedded shoreline version differs from the preparation assembly.");
+    }
+
+    internal static async Task<FileStream> LockAsync(string directory, CancellationToken token)
     {
         var path = Path.Combine(directory, "index.lock");
         for (var attempt = 0; ; attempt++)

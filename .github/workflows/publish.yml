@@ -9,6 +9,11 @@ on:
     branches: ['**']
   pull_request:
   workflow_dispatch:
+    inputs:
+      recovery_run:
+        description: Original tag run with the retained package, used only for an already published version
+        type: string
+        required: false
 concurrency:
   group: nuget-${{ github.ref }}
   cancel-in-progress: false
@@ -27,7 +32,9 @@ jobs:
         id: check
         env:
           TAG: ${{ github.ref_name }}
+          RECOVERY_RUN: ${{ inputs.recovery_run }}
         run: |
+          if [[ -n "${RECOVERY_RUN:-}" && "$GITHUB_REF_TYPE" != tag ]]; then exit 1; fi
           if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_REF_TYPE" == branch ]]; then
             echo "version=0.0.0-ci.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
             echo "available=false" >> "$GITHUB_OUTPUT"
@@ -46,7 +53,7 @@ jobs:
   pack:
     name: Test and pack on Linux ARM64
     needs: version
-    if: needs.version.outputs.available == 'false'
+    if: needs.version.outputs.available == 'false' && !inputs.recovery_run
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v6
@@ -69,6 +76,7 @@ jobs:
           bash scripts/discover.sh
           python3 scripts/test-evidence.py
           python3 scripts/test-reconciliation.py
+          python3 scripts/test-port-results.py
           bash scripts/test-pre-push.sh
       - name: Unit tests
         if: ${{ !cancelled() && steps.built.outcome == 'success' }}
@@ -140,7 +148,9 @@ jobs:
           bash scripts/verify-package.sh artifacts "$VERSION"
       - name: Record package checksum
         working-directory: artifacts
-        run: sha256sum *.nupkg > SHA256SUMS
+        run: |
+          git rev-parse HEAD > BUILD_COMMIT
+          sha256sum *.nupkg BUILD_COMMIT > SHA256SUMS
       - uses: actions/upload-artifact@v7
         with:
           name: routing-package
@@ -170,9 +180,51 @@ jobs:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
           TAG: ${{ github.ref_name }}
         run: dotnet nuget push "Passage.Routing.${TAG#v}.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
+  recover:
+    name: Verify existing release against retained tag artifact
+    needs: version
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'tag' && needs.version.outputs.available == 'true' && inputs.recovery_run
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Require matching original workflow, tag and revision
+        env:
+          INPUT_RUN: ${{ inputs.recovery_run }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$INPUT_RUN" =~ ^[0-9]+$ ]] || exit 1
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$INPUT_RUN" > "$RUNNER_TEMP/recovery.json"
+          jq -e --arg tag "$GITHUB_REF_NAME" --arg sha "$GITHUB_SHA" \
+            '.event == "push" and .path == ".github/workflows/publish.yml" and .head_sha == $sha and .head_branch == $tag' "$RUNNER_TEMP/recovery.json"
+      - uses: actions/download-artifact@v8
+        with:
+          name: routing-package
+          path: candidate
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.recovery_run }}
+      - name: Check retained evidence and public package contents
+        working-directory: candidate
+        run: |
+          sha256sum --check SHA256SUMS
+          test "$(cat BUILD_COMMIT)" = "$GITHUB_SHA"
+          version=${GITHUB_REF_NAME#v}
+          curl --fail --location --retry 4 "https://api.nuget.org/v3-flatcontainer/passage.routing/$version/passage.routing.$version.nupkg" -o "$RUNNER_TEMP/registry.nupkg"
+          dotnet nuget verify "$RUNNER_TEMP/registry.nupkg" --all
+          python3 ../scripts/compare-release.py "Passage.Routing.$version.nupkg" "$RUNNER_TEMP/registry.nupkg"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: verified-recovery
+          path: candidate/
   verify:
     name: Install from NuGet.org and calculate a route
-    needs: publish
+    needs: [publish, recover]
+    if: always() && !cancelled() && (needs.publish.result == 'success' || needs.recover.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -186,25 +238,27 @@ jobs:
         run: bash scripts/verify-package.sh public "${TAG#v}"
   release:
     name: Create GitHub release
-    if: github.event_name == 'push'
-    needs: verify
+    if: always() && !cancelled() && needs.verify.result == 'success' && (github.event_name == 'push' || needs.recover.result == 'success')
+    needs: [verify, recover]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: routing-package
+          name: ${{ needs.recover.result == 'success' && 'verified-recovery' || 'routing-package' }}
       - env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
           GH_REPO: ${{ github.repository }}
         run: |
           sha256sum --check SHA256SUMS
+          test "$(cat BUILD_COMMIT)" = "$GITHUB_SHA"
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "GitHub release $TAG already exists."
             exit 0
           fi
+          data_release=$(python3 -c 'import json,sys,zipfile; print(json.loads(zipfile.ZipFile(sys.argv[1]).read("tools/manifest.json"))["dataset_version"][:10].replace("-", "."))' "Passage.Routing.${TAG#v}.nupkg")
           gh release create "$TAG" --verify-tag --title "Passage.Routing ${TAG#v}" \
-            --notes "Install with dotnet add package Passage.Routing --version ${TAG#v}. [NuGet package](https://www.nuget.org/packages/Passage.Routing/${TAG#v}). [Shoreline data](https://github.com/$GH_REPO/releases/tag/data-2026.12.22). For approximate routing only." \
-            "Passage.Routing.${TAG#v}.nupkg" SHA256SUMS
+            --notes "Install with dotnet add package Passage.Routing --version ${TAG#v}. [NuGet package](https://www.nuget.org/packages/Passage.Routing/${TAG#v}). [Shoreline data](https://github.com/$GH_REPO/releases/tag/data-$data_release). For approximate routing only." \
+            "Passage.Routing.${TAG#v}.nupkg" SHA256SUMS BUILD_COMMIT
