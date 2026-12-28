@@ -105,6 +105,9 @@ contains 3,316 mappings based on the local PassageAPI Ports table at migration
 `20261226140000_AlignColneShipApproach`. Values are `[longitude, latitude]`.
 `MaritimeRouteService.CreateAsync()` builds the in-memory index once during startup.
 Calling `RouteStop.Port("AUSYD")` first builds the same index on demand.
+The Liepaja entry uses the water endpoint from the indexed Liepaja–Ventspils route.
+Salacgriva uses the [published marina position](https://www.eastbaltic.eu/salacgriva-port/).
+These are port-level routing references.
 The Helsinki entry uses the West Terminal 2 water position from
 `20261227170000_AlignHelsinkiWestTerminal`. The [Port of Helsinki](https://www.portofhelsinki.fi/en/passengers/passenger-terminals/west-terminal-2/)
 lists Tallinn services at this terminal. The older city position remains an
@@ -122,6 +125,21 @@ builder.Services.AddPassageRouting();
 
 Inject `IMaritimeRouteService` into controllers or endpoints. The host warms
 the singleton before serving requests.
+
+### Alternative route comparison
+
+The router returns the first successful route by default. If that path fails
+validation or has no path after network attachment, recovery can still search
+for a bypass. To compare a successful route with an alternative around an
+optional channel, enable comparison when constructing the service.
+
+```csharp
+var router = await MaritimeRouteService.CreateAsync(compareAlternativeRoutes: true);
+```
+
+For hosted applications use `builder.Services.AddPassageRouting(compareAlternativeRoutes: true)`.
+The comparison shares the 55-second budget with the initial calculation.
+The setting forms part of `ValidationIdentity` for cached routes.
 
 ## Deployment and offline use
 

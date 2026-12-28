@@ -10,6 +10,22 @@ public sealed class PortDirectoryTests
 {
     [Xunit.Trait("Suite", "Contracts")]
     [Fact]
+    public void Latvian_ports_use_the_reviewed_water_points()
+    {
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        foreach (var (origin, destination) in new[] { ("LVLPX", "LVVNT"), ("LVRIX", "LVSAL") })
+        {
+            var start = RouteStop.Port(origin);
+            var end = RouteStop.Port(destination);
+            var leg = router.CalculateRoute([start, end]).Legs.Single();
+            Assert.Equal(start.Position, leg.WaterPoints[0]);
+            Assert.Equal(end.Position, leg.WaterPoints[^1]);
+            Assert.Equal(RouteValidationStatus.IndexedClear, leg.ValidationStatus);
+        }
+    }
+
+    [Xunit.Trait("Suite", "Contracts")]
+    [Fact]
     public void Five_ports_produce_four_ordered_legs()
     {
         var router = MaritimeRouteService.CreateIndexedDefault();
