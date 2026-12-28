@@ -14,6 +14,8 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
     // Services supply a stable policy. Direct algorithm tests can exercise process defaults independently.
     internal OpenSeaClearanceConfiguration.Policy? Policy { get; init; }
 
+    internal bool CompareAlternativeRoutes { get; init; }
+
     internal Lazy<StrictGeography> Geography { get; init; } = new(() => StrictGeography.Shared);
 
     internal RouteFinalizer Finalizer => new(network, requireGlobalIndex, warnOnLandIntersection,
@@ -57,7 +59,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
             if (recovery is null) throw;
             return calculate(cancellationToken, recovery, null);
         }
-        if (raw is null) return original;
+        if (!CompareAlternativeRoutes || raw is null) return original;
         // An optional comparison must not consume the API deadline after a route is available.
         var remaining = TimeSpan.FromSeconds(55) - Stopwatch.GetElapsedTime(started);
         if (remaining <= TimeSpan.Zero) return original;

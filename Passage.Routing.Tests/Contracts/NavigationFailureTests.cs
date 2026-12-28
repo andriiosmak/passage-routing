@@ -475,8 +475,18 @@ public sealed class NavigationFailureTests
     {
         Assert.NotNull(GlobalLandReference.Shared);
         var graph = MaritimeGraphBuilder.Build([new NetworkLine([A, B], "suez"), new NetworkLine([A, C, B], null)]);
-        var router = new RouteCalculator(graph);
+        var router = new RouteCalculator(graph) { CompareAlternativeRoutes = true };
         var original = new RouteCalculation([A, B], 6);
+        var calls = 0;
+        var firstOnly = new RouteCalculator(graph).SelectPath((_, bypass, found) =>
+        {
+            calls++;
+            Assert.Null(bypass);
+            found!([A, B]);
+            return original;
+        }, System.Diagnostics.Stopwatch.GetTimestamp(), default);
+        Assert.Same(original, firstOnly);
+        Assert.Equal(1, calls);
         var failure = new MaritimeRouteUnavailableException(MaritimeRouteFailure.NoPath);
         using var request = new CancellationTokenSource();
         foreach (var failSearch in new[] { false, true })
@@ -563,7 +573,7 @@ public sealed class NavigationFailureTests
             return better;
         }
         Assert.True(OptionalChannel.PreferBypass(original, better));
-        var result = new RouteCalculator(network).SelectPath(Search, System.Diagnostics.Stopwatch.GetTimestamp(),
+        var result = new RouteCalculator(network) { CompareAlternativeRoutes = true }.SelectPath(Search, System.Diagnostics.Stopwatch.GetTimestamp(),
             default, (source, _) => timer = source);
         Assert.NotNull(timer);
         Assert.True(timer.IsCancellationRequested);

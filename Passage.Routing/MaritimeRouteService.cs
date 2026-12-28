@@ -16,10 +16,14 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
 
     // Prefer a deployed database, then provision the per-user cache.
     public static Task<MaritimeRouteService> CreateAsync(CancellationToken cancellationToken = default) =>
-        CreateWithPublishedIndexAsync(null, cancellationToken);
+        CreateAsync(compareAlternativeRoutes: false, cancellationToken);
+
+    /// <summary>Opt in to comparing a successful route with a channel bypass.</summary>
+    public static Task<MaritimeRouteService> CreateAsync(bool compareAlternativeRoutes, CancellationToken cancellationToken = default) =>
+        CreateWithPublishedIndexAsync(null, cancellationToken, compareAlternativeRoutes);
 
     internal static async Task<MaritimeRouteService> CreateWithPublishedIndexAsync(
-        string? deploymentOverride, CancellationToken cancellationToken = default)
+        string? deploymentOverride, CancellationToken cancellationToken = default, bool compareAlternativeRoutes = false)
     {
         OpenSeaClearanceConfiguration.RequireEnabled();
         var (path, hash) = await ShorelineCache.PrepareAsync(
@@ -29,41 +33,52 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
         );
         GlobalLandReference.Register(path, hash);
         PortDirectory.WarmUp();
-        return CreateIndexedDefault();
+        return CreateIndexedDefault(false, compareAlternativeRoutes);
     }
+
+    public static Task<MaritimeRouteService> CreateIndexedDefaultAsync(
+        string cacheDirectory, bool allowDownload = true, CancellationToken cancellationToken = default
+    ) => CreateIndexedDefaultAsync(cacheDirectory, allowDownload, cancellationToken, compareAlternativeRoutes: false);
 
     public static async Task<MaritimeRouteService> CreateIndexedDefaultAsync(
         string cacheDirectory,
-        bool allowDownload = true,
-        CancellationToken cancellationToken = default
+        bool allowDownload,
+        CancellationToken cancellationToken,
+        bool compareAlternativeRoutes
     ) {
         OpenSeaClearanceConfiguration.RequireEnabled();
         await GlobalLandIndex.PrepareAsync(cacheDirectory, allowDownload, cancellationToken: cancellationToken);
-        return CreateIndexedDefault();
+        return CreateIndexedDefault(false, compareAlternativeRoutes);
     }
 
-    internal MaritimeRouteService(MaritimeNetwork network, bool requireGlobalIndex = false, bool warnOnLandIntersection = false)
+    internal MaritimeRouteService(MaritimeNetwork network, bool requireGlobalIndex = false, bool warnOnLandIntersection = false, bool compareAlternativeRoutes = false)
     {
         indexed = requireGlobalIndex;
         warnings = warnOnLandIntersection;
         calculator = new RouteCalculator(network, requireGlobalIndex, warnOnLandIntersection)
         {
+            CompareAlternativeRoutes = compareAlternativeRoutes,
             Policy = OpenSeaClearanceConfiguration.Policy.Capture(requireGlobalIndex)
         };
     }
 
     // Creates a calculator using the bundled production network and geography.
-    public static MaritimeRouteService CreateDefault()
+    public static MaritimeRouteService CreateDefault() => CreateDefault(compareAlternativeRoutes: false);
+
+    public static MaritimeRouteService CreateDefault(bool compareAlternativeRoutes)
     {
         var network = MaritimeNetworkLoader.LoadDefault();
         // Every calculation needs this shared geography. Load it before callers
         // start a request deadline, including the first mixed port/GPS route.
         _ = StrictGeography.Shared;
-        return new MaritimeRouteService(network);
+        return new MaritimeRouteService(network, compareAlternativeRoutes: compareAlternativeRoutes);
     }
 
     // API hosts must validate the shoreline before accepting or caching any voyage.
-    public static MaritimeRouteService CreateIndexedDefault(bool warnOnLandIntersection = false)
+    public static MaritimeRouteService CreateIndexedDefault(bool warnOnLandIntersection = false) =>
+        CreateIndexedDefault(warnOnLandIntersection, compareAlternativeRoutes: false);
+
+    public static MaritimeRouteService CreateIndexedDefault(bool warnOnLandIntersection, bool compareAlternativeRoutes)
     {
         if (OpenSeaClearanceConfiguration.Mode != OpenSeaClearanceConfiguration.ModeValue.Enabled ||
             GlobalLandReference.Shared is null)
@@ -71,13 +86,20 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
             throw new InvalidOperationException("Routing requires the enabled, checksum-verified global shoreline index.");
         }
         _ = StrictGeography.Shared;
-        return new MaritimeRouteService(MaritimeNetworkLoader.LoadDefault(), requireGlobalIndex: true, warnOnLandIntersection: warnOnLandIntersection);
+        return new MaritimeRouteService(
+            MaritimeNetworkLoader.LoadDefault(),
+            requireGlobalIndex: true,
+            warnOnLandIntersection: warnOnLandIntersection,
+            compareAlternativeRoutes: compareAlternativeRoutes
+        );
     }
 
     // Initialize the shared route data before the host accepts its first voyage.
-    public static MaritimeRouteService CreateWarmedDefault()
+    public static MaritimeRouteService CreateWarmedDefault() => CreateWarmedDefault(compareAlternativeRoutes: false);
+
+    public static MaritimeRouteService CreateWarmedDefault(bool compareAlternativeRoutes)
     {
-        var service = CreateDefault();
+        var service = CreateDefault(compareAlternativeRoutes);
         if (OpenSeaClearanceConfiguration.Mode != OpenSeaClearanceConfiguration.ModeValue.Off)
         {
             _ = GlobalLandReference.Shared;
@@ -88,7 +110,7 @@ public sealed class MaritimeRouteService : IMaritimeRouteService
     /// <summary>Identity for consumer caches using the currently registered shoreline and policy.</summary>
     public string ValidationIdentity => string.Join("/", RoutingData.EngineVersion, RoutingData.Version,
         MaritimeGeography.ValidationVersion, indexed, warnings, calculator.Policy!.Mode, calculator.Policy.RequireGlobalRoute,
-        calculator.Policy.Index?.VerifiedDigest ?? "regional");
+        calculator.Policy.Index?.VerifiedDigest ?? "regional", calculator.CompareAlternativeRoutes ? "compare" : "first");
 
     // Calculates independent water legs. Each leg preserves exact coordinate stops and may anchor ports.
     public CalculatedRoute CalculateRoute(IReadOnlyList<RouteStop> stops, CancellationToken cancellationToken = default)

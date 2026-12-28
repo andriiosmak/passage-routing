@@ -14,7 +14,10 @@ public sealed class PublicRoutingContractTests
     [Fact]
     public void Coordinate_legs_preserve_intermediate_stops_and_expose_water_geometry()
     {
-        IMaritimeRouteService router = MaritimeRouteService.CreateDefault();
+        var standard = MaritimeRouteService.CreateDefault();
+        Assert.Equal(standard.ValidationIdentity, MaritimeRouteService.CreateDefault(compareAlternativeRoutes: false).ValidationIdentity);
+        Assert.NotEqual(standard.ValidationIdentity, MaritimeRouteService.CreateDefault(compareAlternativeRoutes: true).ValidationIdentity);
+        IMaritimeRouteService router = standard;
         var start = RouteStop.Coordinate(-30, -140);
         var middle = RouteStop.Coordinate(-30, -139);
         var end = RouteStop.Coordinate(-30, -138);

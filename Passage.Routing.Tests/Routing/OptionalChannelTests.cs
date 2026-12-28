@@ -92,7 +92,7 @@ public sealed class OptionalChannelTests
     {
         GeoPoint[] stops = [new(51.3501, 4.265278), new(53.416667, -3)];
         if (reverse) Array.Reverse(stops);
-        var router = MaritimeRouteService.CreateIndexedDefault(warnOnLandIntersection: true);
+        var router = MaritimeRouteService.CreateIndexedDefault(warnOnLandIntersection: true, compareAlternativeRoutes: true);
         var result = await router.GetRouteAsync(stops, default);
         var water = result.Points.Where(p => !p.IsPortReference).ToArray();
         Assert.False(result.ValidationUncertain);
