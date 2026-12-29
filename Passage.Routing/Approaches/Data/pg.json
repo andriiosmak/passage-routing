@@ -1,0 +1,37 @@
+{
+  "ports": [
+    {
+      "name": "Oro Bay",
+      "aliases": [
+        [
+          148.483333,
+          -8.883333
+        ],
+        [
+          148.4945,
+          -8.8956
+        ]
+      ],
+      "notes": "Leave the Oro Bay cargo pier northeast past the point on the north side of the inlet.",
+      "guide": [
+        [
+          148.4945,
+          -8.8956
+        ],
+        [
+          148.499,
+          -8.89
+        ],
+        [
+          148.504,
+          -8.88
+        ],
+        [
+          148.52,
+          -8.866
+        ]
+      ]
+    },
+    {"name": "Vanimo", "aliases": [[141.133333, -2.683333], [141.2784, -2.6832]], "notes": "Leave the Vanimo wharf across the western bay, passing west of the headland and north to the Bismarck Sea.", "guide": [[141.2784, -2.6832], [141.285, -2.679], [141.288, -2.671], [141.291, -2.651]]}
+  ]
+}
