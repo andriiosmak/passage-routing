@@ -406,6 +406,19 @@ public sealed class PortRegressionTests(
     [InlineData("CNWZO", "CNFZG", 28.02976, 120.658)]
     [InlineData("CNYIK", "CNBYQ", 40.68148, 122.218)]
     [InlineData("CNZHE", "CNYZH", 32.2006422, 119.6362458)]
+    [InlineData("NLDOR", "NLSCE", 51.8055, 4.603)]
+    [InlineData("NLHAR", "NLDHR", 53.17555, 5.4102)]
+    [InlineData("NLHVH", "NLIJM", 51.9685, 4.133)]
+    [InlineData("NLHVH", "NLEUR", 51.9685, 4.133)]
+    [InlineData("NLMSL", "NLSCE", 51.9148, 4.244)]
+    [InlineData("NLMSL", "NLTNZ", 51.9148, 4.244)]
+    [InlineData("NLTNZ", "BEBGS", 51.344, 3.8145)]
+    [InlineData("NLTNZ", "BEBRU", 51.344, 3.8145)]
+    [InlineData("NLTNZ", "BEZEE", 51.344, 3.8145)]
+    [InlineData("NLTNZ", "NLMSL", 51.344, 3.8145)]
+    [InlineData("NLVLA", "NLDOR", 51.8979, 4.344)]
+    [InlineData("NLVLA", "NLEUR", 51.8979, 4.344)]
+    [InlineData("NLZAA", "NLEEM", 52.41865, 4.834)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
@@ -507,6 +520,26 @@ public sealed class PortRegressionTests(
     [InlineData("CNHME", "CNNBO", 90, 132)]
     [InlineData("CNHNK", "CNNJI", 345, 401)]
     public void Chinese_ports_follow_the_local_channels_in_both_directions(
+        string origin, string destination, int minimumMiles, int maximumMiles
+    )
+    {
+        var from = RouteStop.Port(origin);
+        var to = RouteStop.Port(destination);
+        foreach (var (start, end) in new[] { (from, to), (to, from) })
+        {
+            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+            var leg = fixture.Service.CalculateRoute([start, end], deadline.Token).Legs.Single();
+            Assert.False(leg.ValidationUncertain);
+            Assert.InRange(leg.DistanceNauticalMiles, minimumMiles, maximumMiles);
+        }
+    }
+
+    [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [InlineData("NLDOR", "NLVLA", 11, 18)]
+    [InlineData("NLZAA", "NLAMS", 1, 3)]
+    [InlineData("NLSCI", "NLEUR", 14, 22)]
+    public void Dutch_terminals_join_the_channel_before_the_entrance_in_both_directions(
         string origin, string destination, int minimumMiles, int maximumMiles
     )
     {
