@@ -276,6 +276,38 @@
       "waterway": "shatt-al-arab",
       "waterwayStart": 0,
       "notes": "Follow the shared Shatt al-Arab channel from the quay to the river mouth downstream of Al Faw."
+    },
+    {
+      "name": "Abadan",
+      "aliases": [
+        [
+          48.283333,
+          30.333333
+        ],
+        [
+          48.285,
+          30.3256
+        ]
+      ],
+      "waterway": "shatt-al-arab",
+      "waterwayStart": 20,
+      "notes": "Follow the shared Shatt al-Arab channel from the quay to the river mouth downstream of Al Faw."
+    },
+    {
+      "name": "Khorramshahr",
+      "aliases": [
+        [
+          48.183333,
+          30.433333
+        ],
+        [
+          48.1428,
+          30.4399
+        ]
+      ],
+      "waterway": "shatt-al-arab",
+      "waterwayStart": 9,
+      "notes": "Follow the shared Shatt al-Arab channel from the quay to the river mouth downstream of Al Faw."
     }
   ]
 }

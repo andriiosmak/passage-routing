@@ -245,6 +245,11 @@ public sealed class PortRegressionTests(
     [InlineData("IQUQR", "IQKAZ", 30.056696, 47.9355801)]
     [InlineData("IQUQR", "IQMAB", 30.056696, 47.9355801)]
     [InlineData("IQKAZ", "IQMAB", 30.124, 47.91)]
+    [InlineData("IRABD", "IQKAZ", 30.3256, 48.285)]
+    [InlineData("IRABD", "IRKHO", 30.3256, 48.285)]
+    [InlineData("IRABD", "IQMAB", 30.3256, 48.285)]
+    [InlineData("IRKHO", "IQBSR", 30.4399, 48.1428)]
+    [InlineData("IRKHO", "IQKAZ", 30.4399, 48.1428)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
