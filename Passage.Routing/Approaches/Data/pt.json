@@ -20,6 +20,9 @@
         [-8.7055, 41.169],
         [-8.721, 41.164]
       ]
-    }
+    },
+    {"name": "Aveiro", "aliases": [[-8.65, 40.65], [-8.7168, 40.6523]], "notes": "From the commercial basin follow the main lagoon channel west between the Barra breakwaters.", "guide": [[-8.7168, 40.6523], [-8.729, 40.6515], [-8.735, 40.649], [-8.742, 40.646], [-8.751, 40.6445], [-8.756, 40.644], [-8.761, 40.6422], [-8.765, 40.6409], [-8.769, 40.64], [-8.778, 40.64]]},
+    {"name": "Figueira da Foz", "aliases": [[-8.85, 40.15], [-8.8515, 40.1455]], "notes": "Leave the north-bank cargo quay west down the Mondego and pass the tips of both entrance arms.", "guide": [[-8.8515, 40.1455], [-8.86, 40.1455], [-8.868, 40.1453], [-8.874, 40.1443], [-8.877, 40.1435], [-8.879, 40.1425], [-8.883, 40.1415], [-8.906, 40.135]]},
+    {"name": "Viana do Castelo", "aliases": [[-8.833333, 41.7], [-8.832, 41.6852]], "notes": "From the commercial quay on the south side of the Lima turn southwest through the jetty entrance into the Atlantic.", "guide": [[-8.832, 41.6852], [-8.835, 41.6844], [-8.839, 41.68], [-8.841, 41.677], [-8.843, 41.674], [-8.846, 41.67], [-8.864, 41.664]]}
   ]
 }

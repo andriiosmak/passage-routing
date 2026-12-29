@@ -264,6 +264,12 @@ public sealed class PortRegressionTests(
     [InlineData("MMRGN", "MMBSX", 16.7668, 96.1558)]
     [InlineData("MMRGN", "MMAKY", 16.7668, 96.1558)]
     [InlineData("MMMER", "THBSP", 12.4356, 98.5928)]
+    [InlineData("PTAVE", "PTDOU", 40.6523, -8.7168)]
+    [InlineData("PTAVE", "ESVGO", 40.6523, -8.7168)]
+    [InlineData("PTFDF", "PTLEI", 40.1455, -8.8515)]
+    [InlineData("PTFDF", "PTDOU", 40.1455, -8.8515)]
+    [InlineData("PTVDC", "ESMPG", 41.6852, -8.832)]
+    [InlineData("PTVDC", "PTLEI", 41.6852, -8.832)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
