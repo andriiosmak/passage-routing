@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Songkhla Harbor", "aliases": [[100.583333, 7.216667], [100.5749, 7.2268]], "notes": "Leave the Songkhla deep-sea port quay through the breakwaters north of Laem Son On and turn northeast into the Gulf of Thailand.", "guide": [[100.5749, 7.2268], [100.5778162, 7.2320068], [100.5814275, 7.235132], [100.607, 7.268]]},
     {
       "name": "Bangkok",
       "aliases": [

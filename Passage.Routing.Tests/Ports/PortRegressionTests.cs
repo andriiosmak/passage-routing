@@ -419,6 +419,21 @@ public sealed class PortRegressionTests(
     [InlineData("NLVLA", "NLDOR", 51.8979, 4.344)]
     [InlineData("NLVLA", "NLEUR", 51.8979, 4.344)]
     [InlineData("NLZAA", "NLEEM", 52.41865, 4.834)]
+    [InlineData("MYBTN", "MYSBW", 2.16795, 111.6305)]
+    [InlineData("MYBTN", "MYMYY", 2.16795, 111.6305)]
+    [InlineData("MYKCH", "IDPNK", 1.629, 110.462)]
+    [InlineData("MYKCH", "MYBTU", 1.629, 110.462)]
+    [InlineData("MYLGK", "THKAN", 6.43195, 99.76245)]
+    [InlineData("MYLGK", "THSGK", 6.43195, 99.76245)]
+    [InlineData("MYMUA", "MYMEA", 2.04765, 102.56435)]
+    [InlineData("MYSAR", "MYBTU", 2.1356, 111.5218)]
+    [InlineData("MYSAR", "MYTMP", 2.1356, 111.5218)]
+    [InlineData("MYSBW", "MYBTN", 2.2915, 111.8185)]
+    [InlineData("MYSBW", "MYBTU", 2.2915, 111.8185)]
+    [InlineData("MYTAN", "MYLUM", 4.0116, 101.0134)]
+    [InlineData("MYTGG", "MYKEM", 5.3448, 103.1354)]
+    [InlineData("MYTMP", "MYSAR", 2.156, 111.3447)]
+    [InlineData("MYTMP", "MYBTU", 2.156, 111.3447)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
