@@ -224,6 +224,10 @@ public sealed class PortRegressionTests(
     [InlineData("GRMEL", "GRAST", 38.3601, 21.4189)]
     [InlineData("GRTSI", "GRACL", 39.1621, 22.8515)]
     [InlineData("GRTSI", "GRVOL", 39.1621, 22.8515)]
+    [InlineData("PHBXU", "PHNAS", 8.9516, 125.5441)]
+    [InlineData("PHBXU", "PHMAS", 8.9516, 125.5441)]
+    [InlineData("PHILO", "PHCSI", 10.69164, 122.58448)]
+    [InlineData("PHILO", "PHPUL", 10.69164, 122.58448)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
