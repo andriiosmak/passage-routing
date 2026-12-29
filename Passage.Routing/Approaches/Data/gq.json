@@ -1,0 +1,40 @@
+{
+  "ports": [
+    {
+      "name": "Malabo",
+      "aliases": [
+        [
+          8.783333,
+          3.75
+        ],
+        [
+          8.7798,
+          3.7609
+        ]
+      ],
+      "notes": "Leave Puerto Nuevo through the gap between the breakwater heads and turn north into the Gulf of Guinea.",
+      "guide": [
+        [
+          8.7798,
+          3.7609
+        ],
+        [
+          8.7806,
+          3.7634
+        ],
+        [
+          8.7786,
+          3.76435
+        ],
+        [
+          8.7778,
+          3.7668
+        ],
+        [
+          8.7805,
+          3.777
+        ]
+      ]
+    }
+  ]
+}

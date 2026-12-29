@@ -214,6 +214,9 @@ public sealed class PortRegressionTests(
     [InlineData("ISSIG", "ISOLF", 66.1486, -18.902)]
     [InlineData("ISTHO", "ISRAU", 66.1955, -15.336)]
     [InlineData("ISTHO", "ISVPN", 66.1955, -15.336)]
+    [InlineData("GCCOG", "GALBV", 1.07996, 9.6852)]
+    [InlineData("GQSSG", "CMKBI", 3.7609, 8.7798)]
+    [InlineData("GQSSG", "GQPET", 3.7609, 8.7798)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
