@@ -112,6 +112,12 @@ public sealed class PortRegressionTests(
     [InlineData("GAOWE", "GALBV", 0.294, 9.492)]
     [InlineData("GALBV", "GAPOG", 0.402, 9.426)]
     [InlineData("GALBV", "GAOWE", 0.402, 9.426)]
+    [InlineData("NCBUG", "NCKOU", -21.145, 165.555)]
+    [InlineData("NCBUG", "NCNOU", -21.145, 165.555)]
+    [InlineData("NCBUG", "VUVLI", -21.145, 165.555)]
+    [InlineData("NCKOU", "NCBUG", -21.3766, 165.8278)]
+    [InlineData("NCKOU", "NCNOU", -21.3766, 165.8278)]
+    [InlineData("NCKOU", "VUVLI", -21.3766, 165.8278)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
