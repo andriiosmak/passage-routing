@@ -461,7 +461,8 @@
       ],
       "resource": "Passage.Routing.ManukauBaseLand"
     },
-    {"description": "Mapped harbour and island shoreline at Sorvagur.", "bounds": [-7.45689, 62.05711, -7.30511, 62.09389], "resource": "Passage.Routing.SorvagurHarbourLand"}
+    {"description": "Mapped harbour and island shoreline at Sorvagur.", "bounds": [-7.45689, 62.05711, -7.30511, 62.09389], "resource": "Passage.Routing.SorvagurHarbourLand"},
+    {"description": "Mapped harbour and island shoreline at Paamiut.", "bounds": [-49.80189, 61.96411, -49.65211, 62.00589], "resource": "Passage.Routing.PaamiutHarbourLand"}
   ],
   "regionalLand": [
     "Passage.Routing.SydneyLand",
@@ -482,8 +483,9 @@
   "portLand": [
     "Passage.Routing.AuditedPortLand"
   ],
-  "riverPolygons": ["Passage.Routing.SorvagurHarbourWater", "Passage.Routing.OwendoEstuaryWater", "Passage.Routing.BanjulEstuaryWater", "Passage.Routing.SouthAmericanEstuaryWater", "Passage.Routing.NorthAmericanInlandWater", "Passage.Routing.CargoHarbourWater", "Passage.Routing.VolgaTransitWater", "Passage.Routing.ParanaTransitWater", "Passage.Routing.DbsTransitWater", "Passage.Routing.GhentTransitWater", "Passage.Routing.WellandTransitWater", "Passage.Routing.AmazonTransitWater", "Passage.Routing.RhineTransitWater", "Passage.Routing.YangtzeTransitWater", "Passage.Routing.DanubeTransitWater", "Passage.Routing.HoustonApproachWater", "Passage.Routing.ThamesWater", "Passage.Routing.AuditedRiverWater", "Passage.Routing.SeineWater", "Passage.Routing.AmazonEstuaryWater", "Passage.Routing.SydneyHydroWater", "Passage.Routing.BritishApproachWater", "Passage.Routing.KielCanalWater", "Passage.Routing.SuezCanalWater", "Passage.Routing.PanamaCanalWater", "Passage.Routing.KarnaphuliWater", "Passage.Routing.RiverMouthWater", "Passage.Routing.RiverDeltaWater", "Passage.Routing.MinjiangWater", "Passage.Routing.JinjiangWater", "Passage.Routing.HuonWater", "Passage.Routing.DniesterWater", "Passage.Routing.NewZealandApproachWater", "Passage.Routing.PasurWater", "Passage.Routing.JacksonvilleApproachWater", "Passage.Routing.UkraineCoastalWater", "Passage.Routing.UkraineRiverWater", "Passage.Routing.MappedEstuaryWater"],
+  "riverPolygons": ["Passage.Routing.PaamiutHarbourWater", "Passage.Routing.SorvagurHarbourWater", "Passage.Routing.OwendoEstuaryWater", "Passage.Routing.BanjulEstuaryWater", "Passage.Routing.SouthAmericanEstuaryWater", "Passage.Routing.NorthAmericanInlandWater", "Passage.Routing.CargoHarbourWater", "Passage.Routing.VolgaTransitWater", "Passage.Routing.ParanaTransitWater", "Passage.Routing.DbsTransitWater", "Passage.Routing.GhentTransitWater", "Passage.Routing.WellandTransitWater", "Passage.Routing.AmazonTransitWater", "Passage.Routing.RhineTransitWater", "Passage.Routing.YangtzeTransitWater", "Passage.Routing.DanubeTransitWater", "Passage.Routing.HoustonApproachWater", "Passage.Routing.ThamesWater", "Passage.Routing.AuditedRiverWater", "Passage.Routing.SeineWater", "Passage.Routing.AmazonEstuaryWater", "Passage.Routing.SydneyHydroWater", "Passage.Routing.BritishApproachWater", "Passage.Routing.KielCanalWater", "Passage.Routing.SuezCanalWater", "Passage.Routing.PanamaCanalWater", "Passage.Routing.KarnaphuliWater", "Passage.Routing.RiverMouthWater", "Passage.Routing.RiverDeltaWater", "Passage.Routing.MinjiangWater", "Passage.Routing.JinjiangWater", "Passage.Routing.HuonWater", "Passage.Routing.DniesterWater", "Passage.Routing.NewZealandApproachWater", "Passage.Routing.PasurWater", "Passage.Routing.JacksonvilleApproachWater", "Passage.Routing.UkraineCoastalWater", "Passage.Routing.UkraineRiverWater", "Passage.Routing.MappedEstuaryWater"],
   "mappedWater": [
+    "Passage.Routing.PaamiutHarbourWater",
     "Passage.Routing.SorvagurHarbourWater",
     "Passage.Routing.MappedEstuaryWater",
     "Passage.Routing.SouthAmericanEstuaryWater",

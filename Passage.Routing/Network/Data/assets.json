@@ -83,6 +83,10 @@
     "sha256": "59ca11fb1a46ee035e4d8562161b7e0ec97bb37d0b0bb67da3351f487d22f1e6",
     "bytes": 440
   },
+  "Approaches/Data/gl.json": {
+    "bytes": 673,
+    "sha256": "6119ef1538b7176dcaf3bf7d321bfcaa06d0bb2263a98e330d4041a37e066da5"
+  },
   "Approaches/Data/gm.json": {
     "bytes": 622,
     "sha256": "d2e5c5397fcf9298de034eeb54b44d78cfb99eea862ca7a4bbe12414cdf33f4d"
@@ -459,6 +463,10 @@
     "sha256": "241c52d1dd7217632435163686003aaaaeac57e30fac46b74a45e32a253829b1",
     "bytes": 6976002
   },
+  "Network/Data/Geography/Land/land-paamiut-harbour-osm.wkb.gz": {
+    "sha256": "890545b69c693dba83743577632ed6d8127cd9ff97018acac94c0ecfa676a43c",
+    "bytes": 148351
+  },
   "Network/Data/Geography/Land/land-plgdn-harbour-osm.wkb.gz": {
     "sha256": "c04840606638ab5dd388a6ccf3f6f96a0e6e8048c41fab147cdda42f7bc45cb8",
     "bytes": 13674
@@ -759,6 +767,10 @@
     "sha256": "6d8eefac1dd44546ac818ff01c7f4563a3bdcfd6d81c9bdc58ed5078008b4a83",
     "bytes": 13439
   },
+  "Network/Data/Geography/Water/water-paamiut-harbour-osm.wkb.gz": {
+    "sha256": "9a472afeba3bd9174a6de10a4f6312e60eacf1c176537c67fa937ffacec0d833",
+    "bytes": 148525
+  },
   "Network/Data/Geography/Water/water-panama-osm.wkb.gz": {
     "sha256": "f7441dbca69c10fd939d4a305b11c075f14b68179d89ae48521182b9f500b41d",
     "bytes": 22238
@@ -872,8 +884,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "012235e703ba0e37d55d79d8f6c76df4a609cdbc4abdb5e6733eb75f844237ed",
-    "bytes": 22920
+    "sha256": "db2349b72dccfafc7240194a34d1759dc82803def2d67de3bfd0409d7d4b44ae",
+    "bytes": 23178
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -912,7 +924,7 @@
     "bytes": 54224
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "1a7816c551c6a952e9b9c4551f0c1b29885e7b4ae83acb0a515673c92aac542e",
-    "bytes": 111633
+    "sha256": "c22f557880c589f9828cb4488ef937a541e6b261938c39ceadf4eb458efc6dfa",
+    "bytes": 111635
   }
 }
