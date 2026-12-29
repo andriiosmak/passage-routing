@@ -24,8 +24,8 @@
     "sha256": "cf530a99adb7691251aad805f1d66ba446673beb68d86a797d64693212209d1b"
   },
   "Approaches/Data/br.json": {
-    "sha256": "84b15213c033e813b53ab5278e3249005b0338705d14634c16eabe10bae4a304",
-    "bytes": 7097
+    "sha256": "47dce21e9239b555f202344582cb86e018516841d0f945d3b0a7b72645e25a09",
+    "bytes": 16735
   },
   "Approaches/Data/ca.json": {
     "sha256": "5110345012e8ac0ccfe40fc4736606d44bb5becd1cbd1342b7e44799bb284778",
@@ -967,6 +967,10 @@
     "sha256": "b73814aae395093629788336bd05c2d444a6596cab7399f264017bc4644208de",
     "bytes": 37334
   },
+  "Network/Data/Geography/Water/water-upperamazon-estuary-osm.wkb.gz": {
+    "sha256": "40f0e78273ad9df0150d42432bd25d640e5cef44837e1144945ba180f01885cf",
+    "bytes": 11127
+  },
   "Network/Data/Geography/Water/water-wouri-estuary-osm.wkb.gz": {
     "sha256": "d0ac1e1bd8921883ec5acd114d27e660a87e224132c7a9220ff50f0b0c2567df",
     "bytes": 83403
@@ -976,8 +980,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "11e6939a2316ab7b01d89fb7eca66f65b3e282cec2dabac96ba764e44dcf02b2",
-    "bytes": 24555
+    "sha256": "091a78ce43f5741462e2d984430bae698d9b08e26124a6bacc6c247550019138",
+    "bytes": 24645
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1016,7 +1020,7 @@
     "bytes": 54224
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "0e1bd6fc19085f60096f9cc185c879db9b580d9498c5b3e1a67afaefbeab5451",
-    "bytes": 111616
+    "sha256": "e302e01e6da15cdc6883d8e846e2e64867c3e4ae6b10e1bfac82441e2de27d15",
+    "bytes": 111614
   }
 }
