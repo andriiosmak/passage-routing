@@ -16,8 +16,8 @@
     "bytes": 1120
   },
   "Approaches/Data/be.json": {
-    "sha256": "e9c77a28b561b2e47e65ccae6e88dceb9edf8d4883cf87baba9e341e69640ff8",
-    "bytes": 2021
+    "sha256": "ef07eb3525db7aaa44eb4a8640efdcaaa705157db32a53f2d2f08ec3f0361156",
+    "bytes": 12042
   },
   "Approaches/Data/bn.json": {
     "bytes": 1708,
@@ -783,6 +783,10 @@
     "sha256": "a8f59d5ab6cc0d89ff227e91c1d007117d5f7b47ed23da2c7cd30a688d1cb0aa",
     "bytes": 2923
   },
+  "Network/Data/Geography/Water/water-belgiancanals-estuary-osm.wkb.gz": {
+    "sha256": "79fa3de82215a031fd38d3a9d7dfe3b7c2b757fa83bcffd9b00ea2941f367cd7",
+    "bytes": 11548
+  },
   "Network/Data/Geography/Water/water-bluefields-estuary-osm.wkb.gz": {
     "sha256": "bb943583f353a6f22cce8dea3cc7bb346aafd0a52cf076b66a6001567b9c965d",
     "bytes": 2853
@@ -1112,8 +1116,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "544dea1dcccd1f24c18a85a30657d8bb4ba39939462c7d3b988b52fd2aa1c94a",
-    "bytes": 26693
+    "sha256": "81c88a24188092905bab0491ba613cf170a21bd7701a022aa1f782765a990194",
+    "bytes": 26787
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1152,7 +1156,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "9ae091e0e5fa8e51969414d42f6e620d57da2e8ea49bad6a4cbe596d43df611f",
+    "sha256": "bcb809fcce59ec26b8abd0faa8c96daafc22d000bc2b0836c301ba8f20bcdcab",
     "bytes": 111540
   }
 }

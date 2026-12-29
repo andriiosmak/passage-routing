@@ -286,6 +286,17 @@ public sealed class PortRegressionTests(
     [InlineData("CUICR", "CUANT", 20.7154, -75.5487)]
     [InlineData("CUICR", "CUFEL", 20.7154, -75.5487)]
     [InlineData("CUBCA", "CUGUB", 20.3521, -74.506)]
+    [InlineData("BEBGS", "BEOST", 51.235, 3.2209)]
+    [InlineData("BEBGS", "BENIE", 51.235, 3.2209)]
+    [InlineData("BEBGS", "NLTNZ", 51.235, 3.2209)]
+    [InlineData("BEBGS", "NLHAN", 51.235, 3.2209)]
+    [InlineData("BEBRU", "NLTNZ", 50.8675205, 4.3548461)]
+    [InlineData("BEBRU", "NLHAN", 50.8675205, 4.3548461)]
+    [InlineData("BEBRU", "BEGNE", 50.8675205, 4.3548461)]
+    [InlineData("BEZEE", "NLVLI", 51.352, 3.194)]
+    [InlineData("BEZEE", "BEOST", 51.352, 3.194)]
+    [InlineData("BEZEE", "BENIE", 51.352, 3.194)]
+    [InlineData("BEZEE", "NLTNZ", 51.352, 3.194)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,

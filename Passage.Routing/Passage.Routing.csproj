@@ -33,6 +33,7 @@
     <EmbeddedResource Include="Network/Data/Graph/network-corrections.json" LogicalName="Passage.Routing.NetworkCorrections" />
     <EmbeddedResource Include="Network/Data/Geography/geographic-layers.json" LogicalName="Passage.Routing.GeographicLayers" />
     <EmbeddedResource Include="Network/Data/Graph/marnet-5km.geojson.gz" LogicalName="Passage.Routing.MaritimeNetwork" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-belgiancanals-estuary-osm.wkb.gz" LogicalName="Passage.Routing.BelgianCanalsEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-cubanbays-estuary-osm.wkb.gz" LogicalName="Passage.Routing.CubanBaysEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-sofalaandzambezia-estuary-osm.wkb.gz" LogicalName="Passage.Routing.SofalaAndZambeziaEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-portugueseentrances-estuary-osm.wkb.gz" LogicalName="Passage.Routing.PortugueseEntrancesEstuaryWater" />
