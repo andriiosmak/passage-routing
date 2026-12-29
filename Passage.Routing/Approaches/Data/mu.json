@@ -3,8 +3,8 @@
     {
       "name": "Port Louis",
       "notes": "Connect the Port Louis basin through the entrance between the two breakwaters. Retain the former town coordinate as an alias.",
-      "aliases": [[57.5, -20.15], [57.48897, -20.14114]],
-      "guide": [[57.48897, -20.14114], [57.47832, -20.14114]]
+      "aliases": [[57.5, -20.15], [57.48897, -20.14114], [57.487, -20.1405]],
+      "guide": [[57.487, -20.1405], [57.47832, -20.14114]]
     }
   ]
 }

@@ -62,8 +62,9 @@ public sealed class PortRegressionTests(
     [Theory]
     [InlineData("EESMA", "EERMS", 58.5369, 22.2386)]
     [InlineData("EESMA", "SEVBY", 58.5369, 22.2386)]
-    [InlineData("MUPLU", "MUPMA", -20.14114, 57.48897)]
-    [InlineData("MUPLU", "SCPOV", -20.14114, 57.48897)]
+    [InlineData("MUPLU", "MUPMA", -20.1405, 57.487)]
+    [InlineData("MUPLU", "SCPOV", -20.1405, 57.487)]
+    [InlineData("MUPLU", "RERUN", -20.1405, 57.487)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,

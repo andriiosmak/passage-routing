@@ -5,6 +5,15 @@
   ],
   "corrections": [
     {
+      "description": "Connect the west coast of Mauritius to northern Reunion without crossing the island of Mauritius.",
+      "operation": "addLine",
+      "points": [
+        [57.49575, -20.07375],
+        [57.35, -20.15],
+        [55.64125, -19.934]
+      ]
+    },
+    {
       "description": "Remove the coarse Seto Inland Sea shortcut through the islands east of Hiroshima and overland north of Osaka Bay.",
       "operation": "removeLine",
       "before": [
