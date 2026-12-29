@@ -60,8 +60,8 @@
     "sha256": "41744ceffdb5aac45bf490fd5af758a9b9d47888bea2ce2419a530c390255de6"
   },
   "Approaches/Data/de.json": {
-    "sha256": "b6695e9c298c3145ed4bc98094f5e8340f331e4e0177e5e1a0581c3b11b12c3f",
-    "bytes": 3454
+    "sha256": "ec33433410315d545b4402491487c0b687265942fb05cd9198dd2d4eec11a359",
+    "bytes": 10885
   },
   "Approaches/Data/ec.json": {
     "sha256": "1601e97cdc75eeff73ca59b0b737cb5f6af12c5a04c71d1a6ea42588a6a3e8d4",
@@ -859,6 +859,10 @@
     "sha256": "30785386abcfba75c0ac8efcded273f02ca02ecb6e2a0f8007b6da5fdc2d2812",
     "bytes": 57481
   },
+  "Network/Data/Geography/Water/water-germanriverentrances-estuary-osm.wkb.gz": {
+    "sha256": "c6aa4455a5a81d694aacc4f984baebbe7a70017bb69d3558d927bbe08fa143a0",
+    "bytes": 61360
+  },
   "Network/Data/Geography/Water/water-guangdong-osm.wkb.gz": {
     "sha256": "58a62e969ce292a42a358176050e7f79b89ad30437bcd4dcc44aeda0d65004ad",
     "bytes": 13905
@@ -1172,8 +1176,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "6b84bd95f76629e5760b65f4938c14c8d89aa3eb25a7cf0b9b049c3ab7f18a81",
-    "bytes": 28021
+    "sha256": "5bdcedaf05cf44ebdcc1bd09bbb4bd7adeeb5c9badd2abc0effbb1691696c053",
+    "bytes": 28129
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1212,7 +1216,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "4d345ec2b88a1b9d16544f551a03d51619466f4c1c38d984ed39408ed526f17c",
-    "bytes": 111435
+    "sha256": "617dd8c6a718952046fd245fbd675d0096780885e85b6004f5533d80f37b9a01",
+    "bytes": 111415
   }
 }
