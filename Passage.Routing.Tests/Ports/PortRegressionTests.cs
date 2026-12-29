@@ -196,6 +196,10 @@ public sealed class PortRegressionTests(
     [InlineData("CDBOA", "AOCAB", -5.8603, 13.0518)]
     [InlineData("CDBNW", "CDBOA", -6.046, 12.393)]
     [InlineData("CDBNW", "CGPNR", -6.046, 12.393)]
+    [InlineData("HRPLE", "BANEM", 43.0457, 17.424)]
+    [InlineData("HRPLE", "HRSPU", 43.0457, 17.424)]
+    [InlineData("HRRAS", "HROMI", 45.0253, 14.0522)]
+    [InlineData("HRRAS", "HRPUY", 45.0253, 14.0522)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,

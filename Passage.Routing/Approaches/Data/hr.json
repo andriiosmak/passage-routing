@@ -1,0 +1,41 @@
+{
+  "ports": [
+    {
+      "name": "Ploče",
+      "aliases": [
+        [
+          17.433333,
+          43.05
+        ],
+        [
+          17.424,
+          43.0457
+        ]
+      ],
+      "notes": "From the container quay follow the main entrance out of Ploče and turn southwest into the Neretva channel.",
+      "guide": [
+        [
+          17.424,
+          43.0457
+        ],
+        [
+          17.42,
+          43.044
+        ],
+        [
+          17.4177175,
+          43.0344532
+        ],
+        [
+          17.397,
+          43.033
+        ],
+        [
+          17.368,
+          43.025
+        ]
+      ]
+    },
+    {"name": "Raša – Bršica", "aliases": [[14.066667, 45.05], [14.0522, 45.0253]], "notes": "Follow the winding Raša inlet south from the Bršica loading quay out to the Kvarner Gulf.", "guide": [[14.0522, 45.0253], [14.049, 45.021], [14.045, 45.013], [14.04, 45.003], [14.038, 44.986], [14.044, 44.957]]}
+  ]
+}
