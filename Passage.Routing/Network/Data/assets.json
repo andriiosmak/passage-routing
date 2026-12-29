@@ -243,6 +243,10 @@
     "sha256": "e9b7761b9f36dc371d4a535cb93639fbd641dbfafb98cafabced54f78f99d12f",
     "bytes": 685
   },
+  "Approaches/Data/sn.json": {
+    "bytes": 8234,
+    "sha256": "2e3b8b5677ceb3ca6f5cdf0937f30b7b9422c1bf6ca85ce641d86fde0648c7c4"
+  },
   "Approaches/Data/tg.json": {
     "sha256": "9ec819c007260454ff08594e4ff24127ddac66f493f53322f26660472742ad3f",
     "bytes": 466
@@ -859,6 +863,10 @@
     "sha256": "5e191a5504c9dc4610fce644e3a9ba9b5afbd046ebeff701dfd12506613a27ce",
     "bytes": 18993
   },
+  "Network/Data/Geography/Water/water-saloum-estuary-osm.wkb.gz": {
+    "sha256": "c2fc78cd71543a2cdc8fea49b22a32704e0f3dd7687a120714e5315b98fea642",
+    "bytes": 207198
+  },
   "Network/Data/Geography/Water/water-seine-osm.wkb.gz": {
     "sha256": "c125a09734e2e85b31e910f3b21de4a578a7a464f6ff88d6016d95337f12f14a",
     "bytes": 199512
@@ -944,8 +952,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "796efe569805f9746884edb40946e06e24f3849aa08146c5e6bf53b560862362",
-    "bytes": 24137
+    "sha256": "15c8ea63b9c286408e2b14c7b21ec1db946620e58149ecca3d38329679b4cad3",
+    "bytes": 24217
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -984,7 +992,7 @@
     "bytes": 54224
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "a1fc92b4fdc9894e13fa7ad0f5b34ae87093c7d75ce263b26a099a7850c32eb0",
+    "sha256": "50065c13d90b6d96650a7ae04bd0fe7b5248e564256b67b9c16657a291159caa",
     "bytes": 111630
   }
 }

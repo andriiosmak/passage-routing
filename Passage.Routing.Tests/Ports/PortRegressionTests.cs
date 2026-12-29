@@ -141,6 +141,9 @@ public sealed class PortRegressionTests(
     [InlineData("GWCAC", "GWOXB", 12.27975, -16.16555)]
     [InlineData("GYLDN", "GYGEO", 6.0005, -58.3061)]
     [InlineData("GYLDN", "GYNAM", 6.0005, -58.3061)]
+    [InlineData("SNLYN", "GMBJL", 14.165953, -16.164374)]
+    [InlineData("SNLYN", "SNDKR", 14.165953, -16.164374)]
+    [InlineData("SNLYN", "SNMBA", 14.165953, -16.164374)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
