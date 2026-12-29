@@ -59,6 +59,31 @@ public sealed class PortRegressionTests(
     }
 
     [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [InlineData("EESMA", "EERMS", 58.5369, 22.2386)]
+    [InlineData("EESMA", "SEVBY", 58.5369, 22.2386)]
+    [InlineData("MUPLU", "MUPMA", -20.14114, 57.48897)]
+    [InlineData("MUPLU", "SCPOV", -20.14114, 57.48897)]
+    public void VerifiedHarbour_reaches_the_water_pin_both_ways(
+        string code,
+        string partner,
+        double latitude,
+        double longitude
+    )
+    {
+        var port = RouteStop.Port(code);
+        Assert.Equal(RouteStop.Port(latitude, longitude), port);
+        var other = RouteStop.Port(partner);
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        foreach (var (start, end) in new[] { (port, other), (other, port) })
+        {
+            var leg = fixture.Service.CalculateRoute([start, end], deadline.Token).Legs.Single();
+            Assert.False(leg.ValidationUncertain);
+            Assert.Equal(port.Position, start == port ? leg.WaterPoints[0] : leg.WaterPoints[^1]);
+        }
+    }
+
+    [Xunit.Trait("Suite", "Ports")]
     [Fact]
     public void Singapore_to_Ust_Luga_keeps_a_continuous_checked_offshore_run_after_refinement()
     {
