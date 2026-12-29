@@ -287,6 +287,9 @@ internal sealed class GlobalLandDetourRefiner(
             result.AddRange(points.Skip(index));
         }
 
+        // Corridor searches mutate the path in place and can stop between sections.
+        // Retain the land repairs if that removes the last checked offshore run.
+        var repairedRoute = result.ToArray();
         var deferredLocalSections = false;
         // All optional searches share the cutoff. Otherwise a timed-out crossing can
         // hand the time reserved for final straightening to the next coastal search.
@@ -341,6 +344,14 @@ internal sealed class GlobalLandDetourRefiner(
             }
         }
 
+        if (coastline is not null && ClearanceRunAnalysis.FindClearanceRun(result, coastline, token) is null &&
+            ClearanceRunAnalysis.FindClearanceRun(repairedRoute, coastline, token) is { } run)
+        {
+            result = repairedRoute.ToList();
+            var anchors = protectedPoints?.ToHashSet() ?? [];
+            for (var i = run.Start; i <= run.End; i++) anchors.Add(result[i]);
+            protectedPoints = anchors;
+        }
         if (!budget.IsCancellationRequested && result.Count > 2)
         {
             try
