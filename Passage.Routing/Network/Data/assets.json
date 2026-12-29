@@ -4,8 +4,8 @@
     "bytes": 754
   },
   "Approaches/Data/ar.json": {
-    "sha256": "4229c97369f2dda60b81b693f1cafbacd414b7f0685611be55044183b93456a9",
-    "bytes": 6441
+    "sha256": "ff1c695c8e3abab34cadaa6ceaf7f2c7f978588d4b292677211ec0df73da8699",
+    "bytes": 1141
   },
   "Approaches/Data/au.json": {
     "sha256": "0729010855d2086b22d2540e46c1d5fd766a820eba587abd5939dcd7e2603903",
@@ -226,6 +226,10 @@
   "Approaches/Data/pt.json": {
     "sha256": "cb0fc3e92516669263bd32c13f8041bf5b69b8f4a1305ea8476d8dcc324744a2",
     "bytes": 498
+  },
+  "Approaches/Data/py.json": {
+    "bytes": 29391,
+    "sha256": "67f911d55710a5ee8785f49c78ea76d5f797fc762348de235761eeac416b5de8"
   },
   "Approaches/Data/ro.json": {
     "sha256": "6a0b3bc543cd636c662584db048cf104b3a591fed3f8291a8349b66124600f0c",
@@ -843,6 +847,10 @@
     "sha256": "f7441dbca69c10fd939d4a305b11c075f14b68179d89ae48521182b9f500b41d",
     "bytes": 22238
   },
+  "Network/Data/Geography/Water/water-paraguayparana-estuary-osm.wkb.gz": {
+    "sha256": "9f15a2640bf0b5e0c76d248c1a7f10cd4288b047451daf72a17e6595e9468847",
+    "bytes": 17367
+  },
   "Network/Data/Geography/Water/water-pasur-osm.wkb.gz": {
     "sha256": "05f4e0edab1bfb992ebc896845f1b4b90efd4500f07ebb198c362a96a7901df8",
     "bytes": 6225
@@ -968,8 +976,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "fee83707ad4d8bf4392df0960a8c68689103c276988f9eb5209ad4111b7ac573",
-    "bytes": 24459
+    "sha256": "11e6939a2316ab7b01d89fb7eca66f65b3e282cec2dabac96ba764e44dcf02b2",
+    "bytes": 24555
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1008,7 +1016,7 @@
     "bytes": 54224
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "aeafbbb80510a5224b6e9647a69414a803c56da935947647eb1da16a6a2a09d5",
-    "bytes": 111621
+    "sha256": "0e1bd6fc19085f60096f9cc185c879db9b580d9498c5b3e1a67afaefbeab5451",
+    "bytes": 111616
   }
 }
