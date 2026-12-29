@@ -297,6 +297,12 @@ public sealed class PortRegressionTests(
     [InlineData("BEZEE", "BEOST", 51.352, 3.194)]
     [InlineData("BEZEE", "BENIE", 51.352, 3.194)]
     [InlineData("BEZEE", "NLTNZ", 51.352, 3.194)]
+    [InlineData("CLPMC", "CLCRR", -41.4851, -72.9573)]
+    [InlineData("CLPNT", "CLPUQ", -51.7305, -72.5166)]
+    [InlineData("CLWCA", "CLPCH", -42.4815, -73.75615)]
+    [InlineData("CLWCA", "CLQMC", -42.4815, -73.75615)]
+    [InlineData("CLZAL", "CLQMC", -39.82452, -73.2523)]
+    [InlineData("CLZAL", "CLCRR", -39.82452, -73.2523)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
