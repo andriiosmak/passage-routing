@@ -250,6 +250,10 @@ public sealed class PortRegressionTests(
     [InlineData("IRABD", "IQMAB", 30.3256, 48.285)]
     [InlineData("IRKHO", "IQBSR", 30.4399, 48.1428)]
     [InlineData("IRKHO", "IQKAZ", 30.4399, 48.1428)]
+    [InlineData("ECPBO", "ECPEV", -3.2623, -80.0034)]
+    [InlineData("ECPBO", "PEIQT", -3.2623, -80.0034)]
+    [InlineData("ECPEV", "ECPBO", -2.2865, -79.9059)]
+    [InlineData("ECPEV", "ECGYE", -2.2865, -79.9059)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
