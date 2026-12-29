@@ -75,6 +75,8 @@ public sealed class PortRegressionTests(
     [InlineData("KHKOS", "THTTE", 10.644, 103.499)]
     [InlineData("JMROP", "JMPKS", 17.8235, -77.139)]
     [InlineData("JMROP", "JMPEV", 17.8235, -77.139)]
+    [InlineData("DOSPM", "DOLRM", 18.441, -69.315)]
+    [InlineData("DOSPM", "DOBCC", 18.441, -69.315)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
