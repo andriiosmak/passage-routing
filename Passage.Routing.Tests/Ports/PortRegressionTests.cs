@@ -125,6 +125,8 @@ public sealed class PortRegressionTests(
     [InlineData("GFDDC", "SRICK", 4.851, -52.274)]
     [InlineData("GFDDC", "BRBEL", 4.851, -52.274)]
     [InlineData("TNSFA", "TNTUN", 34.72594, 10.77815)]
+    [InlineData("COTCO", "COBUN", 1.8179, -78.7306)]
+    [InlineData("COTCO", "ECESM", 1.8179, -78.7306)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,

@@ -104,6 +104,7 @@
           11.0657655
         ]
       ]
-    }
+    },
+    {"name": "Tumaco", "aliases": [[-78.75, 1.816667], [-78.7306, 1.8179]], "notes": "Round the eastern end of Isla del Morro from the cargo wharf before turning northwest into Tumaco Bay.", "guide": [[-78.7306, 1.8179], [-78.727, 1.8188], [-78.7215, 1.822], [-78.722, 1.83], [-78.734, 1.846], [-78.76, 1.866]]}
   ]
 }
