@@ -63,6 +63,10 @@
     "sha256": "ec33433410315d545b4402491487c0b687265942fb05cd9198dd2d4eec11a359",
     "bytes": 10885
   },
+  "Approaches/Data/dk.json": {
+    "bytes": 8008,
+    "sha256": "d758b0a370603f7333e7f0a8209438c0dd4e12502f395ea962cc40a985b00db4"
+  },
   "Approaches/Data/ec.json": {
     "sha256": "1601e97cdc75eeff73ca59b0b737cb5f6af12c5a04c71d1a6ea42588a6a3e8d4",
     "bytes": 1424
@@ -831,6 +835,10 @@
     "sha256": "9b2cc198508b73eaf0e1373d6d8cda3a5435d127169df857e45a8a350ec900f1",
     "bytes": 9660
   },
+  "Network/Data/Geography/Water/water-danishharbourchannels-estuary-osm.wkb.gz": {
+    "sha256": "ec32e262d58943f0b55b646ebfb1f6d5782f6f17d9af14e21c38506b785cbab1",
+    "bytes": 28295
+  },
   "Network/Data/Geography/Water/water-demerara-estuary-osm.wkb.gz": {
     "sha256": "b8edc0f5adabb33555fc5b0925ab0e86b0f9cf1459b726f1b2362f53699bcba9",
     "bytes": 57310
@@ -1188,8 +1196,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "6d32e7bd84802fc8250afe74cf66a70f20f646b8c802f48578f99cb3e06de047",
-    "bytes": 28471
+    "sha256": "92fb3ef6adb83136be1bd6b9574f9b3b5ca4981d715ec1e09da233861d8f7bef",
+    "bytes": 28581
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1228,7 +1236,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "671422dea3f3a190a8c535ccf2760bec22f4412dc7d65e85fed811c43048595f",
-    "bytes": 111380
+    "sha256": "bec341771b9d160ba9ca5a00553a275a07d229e923a01738f9f1c5209147ef45",
+    "bytes": 111379
   }
 }
