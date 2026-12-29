@@ -19,6 +19,9 @@
         [-22.86, 63.87],
         [-22.65, 63.74]
       ]
-    }
+    },
+    {"name": "Saudarkrokur", "aliases": [[-19.666667, 65.75], [-19.646, 65.7552]], "notes": "Round the eastern end of Sauðárkrókur’s outer arm before turning north up Skagafjörður.", "guide": [[-19.646, 65.7552], [-19.639, 65.754], [-19.636, 65.757], [-19.635, 65.771]]},
+    {"name": "Siglufjorhurd", "aliases": [[-18.916667, 66.15], [-18.902, 66.1486]], "notes": "From the commercial quay head east past the mole into the main Siglufjörður channel, then north.", "guide": [[-18.902, 66.1486], [-18.899, 66.149], [-18.894, 66.153], [-18.891, 66.158], [-18.894, 66.171]]},
+    {"name": "Thorshofn", "aliases": [[-15.333333333, 66.2], [-15.336, 66.1955]], "notes": "Pass between the two breakwater heads at Þórshöfn and turn west into Þistilfjörður.", "guide": [[-15.336, 66.1955], [-15.339, 66.1954], [-15.3389643, 66.1947608], [-15.3404, 66.1935], [-15.345, 66.192], [-15.358, 66.19]]}
   ]
 }

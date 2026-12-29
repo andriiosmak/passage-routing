@@ -156,8 +156,8 @@
     "bytes": 449
   },
   "Approaches/Data/is.json": {
-    "sha256": "c6eb2f5177d2c86a42d7bf8c7cbc9681d248f60f3cf7d6446ee34e4b1973b978",
-    "bytes": 604
+    "sha256": "44616d27d562b210faa5e38d929c57d7df8e3c251b59de8acd40f1983adcb56e",
+    "bytes": 1507
   },
   "Approaches/Data/it.json": {
     "sha256": "26c46a2d373136b122d266baea184229d9d3a1356d23f7aff777b52e48ac0850",
@@ -807,6 +807,10 @@
     "sha256": "2d23991ab97f625fad083187c94a97499f265da96c21c68de89ee481538781fe",
     "bytes": 28185
   },
+  "Network/Data/Geography/Water/water-icelandharbours-estuary-osm.wkb.gz": {
+    "sha256": "169dac4453dca99605cd505ce8e55dd3621235289cb153767723ae4f15726e6c",
+    "bytes": 1536
+  },
   "Network/Data/Geography/Water/water-jacksonville-usace.wkb.gz": {
     "sha256": "2a3daf7cb25259f23325a75cd4379f674ac2c7863358648b59ccf5cd00f0d7ba",
     "bytes": 2912
@@ -1024,8 +1028,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "e5996952d264ea26426dd7e2625448271dfc29d43c7feec769eaa5c08ffc320d",
-    "bytes": 25305
+    "sha256": "67c5adc572cd8baa3ac0f48f7c291e8c05f2011670b4b8a634b093d3bd48dd25",
+    "bytes": 25403
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1064,7 +1068,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "9a3e9028335b73020996c636b1ffe35922a3f72dba68264fbfd1edf52927b911",
-    "bytes": 111575
+    "sha256": "c8e994aca604af5a3662a4b7e76df6504464410ea9981a9cceaab194763bc3c0",
+    "bytes": 111570
   }
 }

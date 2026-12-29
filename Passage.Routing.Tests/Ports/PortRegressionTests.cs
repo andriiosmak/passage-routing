@@ -208,6 +208,12 @@ public sealed class PortRegressionTests(
     [InlineData("PGROR", "PGVAI", -8.8956, 148.4945)]
     [InlineData("PGVAI", "PGWWK", -2.6832, 141.2784)]
     [InlineData("PGVAI", "PGMAG", -2.6832, 141.2784)]
+    [InlineData("ISSAU", "ISISA", 65.7552, -19.646)]
+    [InlineData("ISSAU", "ISSKA", 65.7552, -19.646)]
+    [InlineData("ISSIG", "ISDAL", 66.1486, -18.902)]
+    [InlineData("ISSIG", "ISOLF", 66.1486, -18.902)]
+    [InlineData("ISTHO", "ISRAU", 66.1955, -15.336)]
+    [InlineData("ISTHO", "ISVPN", 66.1955, -15.336)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
