@@ -1,0 +1,32 @@
+{
+  "ports": [
+    {
+      "name": "Guanica",
+      "aliases": [
+        [
+          -66.916667,
+          17.966667
+        ],
+        [
+          -66.9075,
+          17.949
+        ]
+      ],
+      "notes": "Follow the harbour exit to the checked coastal connection.",
+      "guide": [
+        [
+          -66.9075,
+          17.949
+        ],
+        [
+          -66.907,
+          17.948
+        ],
+        [
+          -66.906,
+          17.944
+        ]
+      ]
+    }
+  ]
+}
