@@ -85,8 +85,8 @@ public sealed class PortRegressionTests(
     [InlineData("YEASR", "YEBLH", 14.691, 49.489)]
     [InlineData("HNSLO", "SVLUN", 13.402, -87.423)]
     [InlineData("HNSLO", "NICIO", 13.402, -87.423)]
-    [InlineData("TNSFA", "TNASH", 34.7275, 10.779)]
-    [InlineData("TNSFA", "TNBIZ", 34.7275, 10.779)]
+    [InlineData("TNSFA", "TNASH", 34.72594, 10.77815)]
+    [InlineData("TNSFA", "TNBIZ", 34.72594, 10.77815)]
     [InlineData("EGRSU", "EGSUZ", 29.581, 32.697)]
     [InlineData("EGRSU", "EGSOK", 29.581, 32.697)]
     [InlineData("LYABK", "TNDID", 33.1116, 11.673)]
@@ -124,6 +124,7 @@ public sealed class PortRegressionTests(
     [InlineData("GLJFR", "GLFHN", 61.9946, -49.674)]
     [InlineData("GFDDC", "SRICK", 4.851, -52.274)]
     [InlineData("GFDDC", "BRBEL", 4.851, -52.274)]
+    [InlineData("TNSFA", "TNTUN", 34.72594, 10.77815)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
