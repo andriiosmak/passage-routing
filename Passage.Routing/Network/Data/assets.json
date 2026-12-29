@@ -51,6 +51,10 @@
     "sha256": "b0f4fd1f49dbc4b8eb1508c3c7703cc95eca98dbe1a61f3eeb448ff93f08f73b",
     "bytes": 273
   },
+  "Approaches/Data/cu.json": {
+    "bytes": 4868,
+    "sha256": "41744ceffdb5aac45bf490fd5af758a9b9d47888bea2ce2419a530c390255de6"
+  },
   "Approaches/Data/de.json": {
     "sha256": "b6695e9c298c3145ed4bc98094f5e8340f331e4e0177e5e1a0581c3b11b12c3f",
     "bytes": 3454
@@ -799,6 +803,10 @@
     "sha256": "11a4d45c1f321cfcfff40b80b3c5fe3eb75f80592cad9ff249b8f2598ddef26b",
     "bytes": 178022
   },
+  "Network/Data/Geography/Water/water-cubanbays-estuary-osm.wkb.gz": {
+    "sha256": "9b2cc198508b73eaf0e1373d6d8cda3a5435d127169df857e45a8a350ec900f1",
+    "bytes": 9660
+  },
   "Network/Data/Geography/Water/water-demerara-estuary-osm.wkb.gz": {
     "sha256": "b8edc0f5adabb33555fc5b0925ab0e86b0f9cf1459b726f1b2362f53699bcba9",
     "bytes": 57310
@@ -1104,8 +1112,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "8d803c62f4b3d3a56ec0a9f1b1e84ce3738c1abd01de9df1ef9cb7b5bb8147e1",
-    "bytes": 26607
+    "sha256": "544dea1dcccd1f24c18a85a30657d8bb4ba39939462c7d3b988b52fd2aa1c94a",
+    "bytes": 26693
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1144,7 +1152,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "02da948538781eca2201c846c43b7227622d4ac35ab18b874ec26b775f1abbc9",
-    "bytes": 111546
+    "sha256": "9ae091e0e5fa8e51969414d42f6e620d57da2e8ea49bad6a4cbe596d43df611f",
+    "bytes": 111540
   }
 }
