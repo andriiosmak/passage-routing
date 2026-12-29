@@ -1,0 +1,40 @@
+{
+  "ports": [
+    {
+      "name": "Banjul",
+      "aliases": [
+        [
+          -16.566667,
+          13.45
+        ],
+        [
+          -16.569,
+          13.4463
+        ]
+      ],
+      "notes": "Leave the port east of Banjul Point and turn northwest beyond the headland into open water.",
+      "guide": [
+        [
+          -16.569,
+          13.4463
+        ],
+        [
+          -16.555,
+          13.455
+        ],
+        [
+          -16.555,
+          13.478
+        ],
+        [
+          -16.582,
+          13.496
+        ],
+        [
+          -16.6215,
+          13.514
+        ]
+      ]
+    }
+  ]
+}

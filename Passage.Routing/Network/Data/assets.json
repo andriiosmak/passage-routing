@@ -75,6 +75,10 @@
     "sha256": "59ca11fb1a46ee035e4d8562161b7e0ec97bb37d0b0bb67da3351f487d22f1e6",
     "bytes": 440
   },
+  "Approaches/Data/gm.json": {
+    "bytes": 622,
+    "sha256": "d2e5c5397fcf9298de034eeb54b44d78cfb99eea862ca7a4bbe12414cdf33f4d"
+  },
   "Approaches/Data/gr.json": {
     "sha256": "b272334b136c773083222ec0287d6840f70a6122d0766117431ed5468447404b",
     "bytes": 572
@@ -651,6 +655,10 @@
     "sha256": "778ff0b4404594c6bdfb9673d4a02f9f0e91ad68dba9b70293a57ad31bcc27e0",
     "bytes": 8986
   },
+  "Network/Data/Geography/Water/water-banjul-estuary-osm.wkb.gz": {
+    "sha256": "a8f59d5ab6cc0d89ff227e91c1d007117d5f7b47ed23da2c7cd30a688d1cb0aa",
+    "bytes": 2923
+  },
   "Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz": {
     "sha256": "4615ffcb409568a3bfc97a640cf4a3d0ee55d1cdb7e7793105f670313be775e0",
     "bytes": 8362411
@@ -844,8 +852,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "90eb1f45f541b7cf1ece6c01fcbb100b9319cdb83b272df6e873860bcd3d112c",
-    "bytes": 22584
+    "sha256": "10afe560eecce06f489ff744d32b0592b0bdb781b60158bc21859a8be50f278e",
+    "bytes": 22622
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -884,7 +892,7 @@
     "bytes": 54224
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "b69749f221a5c9f03f4cd84248160e7ba711270b166ed0287b1164a61c51f9d4",
-    "bytes": 111639
+    "sha256": "18ece2f5770642ad32fe624f0ab2c4e4117ad740834eb1b8def5254367545fb3",
+    "bytes": 111638
   }
 }
