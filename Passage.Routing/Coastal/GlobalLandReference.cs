@@ -25,6 +25,11 @@ internal sealed class GlobalLandReference
 
     private const double CoverageNorth = 83.665;
     private const double BufferKilometersPerDegree = 110;
+    // Limits apply to one search. Shape bytes count encoded records, excluding prepared indexes.
+    private const int MaxShapeBytes = 16_000_000;
+    private const int MaxSearchPolygons = 4096;
+    private const int MaxSearchWindows = 512;
+    private const int MaxCheckedChords = 8192;
     private static readonly Lazy<bool> NativeProvider = new(
         () =>
         {
@@ -44,7 +49,7 @@ internal sealed class GlobalLandReference
     private readonly Dictionary<(GeoPoint Start, GeoPoint End), (SegmentStatus Status, double LandOverlapKilometers)> landChecks = [];
     private int cachedBytes;
     internal int CachedPolygonCount => searchPolygons?.Count ?? 0;
-    private bool polygonLimitReached;
+    private int cacheGeneration;
 
     private string? verifiedDigest;
     internal string? VerifiedDigest => verifiedDigest?.ToLowerInvariant();
@@ -189,7 +194,8 @@ internal sealed class GlobalLandReference
         var key = (start, end, clearanceKilometers);
         if (checkedChords.TryGetValue(key, out var clear)) return clear;
         clear = CheckChord(start, end, clearanceKilometers, token);
-        if (checkedChords.Count < 8192) checkedChords[key] = clear;
+        if (checkedChords.Count >= MaxCheckedChords) checkedChords.Clear();
+        checkedChords[key] = clear;
         return clear;
     }
 
@@ -205,9 +211,9 @@ internal sealed class GlobalLandReference
             if (!water.Geometry.EnvelopeInternal.Intersects(line.EnvelopeInternal)) continue;
             // A river mouth can touch the coastline at a single mapped boundary point.
             // Check that point against the original polygon before clipping the line.
+            if (water.Covers(remaining ?? line)) return true;
             if (remaining is null && water.Covers(land.Intersection(line))) return true;
             remaining ??= line;
-            if (water.Covers(remaining)) return true;
             if (water.Intersects(remaining)) remaining = remaining.Difference(water.Geometry);
             if (remaining.IsEmpty) return true;
         }
@@ -285,12 +291,8 @@ internal sealed class GlobalLandReference
             Geometry line = x1 == x2 && start.Latitude == end.Latitude
                 ? new Point(x1, start.Latitude)
                 : new LineString([new Coordinate(x1, start.Latitude), new Coordinate(x2, end.Latitude)]);
-            Geometry buffered = line;
-            if (clearanceKilometers > 0)
-            {
-                var scaled = AffineTransformation.ScaleInstance(scale, 1).Transform(line);
-                buffered = AffineTransformation.ScaleInstance(1 / scale, 1).Transform(scaled.Buffer(radiusLat, 10));
-            }
+            // Empty shoreline queries need no clearance geometry.
+            Geometry? buffered = null;
             var clearanceDeficient = false;
             var landIntersection = false;
             var landIntersections = new List<Geometry>();
@@ -301,12 +303,19 @@ internal sealed class GlobalLandReference
             {
                 if (minLon + shift > 180 || maxLon + shift < -180) continue;
                 var shiftedLine = shift == 0 ? line : AffineTransformation.TranslationInstance(shift, 0).Transform(line);
-                var shiftedBuffer = shift != 0 && clearanceKilometers > 0
-                    ? AffineTransformation.TranslationInstance(shift, 0).Transform(buffered)
-                    : buffered;
+                Geometry? shiftedBuffer = null;
                 foreach (var polygon in NearbyPolygons(connection, minLon + shift, maxLon + shift, minLat, maxLat, token))
                 {
                     token.ThrowIfCancellationRequested();
+                    if (shiftedBuffer is null && clearanceKilometers > 0)
+                    {
+                        if (buffered is null)
+                        {
+                            var scaled = AffineTransformation.ScaleInstance(scale, 1).Transform(line);
+                            buffered = AffineTransformation.ScaleInstance(1 / scale, 1).Transform(scaled.Buffer(radiusLat, 10));
+                        }
+                        shiftedBuffer = shift == 0 ? buffered : AffineTransformation.TranslationInstance(shift, 0).Transform(buffered);
+                    }
                     var prepared = searchPolygons is null ? null : preparedPolygons.GetValue(polygon, PreparedGeometryFactory.Prepare);
                     if (prepared?.Intersects(shiftedLine) ?? polygon.Intersects(shiftedLine))
                     {
@@ -327,7 +336,7 @@ internal sealed class GlobalLandReference
                         landIntersections.Add(intersection);
                     }
                     else if (!clearanceDeficient && clearanceKilometers > 0 &&
-                        (prepared?.Intersects(shiftedBuffer) ?? polygon.Intersects(shiftedBuffer)))
+                        (prepared?.Intersects(shiftedBuffer!) ?? polygon.Intersects(shiftedBuffer!)))
                     {
                         if (stopAtFirstViolation) return (SegmentStatus.ClearanceDeficient, 0);
                         clearanceDeficient = true;
@@ -375,15 +384,20 @@ internal sealed class GlobalLandReference
         if (searchPolygons?.TryGetValue(id, out var cached) == true) return cached;
         var record = reader.GetFieldValue<byte[]>(1);
         var polygon = ReadPolygon(record);
-        if (searchPolygons is not null && searchPolygons.Count < 4096 && record.Length <= 8_000_000 - cachedBytes)
+        if (searchPolygons is null) return polygon;
+        // On a long voyage the active shoreline moves out of the first cached region.
+        // Drop the windows together with their shapes to keep the same per-search limits.
+        if (searchPolygons.Count >= MaxSearchPolygons || record.Length > MaxShapeBytes - cachedBytes)
+        {
+            searchWindows.Clear();
+            searchPolygons.Clear();
+            cachedBytes = 0;
+            cacheGeneration++;
+        }
+        if (record.Length <= MaxShapeBytes)
         {
             searchPolygons.Add(id, polygon);
             cachedBytes += record.Length;
-        }
-        else if (searchPolygons is not null)
-        {
-            // Keep uncached geometry out of retained windows even on subsequent misses.
-            polygonLimitReached = true;
         }
         return polygon;
     }
@@ -410,6 +424,7 @@ internal sealed class GlobalLandReference
             (int)Math.Floor(south * divisions), (int)Math.Ceiling(north * divisions));
         if (!searchWindows.TryGetValue(key, out var polygons))
         {
+            var generation = cacheGeneration;
             polygons = ReadPolygons(
                 connection.Value,
                 (double)key.Item1 / divisions,
@@ -418,7 +433,12 @@ internal sealed class GlobalLandReference
                 (double)key.Item4 / divisions,
                 token
             ).ToArray();
-            if (!polygonLimitReached && searchWindows.Count < 128 && polygons.Length < 256 && cachedBytes < 6_000_000) searchWindows[key] = polygons;
+            // A query that spans generations can retain shapes outside the byte budget.
+            if (searchWindows.Count >= MaxSearchWindows) searchWindows.Clear();
+            if (generation == cacheGeneration && polygons.Length < 256)
+            {
+                searchWindows[key] = polygons;
+            }
         }
         var exactBounds = new Envelope(west, east, south, north);
         return polygons.Where(polygon => polygon.EnvelopeInternal.Intersects(exactBounds));

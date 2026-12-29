@@ -288,6 +288,21 @@ public sealed class GlobalLandReferenceTests
         Assert.False(search.IsClear(new(10, 9.9), new(10, 10.1), double.NaN, default));
     }
 
+    [Xunit.Trait("Suite", "Geography")]
+    [Fact]
+    public void A_full_search_cache_reuses_the_next_coast_and_rechecks_evicted_land()
+    {
+        var islands = Enumerable.Range(0, 4096).Select(i =>
+            Rectangle(1 + i % 64 * .002, 1 + i / 64 * .002, 1.001 + i % 64 * .002, 1.001 + i / 64 * .002));
+        using var index = TestIndex.Create(islands.Append(Rectangle(10, 10, 10.1, 10.1)));
+        var search = new GlobalLandReference(index.Path).ForSearch();
+        Assert.True(search.IsClear(new(1.19, 1.01), new(1.19, 1.04), 0, default));
+        Assert.Equal(4096, search.CachedPolygonCount);
+        Assert.False(search.IsClear(new(10.05, 9.99), new(10.05, 10.12), 0, default));
+        Assert.Equal(1, search.CachedPolygonCount);
+        Assert.False(search.IsClear(new(1.0005, 1.0001), new(1.0005, 1.0009), 0, default));
+    }
+
     [Xunit.Trait("Suite", "Exceptions")]
     [Fact]
     public void Search_propagates_caller_cancellation_and_keeps_missing_data_unavailable()
