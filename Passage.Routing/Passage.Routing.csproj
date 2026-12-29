@@ -33,6 +33,7 @@
     <EmbeddedResource Include="Network/Data/Graph/network-corrections.json" LogicalName="Passage.Routing.NetworkCorrections" />
     <EmbeddedResource Include="Network/Data/Geography/geographic-layers.json" LogicalName="Passage.Routing.GeographicLayers" />
     <EmbeddedResource Include="Network/Data/Graph/marnet-5km.geojson.gz" LogicalName="Passage.Routing.MaritimeNetwork" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-qasim-harbour-osm.wkb.gz" LogicalName="Passage.Routing.QasimHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-mahury-harbour-osm.wkb.gz" LogicalName="Passage.Routing.MahuryHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-paamiut-harbour-osm.wkb.gz" LogicalName="Passage.Routing.PaamiutHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-sorvagur-harbour-osm.wkb.gz" LogicalName="Passage.Routing.SorvagurHarbourWater" />
@@ -42,6 +43,7 @@
     <EmbeddedResource Include="Network/Data/Geography/Water/water-north-america-inland-osm.wkb.gz" LogicalName="Passage.Routing.NorthAmericanInlandWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz" LogicalName="Passage.Routing.CargoHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-osm-approaches.wkb.gz" LogicalName="Passage.Routing.ApproachWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-qasim-harbour-osm.wkb.gz" LogicalName="Passage.Routing.QasimHarbourLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-mahury-harbour-osm.wkb.gz" LogicalName="Passage.Routing.MahuryHarbourLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-paamiut-harbour-osm.wkb.gz" LogicalName="Passage.Routing.PaamiutHarbourLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-sorvagur-harbour-osm.wkb.gz" LogicalName="Passage.Routing.SorvagurHarbourLand" />
