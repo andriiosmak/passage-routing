@@ -5,6 +5,18 @@
   ],
   "corrections": [
     {
+      "description": "Attach the Pohnpei shipping lane outside the northwestern reef pass.",
+      "operation": "moveJunction",
+      "from": [158.20925, 6.9705],
+      "to": [158.167, 7.022]
+    },
+    {
+      "description": "Attach the Pohnpei shipping lane outside the northwestern reef pass.",
+      "operation": "moveJunction",
+      "from": [158.209, 6.9705],
+      "to": [158.167, 7.022]
+    },
+    {
       "description": "Connect the west coast of Mauritius to northern Reunion without crossing the island of Mauritius.",
       "operation": "addLine",
       "points": [

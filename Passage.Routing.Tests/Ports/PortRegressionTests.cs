@@ -93,6 +93,8 @@ public sealed class PortRegressionTests(
     [InlineData("LYABK", "TNZRZ", 33.1116, 11.673)]
     [InlineData("MGMOQ", "MGMXT", -20.305, 44.256)]
     [InlineData("MGMOQ", "MGTLE", -20.305, 44.256)]
+    [InlineData("FMPNI", "MHENT", 6.985, 158.1955)]
+    [InlineData("FMPNI", "MHKWA", 6.985, 158.1955)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
@@ -340,3 +342,4 @@ public sealed class PortRegressionTests(
         return false;
     }
 }
+
