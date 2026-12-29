@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Le Legue", "aliases": [[-2.75, 48.533333], [-2.74194, 48.52479]], "notes": "From the Légué quays follow the enclosed basin and pass through the lock into Saint-Brieuc Bay. Passage depends on the lock and tide.", "guide": [[-2.74194, 48.52479], [-2.7405065, 48.5250346], [-2.7362895, 48.5276598], [-2.7348128, 48.5280517], [-2.7336, 48.528024], [-2.7325677, 48.5280094], [-2.7260707, 48.5291233], [-2.7137343, 48.5365202], [-2.682, 48.553]]},
     {
       "name": "Nice",
       "aliases": [

@@ -92,8 +92,8 @@
     "sha256": "630503ae37030081e4fc10c190e9baeac6392090103719c0ab5794c7b5c94855"
   },
   "Approaches/Data/fr.json": {
-    "sha256": "0566d7ad381488c26f76ca94f76644f01c49690c5e1762217a9c77e8077ceade",
-    "bytes": 13105
+    "sha256": "ff246d0eb9b44f51fc420c606cffdd1d65e7b43dfcb9dd76b1598e6dfb0e1314",
+    "bytes": 13563
   },
   "Approaches/Data/ga.json": {
     "bytes": 1043,
@@ -864,8 +864,8 @@
     "bytes": 1434
   },
   "Network/Data/Geography/Water/water-frenchriverentrances-estuary-osm.wkb.gz": {
-    "sha256": "9f2f157f028dfcd93b07bc2f56f4acbe7d18ea3b4efcd64d37d852028e50db8c",
-    "bytes": 70540
+    "sha256": "7875f330ac15a63436b73b5e733da8c53f24e52c1f40c8770bc939fe298e0666",
+    "bytes": 72791
   },
   "Network/Data/Geography/Water/water-gb-osm.wkb.gz": {
     "sha256": "30785386abcfba75c0ac8efcded273f02ca02ecb6e2a0f8007b6da5fdc2d2812",
@@ -1236,7 +1236,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "f5d4c5e4a1c952550fd3f7b029eb706294d32a732e446c222822bcbc071f57f0",
-    "bytes": 111376
+    "sha256": "ae5bac388a350ef095adb661f60115c16e681599b806120a0b480f3648f76fe4",
+    "bytes": 111378
   }
 }
