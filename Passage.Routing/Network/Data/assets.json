@@ -288,8 +288,8 @@
     "bytes": 25646
   },
   "Approaches/Data/uy.json": {
-    "sha256": "eff5d72edc29702cce56e1c1026973529ac560d6ce8e006cb87e262c3b3f2f37",
-    "bytes": 365
+    "sha256": "1ab53888bc6d64bd9e9885d6e10b6e17d8d7e0d6391455ac0138e14f04dd2380",
+    "bytes": 5057
   },
   "Approaches/Data/vn.json": {
     "sha256": "8e9e0b026c6c25893bf544c6142e723fca605bf469450cca11ac879fa2089b89",
@@ -979,6 +979,10 @@
     "sha256": "40f0e78273ad9df0150d42432bd25d640e5cef44837e1144945ba180f01885cf",
     "bytes": 11127
   },
+  "Network/Data/Geography/Water/water-uruguayriver-estuary-osm.wkb.gz": {
+    "sha256": "d5a3f188179e8e207c759b2203580b359a7606c4b9a6b3c34433850be3828ae9",
+    "bytes": 2679
+  },
   "Network/Data/Geography/Water/water-wouri-estuary-osm.wkb.gz": {
     "sha256": "d0ac1e1bd8921883ec5acd114d27e660a87e224132c7a9220ff50f0b0c2567df",
     "bytes": 83403
@@ -988,8 +992,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "79ac256b290cb858401b26bdd20ac4cf18d30cce744bb1680a83edfe3b6de441",
-    "bytes": 24727
+    "sha256": "9c96beb8bfc476ad3f86bd65c84d11f1461f525ab1dcae8d4c62bf9ea49c9ce3",
+    "bytes": 24819
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1028,7 +1032,7 @@
     "bytes": 54224
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "b6a7d4a7b418db07354d8f0c1dfe39f723102683befabc88527e5bf4b8669b67",
-    "bytes": 111604
+    "sha256": "325c8453c40878fb4cc4e16fceef631aa9dd880c451214f0d6e3ee89fb855c52",
+    "bytes": 111595
   }
 }

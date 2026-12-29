@@ -164,6 +164,10 @@ public sealed class PortRegressionTests(
     [InlineData("SRPBM", "SRICK", 5.808, -55.1646)]
     [InlineData("SRPRM", "SRPBM", 5.616, -55.09)]
     [InlineData("SRPRM", "SRMOJ", 5.616, -55.09)]
+    [InlineData("UYPDU", "UYFZB", -32.3157, -58.1047)]
+    [InlineData("UYPDU", "ARBUE", -32.3157, -58.1047)]
+    [InlineData("UYFZB", "UYPDU", -33.1101, -58.315)]
+    [InlineData("UYFZB", "ARBUE", -33.1101, -58.315)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
