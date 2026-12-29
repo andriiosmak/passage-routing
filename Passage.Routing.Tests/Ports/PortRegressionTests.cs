@@ -254,6 +254,11 @@ public sealed class PortRegressionTests(
     [InlineData("ECPBO", "PEIQT", -3.2623, -80.0034)]
     [InlineData("ECPEV", "ECPBO", -2.2865, -79.9059)]
     [InlineData("ECPEV", "ECGYE", -2.2865, -79.9059)]
+    [InlineData("KPNAM", "CNDDZ", 38.7172, 125.395)]
+    [InlineData("KPNAM", "KPHAE", 38.7172, 125.395)]
+    [InlineData("KPNAM", "KPSGN", 38.7172, 125.395)]
+    [InlineData("KPSGN", "KPHAE", 38.7371, 125.61655)]
+    [InlineData("KPSGN", "KPNAM", 38.7371, 125.61655)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,

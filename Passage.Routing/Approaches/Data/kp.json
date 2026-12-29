@@ -1,0 +1,124 @@
+{
+  "waterways": [
+    {
+      "id": "taedong",
+      "guide": [
+        [
+          125.61655,
+          38.7371
+        ],
+        [
+          125.6182237,
+          38.7186617
+        ],
+        [
+          125.6107528,
+          38.6892142
+        ],
+        [
+          125.629374,
+          38.6634183
+        ],
+        [
+          125.6172398,
+          38.650445
+        ],
+        [
+          125.5946721,
+          38.6564474
+        ],
+        [
+          125.5482746,
+          38.7061939
+        ],
+        [
+          125.4272837,
+          38.7225833
+        ],
+        [
+          125.39,
+          38.712
+        ],
+        [
+          125.1863806,
+          38.6732379
+        ],
+        [
+          125.182,
+          38.6735
+        ],
+        [
+          125.1782,
+          38.674426
+        ],
+        [
+          125.177215,
+          38.674714
+        ],
+        [
+          125.17416,
+          38.675581
+        ],
+        [
+          125.173,
+          38.6759
+        ],
+        [
+          125.17,
+          38.6765
+        ],
+        [
+          125.163,
+          38.6775
+        ],
+        [
+          125.112,
+          38.686
+        ]
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "name": "Nampo",
+      "aliases": [
+        [
+          125.4,
+          38.716667
+        ],
+        [
+          125.395,
+          38.7172
+        ]
+      ],
+      "notes": "Leave the commercial quay and follow the Taedong through the second lock of the West Sea Barrage, then follow the outer channel west.",
+      "waterway": "taedong",
+      "waterwayStart": 8,
+      "branch": [
+        [
+          125.395,
+          38.7172
+        ],
+        [
+          125.39,
+          38.712
+        ]
+      ]
+    },
+    {
+      "name": "Songnim",
+      "aliases": [
+        [
+          125.616667,
+          38.733333
+        ],
+        [
+          125.61655,
+          38.7371
+        ]
+      ],
+      "notes": "Leave the commercial quay and follow the Taedong through the second lock of the West Sea Barrage, then follow the outer channel west.",
+      "waterway": "taedong"
+    }
+  ]
+}
