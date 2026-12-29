@@ -72,8 +72,8 @@
     "bytes": 1265
   },
   "Approaches/Data/es.json": {
-    "sha256": "e8055df057fc43dc49577fc738d3b08e32f1eecbf42dbd923b73a8fab910ce84",
-    "bytes": 9339
+    "sha256": "a154c3e69f8f84eeca5fdd12f7ef20fddc1336b0bcc5ccab6e482628d05e60de",
+    "bytes": 9716
   },
   "Approaches/Data/fi.json": {
     "sha256": "9350655bc77d3e5785f11e4b19effd440e6224237468b0a48946162d5e58ccd5",
@@ -88,8 +88,8 @@
     "sha256": "630503ae37030081e4fc10c190e9baeac6392090103719c0ab5794c7b5c94855"
   },
   "Approaches/Data/fr.json": {
-    "sha256": "442ea0e5d0d1e272a407e6cd75c5ed0454346b63b5fdf65cae64cb77ec13501a",
-    "bytes": 6028
+    "sha256": "0566d7ad381488c26f76ca94f76644f01c49690c5e1762217a9c77e8077ceade",
+    "bytes": 13105
   },
   "Approaches/Data/ga.json": {
     "bytes": 1043,
@@ -855,6 +855,10 @@
     "sha256": "1d704a6165878aa9d813138975a2276b77f91e5ee10d96bbda028440557d8b35",
     "bytes": 1434
   },
+  "Network/Data/Geography/Water/water-frenchriverentrances-estuary-osm.wkb.gz": {
+    "sha256": "9f2f157f028dfcd93b07bc2f56f4acbe7d18ea3b4efcd64d37d852028e50db8c",
+    "bytes": 70540
+  },
   "Network/Data/Geography/Water/water-gb-osm.wkb.gz": {
     "sha256": "30785386abcfba75c0ac8efcded273f02ca02ecb6e2a0f8007b6da5fdc2d2812",
     "bytes": 57481
@@ -1176,8 +1180,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "5bdcedaf05cf44ebdcc1bd09bbb4bd7adeeb5c9badd2abc0effbb1691696c053",
-    "bytes": 28129
+    "sha256": "96008f426b8b226c06d1d667f3fe901ae31be787b67558318caff0525dfe67b5",
+    "bytes": 28237
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1216,7 +1220,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "617dd8c6a718952046fd245fbd675d0096780885e85b6004f5533d80f37b9a01",
-    "bytes": 111415
+    "sha256": "24247b2a6c68001018856e6bf564ba9f067f2721f6ee79857140493b3baa73f2",
+    "bytes": 111389
   }
 }
