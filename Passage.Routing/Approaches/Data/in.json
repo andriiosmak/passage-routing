@@ -1,5 +1,412 @@
 {
   "ports": [
-    {"name": "Visakhapatnam – cargo approach", "aliases": [[83.2949946, 17.6890812]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[83.2949946, 17.6890812], [83.30465117, 17.6806812], [83.31, 17.66]]}
+    {
+      "name": "Visakhapatnam – cargo approach",
+      "aliases": [
+        [
+          83.2949946,
+          17.6890812
+        ]
+      ],
+      "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.",
+      "guide": [
+        [
+          83.2949946,
+          17.6890812
+        ],
+        [
+          83.30465117,
+          17.6806812
+        ],
+        [
+          83.31,
+          17.66
+        ]
+      ]
+    },
+    {
+      "name": "Azhikal (Azhikkal)",
+      "aliases": [
+        [
+          75.309444444,
+          11.945555556
+        ],
+        [
+          75.3113,
+          11.9465
+        ]
+      ],
+      "notes": "Follow the Valapattanam west from the Azhikkal quay and pass between the two outer arms.",
+      "guide": [
+        [
+          75.3113,
+          11.9465
+        ],
+        [
+          75.3061006,
+          11.9490623
+        ],
+        [
+          75.29825,
+          11.9464069
+        ],
+        [
+          75.2932661,
+          11.9418218
+        ],
+        [
+          75.273,
+          11.925
+        ]
+      ]
+    },
+    {
+      "name": "Bhavnagar",
+      "aliases": [
+        [
+          72.233333,
+          21.766667
+        ],
+        [
+          72.24875,
+          21.7591
+        ]
+      ],
+      "notes": "From the seaward side of the Bhavnagar port approach follow the tidal channel south into the Gulf of Khambhat.",
+      "guide": [
+        [
+          72.24875,
+          21.7591
+        ],
+        [
+          72.2594001,
+          21.7374575
+        ],
+        [
+          72.287,
+          21.734
+        ]
+      ]
+    },
+    {
+      "name": "Calcutta",
+      "aliases": [
+        [
+          88.333333,
+          22.55
+        ],
+        [
+          88.3038,
+          22.5476
+        ]
+      ],
+      "notes": "Follow the Hooghly downstream from the Kolkata river quays, past Haldia and west of Sagar Island to the Bay of Bengal.",
+      "waterway": "hooghly-estuary",
+      "waterwayStart": 0
+    },
+    {
+      "name": "Dahej",
+      "aliases": [
+        [
+          72.533333,
+          21.7
+        ],
+        [
+          72.5074,
+          21.7001
+        ]
+      ],
+      "notes": "Leave the offshore face of the Birla Copper jetty toward the Gulf of Khambhat.",
+      "guide": [
+        [
+          72.5074,
+          21.7001
+        ],
+        [
+          72.449,
+          21.685
+        ]
+      ]
+    },
+    {
+      "name": "Magdalla",
+      "aliases": [
+        [
+          72.75,
+          21.15
+        ],
+        [
+          72.7383,
+          21.1421
+        ]
+      ],
+      "notes": "From the Magdalla riverfront follow the Tapi past Hazira to the open gulf.",
+      "guide": [
+        [
+          72.7383,
+          21.1421
+        ],
+        [
+          72.7141765,
+          21.1424853
+        ],
+        [
+          72.7046333,
+          21.1299325
+        ],
+        [
+          72.6914286,
+          21.0387922
+        ],
+        [
+          72.634,
+          21.022
+        ]
+      ]
+    },
+    {
+      "name": "Navlakhi",
+      "aliases": [
+        [
+          70.447583333,
+          22.956388889
+        ],
+        [
+          70.4445,
+          22.9582
+        ]
+      ],
+      "notes": "From the Navlakhi quay follow the tidal channel southwest around the mud banks into the Gulf of Kutch.",
+      "waterway": "kutch-inner-gulf",
+      "waterwayStart": 0
+    },
+    {
+      "name": "Hazira",
+      "aliases": [
+        [
+          72.633333,
+          21.083333
+        ],
+        [
+          72.6267,
+          21.0839
+        ]
+      ],
+      "notes": "From the multipurpose berth at Hazira exit through the western gap in the breakwaters and head southwest into open water.",
+      "guide": [
+        [
+          72.6267,
+          21.0839
+        ],
+        [
+          72.6196593,
+          21.0902714
+        ],
+        [
+          72.529,
+          20.991
+        ]
+      ]
+    },
+    {
+      "name": "Haldia Port",
+      "aliases": [
+        [
+          88.083333,
+          22.016667
+        ]
+      ],
+      "waterway": "hooghly-estuary",
+      "waterwayStart": 19,
+      "branch": [
+        [
+          88.083333,
+          22.016667
+        ],
+        [
+          88.1034337,
+          22.0231905
+        ]
+      ],
+      "notes": "Enter the lower Hooghly from the Haldia frontage and join the river downstream from the terminal."
+    },
+    {
+      "name": "Kandla",
+      "aliases": [
+        [
+          70.2247949,
+          23.0087014
+        ]
+      ],
+      "waterway": "kutch-inner-gulf",
+      "waterwayStart": 3,
+      "branch": [
+        [
+          70.2247949,
+          23.0087014
+        ],
+        [
+          70.2262585258685,
+          23.00550267705632
+        ],
+        [
+          70.2262585258685,
+          22.99550267705632
+        ],
+        [
+          70.23703519386721,
+          22.97550267705632
+        ],
+        [
+          70.2262585258685,
+          22.945502677056318
+        ],
+        [
+          70.3316252,
+          22.8918423
+        ]
+      ],
+      "notes": "From Kandla Creek follow the approach south into the eastern Gulf of Kutch."
+    }
+  ],
+  "waterways": [
+    {
+      "id": "hooghly-estuary",
+      "guide": [
+        [
+          88.3038,
+          22.5476
+        ],
+        [
+          88.2903993,
+          22.5527147
+        ],
+        [
+          88.2483522,
+          22.5618495
+        ],
+        [
+          88.2373157,
+          22.553272
+        ],
+        [
+          88.2396133,
+          22.5256373
+        ],
+        [
+          88.1969898,
+          22.5094667
+        ],
+        [
+          88.1644792,
+          22.4804823
+        ],
+        [
+          88.121652,
+          22.4702318
+        ],
+        [
+          88.1195579,
+          22.4542509
+        ],
+        [
+          88.1417213,
+          22.4142753
+        ],
+        [
+          88.0980148,
+          22.3710409
+        ],
+        [
+          88.0931148,
+          22.291265
+        ],
+        [
+          88.0605737,
+          22.2068746
+        ],
+        [
+          88.118,
+          22.205
+        ],
+        [
+          88.18,
+          22.182
+        ],
+        [
+          88.199,
+          22.119
+        ],
+        [
+          88.189,
+          22.057
+        ],
+        [
+          88.16,
+          22.025
+        ],
+        [
+          88.13127101612668,
+          22.037191220496638
+        ],
+        [
+          88.1034337,
+          22.0231905
+        ],
+        [
+          88.0884443,
+          22.0156517
+        ],
+        [
+          88.06538372046641,
+          22.00405352507149
+        ],
+        [
+          88.053,
+          21.969
+        ],
+        [
+          88.036,
+          21.885
+        ],
+        [
+          88.017,
+          21.828
+        ],
+        [
+          87.995,
+          21.727
+        ],
+        [
+          87.984,
+          21.442
+        ]
+      ]
+    },
+    {
+      "id": "kutch-inner-gulf",
+      "guide": [
+        [
+          70.4445,
+          22.9582
+        ],
+        [
+          70.4404706,
+          22.9607567
+        ],
+        [
+          70.412899,
+          22.965252
+        ],
+        [
+          70.3316252,
+          22.8918423
+        ],
+        [
+          70.287,
+          22.899
+        ]
+      ]
+    }
   ]
 }

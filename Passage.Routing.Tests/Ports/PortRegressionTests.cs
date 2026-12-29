@@ -339,6 +339,20 @@ public sealed class PortRegressionTests(
     [InlineData("MXTPB", "MXPIC", 25.59064, -109.0584)]
     [InlineData("MXTUX", "MXVER", 20.94787, -97.396)]
     [InlineData("MXTUX", "MXATM", 20.94787, -97.396)]
+    [InlineData("INAZK", "INCCJ", 11.9465, 75.3113)]
+    [InlineData("INAZK", "INBEY", 11.9465, 75.3113)]
+    [InlineData("INBHU", "INDAH", 21.7591, 72.24875)]
+    [InlineData("INBHU", "INHZA", 21.7591, 72.24875)]
+    [InlineData("INCCU", "INHAL", 22.5476, 88.3038)]
+    [InlineData("INCCU", "BDMGL", 22.5476, 88.3038)]
+    [InlineData("INDAH", "INBHU", 21.7001, 72.5074)]
+    [InlineData("INDAH", "INHZA", 21.7001, 72.5074)]
+    [InlineData("INMDA", "INNSA", 21.1421, 72.7383)]
+    [InlineData("INMDA", "INHZA", 21.1421, 72.7383)]
+    [InlineData("INNAV", "INIXY", 22.9582, 70.4445)]
+    [InlineData("INHZA", "INBHU", 21.0839, 72.6267)]
+    [InlineData("INHZA", "INDAH", 21.0839, 72.6267)]
+    [InlineData("INHZA", "INMDA", 21.0839, 72.6267)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
