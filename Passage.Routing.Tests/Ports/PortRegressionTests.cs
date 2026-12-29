@@ -398,6 +398,14 @@ public sealed class PortRegressionTests(
     [InlineData("BRSTN", "BRCMA", -0.0592, -51.177)]
     [InlineData("BRSTN", "BRBEL", -0.0592, -51.177)]
     [InlineData("BRSTN", "BRSTM", -0.0592, -51.177)]
+    [InlineData("CNHME", "CNWZO", 28.68815, 121.444)]
+    [InlineData("CNHNK", "CNYZH", 30.5901, 114.3035)]
+    [InlineData("CNNJI", "CNHNK", 32.1092, 118.734)]
+    [InlineData("CNNJI", "CNYZH", 32.1092, 118.734)]
+    [InlineData("CNWZO", "CNHME", 28.02976, 120.658)]
+    [InlineData("CNWZO", "CNFZG", 28.02976, 120.658)]
+    [InlineData("CNYIK", "CNBYQ", 40.68148, 122.218)]
+    [InlineData("CNZHE", "CNYZH", 32.2006422, 119.6362458)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
@@ -478,6 +486,27 @@ public sealed class PortRegressionTests(
     [InlineData("JPMIS", "JPMII", 22, 32)]
     [InlineData("JPMIS", "JPYAT", 6, 11)]
     public void Misumi_routes_stay_in_the_local_seas_in_both_directions(
+        string origin, string destination, int minimumMiles, int maximumMiles
+    )
+    {
+        var from = RouteStop.Port(origin);
+        var to = RouteStop.Port(destination);
+        foreach (var (start, end) in new[] { (from, to), (to, from) })
+        {
+            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+            var leg = fixture.Service.CalculateRoute([start, end], deadline.Token).Legs.Single();
+            Assert.False(leg.ValidationUncertain);
+            Assert.InRange(leg.DistanceNauticalMiles, minimumMiles, maximumMiles);
+        }
+    }
+
+    [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [InlineData("CNZHI", "CNNBO", 8, 16)]
+    [InlineData("CNZHI", "CNZOS", 16, 28)]
+    [InlineData("CNHME", "CNNBO", 90, 132)]
+    [InlineData("CNHNK", "CNNJI", 345, 401)]
+    public void Chinese_ports_follow_the_local_channels_in_both_directions(
         string origin, string destination, int minimumMiles, int maximumMiles
     )
     {
