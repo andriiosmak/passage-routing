@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Pangkalpinang", "aliases": [[106.133333, -2.116667], [106.1346, -2.09744]], "notes": "Leave the Pangkal Balam quays on the Baturusa River and pass between its banks to the east coast of Bangka.", "guide": [[106.1346, -2.09744], [106.1369467, -2.0964091], [106.1477796, -2.0835439], [106.1510694, -2.0825882], [106.160481, -2.0897487], [106.237, -2.066]]},
     {"name": "Amamapare", "aliases": [[136.966667, -4.816667], [136.79498, -4.86628]], "notes": "Leave the Amamapare waterfront through the estuary south of the port and continue into the Arafura Sea.", "guide": [[136.79498, -4.86628], [136.7753942, -4.9166671], [136.783, -4.945]]},
     {"name": "Gunung Batu Besar", "aliases": [[116.3, -2.616667], [116.281, -2.6356]], "notes": "From the landing at Gunung Batu Besar follow the inlet to the bay.", "guide": [[116.281, -2.6356], [116.2885042, -2.6215361], [116.3254084, -2.5865917], [116.33270117109745, -2.5595372791675435]]},
     {"name": "Cilacap", "aliases": [[109, -7.733333], [109.02591, -7.73084]], "notes": "From the Cilacap wharves take the eastern channel beside Nusakambangan Island and leave through the south entrance.", "guide": [[109.02591, -7.73084], [109.055004, -7.752431], [109.0501907, -7.7949684], [109.036, -7.801]]},
