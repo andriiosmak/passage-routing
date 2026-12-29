@@ -217,6 +217,9 @@ public sealed class PortRegressionTests(
     [InlineData("GCCOG", "GALBV", 1.07996, 9.6852)]
     [InlineData("GQSSG", "CMKBI", 3.7609, 8.7798)]
     [InlineData("GQSSG", "GQPET", 3.7609, 8.7798)]
+    [InlineData("NIBEF", "NIPUZ", 12.01292, -83.75786)]
+    [InlineData("NIBEF", "COADZ", 12.01292, -83.75786)]
+    [InlineData("NIELB", "COADZ", 11.99, -83.6946)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,

@@ -1,0 +1,100 @@
+{
+  "ports": [
+    {
+      "name": "Bluefields",
+      "aliases": [
+        [
+          -83.75,
+          12.016667
+        ],
+        [
+          -83.75786,
+          12.01292
+        ]
+      ],
+      "notes": "Leave the municipal landing east across Bluefields Lagoon and pass west of El Bluff before turning between the heads.",
+      "guide": [
+        [
+          -83.75786,
+          12.01292
+        ],
+        [
+          -83.741,
+          12.01
+        ],
+        [
+          -83.724,
+          12.0085
+        ],
+        [
+          -83.713,
+          12.005
+        ],
+        [
+          -83.704,
+          11.997
+        ],
+        [
+          -83.699,
+          11.993
+        ],
+        [
+          -83.7003,
+          11.987
+        ],
+        [
+          -83.6975,
+          11.982
+        ],
+        [
+          -83.687,
+          11.978
+        ],
+        [
+          -83.664,
+          11.97
+        ]
+      ]
+    },
+    {
+      "name": "El Bluff",
+      "aliases": [
+        [
+          -83.7,
+          12
+        ],
+        [
+          -83.6946,
+          11.99
+        ]
+      ],
+      "notes": "Leave the western wharf of El Bluff south of the small islands, round the point and continue east into the Caribbean.",
+      "guide": [
+        [
+          -83.6946,
+          11.99
+        ],
+        [
+          -83.698,
+          11.99
+        ],
+        [
+          -83.7003,
+          11.987
+        ],
+        [
+          -83.6975,
+          11.982
+        ],
+        [
+          -83.687,
+          11.978
+        ],
+        [
+          -83.664,
+          11.97
+        ]
+      ]
+    }
+  ]
+}
