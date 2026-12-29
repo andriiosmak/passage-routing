@@ -330,6 +330,15 @@ public sealed class PortRegressionTests(
     [InlineData("ESSFU", "ESPAL", 41.7777, 3.032)]
     [InlineData("ESSVQ", "MAPTM", 37.356, -5.99378)]
     [InlineData("ESSVQ", "ESROT", 37.356, -5.99378)]
+    [InlineData("MXFRN", "MXCME", 18.5362, -92.6555)]
+    [InlineData("MXFRN", "MXDBT", 18.5362, -92.6555)]
+    [InlineData("MXMTT", "MXCOA", 17.9774, -94.546)]
+    [InlineData("MXMTT", "MXSCX", 17.9774, -94.546)]
+    [InlineData("MXMZT", "MXPVR", 23.194, -106.4138)]
+    [InlineData("MXTAM", "MXATM", 22.2122, -97.866)]
+    [InlineData("MXTPB", "MXPIC", 25.59064, -109.0584)]
+    [InlineData("MXTUX", "MXVER", 20.94787, -97.396)]
+    [InlineData("MXTUX", "MXATM", 20.94787, -97.396)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
