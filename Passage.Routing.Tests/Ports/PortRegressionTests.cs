@@ -158,6 +158,12 @@ public sealed class PortRegressionTests(
     [InlineData("PEIQT", "ECPBO", -3.727, -73.238)]
     [InlineData("PEIQT", "ECGYE", -3.727, -73.238)]
     [InlineData("PEIQT", "BRMAO", -3.727, -73.238)]
+    [InlineData("SRMOJ", "GFDDC", 5.6334, -54.41649)]
+    [InlineData("SRMOJ", "SRICK", 5.6334, -54.41649)]
+    [InlineData("SRPBM", "GYGEO", 5.808, -55.1646)]
+    [InlineData("SRPBM", "SRICK", 5.808, -55.1646)]
+    [InlineData("SRPRM", "SRPBM", 5.616, -55.09)]
+    [InlineData("SRPRM", "SRMOJ", 5.616, -55.09)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
