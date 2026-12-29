@@ -359,6 +359,20 @@ public sealed class PortRegressionTests(
     [InlineData("ROMED", "ROCND", 44.24962, 28.3074)]
     [InlineData("ROMID", "ROCND", 44.32985, 28.671)]
     [InlineData("ROTCE", "UARNI", 45.1817, 28.795)]
+    [InlineData("JPAMA", "JPHAN", 34.663, 135.3808)]
+    [InlineData("JPAMA", "JPOSA", 34.663, 135.3808)]
+    [InlineData("JPCHO", "JPKSM", 35.74418, 140.857493)]
+    [InlineData("JPCHO", "JPCHB", 35.74418, 140.857493)]
+    [InlineData("JPFKJ", "JPTRG", 36.194, 136.1226)]
+    [InlineData("JPFKJ", "JPKNZ", 36.194, 136.1226)]
+    [InlineData("JPNAO", "JPHMK", 37.19327, 138.25365)]
+    [InlineData("JPNAO", "JPKWZ", 37.19327, 138.25365)]
+    [InlineData("JPONX", "JPTKM", 34.3814, 133.1155)]
+    [InlineData("JPONX", "JPHAB", 34.3814, 133.1155)]
+    [InlineData("JPSBK", "JPMIY", 34.55925, 135.4076)]
+    [InlineData("JPSBK", "JPOSA", 34.55925, 135.4076)]
+    [InlineData("JPWKJ", "JPRMI", 45.41521, 141.687)]
+    [InlineData("JPWKJ", "JPISI", 45.41521, 141.687)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
@@ -420,6 +434,25 @@ public sealed class PortRegressionTests(
     [InlineData("ROBRA", "ROGAL", 8, 14)]
     [InlineData("ROTCE", "UAIZM", 15, 27)]
     public void Danube_connections_use_the_local_channel_in_both_directions(
+        string origin, string destination, int minimumMiles, int maximumMiles
+    )
+    {
+        var from = RouteStop.Port(origin);
+        var to = RouteStop.Port(destination);
+        foreach (var (start, end) in new[] { (from, to), (to, from) })
+        {
+            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+            var leg = fixture.Service.CalculateRoute([start, end], deadline.Token).Legs.Single();
+            Assert.False(leg.ValidationUncertain);
+            Assert.InRange(leg.DistanceNauticalMiles, minimumMiles, maximumMiles);
+        }
+    }
+
+    [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [InlineData("JPMIS", "JPMII", 22, 32)]
+    [InlineData("JPMIS", "JPYAT", 6, 11)]
+    public void Misumi_routes_stay_in_the_local_seas_in_both_directions(
         string origin, string destination, int minimumMiles, int maximumMiles
     )
     {

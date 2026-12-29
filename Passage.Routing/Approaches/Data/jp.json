@@ -137,6 +137,17 @@
         [139.84, 35.54675],
         [139.80251146091933, 35.5065]
       ]
-    }
+    },
+    {"name": "Yatsushiro Ko", "aliases": [[130.533333, 32.5], [130.538, 32.515]], "notes": "From the cargo quay clear the artificial island to the west and continue northwest to the Misumi roadstead.", "guide": [[130.538, 32.515], [130.5209429, 32.5060502], [130.4741504, 32.598548], [130.471, 32.6002]]},
+    {"name": "Miike Ko", "aliases": [[130.416667, 33], [130.411, 32.998]], "notes": "From Miike head south across the Ariake Sea and follow Misumi Strait to the east harbour entrance.", "guide": [[130.411, 32.998], [130.428, 32.6305], [130.4455301, 32.6262894], [130.4471038, 32.6235134], [130.457157, 32.6175051], [130.4594669, 32.6135869], [130.4553834, 32.6062272], [130.471, 32.6002]]},
+    {"name": "Miyazu", "aliases": [[135.2, 35.533333], [135.201, 35.5401]], "notes": "Follow Miyazu Bay north from the town waterfront, clear the headland and enter the Sea of Japan east of the Tango Peninsula.", "guide": [[135.201, 35.5401], [135.2034827, 35.5701876], [135.2785931, 35.6289139], [135.3314768, 35.6203139], [135.278, 35.92]]},
+    {"name": "Misumi Ko", "aliases": [[130.466667, 32.6], [130.466, 32.60413]], "notes": "Leave the east Misumi quay southeast into the Shiranui Sea.", "guide": [[130.466, 32.60413], [130.471, 32.6002]]},
+    {"name": "Wakkanai", "aliases": [[141.683333, 43.416667], [141.687, 45.41521]], "notes": "From the Wakkanai terminal pass between the inner arms and then clear the east entrance.", "guide": [[141.687, 45.41521], [141.6973787, 45.4136232], [141.7077623, 45.4146518], [141.708, 45.423]]},
+    {"name": "Amagasaki", "aliases": [[135.383333, 34.7], [135.3808, 34.663]], "notes": "Use the Amagasaki industrial basin southwest of the quay before joining Osaka Bay.", "guide": [[135.3808, 34.663], [135.3370074, 34.6495359], [135.335, 34.618]]},
+    {"name": "Choshi", "aliases": [[140.85, 35.733333], [140.857493, 35.74418]], "notes": "From the Choshi fishing quay pass between the training walls at the Tone entrance.", "guide": [[140.857493, 35.74418], [140.8582998, 35.7447749], [140.8594104, 35.7452883], [140.8606104, 35.7482027], [140.8541001, 35.7562939], [140.8754577, 35.7509053], [140.876, 35.737]]},
+    {"name": "Fukui", "aliases": [[136.2, 36.066667], [136.1226, 36.194]], "notes": "Leave the Fukui industrial dock to the northwest through the harbour entrance.", "guide": [[136.1226, 36.194], [136.1168207, 36.1971236], [136.1165631, 36.2054342], [136.0943811, 36.2139382], [136.081, 36.205]]},
+    {"name": "Naoetsu Ko", "aliases": [[138.25, 37.183333], [138.25365, 37.19327]], "notes": "From Naoetsu commercial terminal follow the harbour north around the main breakwater.", "guide": [[138.25365, 37.19327], [138.2539168, 37.2005608], [138.276352, 37.2198124], [138.2763113, 37.2338704], [138.225, 37.229]]},
+    {"name": "Onomichi-Itozaki", "aliases": [[133.166667, 34.383333], [133.1155, 34.3814]], "notes": "From the Itozaki cargo quay proceed south round the islands and enter the Inland Sea.", "guide": [[133.1155, 34.3814], [133.1103456, 34.3618499], [133.0935595, 34.353922], [133.097, 34.342]]},
+    {"name": "Sakai-Senboku", "aliases": [[135.433333, 34.55], [135.4076, 34.55925]], "notes": "Leave the outer Sakai-Senboku quay west between the port arms into Osaka Bay.", "guide": [[135.4076, 34.55925], [135.365, 34.555]]}
   ]
 }
