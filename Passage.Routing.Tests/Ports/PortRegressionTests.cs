@@ -228,6 +228,10 @@ public sealed class PortRegressionTests(
     [InlineData("PHBXU", "PHMAS", 8.9516, 125.5441)]
     [InlineData("PHILO", "PHCSI", 10.69164, 122.58448)]
     [InlineData("PHILO", "PHPUL", 10.69164, 122.58448)]
+    [InlineData("THBSP", "THLCH", 11.2034, 99.5802)]
+    [InlineData("THBSP", "THSGK", 11.2034, 99.5802)]
+    [InlineData("THKAN", "MYLGK", 7.4102, 99.50735)]
+    [InlineData("THKAN", "THKRV", 7.4102, 99.50735)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
