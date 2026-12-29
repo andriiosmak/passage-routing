@@ -24,8 +24,8 @@
     "sha256": "cf530a99adb7691251aad805f1d66ba446673beb68d86a797d64693212209d1b"
   },
   "Approaches/Data/br.json": {
-    "sha256": "47dce21e9239b555f202344582cb86e018516841d0f945d3b0a7b72645e25a09",
-    "bytes": 16735
+    "sha256": "250f6b84e9f923809c93575b369587cd3c27ba3e37c1c31e8911ef0583683f7a",
+    "bytes": 20125
   },
   "Approaches/Data/ca.json": {
     "sha256": "5110345012e8ac0ccfe40fc4736606d44bb5becd1cbd1342b7e44799bb284778",
@@ -799,6 +799,10 @@
     "sha256": "bb943583f353a6f22cce8dea3cc7bb346aafd0a52cf076b66a6001567b9c965d",
     "bytes": 2853
   },
+  "Network/Data/Geography/Water/water-brazilianriverchannels-estuary-osm.wkb.gz": {
+    "sha256": "a26b2aaed5735843b81b55470c648c3ae65b8746fdc077f4e8f20c728402779c",
+    "bytes": 20515
+  },
   "Network/Data/Geography/Water/water-brunei-harbour-osm.wkb.gz": {
     "sha256": "cd18068eb90ad382ef2df5da0fde677eaa4648e8cd629e356c642901a2208b37",
     "bytes": 132063
@@ -1156,8 +1160,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "bde2ff3f483b218008f3eeba4bddb1fc5feb6cf68614af4e8c2282b87a279f5c",
-    "bytes": 27583
+    "sha256": "0cbe236f72ff08ba9cc421f42642facd16ce5778258622d78faa62034dc55bb0",
+    "bytes": 27695
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1196,7 +1200,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "ad816e7ca30dee1e1190f6fed61783426dfd51f63992c524e0039f1b9c13d4ca",
-    "bytes": 111483
+    "sha256": "f966a9a69d04b8189659aa0a1c6b1ea4397882ffb2c01fec2bee7dff61e8db80",
+    "bytes": 111476
   }
 }

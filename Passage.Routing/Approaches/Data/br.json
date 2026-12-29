@@ -1,6 +1,6 @@
 {
-  "waterways": [
-    {"id": "para-estuary", "guide": [[-48.46478747, -0.764731], [-48.45, -0.65]]},
+  "waterways": [{"id": "lagoa-dos-patos", "guide": [[-51.2348, -30.0278], [-51.2456368, -30.0313385], [-51.2961633, -30.1286615], [-51.2344078, -30.2434311], [-51.0828872, -30.3553922], [-51.0900311, -30.4127114], [-51.1281905, -30.8029217], [-51.5575266, -31.4269367], [-52.0711013, -31.8033427], [-52.1360091, -31.8743835], [-52.0715784, -32.0045611], [-52.0599259, -32.0599882], [-52.0988097, -32.13798], [-52.082, -32.184]]},
+    {"id": "para-estuary", "guide": [[-48.7356305, -1.5042718], [-48.46478747, -0.764731], [-48.45, -0.65]]},
     {
       "id": "amazon",
       "guide": [
@@ -348,7 +348,7 @@
         [-51.344, -0.302],
         [-51.202, -0.066],
         [-51.196, -0.064],
-        [-51.154, -0.064],
+        [-51.177, -0.064], [-51.154, -0.064],
         [-51.146, -0.062],
         [-51.066, -0.05],
         [-50.750398, 0.125209],
@@ -417,8 +417,8 @@
     }
   ],
   "ports": [
-    {"name": "Belém", "aliases": [[-48.5, -1.45]], "notes": "Follow the river channel to the estuary. OpenStreetMap water via OpenFreeMap, December 2026.", "waterway": "para-estuary", "waterwayStart": 0, "branch": [[-48.502, -1.449], [-48.46478747, -0.764731]]},
-    {"name": "Vila Do Conde – cargo approach", "aliases": [[-48.74869, -1.539931]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "waterway": "para-estuary", "waterwayStart": 0, "branch": [[-48.74869, -1.539931], [-48.46478747, -0.764731]]},
+    {"name": "Belém", "aliases": [[-48.5, -1.45]], "notes": "Follow the river channel to the estuary. OpenStreetMap water via OpenFreeMap, December 2026.", "waterway": "para-estuary", "waterwayStart": 1, "branch": [[-48.502, -1.449], [-48.46478747, -0.764731]]},
+    {"name": "Vila Do Conde – cargo approach", "aliases": [[-48.74869, -1.539931]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "waterway": "para-estuary", "waterwayStart": 0, "branch": [[-48.74869, -1.539931], [-48.7356305, -1.5042718]]},
     {"name": "Santos – cargo approach", "aliases": [[-46.3282409, -23.9269356]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[-46.3282409, -23.9269356], [-46.31117425, -23.9359356], [-46.30395374, -23.9563356], [-46.28885632, -23.9809356], [-46.29476401, -23.9899356], [-46.32561526, -23.9989356], [-46.32627167, -24.0133356], [-46.32298962, -24.0163356], [-46.3225651, -24.016891]]},
     {"name": "Porto do Acu – cargo approach", "aliases": [[-41.0147643, -21.8571994]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[-41.0147643, -21.8571994], [-40.99493916, -21.8443994], [-40.95, -21.86]]},
     {
@@ -481,6 +481,14 @@
         [-34.8538, -8.0564],
         [-34.842, -8.058]
       ]
-    }
+    },
+    {"name": "Port De Aracaju", "aliases": [[-37.05, -10.916667], [-37.0468, -10.916]], "notes": "Leave the Aracaju waterfront on the west bank of the Sergipe and follow the river south through the coastal opening.", "guide": [[-37.0468, -10.916], [-37.0394924, -10.9287058], [-37.0326565, -10.9610708], [-37.032, -10.991]]},
+    {"name": "Cameta", "aliases": [[-49.5, -2.25], [-49.4965, -2.2504]], "notes": "From the Cameta waterfront follow the Tocantins northeast through the island channels to the Para estuary.", "waterway": "para-estuary", "waterwayStart": 0, "branch": [[-49.4965, -2.2504], [-49.4150421, -2.1568962], [-49.3181241, -2.0582566], [-49.2326846, -1.9305416], [-49.1369991, -1.810195], [-49.1270549, -1.6859027], [-49.03, -1.612], [-48.8703067, -1.524082], [-48.7356305, -1.5042718]]},
+    {"name": "Itaqui", "aliases": [[-44.3809859, -2.5650681]], "notes": "From the Itaqui berth enter the main channel of Sao Marcos Bay northwest of the terminal.", "guide": [[-44.3809859, -2.5650681], [-44.406, -2.534]]},
+    {"name": "Laguna", "aliases": [[-48.783333, -28.5], [-48.782, -28.5005]], "notes": "Leave the Laguna waterfront through Canal da Barra between the training walls before turning to sea.", "guide": [[-48.782, -28.5005], [-48.7589253, -28.4963741], [-48.7569106, -28.4956965], [-48.7556869, -28.4954637], [-48.7530466, -28.4952244], [-48.7522482, -28.4953299], [-48.7496177, -28.4955925], [-48.7484249, -28.4955937], [-48.7483494, -28.4955588], [-48.7478016, -28.4954849], [-48.7427811, -28.49061], [-48.748, -28.517]]},
+    {"name": "Pelotas", "aliases": [[-52.333333, -31.783333], [-52.3334, -31.7844]], "notes": "Follow the Sao Goncalo canal from the Pelotas quay to Lagoa dos Patos and leave by the Rio Grande entrance.", "waterway": "lagoa-dos-patos", "waterwayStart": 9, "branch": [[-52.3334, -31.7844], [-52.3289612, -31.7824676], [-52.3202246, -31.7830488], [-52.3058958, -31.7746137], [-52.2999188, -31.7735245], [-52.2593231, -31.7784856], [-52.2443179, -31.7858497], [-52.1622747, -31.8003123], [-52.1360091, -31.8743835]]},
+    {"name": "Porto Alegre", "aliases": [[-51.233333, -30.033333], [-51.2348, -30.0278]], "notes": "Leave the Porto Alegre public quays via the Jacui and Guaiba into Lagoa dos Patos and follow the Rio Grande channel to sea.", "waterway": "lagoa-dos-patos", "waterwayStart": 0},
+    {"name": "Porto Santana", "aliases": [[-51.183333, -0.05], [-51.177, -0.0592]], "notes": "From the Santana quay clear the islands on the north side of the Amazon delta and join the existing Amazon corridor.", "waterway": "amazon", "waterwayStart": 344, "branch": [[-51.177, -0.0592], [-51.177, -0.064]]},
+    {"name": "Tutoia", "aliases": [[-42.283333, -2.783333], [-42.26145, -2.75585]], "guide": [[-42.26145, -2.75585], [-42.2692374, -2.6533653], [-42.268, -2.627]], "notes": "From the Tutoia quay head north through the main opening of the Parnaiba delta, clear of the islands."}
   ]
 }
