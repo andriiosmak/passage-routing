@@ -320,6 +320,16 @@ public sealed class PortRegressionTests(
     [InlineData("VEPLA", "TTPTF", 8.36315, -62.6889)]
     [InlineData("VEPZO", "VECBL", 8.3417, -62.717)]
     [InlineData("VEPZO", "TTPTF", 8.3417, -62.717)]
+    [InlineData("ESGIJ", "ESAVS", 43.5635, -5.6877)]
+    [InlineData("ESHUV", "PTVNC", 37.2445, -6.957)]
+    [InlineData("ESHUV", "ESROT", 37.2445, -6.957)]
+    [InlineData("ESLPA", "ESSCT", 28.135, -15.4111)]
+    [InlineData("ESMAH", "ESIBZ", 39.8909, 4.2685)]
+    [InlineData("ESMAH", "ESALD", 39.8909, 4.2685)]
+    [InlineData("ESSFU", "FRPOV", 41.7777, 3.032)]
+    [InlineData("ESSFU", "ESPAL", 41.7777, 3.032)]
+    [InlineData("ESSVQ", "MAPTM", 37.356, -5.99378)]
+    [InlineData("ESSVQ", "ESROT", 37.356, -5.99378)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
