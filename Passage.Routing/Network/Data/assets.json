@@ -63,6 +63,10 @@
     "bytes": 581,
     "sha256": "b2130c30204204fc31ab9dbaadf1f6eff0193b67c7469692ec7011a5577292e5"
   },
+  "Approaches/Data/fo.json": {
+    "bytes": 549,
+    "sha256": "630503ae37030081e4fc10c190e9baeac6392090103719c0ab5794c7b5c94855"
+  },
   "Approaches/Data/fr.json": {
     "sha256": "442ea0e5d0d1e272a407e6cd75c5ed0454346b63b5fdf65cae64cb77ec13501a",
     "bytes": 6028
@@ -503,6 +507,10 @@
     "sha256": "4755543ae61acc10297f07a444fc378fe389cefc4d75009fd676d081cb53e2ee",
     "bytes": 3890
   },
+  "Network/Data/Geography/Land/land-sorvagur-harbour-osm.wkb.gz": {
+    "sha256": "0f4deccf072b44d38d3080aed92b2d780481f3f48c1dac5ac89a9fa3d59617ce",
+    "bytes": 118867
+  },
   "Network/Data/Geography/Land/land-spike-island-osm.wkb.gz": {
     "sha256": "2e6db52ce83da56979853f6fc32528335ebd2ee577a7d13153427c42ebfadfa7",
     "bytes": 1673
@@ -787,6 +795,10 @@
     "sha256": "c125a09734e2e85b31e910f3b21de4a578a7a464f6ff88d6016d95337f12f14a",
     "bytes": 199512
   },
+  "Network/Data/Geography/Water/water-sorvagur-harbour-osm.wkb.gz": {
+    "sha256": "954c98f666b6e3c87b98ee70bafb9334cd20415ca820b8379edd3a64cc8b3d2d",
+    "bytes": 118720
+  },
   "Network/Data/Geography/Water/water-south-american-estuaries-osm.wkb.gz": {
     "sha256": "b3b537341a5e9f738f1e4b934ba25170955fc4d99536c1cbbf5ed6124cd81505",
     "bytes": 17286
@@ -860,8 +872,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "aecde9a2bd3bcaddaaabd4add6c301ccaee7fdfadbd4661d68afd2c1e892466d",
-    "bytes": 22660
+    "sha256": "012235e703ba0e37d55d79d8f6c76df4a609cdbc4abdb5e6733eb75f844237ed",
+    "bytes": 22920
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -900,7 +912,7 @@
     "bytes": 54224
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "37afaeb835587ce483b3e3c2a3ac5dde679225808ecdface98d737c42955b33b",
+    "sha256": "1a7816c551c6a952e9b9c4551f0c1b29885e7b4ae83acb0a515673c92aac542e",
     "bytes": 111633
   }
 }

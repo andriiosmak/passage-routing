@@ -1,0 +1,36 @@
+{
+  "ports": [
+    {
+      "name": "Sorvagur",
+      "aliases": [
+        [
+          -7.25,
+          62.083333
+        ],
+        [
+          -7.3265,
+          62.0716
+        ]
+      ],
+      "notes": "Follow the fjord west from the harbour, south of the islands at its mouth.",
+      "guide": [
+        [
+          -7.3265,
+          62.0716
+        ],
+        [
+          -7.333674,
+          62.07496
+        ],
+        [
+          -7.447,
+          62.084
+        ],
+        [
+          -7.46,
+          62.091
+        ]
+      ]
+    }
+  ]
+}

@@ -33,12 +33,14 @@
     <EmbeddedResource Include="Network/Data/Graph/network-corrections.json" LogicalName="Passage.Routing.NetworkCorrections" />
     <EmbeddedResource Include="Network/Data/Geography/geographic-layers.json" LogicalName="Passage.Routing.GeographicLayers" />
     <EmbeddedResource Include="Network/Data/Graph/marnet-5km.geojson.gz" LogicalName="Passage.Routing.MaritimeNetwork" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-sorvagur-harbour-osm.wkb.gz" LogicalName="Passage.Routing.SorvagurHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-owendo-estuary-osm.wkb.gz" LogicalName="Passage.Routing.OwendoEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-banjul-estuary-osm.wkb.gz" LogicalName="Passage.Routing.BanjulEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-south-american-estuaries-osm.wkb.gz" LogicalName="Passage.Routing.SouthAmericanEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-north-america-inland-osm.wkb.gz" LogicalName="Passage.Routing.NorthAmericanInlandWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz" LogicalName="Passage.Routing.CargoHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-osm-approaches.wkb.gz" LogicalName="Passage.Routing.ApproachWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-sorvagur-harbour-osm.wkb.gz" LogicalName="Passage.Routing.SorvagurHarbourLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-transit-suez.wkb.gz" LogicalName="Passage.Routing.SuezTransitLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-transit-kiel.wkb.gz" LogicalName="Passage.Routing.KielTransitLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-transit-panama.wkb.gz" LogicalName="Passage.Routing.PanamaTransitLand" />
