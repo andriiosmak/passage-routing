@@ -296,8 +296,8 @@
     "bytes": 663
   },
   "Approaches/Data/se.json": {
-    "sha256": "c7bcec1c15536fdcc0915590182669d41ae13bbf82bb020fcc4034ddefed669a",
-    "bytes": 1674
+    "sha256": "220cdca25f4cb6e3ac0433e5fcf2fd832f86e4de2c0188ec60fcf7936c22be1a",
+    "bytes": 16363
   },
   "Approaches/Data/sg.json": {
     "sha256": "e9b7761b9f36dc371d4a535cb93639fbd641dbfafb98cafabced54f78f99d12f",
@@ -1111,6 +1111,10 @@
     "sha256": "270df8809bbe9597293e2d399d4a3f7891d67654421a492673b2d08871368375",
     "bytes": 13413
   },
+  "Network/Data/Geography/Water/water-swedishharbourchannels-estuary-osm.wkb.gz": {
+    "sha256": "b77c83e15ccf98ed649bc7c7554b7bcf9f34393d36b6cbd475a68e703727acc9",
+    "bytes": 53833
+  },
   "Network/Data/Geography/Water/water-sydney-nsw.wkb.gz": {
     "sha256": "47a7c312b74374516976a43bcd90c1f35a03f0838a7ca14dfd2e1bb312a2a129",
     "bytes": 141565
@@ -1196,8 +1200,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "92fb3ef6adb83136be1bd6b9574f9b3b5ca4981d715ec1e09da233861d8f7bef",
-    "bytes": 28581
+    "sha256": "30e227a9758d37e7605c48e4b7abcef148efa41a6a94802db7cbec2e2d80e667",
+    "bytes": 28693
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1236,7 +1240,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "ae5bac388a350ef095adb661f60115c16e681599b806120a0b480f3648f76fe4",
-    "bytes": 111378
+    "sha256": "082b65216512518cba16d3af855b59501aaf9c6294685dccaa22905b603fe339",
+    "bytes": 111371
   }
 }
