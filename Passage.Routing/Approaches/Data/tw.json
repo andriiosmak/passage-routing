@@ -4,40 +4,197 @@
       "name": "Keelung",
       "notes": "Container-vessel-call audit: scoped harbour approaches. Keelung: approach the west container wharves clear of the western headland.",
       "aliases": [
-        [121.766667, 25.133333]
+        [
+          121.766667,
+          25.133333
+        ]
       ],
       "guide": [
-        [121.7528, 25.151],
-        [121.7545, 25.1555],
-        [121.7518, 25.163],
-        [121.75, 25.193]
+        [
+          121.7528,
+          25.151
+        ],
+        [
+          121.7545,
+          25.1555
+        ],
+        [
+          121.7518,
+          25.163
+        ],
+        [
+          121.75,
+          25.193
+        ]
       ]
     },
     {
       "name": "Taichung",
-      "notes": "Taichung: pass the outer breakwaters and reach the inner container harbour.",
+      "notes": "Follow the Taichung terminal channel north through the breakwater entrance before turning west into Taiwan Strait.",
       "aliases": [
-        [120.5, 24.3]
+        [
+          120.5,
+          24.3
+        ],
+        [
+          120.5049831,
+          24.2515888
+        ]
       ],
       "guide": [
-        [120.517, 24.281],
-        [120.51172, 24.28592],
-        [120.48596, 24.29952]
+        [
+          120.5049831,
+          24.2515888
+        ],
+        [
+          120.51,
+          24.265
+        ],
+        [
+          120.516,
+          24.28
+        ],
+        [
+          120.51172,
+          24.28592
+        ],
+        [
+          120.48596,
+          24.29952
+        ]
       ]
     },
     {
       "name": "Taipei",
       "notes": "Taipei: use the outer harbour entrance to reach the container berths in Bali.",
       "aliases": [
-        [121.4, 25.183333]
+        [
+          121.4,
+          25.183333
+        ]
       ],
       "guide": [
-        [121.367, 25.1575],
-        [121.356, 25.152],
-        [121.344, 25.152],
-        [121.341, 25.167],
-        [121.343, 25.184]
+        [
+          121.367,
+          25.1575
+        ],
+        [
+          121.356,
+          25.152
+        ],
+        [
+          121.344,
+          25.152
+        ],
+        [
+          121.341,
+          25.167
+        ],
+        [
+          121.343,
+          25.184
+        ]
       ]
+    },
+    {
+      "name": "Hualien",
+      "aliases": [
+        [
+          121.6,
+          23.983333
+        ],
+        [
+          121.6302,
+          23.9814
+        ]
+      ],
+      "guide": [
+        [
+          121.6302,
+          23.9814
+        ],
+        [
+          121.63,
+          23.977
+        ],
+        [
+          121.6276,
+          23.9718
+        ],
+        [
+          121.6269,
+          23.9701
+        ],
+        [
+          121.6275,
+          23.9686
+        ],
+        [
+          121.642,
+          23.966
+        ],
+        [
+          121.75,
+          23.97
+        ]
+      ],
+      "notes": "Leave the commercial basin between the southern breakwater heads and continue southeast into the Pacific."
+    },
+    {
+      "name": "Su’ao",
+      "aliases": [
+        [
+          121.866667,
+          24.6
+        ],
+        [
+          121.8656,
+          24.5983
+        ]
+      ],
+      "guide": [
+        [
+          121.8656,
+          24.5983
+        ],
+        [
+          121.868,
+          24.599
+        ],
+        [
+          121.871,
+          24.5985
+        ],
+        [
+          121.8728,
+          24.5968
+        ],
+        [
+          121.8754,
+          24.5949
+        ],
+        [
+          121.879,
+          24.5949
+        ],
+        [
+          121.882,
+          24.5944
+        ],
+        [
+          121.884,
+          24.5945
+        ],
+        [
+          121.892,
+          24.596
+        ],
+        [
+          121.956,
+          24.596
+        ]
+      ],
+      "notes": "Follow the cargo basin east and turn southeast past the inner mole before passing between the outer arms of Su’ao."
     }
   ]
 }

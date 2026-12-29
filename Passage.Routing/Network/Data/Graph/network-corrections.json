@@ -1799,6 +1799,11 @@
         [-70.5, 40.9],
         [-73.33425, 40.43125]
       ]
+    },
+    {
+      "description": "Connect Hualien and Su’ao outside the east coast of Taiwan, clear of the coastal headlands.",
+      "operation": "addLine",
+      "points": [[121.46325, 21.8155], [121.71, 22.13], [121.75, 23.97], [121.89, 24.29], [121.956, 24.596], [122.133, 24.916], [122.133, 25.234], [121.74575, 25.146]]
     }
   ]
 }
