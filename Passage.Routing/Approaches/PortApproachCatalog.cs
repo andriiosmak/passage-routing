@@ -66,6 +66,19 @@ internal static class PortApproachCatalog
         {
             return fairway.TakeWhile(point => point != junction).Append(junction).ToArray();
         }
+        // A canal can also reach the sea in the opposite direction from the shared river.
+        // Keep the terminal branch, then follow the mapped channel back to the gateway.
+        if (approach is { Waterway: { } channel, Gateway: { } exit, Guide: { } track, WaterwayStart: > 0 })
+        {
+            var upstream = channel.Guide.Take(approach.WaterwayStart).Reverse().ToArray();
+            var exitIndex = Array.IndexOf(upstream, exit);
+            if (exitIndex >= 0)
+            {
+                var anchor = channel.Guide[approach.WaterwayStart];
+                return track.TakeWhile(point => point != anchor).Append(anchor)
+                    .Concat(upstream.Take(exitIndex + 1)).ToArray();
+            }
+        }
         if (approach is not { Guide: { } guide, OuterGuide: { } outer })
         {
             return approach?.Guide;

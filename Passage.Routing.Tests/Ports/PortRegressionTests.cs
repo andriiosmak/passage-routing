@@ -353,6 +353,12 @@ public sealed class PortRegressionTests(
     [InlineData("INHZA", "INBHU", 21.0839, 72.6267)]
     [InlineData("INHZA", "INDAH", 21.0839, 72.6267)]
     [InlineData("INHZA", "INMDA", 21.0839, 72.6267)]
+    [InlineData("ROBAB", "ROMID", 44.1766, 28.3961)]
+    [InlineData("ROBRA", "UAIZM", 45.2681, 27.9811)]
+    [InlineData("ROMED", "ROMAG", 44.24962, 28.3074)]
+    [InlineData("ROMED", "ROCND", 44.24962, 28.3074)]
+    [InlineData("ROMID", "ROCND", 44.32985, 28.671)]
+    [InlineData("ROTCE", "UARNI", 45.1817, 28.795)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
@@ -404,6 +410,28 @@ public sealed class PortRegressionTests(
             longest = Math.Max(longest, run);
         }
         Assert.True(longest >= 18.52, $"Only {longest} km of continuous offshore clearance.");
+    }
+
+    [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [InlineData("ROCEV", "ROCND", 30, 45)]
+    [InlineData("ROCEV", "UAIZM", 112, 152)]
+    [InlineData("ROBAB", "BGVAR", 75, 135)]
+    [InlineData("ROBRA", "ROGAL", 8, 14)]
+    [InlineData("ROTCE", "UAIZM", 15, 27)]
+    public void Danube_connections_use_the_local_channel_in_both_directions(
+        string origin, string destination, int minimumMiles, int maximumMiles
+    )
+    {
+        var from = RouteStop.Port(origin);
+        var to = RouteStop.Port(destination);
+        foreach (var (start, end) in new[] { (from, to), (to, from) })
+        {
+            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+            var leg = fixture.Service.CalculateRoute([start, end], deadline.Token).Legs.Single();
+            Assert.False(leg.ValidationUncertain);
+            Assert.InRange(leg.DistanceNauticalMiles, minimumMiles, maximumMiles);
+        }
     }
 
     [Xunit.Trait("Suite", "Ports")]
