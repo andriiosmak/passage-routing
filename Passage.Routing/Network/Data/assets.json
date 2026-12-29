@@ -236,8 +236,8 @@
     "bytes": 6381
   },
   "Approaches/Data/no.json": {
-    "sha256": "ec787ced714761f8945a457e0e46efeb4a20d54b442c670e4874c39fe5594e3b",
-    "bytes": 1396
+    "sha256": "a9600a544c21fae3f1bb579d169e36f124598d808776b7f0500775b392fe6406",
+    "bytes": 9915
   },
   "Approaches/Data/nz.json": {
     "sha256": "21d4c18cba460d0ae196ec00ecc1a20a474744651f12b002d5b71277748b5784",
@@ -971,6 +971,10 @@
     "sha256": "707b1063b8240c53aa513aa4bbb5c9908ed87e037ba38cb3db34a6df071d76f7",
     "bytes": 510527
   },
+  "Network/Data/Geography/Water/water-norwegianharbourchannels-estuary-osm.wkb.gz": {
+    "sha256": "9b3c7d258dc305a975a8407dd7e86d372c0c25791f6b458019d268fb61dff5f7",
+    "bytes": 27312
+  },
   "Network/Data/Geography/Water/water-oder-estuary-osm.wkb.gz": {
     "sha256": "8e603cb8b6b72658e60103006459422e7a203a8526f6f7b4e0eb199da3236175",
     "bytes": 471503
@@ -1180,8 +1184,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "96008f426b8b226c06d1d667f3fe901ae31be787b67558318caff0525dfe67b5",
-    "bytes": 28237
+    "sha256": "e023c9ca0da115a4f66ab19f5c39a419395391843f8bcc0b95ba1b6fc5e8b0fc",
+    "bytes": 28353
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1220,7 +1224,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "24247b2a6c68001018856e6bf564ba9f067f2721f6ee79857140493b3baa73f2",
-    "bytes": 111389
+    "sha256": "bc1b8847d9baacfbdc75c46536360db4b8fee8d969a68184edcdeb4ff111b801",
+    "bytes": 111380
   }
 }
