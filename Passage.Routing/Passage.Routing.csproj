@@ -33,6 +33,7 @@
     <EmbeddedResource Include="Network/Data/Graph/network-corrections.json" LogicalName="Passage.Routing.NetworkCorrections" />
     <EmbeddedResource Include="Network/Data/Geography/geographic-layers.json" LogicalName="Passage.Routing.GeographicLayers" />
     <EmbeddedResource Include="Network/Data/Graph/marnet-5km.geojson.gz" LogicalName="Passage.Routing.MaritimeNetwork" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-paranaterminals-estuary-osm.wkb.gz" LogicalName="Passage.Routing.ParanaTerminalsEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-uruguayriver-estuary-osm.wkb.gz" LogicalName="Passage.Routing.UruguayRiverEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-cottica-estuary-osm.wkb.gz" LogicalName="Passage.Routing.CotticaEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-upperamazon-estuary-osm.wkb.gz" LogicalName="Passage.Routing.UpperAmazonEstuaryWater" />

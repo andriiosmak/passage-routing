@@ -87,6 +87,94 @@
           -33.1041523
         ]
       ]
+    },
+    {
+      "name": "Concordia",
+      "aliases": [
+        [
+          -58.033333,
+          -31.4
+        ],
+        [
+          -58.0023,
+          -31.4054
+        ]
+      ],
+      "waterway": "uruguay",
+      "waterwayStart": 0,
+      "notes": "Use the Río Uruguay channel downstream to the Río de la Plata and its shared estuary approach."
+    },
+    {
+      "name": "Colón",
+      "aliases": [
+        [
+          -58.133333,
+          -32.216667
+        ],
+        [
+          -58.1309,
+          -32.2197
+        ]
+      ],
+      "waterway": "uruguay",
+      "waterwayStart": 17,
+      "notes": "Use the Río Uruguay channel downstream to the Río de la Plata and its shared estuary approach.",
+      "branch": [
+        [
+          -58.1309,
+          -32.2197
+        ],
+        [
+          -58.1222528,
+          -32.2164729
+        ],
+        [
+          -58.1216374,
+          -32.2149274
+        ],
+        [
+          -58.1168192,
+          -32.2075307
+        ],
+        [
+          -58.1177662,
+          -32.2035519
+        ]
+      ]
+    },
+    {
+      "name": "Concepción del Uruguay",
+      "aliases": [
+        [
+          -58.233333,
+          -32.483333
+        ],
+        [
+          -58.22125,
+          -32.48765
+        ]
+      ],
+      "waterway": "uruguay",
+      "waterwayStart": 23,
+      "notes": "Use the Río Uruguay channel downstream to the Río de la Plata and its shared estuary approach.",
+      "branch": [
+        [
+          -58.22125,
+          -32.48765
+        ],
+        [
+          -58.2185223,
+          -32.4780853
+        ],
+        [
+          -58.2112854,
+          -32.4728794
+        ],
+        [
+          -58.1973905,
+          -32.4963527
+        ]
+      ]
     }
   ],
   "waterways": [
