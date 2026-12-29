@@ -189,6 +189,13 @@ public sealed class PortRegressionTests(
     [InlineData("ARROS", "ARBUE", -33.0583406, -60.5696597)]
     [InlineData("ARSMA", "ARROS", -32.6579096, -60.7336573)]
     [InlineData("ARSMA", "ARBUE", -32.6579096, -60.7336573)]
+    [InlineData("CDMAT", "CDBNW", -5.8169, 13.4496)]
+    [InlineData("CDMAT", "CGPNR", -5.8169, 13.4496)]
+    [InlineData("CDBOA", "CDBNW", -5.8603, 13.0518)]
+    [InlineData("CDBOA", "CDMAT", -5.8603, 13.0518)]
+    [InlineData("CDBOA", "AOCAB", -5.8603, 13.0518)]
+    [InlineData("CDBNW", "CDBOA", -6.046, 12.393)]
+    [InlineData("CDBNW", "CGPNR", -6.046, 12.393)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
