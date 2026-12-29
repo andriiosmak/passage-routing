@@ -232,6 +232,13 @@ public sealed class PortRegressionTests(
     [InlineData("THBSP", "THSGK", 11.2034, 99.5802)]
     [InlineData("THKAN", "MYLGK", 7.4102, 99.50735)]
     [InlineData("THKAN", "THKRV", 7.4102, 99.50735)]
+    [InlineData("AEDXB", "AEAJM", 25.2738, 55.2795)]
+    [InlineData("AEDXB", "AESHJ", 25.2738, 55.2795)]
+    [InlineData("AEDXB", "AEHAM", 25.2738, 55.2795)]
+    [InlineData("AEULR", "QAHAL", 24.4475, 54.5009)]
+    [InlineData("AEULR", "AEAUH", 24.4475, 54.5009)]
+    [InlineData("AEULR", "AEMBS", 24.4475, 54.5009)]
+    [InlineData("AEHAM", "AEDXB", 25.4721, 55.4779)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,

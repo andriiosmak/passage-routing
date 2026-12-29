@@ -1,20 +1,247 @@
 {
   "ports": [
-    {"name": "Fujairah – cargo approach", "aliases": [[56.3692749, 25.2043808]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[56.3692749, 25.2043808], [56.3692749, 25.2015808], [56.48, 25.2]]},
+    {
+      "name": "Fujairah – cargo approach",
+      "aliases": [
+        [
+          56.3692749,
+          25.2043808
+        ]
+      ],
+      "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.",
+      "guide": [
+        [
+          56.3692749,
+          25.2043808
+        ],
+        [
+          56.3692749,
+          25.2015808
+        ],
+        [
+          56.48,
+          25.2
+        ]
+      ]
+    },
     {
       "name": "Jebel Ali",
       "notes": "Jebel Ali's directory point is on the terminal. Exit past the breakwater and seaward of Palm Jumeirah.",
       "aliases": [
-        [55.05, 25.016667]
+        [
+          55.05,
+          25.016667
+        ]
       ],
       "guide": [
-        [55.044422, 25.016122],
-        [55.041683, 25.022261],
-        [55.033656, 25.024717],
-        [55.031767, 25.035767],
-        [55.033656, 25.044078],
-        [55.104, 25.149],
-        [55.146, 25.172]
+        [
+          55.044422,
+          25.016122
+        ],
+        [
+          55.041683,
+          25.022261
+        ],
+        [
+          55.033656,
+          25.024717
+        ],
+        [
+          55.031767,
+          25.035767
+        ],
+        [
+          55.033656,
+          25.044078
+        ],
+        [
+          55.104,
+          25.149
+        ],
+        [
+          55.146,
+          25.172
+        ]
+      ]
+    },
+    {
+      "name": "Dubai – Port Rashid",
+      "aliases": [
+        [
+          55.3,
+          25.266666667
+        ],
+        [
+          55.2795,
+          25.2738
+        ]
+      ],
+      "notes": "Leave Port Rashid at the passenger quay, follow the commercial basin northwest between the outer arms, and enter the Gulf.",
+      "guide": [
+        [
+          55.2795,
+          25.2738
+        ],
+        [
+          55.274,
+          25.276
+        ],
+        [
+          55.269,
+          25.277
+        ],
+        [
+          55.2684,
+          25.279
+        ],
+        [
+          55.2685,
+          25.282
+        ],
+        [
+          55.266,
+          25.285
+        ],
+        [
+          55.26,
+          25.29
+        ],
+        [
+          55.25,
+          25.3
+        ],
+        [
+          55.232,
+          25.312
+        ]
+      ]
+    },
+    {
+      "name": "Umm an Nar",
+      "aliases": [
+        [
+          54.483333,
+          24.45
+        ],
+        [
+          54.5009,
+          24.4475
+        ]
+      ],
+      "notes": "Leave the North Basin south of the main channel, pass the islands through Khawr al Bighal and continue northwest past Port Zayed into the Gulf.",
+      "guide": [
+        [
+          54.5009,
+          24.4475
+        ],
+        [
+          54.497,
+          24.456
+        ],
+        [
+          54.491,
+          24.4635
+        ],
+        [
+          54.487,
+          24.4715
+        ],
+        [
+          54.486,
+          24.4796
+        ],
+        [
+          54.4844,
+          24.4855
+        ],
+        [
+          54.472,
+          24.49
+        ],
+        [
+          54.458,
+          24.4946
+        ],
+        [
+          54.442,
+          24.5005
+        ],
+        [
+          54.43,
+          24.502
+        ],
+        [
+          54.424,
+          24.504
+        ],
+        [
+          54.4216,
+          24.5106
+        ],
+        [
+          54.411,
+          24.5166
+        ],
+        [
+          54.405,
+          24.522
+        ],
+        [
+          54.4,
+          24.526
+        ],
+        [
+          54.3935,
+          24.5325
+        ],
+        [
+          54.388,
+          24.539
+        ],
+        [
+          54.378,
+          24.5485
+        ]
+      ]
+    },
+    {
+      "name": "Al Hamriyah LPG terminal",
+      "aliases": [
+        [
+          55.483333,
+          25.466667
+        ],
+        [
+          55.4779,
+          25.4721
+        ]
+      ],
+      "notes": "Leave the LPG berth between the outer moles and turn west offshore clear of the Hamriyah reclamation.",
+      "guide": [
+        [
+          55.4779,
+          25.4721
+        ],
+        [
+          55.4782,
+          25.474
+        ],
+        [
+          55.4801,
+          25.4779
+        ],
+        [
+          55.478,
+          25.48
+        ],
+        [
+          55.472,
+          25.481
+        ],
+        [
+          55.439,
+          25.488
+        ]
       ]
     }
   ]
