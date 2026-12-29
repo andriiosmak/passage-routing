@@ -303,6 +303,15 @@ public sealed class PortRegressionTests(
     [InlineData("CLWCA", "CLQMC", -42.4815, -73.75615)]
     [InlineData("CLZAL", "CLQMC", -39.82452, -73.2523)]
     [InlineData("CLZAL", "CLCRR", -39.82452, -73.2523)]
+    [InlineData("IEKLR", "IEFEN", 52.62695, -9.499)]
+    [InlineData("IEKLR", "IETAR", 52.62695, -9.499)]
+    [InlineData("IELMK", "IECOB", 52.65865, -8.647)]
+    [InlineData("IELMK", "IEFOV", 52.65865, -8.647)]
+    [InlineData("IENRS", "IEMTL", 52.394, -6.949)]
+    [InlineData("IENRS", "IEROE", 52.394, -6.949)]
+    [InlineData("IESLI", "IEKBS", 54.28131, -8.489)]
+    [InlineData("IEWAT", "IEORK", 52.2623, -7.109)]
+    [InlineData("IEWAT", "IEROE", 52.2623, -7.109)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
