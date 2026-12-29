@@ -104,6 +104,8 @@ public sealed class PortRegressionTests(
     [InlineData("BHAMH", "BHMIN", 26.246, 50.572)]
     [InlineData("BHAMH", "BHKBS", 26.246, 50.572)]
     [InlineData("BHAMH", "SADMM", 26.246, 50.572)]
+    [InlineData("AUPWL", "AUDAM", -20.574, 117.188)]
+    [InlineData("AUPWL", "AUPHE", -20.574, 117.188)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
