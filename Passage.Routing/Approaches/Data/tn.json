@@ -1,0 +1,36 @@
+{
+  "ports": [
+    {
+      "name": "Tunis – La Goulette",
+      "aliases": [
+        [
+          10.25,
+          36.8
+        ],
+        [
+          10.302,
+          36.8064
+        ]
+      ],
+      "notes": "Leave the port of Tunis through the gap between the curved moles at La Goulette.",
+      "guide": [
+        [
+          10.302,
+          36.8064
+        ],
+        [
+          10.306,
+          36.8058
+        ],
+        [
+          10.311,
+          36.806
+        ],
+        [
+          10.316,
+          36.806
+        ]
+      ]
+    }
+  ]
+}
