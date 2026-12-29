@@ -144,6 +144,9 @@ public sealed class PortRegressionTests(
     [InlineData("SNLYN", "GMBJL", 14.165953, -16.164374)]
     [InlineData("SNLYN", "SNDKR", 14.165953, -16.164374)]
     [InlineData("SNLYN", "SNMBA", 14.165953, -16.164374)]
+    [InlineData("PLSZZ", "SEAHU", 53.425, 14.5652)]
+    [InlineData("PLSZZ", "PLPLC", 53.425, 14.5652)]
+    [InlineData("PLPLC", "PLSWI", 53.5666, 14.589)]
     public void VerifiedHarbour_reaches_the_water_pin_both_ways(
         string code,
         string partner,
