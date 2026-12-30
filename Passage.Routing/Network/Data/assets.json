@@ -8,8 +8,8 @@
     "bytes": 1141
   },
   "Approaches/Data/au.json": {
-    "sha256": "0729010855d2086b22d2540e46c1d5fd766a820eba587abd5939dcd7e2603903",
-    "bytes": 7972
+    "sha256": "9b4f883c6a7d2856a95c6838d007ce1d24c6a015755393e6938d1cd0d40f874b",
+    "bytes": 8565
   },
   "Approaches/Data/bd.json": {
     "sha256": "144f0dbfb09f63b9cb2746516a570e56c2b2d8089d4b74f4adee6cf7a3ccb2b4",
@@ -56,8 +56,8 @@
     "bytes": 273
   },
   "Approaches/Data/cu.json": {
-    "bytes": 4868,
-    "sha256": "41744ceffdb5aac45bf490fd5af758a9b9d47888bea2ce2419a530c390255de6"
+    "bytes": 5588,
+    "sha256": "32119b35985a9bfca7b3805cc3c9d10857fbd201c67c3a91798d4029a7e4804d"
   },
   "Approaches/Data/de.json": {
     "sha256": "66cd9d0dbd5964eec0e898c5861fdf6c56e02a62b5aa5b4f97e7d73205c82145",
