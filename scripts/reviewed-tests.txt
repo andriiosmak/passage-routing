@@ -116,7 +116,7 @@ Passage.Routing.Tests.ContainerPortApproachTests.Reaches_the_sampled_container_a
 Passage.Routing.Tests.ContainerPortApproachTests.Reaches_the_sampled_container_approach_and_clears_obstructions_in_both_directions(unlocode: "THSBP", portLatitude: 13.133333, portLongitude: 100.88333299999999, offshoreLatitude: 13.52075, offshoreLongitude: 100.602, harbourLatitude: 13.1365, harbourLongitude: 100.8754, obstructionLatitude: 13.173830000000001, obstructionLongitude: 100.82895000000001)
 Passage.Routing.Tests.ContainerPortApproachTests.Reaches_the_sampled_container_approach_and_clears_obstructions_in_both_directions(unlocode: "TWKEL", portLatitude: 25.133333, portLongitude: 121.766667, offshoreLatitude: 25.785250000000001, offshoreLongitude: 121.66824999999994, harbourLatitude: 25.151, harbourLongitude: 121.75279999999999, obstructionLatitude: 25.15522, obstructionLongitude: 121.75281)
 Passage.Routing.Tests.ContainerPortApproachTests.Reaches_the_sampled_container_approach_and_clears_obstructions_in_both_directions(unlocode: "TWTPE", portLatitude: 25.183333000000001, portLongitude: 121.40000000000001, offshoreLatitude: 25.785250000000001, offshoreLongitude: 121.66824999999994, harbourLatitude: 25.157499999999999, harbourLongitude: 121.367, obstructionLatitude: null, obstructionLongitude: null)
-Passage.Routing.Tests.ContainerPortApproachTests.Reaches_the_sampled_container_approach_and_clears_obstructions_in_both_directions(unlocode: "TWTXG", portLatitude: 24.300000000000001, portLongitude: 120.5, offshoreLatitude: 24.633500000000002, offshoreLongitude: 120, harbourLatitude: 24.280999999999999, harbourLongitude: 120.517, obstructionLatitude: null, obstructionLongitude: null)
+Passage.Routing.Tests.ContainerPortApproachTests.Reaches_the_sampled_container_approach_and_clears_obstructions_in_both_directions(unlocode: "TWTXG", portLatitude: 24.300000000000001, portLongitude: 120.5, offshoreLatitude: 24.633500000000002, offshoreLongitude: 120, harbourLatitude: 24.2515888, harbourLongitude: 120.5049831, obstructionLatitude: null, obstructionLongitude: null)
 Passage.Routing.Tests.ContainerPortApproachTests.Reaches_the_sampled_container_approach_and_clears_obstructions_in_both_directions(unlocode: "USPEF", portLatitude: 26.100000000000001, portLongitude: -80.116667000000007, offshoreLatitude: 26.100000000000001, offshoreLongitude: -79.780000000000001, harbourLatitude: 26.0885, harbourLongitude: -80.118499999999997, obstructionLatitude: null, obstructionLongitude: null)
 Passage.Routing.Tests.ContainerPortApproachTests.Reaches_the_sampled_container_approach_and_clears_obstructions_in_both_directions(unlocode: "VNDAD", portLatitude: 16.100000000000001, portLongitude: 108.216667, offshoreLatitude: 16.100000000000001, offshoreLongitude: 109, harbourLatitude: 16.123000000000001, harbourLongitude: 108.20999999999999, obstructionLatitude: 16.147480000000002, obstructionLongitude: 108.23257)
 Passage.Routing.Tests.CoordinateRoutingTests.Auckland_Coromandel_nearshore_coordinate_pair_returns_a_strictly_checked_route
@@ -2921,6 +2921,7 @@ Passage.Routing.Tests.RepairFailureTests.An_offset_channel_can_pass_the_floor_bu
 Passage.Routing.Tests.RepairFailureTests.An_offshore_corridor_rejects_an_overlong_join_and_checks_the_search_token
 Passage.Routing.Tests.RepairFailureTests.An_uncovered_section_cannot_use_a_missing_departure_or_arrival_exit
 Passage.Routing.Tests.RepairFailureTests.An_unexpected_interrupt_does_not_convert_a_failed_crossing_into_a_detour
+Passage.Routing.Tests.RepairFailureTests.Approach_search_propagates_cancellation_and_rejects_a_disconnected_fix
 Passage.Routing.Tests.RepairFailureTests.Cancellation_after_sorting_a_window_leaves_the_route_unchanged
 Passage.Routing.Tests.RepairFailureTests.Cancellation_inside_a_polygon_stream_propagates_through_cached_and_uncached_queries
 Passage.Routing.Tests.RepairFailureTests.Cancelling_after_the_graph_callback_stops_strict_combined_edge_validation
@@ -2934,6 +2935,7 @@ Passage.Routing.Tests.RepairFailureTests.Exhausted_inshore_exit_search_preserves
 Passage.Routing.Tests.RepairFailureTests.Exhausted_optional_searches_retain_the_checked_coast_and_endpoints(timeLimit: False)
 Passage.Routing.Tests.RepairFailureTests.Exhausted_optional_searches_retain_the_checked_coast_and_endpoints(timeLimit: True)
 Passage.Routing.Tests.RepairFailureTests.Exit_bearings_and_indirect_pairs_check_cancellation_before_committing_a_search_attempt
+Passage.Routing.Tests.RepairFailureTests.Expired_attachment_retries_the_checked_network_after_a_blocked_regional_connection
 Passage.Routing.Tests.RepairFailureTests.Expired_primary_deadline_rethrows_the_original_uncertainty_and_an_unreachable_anchor_fails_both_grids
 Passage.Routing.Tests.RepairFailureTests.Incomplete_metadata_and_invalid_polygon_storage_fail_closed_on_private_indexes
 Passage.Routing.Tests.RepairFailureTests.Independent_repair_cancellation_is_translated_but_user_cancellation_retains_identity

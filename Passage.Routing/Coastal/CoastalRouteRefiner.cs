@@ -6,7 +6,7 @@ using Passage.Routing.Geography;
 namespace Passage.Routing.Coastal;
 
 // Connects actual ports and replaces unsafe network chords with checked coastal detours.
-internal sealed class CoastalRouteRefiner(Coastline coastline)
+internal sealed class CoastalRouteRefiner(Coastline coastline, Action<CancellationTokenSource, TimeSpan>? scheduleAttachment = null)
 {
     internal const double MaximumImplicitPortAnchorKilometers = 5;
 
@@ -25,7 +25,12 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
             PortApproachCatalog.HarbourApproach(end) is not null)
             ? CancellationTokenSource.CreateLinkedTokenSource(token)
             : null;
-        attachment?.CancelAfter(TimeSpan.FromSeconds(3));
+        if (attachment is not null)
+        {
+            var window = TimeSpan.FromSeconds(3);
+            if (scheduleAttachment is null) attachment.CancelAfter(window);
+            else scheduleAttachment(attachment, window);
+        }
         try
         {
             return RefineCore(network, start, end, attachment?.Token ?? token, startIsCoordinate, endIsCoordinate);

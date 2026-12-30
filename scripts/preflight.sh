@@ -6,7 +6,7 @@ case "${1:-}" in
     *) echo "Usage: bash scripts/preflight.sh routes|release|full" >&2; exit 2 ;;
 esac
 trap 'echo "Failed $1 at line $LINENO. Reproduce with bash scripts/preflight.sh $1. See Passage.Routing.Tests/TestResults." >&2' ERR
-index=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); from shoreline import manifest; print(manifest.parent / "land-index.sqlite")')
+index=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); from shoreline import manifest, root; print(manifest.parent.relative_to(root) / "land-index.sqlite")')
 if [[ ! -f "$index" && -n ${SOL_INDEX_ROOT:-} ]]; then
     mkdir -p "$(dirname "$index")"
     cp "$SOL_INDEX_ROOT/$index" "$index"

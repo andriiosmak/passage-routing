@@ -845,6 +845,36 @@ public sealed class RepairFailureTests
     }
 
     [Fact]
+    public void Approach_search_propagates_cancellation_and_rejects_a_disconnected_fix()
+    {
+        var blocked = new CoastalPathFinder((_, _, _) => false);
+        Assert.Equal(Stopped, Assert.Throws<OperationCanceledException>(() =>
+            blocked.TryFollowApproach([A, B], B, Stopped)).CancellationToken);
+        Assert.Null(blocked.TryFollowApproach([A, B], B, default));
+    }
+
+    [Fact]
+    public void Expired_attachment_retries_the_checked_network_after_a_blocked_regional_connection()
+    {
+        var port = new GeoPoint(59.333333, 18.05);
+        var berth = PortApproachCatalog.HarbourApproach(port)![0];
+        var island = new GeometryFactory().ToGeometry(new Envelope(berth.Longitude - 0.001, berth.Longitude + 0.001,
+            berth.Latitude - 0.001, berth.Latitude + 0.001));
+        var scheduled = false;
+        var refiner = new CoastalRouteRefiner(new Coastline([island]), (source, window) =>
+        {
+            Assert.Equal(TimeSpan.FromSeconds(3), window);
+            scheduled = true;
+            source.Cancel();
+        });
+
+        var failure = Assert.Throws<MaritimeRouteUnavailableException>(() => refiner.Refine([A, B], A, port, default));
+        Assert.True(scheduled);
+        Assert.Equal(MaritimeRouteFailure.NoPath, failure.Reason);
+        Assert.Equal(berth, failure.Data["ApproachTo"]);
+    }
+
+    [Fact]
     public void A_blocked_directory_guide_preserves_the_checked_approach_on_each_retry()
     {
         var target = PortApproachCatalog.HarbourApproach(new(59.333333, 18.05))![0];

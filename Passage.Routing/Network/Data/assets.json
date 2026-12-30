@@ -28,8 +28,8 @@
     "bytes": 20125
   },
   "Approaches/Data/ca.json": {
-    "sha256": "b62a0bedf42d89942f173f994cc92f387481331043883cf209932c7e2cdcabab",
-    "bytes": 52009
+    "sha256": "eb60c2ecb77709a9806da1b1beb31e5cad4cd823d6ab518a3f3abe7530255c55",
+    "bytes": 52047
   },
   "Approaches/Data/cd.json": {
     "bytes": 3185,
@@ -60,8 +60,8 @@
     "sha256": "41744ceffdb5aac45bf490fd5af758a9b9d47888bea2ce2419a530c390255de6"
   },
   "Approaches/Data/de.json": {
-    "sha256": "ec33433410315d545b4402491487c0b687265942fb05cd9198dd2d4eec11a359",
-    "bytes": 10885
+    "sha256": "66cd9d0dbd5964eec0e898c5861fdf6c56e02a62b5aa5b4f97e7d73205c82145",
+    "bytes": 11502
   },
   "Approaches/Data/dk.json": {
     "bytes": 8008,
@@ -888,8 +888,8 @@
     "bytes": 57481
   },
   "Network/Data/Geography/Water/water-germanriverentrances-estuary-osm.wkb.gz": {
-    "sha256": "c6aa4455a5a81d694aacc4f984baebbe7a70017bb69d3558d927bbe08fa143a0",
-    "bytes": 61360
+    "sha256": "4f4898cf833d718e082b6cacd0661d81724f2bc354d7a53ce859b69db2fbe146",
+    "bytes": 60016
   },
   "Network/Data/Geography/Water/water-guangdong-osm.wkb.gz": {
     "sha256": "58a62e969ce292a42a358176050e7f79b89ad30437bcd4dcc44aeda0d65004ad",
@@ -1264,8 +1264,8 @@
     "bytes": 5203
   },
   "Network/Data/Graph/network-corrections.json": {
-    "sha256": "dcccdb6e112e0dfc0a0c9ea74d01601ac6be525ccbb00b9dc983d4612a9bece4",
-    "bytes": 54553
+    "sha256": "9b55525873a7cd2ff431968cd5817430308a4c0710b9db8c4372745683a4890c",
+    "bytes": 54950
   },
   "Network/Data/Graph/port-coordinates.json": {
     "sha256": "0c5e5b619c21958065d9cc5c455e753adb3303d9d1b06bc2b0f81b3e053f8838",

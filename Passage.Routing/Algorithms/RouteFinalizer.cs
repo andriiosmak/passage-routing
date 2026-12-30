@@ -105,16 +105,23 @@ internal sealed class RouteFinalizer(MaritimeNetwork network, bool requireGlobal
                     {
                         candidate = points;
                     }
-                    // The API owns a full request deadline. Standalone callers may have shorter
-                    // cancellation windows and still need time for the final water checks.
+                    // Keep the normal search envelope for long crossings and optional
+                    // clearance changes. A short harbour leg can spend most of its time
+                    // repairing just one obstructed approach, regardless of voyage length.
                     var elapsed = Stopwatch.GetElapsedTime(started);
-                    // Long crossings have many independent coastal windows. Let them use
-                    // more of the same eight-second envelope before final validation.
-                    const double millisecondsPerNauticalMile = 1;
-                    var standaloneLimit = Math.Clamp(distance * millisecondsPerNauticalMile, 3000, 6500);
+                    const double coastalLegNauticalMiles = 250;
+                    var standaloneLimit = Math.Clamp(distance, 3000, 6500);
                     var searchTime = requireCheckedResult
                         ? TimeSpan.FromSeconds(60) - elapsed
                         : TimeSpan.FromMilliseconds(Math.Min(standaloneLimit, 8000 - elapsed.TotalMilliseconds));
+                    // Reserve two seconds of the coastal target for final validation.
+                    // Caller cancellation still governs the entire calculation.
+                    if (!requireCheckedResult && distance <= coastalLegNauticalMiles && elapsed < TimeSpan.FromSeconds(18) &&
+                        !IsGloballyLandClear(candidate, protectedLinks, global, token, terminalStops, verifiedFairwayLinks,
+                            includeProtectedTransitions: true))
+                    {
+                        searchTime = TimeSpan.FromSeconds(18) - elapsed;
+                    }
                     var globalRefineStarted = Stopwatch.GetTimestamp();
                     var detour = new GlobalLandDetourRefiner(global, geography, coastline, requiresStrictWater);
                     candidate = detour.Refine(

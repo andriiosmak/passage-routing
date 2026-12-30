@@ -41,14 +41,16 @@ public sealed class MaritimeNetworkTests(ITestOutputHelper output)
         // North American inland links add 14 lines and 393 net vertices.
         // Mauritius–Réunion and the east coast of Taiwan add one link each.
         // Relocating the two Pohnpei junctions preserves the line and point counts.
-        Assert.Equal(72538, network.Lines.Count);
+        // Remove the Menai Strait shortcut through Anglesey.
+        Assert.Equal(72537, network.Lines.Count);
         // The Cape Cod Canal, St Lawrence and New York connections add 67 points.
         // The Jiuduansha tidal-flat correction adds five points to the Yangtze edge.
         // The mapped Panama Canal alignment adds 30 vertices while retaining both junctions.
         // Updated canal and harbour approaches add 86 vertices.
         // Two additional lock-alignment vertices and 598 mapped river and canal points.
         // The Mauritius link adds three vertices and the Taiwan link adds eight.
-        Assert.Equal(153029, network.Lines.Sum(line => line.Points.Count));
+        // The removed shortcut had three points including its two shared junctions.
+        Assert.Equal(153026, network.Lines.Sum(line => line.Points.Count));
         Assert.True(network.Coordinates.Count > 30_000);
         Assert.Contains(network.Coordinates, p => p.Longitude > 180);
         Assert.Contains(network.Lines, line => line.Passage == "northwest");
