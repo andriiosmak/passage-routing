@@ -1,3 +1,4 @@
+using Passage.Routing.Network;
 using Passage.Routing.Geography;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Prepared;
@@ -13,14 +14,30 @@ namespace Passage.Routing.Coastal;
 // Checks GSHHG and pinned regional land corrections with a conservative review band, without port anchoring.
 internal sealed class StrictGeography
 {
-    internal const string Version = "gshhg-2.3.7-hf-8ce65e53-adaptive-clearance-river-canal-transit-v24";
+    internal const string Version = "gshhg-2.3.7-hf-8ce65e53-adaptive-clearance-river-canal-transit-v25";
     private static readonly Lazy<StrictGeography> Default = new(
         () => new(
-            CoastalData.ReadBaseLand()
+            ReadReconciledShoreline()
                 .Concat(CoastalData.ReadRegionalLand())
                 .Concat(CoastalData.ReadHarbourStructures())
         )
     );
+    private static IEnumerable<Geometry> ReadReconciledShoreline()
+    {
+        var water = RoutingData.ReadGeometry("Passage.Routing.UnitedStatesHarbourChannelsEstuaryWater");
+        var prepared = PreparedGeometryFactory.Prepare(water);
+        foreach (var part in CoastalData.ReadBaseLand())
+        {
+            if (!prepared.Intersects(part))
+            {
+                yield return part;
+                continue;
+            }
+            var corrected = (part.IsValid ? part : part.Buffer(0)).Difference(water);
+            foreach (var piece in RoutingData.PolygonParts(corrected)) yield return piece;
+        }
+    }
+
     private static readonly GeometryFactory Factory = new();
     private readonly STRtree<IPreparedGeometry> land = new();
     private readonly ConditionalWeakTable<IPreparedGeometry, IndexedFacetDistance> shoreDistances = new();
@@ -282,6 +299,45 @@ internal sealed class StrictGeography
         return true;
     }
 
+    // The bank probe only needs boundary hits. Overlaying the whole continental
+    // polygon for every 700 m transect is particularly expensive around estuaries.
+    private readonly ConditionalWeakTable<IPreparedGeometry, STRtree<LineSegment>> banks = new();
+
+    private static STRtree<LineSegment> IndexBanks(IPreparedGeometry area)
+    {
+        var index = new STRtree<LineSegment>();
+        var boundary = area.Geometry.Boundary;
+        for (var ring = 0; ring < boundary.NumGeometries; ring++)
+        {
+            var vertices = boundary.GetGeometryN(ring).Coordinates;
+            for (var i = 1; i < vertices.Length; i++)
+            {
+                var a = vertices[i - 1];
+                var b = vertices[i];
+                index.Insert(new Envelope(a, b), new LineSegment(a, b));
+            }
+        }
+        index.Build();
+        return index;
+    }
+
+    private IEnumerable<Coordinate> BankHits(IPreparedGeometry area, LineString transect)
+    {
+        if (area.Geometry.NumPoints < 512)
+        {
+            return area.Geometry.Intersection(transect).Coordinates;
+        }
+        var candidates = banks.GetValue(area, IndexBanks).Query(transect.EnvelopeInternal);
+        var hits = new List<Coordinate>();
+        var cross = new NetTopologySuite.Algorithm.RobustLineIntersector();
+        foreach (var edge in candidates)
+        {
+            cross.ComputeIntersection(transect.GetCoordinateN(0), transect.GetCoordinateN(1), edge.P0, edge.P1);
+            for (var i = 0; i < cross.IntersectionNum; i++) hits.Add(cross.GetIntersection(i));
+        }
+        return hits;
+    }
+
     private bool ClearAcrossChannel(Coordinate point, double east, double north, CancellationToken token)
     {
         var longitudeKilometers = KilometersPerDegree * LongitudeScale(point.Y);
@@ -300,7 +356,7 @@ internal sealed class StrictGeography
             {
                 continue;
             }
-            foreach (var hit in polygon.Geometry.Intersection(across).Coordinates)
+            foreach (var hit in BankHits(polygon, across))
             {
                 var signed = (hit.X - center.X) * longitudeKilometers * east + (hit.Y - center.Y) * KilometersPerDegree * north;
                 if (signed < 0)

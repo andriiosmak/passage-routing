@@ -120,6 +120,26 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
                 return Finalizer.Complete(direct, directDistance, inputs, started, cancellationToken, strict: true, terminalStops);
             }
         }
+        // A GPS stop can be on the approach itself or just beyond its last turn.
+        // Keep exact positions and require the same checks as the local coordinate search.
+        if (strict && stops.Count == 2 && stops[0].IsCoordinate != stops[1].IsCoordinate &&
+            requireGlobalIndex && network.Coastline is { } coast && OpenSeaClearanceConfiguration.Reference is { } index)
+        {
+            var reverse = stops[0].IsCoordinate;
+            var terminal = reverse ? inputs[1] : inputs[0];
+            var gps = reverse ? inputs[0] : inputs[1];
+            if (PortApproachCatalog.HarbourApproach(terminal) is { Count: > 1 } guide && guide[0] == terminal &&
+                GeographicDistance.Kilometers(guide[^1], gps) <= 60)
+            {
+                var finder = new CoastalPathFinder(index.ForSearch(coast, strict: true));
+                if (finder.TryFollowApproach(guide, gps, cancellationToken) is { } path)
+                {
+                    if (reverse) path.Reverse();
+                    return Finalizer.Complete(path, GeographicDistance.NauticalMiles(path), inputs, started,
+                        cancellationToken, strict: true, terminalStops);
+                }
+            }
+        }
         // Keep the exact directory position when a local water path reaches it.
         // Retain the ordinary graph search for remote, inland or disconnected terminals.
         if (strict && inputs.Length == 2 &&

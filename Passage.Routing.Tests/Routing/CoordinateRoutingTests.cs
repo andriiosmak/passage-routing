@@ -16,6 +16,49 @@ namespace Passage.Routing.Tests;
 public sealed class CoordinateRoutingTests
 {
     [Xunit.Trait("Suite", "Routing")]
+    [Fact]
+    public void Panama_City_inside_bay_fix_leaves_the_channel_before_the_outer_entrance()
+    {
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        var port = RouteStop.Port("USPFN");
+        var gps = RouteStop.Coordinate(30.1205, -85.73149902538569);
+        var leg = Assert.Single(router.CalculateRoute([port, gps]).Legs);
+        Assert.False(leg.ValidationUncertain);
+        Assert.Equal(gps.Position, leg.WaterPoints[^1]);
+        Assert.InRange(leg.DistanceNauticalMiles, 3.9, 8);
+    }
+
+    [Xunit.Trait("Suite", "Routing")]
+    [Theory]
+    [InlineData("US8BY", 40.6465, -74.063)]
+    [InlineData("USACI", 44.662, -67.3622646)]
+    [InlineData("USBFO", 34.699, -76.672)]
+    [InlineData("USBWS", 48.969, -122.804)]
+    [InlineData("USGIJ", 29.148, -89.916)]
+    [InlineData("USOTH", 43.3655472, -124.3373411)]
+    [InlineData("USACI", 44.652, -67.34829401241748)]
+    [InlineData("USCAS", 44.30425, -68.77393543591761)]
+    [InlineData("USOTH", 43.3846034, -124.2184853)]
+    [InlineData("USYAK", 59.4230875, -140.1286625)]
+    public void Mixed_harbour_routes_check_every_segment_and_keep_the_original_coordinate(string code, double lat, double lon)
+    {
+        var router = MaritimeRouteService.CreateIndexedDefault();
+        var port = RouteStop.Port(code);
+        var gps = RouteStop.Coordinate(lat, lon);
+        foreach (var reverse in new[] { false, true })
+        {
+            RouteStop[] stops = reverse ? [gps, port] : [port, gps];
+            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+            var leg = Assert.Single(router.CalculateRoute(stops, deadline.Token).Legs);
+            Assert.False(leg.ValidationUncertain);
+            Assert.Equal(stops[0].Position, leg.WaterPoints[0]);
+            Assert.Equal(stops[1].Position, leg.WaterPoints[^1]);
+            Assert.All(leg.WaterPoints.Zip(leg.WaterPoints.Skip(1)), edge =>
+                Assert.True(StrictGeography.Shared.CanTravel(edge.First, edge.Second)));
+        }
+    }
+
+    [Xunit.Trait("Suite", "Routing")]
     [Theory]
     [InlineData(true, true)]
     [InlineData(true, false)]

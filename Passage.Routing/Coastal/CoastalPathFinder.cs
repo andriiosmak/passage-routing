@@ -26,6 +26,45 @@ internal sealed class CoastalPathFinder
         maximumVisited = 2400;
     }
 
+    internal List<GeoPoint>? TryFollowApproach(IReadOnlyList<GeoPoint> guide, GeoPoint gps, CancellationToken token)
+    {
+        var path = new List<GeoPoint> { guide[0] };
+        for (var i = 1; i < guide.Count; i++)
+        {
+            token.ThrowIfCancellationRequested();
+            var point = guide[i];
+            if (!canTravel(path[^1], point, token)) break;
+            if (point.Latitude == gps.Latitude && point.Longitude == gps.Longitude)
+            {
+                path.Add(gps);
+                return path;
+            }
+            path.Add(point);
+        }
+
+        // A GPS fix inside a bay may be abeam of an early turn. Start at the
+        // nearest checked junction so the boat need not leave and re-enter the bay.
+        var nearest = Enumerable.Range(0, path.Count)
+            .OrderBy(i => GeographicDistance.Kilometers(path[i], gps)).ToArray();
+        foreach (var i in nearest)
+        {
+            if (!canTravel(path[i], gps, token)) continue;
+            path.RemoveRange(i + 1, path.Count - i - 1);
+            path.Add(gps);
+            return path;
+        }
+
+        var join = nearest[0];
+        if (GeographicDistance.Kilometers(path[join], gps) >= 25 ||
+            TryHarbourLeg(path[join], gps, token) is not { } connection)
+        {
+            return null;
+        }
+        path.RemoveRange(join + 1, path.Count - join - 1);
+        path.AddRange(connection.Skip(1));
+        return path;
+    }
+
     internal IReadOnlyList<GeoPoint>? TryHarbourLeg(GeoPoint port, GeoPoint coordinate, CancellationToken token)
     {
         if (canTravel(port, coordinate, token))
