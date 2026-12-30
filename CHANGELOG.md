@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1
+
+- Correct port positions and harbour approaches, including US coastal ports, rivers and the Great Lakes.
+- Connect named ports to exact GPS stops using checked harbour turns and more detailed shoreline data.
+- Index nearby channel banks to speed up clearance checks and try regional recovery earlier when a network connection stalls.
+
 ## 0.9.3
 
 - Connect Oslo and Kópavogur through Oslofjord and around the Reykjanes peninsula, including the Oslo–Kópavogur voyage in both directions.
