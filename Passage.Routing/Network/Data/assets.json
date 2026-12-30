@@ -292,8 +292,8 @@
     "bytes": 474
   },
   "Approaches/Data/ru.json": {
-    "sha256": "1277061635eda7d588bfedf67ca45322aa9fb183c4b3748474cdc36e1243efec",
-    "bytes": 1635
+    "sha256": "e6f0834ca21ed507698e319263595d5c2be4770e60e79a2ebe4d2b613413ecf4",
+    "bytes": 10880
   },
   "Approaches/Data/sa.json": {
     "sha256": "3e8c45a95a8cd02d907ac270a3e3b627143f1e9fb60df4f226380bbe771d73cf",
@@ -1091,6 +1091,10 @@
     "sha256": "338009f3999734ebbb751c82438f21aeedc450b610996309989203d39a3a80a0",
     "bytes": 11237
   },
+  "Network/Data/Geography/Water/water-russianharbourchannels-estuary-osm.wkb.gz": {
+    "sha256": "c34c4a120a10741b8d4b229bb68df0525ff31acfc46de5d23bd155ca88feee27",
+    "bytes": 16422
+  },
   "Network/Data/Geography/Water/water-saigon-river-osm.wkb.gz": {
     "sha256": "5e191a5504c9dc4610fce644e3a9ba9b5afbd046ebeff701dfd12506613a27ce",
     "bytes": 18993
@@ -1220,8 +1224,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "30ebedc16245565e72cafe1299c297605ffcbd14fca0329c73e4dad0453f55e1",
-    "bytes": 29145
+    "sha256": "1861d594b8bd6af654ae6008bef31f1fabd3cbc0acd88c2d3fc4781b152c03dc",
+    "bytes": 29257
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1260,7 +1264,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "6b584da89f051b71ebff0d03c6b7e307abc2817cad6613732bf29433abdd8423",
-    "bytes": 112024
+    "sha256": "f185abed32c3211452e09fe37e08a63e526aa5e96d72235a3f8575feb126de27",
+    "bytes": 112058
   }
 }
