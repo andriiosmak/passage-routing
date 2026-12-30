@@ -17,18 +17,34 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
         {
             return Refine(network.Reverse().ToArray(), end, start, token, endIsCoordinate, startIsCoordinate).Reverse().ToArray();
         }
+        var canRetry = !startIsCoordinate && !endIsCoordinate &&
+            network.Any(point => !PortApproachCatalog.IsApproachWaypoint(point));
+        // A graph attachment can lead into a disconnected inlet. When a mapped guide
+        // exists, try the checked regional connection before exhausting the local grid.
+        using var attachment = canRetry && (PortApproachCatalog.HarbourApproach(start) is not null ||
+            PortApproachCatalog.HarbourApproach(end) is not null)
+            ? CancellationTokenSource.CreateLinkedTokenSource(token)
+            : null;
+        attachment?.CancelAfter(TimeSpan.FromSeconds(3));
         try
         {
-            return RefineCore(network, start, end, token, startIsCoordinate, endIsCoordinate);
+            return RefineCore(network, start, end, attachment?.Token ?? token, startIsCoordinate, endIsCoordinate);
         }
-        catch (MaritimeRouteUnavailableException exception) when (
-            exception.Reason == MaritimeRouteFailure.NoPath && !startIsCoordinate && !endIsCoordinate &&
-            network.Count > 0 && network.Any(point => !PortApproachCatalog.IsApproachWaypoint(point))
-        )
+        catch (OperationCanceledException) when (attachment?.IsCancellationRequested == true && !token.IsCancellationRequested)
         {
-            // A nearby graph node can be across a land barrier. Rebuild the water path between saved guides.
-            var guides = network.Where(point => PortApproachCatalog.IsApproachWaypoint(point)).ToArray();
-            return RefineCore(guides, start, end, token, false, false, regional: true);
+            try
+            {
+                return ConnectGuides(network, start, end, token);
+            }
+            catch (MaritimeRouteUnavailableException)
+            {
+                // A slow network path may be the only way through. Retain the caller's deadline.
+                return RefineCore(network, start, end, token, false, false);
+            }
+        }
+        catch (MaritimeRouteUnavailableException exception) when (canRetry && exception.Reason == MaritimeRouteFailure.NoPath)
+        {
+            return ConnectGuides(network, start, end, token);
         }
         catch (MaritimeRouteUnavailableException exception) when (
             exception.Reason == MaritimeRouteFailure.NoPath &&
@@ -39,6 +55,12 @@ internal sealed class CoastalRouteRefiner(Coastline coastline)
             // global shoreline; the new approach still requires every water segment to clear land.
             return RefineCore(network, start, end, token, startIsCoordinate, endIsCoordinate, shorelineOnly: true);
         }
+    }
+
+    private IReadOnlyList<GeoPoint> ConnectGuides(IReadOnlyList<GeoPoint> network, GeoPoint start, GeoPoint end, CancellationToken token)
+    {
+        var guides = network.Where(PortApproachCatalog.IsApproachWaypoint).ToArray();
+        return RefineCore(guides, start, end, token, false, false, regional: true);
     }
 
     // A standalone terminal guide can end beside a river already used by the other port.
