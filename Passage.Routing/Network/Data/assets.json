@@ -28,8 +28,8 @@
     "bytes": 20125
   },
   "Approaches/Data/ca.json": {
-    "sha256": "5110345012e8ac0ccfe40fc4736606d44bb5becd1cbd1342b7e44799bb284778",
-    "bytes": 10323
+    "sha256": "b62a0bedf42d89942f173f994cc92f387481331043883cf209932c7e2cdcabab",
+    "bytes": 52009
   },
   "Approaches/Data/cd.json": {
     "bytes": 3185,
@@ -819,6 +819,10 @@
     "sha256": "fea10932ecb41adabc1e804c961c8868255bc8c30a9860d904a4e141c357e8cd",
     "bytes": 35359
   },
+  "Network/Data/Geography/Water/water-canadianharbourchannels-estuary-osm.wkb.gz": {
+    "sha256": "2d561f677cc7e60a494d9cc42b8991614f990847005fa3a90fa8a10c2f6324cd",
+    "bytes": 78621
+  },
   "Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz": {
     "sha256": "4615ffcb409568a3bfc97a640cf4a3d0ee55d1cdb7e7793105f670313be775e0",
     "bytes": 8362411
@@ -1208,8 +1212,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "37ad4ea8b6c3b2479cb6b123a68a993a6f920ca7500704f0a866bc614aba4b23",
-    "bytes": 28917
+    "sha256": "2f9664c62f2e7025f31644563152517045dfac5fa09d37569c2d4447f6cced91",
+    "bytes": 29031
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1248,7 +1252,7 @@
     "bytes": 54553
   },
   "Network/Data/Graph/port-coordinates.json": {
-    "sha256": "b2645b5431aa34bd5225f8c5e4cfb0c9ce698e300fd5ffa8b039608ba5d0cfd8",
-    "bytes": 111389
+    "sha256": "dec6473f7001cc86738602a5fa424d401cc19e48ce2a3a2f9bee623f6c0e657f",
+    "bytes": 111982
   }
 }
