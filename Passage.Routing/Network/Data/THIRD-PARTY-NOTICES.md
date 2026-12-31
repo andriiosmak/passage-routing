@@ -380,3 +380,26 @@ under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The [OpenMapTiles](https://openmaptiles.org/) water layer was supplied by
 [OpenFreeMap](https://openfreemap.org/). The geographic feature and source tile
 hashes accompany the data tools. See the data README for regeneration instructions.
+
+## Great Lakes, Lac Saint-Pierre and Kinuura
+
+`water-great-lakes-osm.wkb.gz` derives from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The lake water relations
+(Erie, Huron, Michigan, Ontario, Superior) are 4039900 v239, 1205151 v795, 1205149 v459, 1206310 v513, 4039486 v1008.
+The Detroit and St Clair system uses 5678328 v70, 4228055 v202, 4229750 v22;
+the Welland Canal uses 2653111 v4, 3794578 v2, 1726697 v3 and the
+mapped water ways at the lock approaches. St Marys River uses
+5793581 v9, 5793579 v6, 5793582 v5, 5793596 v4, 5793595 v2, 5793601 v4, 5793597 v4, 5803167 v4.
+The retained water, shared channel guides and derived graph connections
+are available under ODbL. Keep the licence and this attribution with the data.
+
+`water-lac-saint-pierre.wkb.gz` is a geographic clip of Fleuve Saint-Laurent
+surface feature 6225764, [Géobase du réseau hydrographique du Québec](https://www.donneesquebec.ca/recherche/dataset/grhq),
+© Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The clip retains
+interior rings. No lake or river geometry has been extended to cover a route.
+
+The Kinuura guide was checked against the split OSM coastline and the
+[Geospatial Information Authority of Japan vector map](https://maps.gsi.go.jp/development/ichiran.html)
+(`experimental_bvmap`, zoom 13, waterarea). The GSI tiles are verification
+evidence and are not embedded in the library.

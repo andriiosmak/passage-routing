@@ -80,7 +80,7 @@
     {"name": "Trenton", "aliases": [[-77.566667, 44.1], [-77.56727491706877, 44.100005951661274]], "notes": "From the Trenton waterfront follow the Bay of Quinte to Long Reach.", "waterway": "quinte-reach-7", "waterwayStart": 0},
     {"name": "Thurso", "aliases": [[-75.233333, 45.6], [-75.2334043, 45.5893239]], "notes": "From the Thurso waterfront join the Ottawa River between the capital and Hawkesbury. The channel ends upstream of the Carillon lock.", "waterway": "ottawa-upper", "waterwayStart": 16, "branch": [[-75.2334043, 45.5893239], [-75.23349483581649, 45.58668839407626]]},
     {"name": "Windsor, Nova Scotia", "aliases": [[-64.15, 45], [-64.14984, 45.00024]], "notes": "From the tidal side of the Windsor causeway follow the Avon estuary into Minas Basin. Pass Cape Split through Minas Channel into the Bay of Fundy.", "guide": [[-64.14984, 45.00024], [-64.1372324, 45.0499223], [-64.2302435, 45.1375978], [-64.3319856, 45.3324526], [-64.514, 45.35], [-65.19, 45.18]]},
-    {"name": "Welland", "aliases": [[-79.25, 43], [-79.218, 42.99]], "notes": "Follow the mapped Welland Canal channel between Lake Ontario and Lake Erie via the locks at Thorold and Port Colborne. Passage depends on lock operation.", "waterway": "welland-canal", "waterwayStart": 22},
+    {"name": "Welland", "aliases": [[-79.25, 43], [-79.218, 42.99]], "notes": "Follow the mapped Welland Canal channel between Lake Ontario and Lake Erie via the locks at Thorold and Port Colborne. Passage depends on lock operation.", "waterway": "welland-canal", "waterwayStart": 22, "gateway": [-79.218, 42.99]},
     {"name": "Wolfe Island", "aliases": [[-76.433333, 44.2], [-76.43417803327608, 44.200026314594766]], "notes": "From the Wolfe Island waterfront follow the Kingston waterfront into the eastern Lake Ontario approach.", "waterway": "ontario-reach-10", "waterwayStart": 13, "branch": [[-76.43417803327608, 44.200026314594766], [-76.4534711, 44.2058948], [-76.445, 44.215]]},
     {"name": "Port Whitby", "aliases": [[-78.933333, 43.85]], "notes": "From the Port Whitby waterfront follow the north shore of Lake Ontario clear of the breakwaters.", "waterway": "ontario-reach-9", "waterwayStart": 1, "branch": [[-78.933333, 43.85], [-78.882311, 43.7999406], [-78.617, 43.766]]},
     {"name": "Manitowaning", "aliases": [[-81.8, 45.75]], "notes": "From the Manitowaning waterfront follow the North Channel into the narrows off Little Current.", "waterway": "north-channel-reach-1", "waterwayStart": 0},
@@ -99,8 +99,8 @@
     {"name": "Thunder Bay", "aliases": [[-89.233333, 48.4]], "notes": "OSM water-side approach. Keep the directory marker separate from the mapped channel.", "guide": [[-89.2291206, 48.3895505], [-89.21526075, 48.3928625], [-89.16, 48.36]], "gateway": [-89.16, 48.36]},
     {"name": "Sault Ste Marie", "aliases": [[-84.35, 46.516667]], "notes": "OSM water-side approach. Keep the directory marker separate from the mapped channel.", "guide": [[-84.3498017, 46.5147939], [-84.34971745, 46.51464895], [-84.3579143, 46.51518785], [-84.36487735, 46.515258], [-84.37009695, 46.50919715], [-84.36445355, 46.51294705], [-84.35011985, 46.5128843], [-84.34711575, 46.51264435], [-84.34509335, 46.5125668], [-84.34486805, 46.5098901]], "gateway": [-84.34486805, 46.5098901]},
     {"name": "Halifax", "aliases": [[-63.583333, 44.65]], "notes": "OSM water-side approach. Keep the directory marker separate from the mapped channel.", "guide": [[-63.5766, 44.6578], [-63.5665735, 44.6611474], [-63.5552719, 44.6201233]], "gateway": [-63.56392395, 44.63910502]},
-    {"name": "Sorel", "aliases": [[-73.116667, 46.05]], "waterway": "st-lawrence", "waterwayStart": 174, "gateway": [-71.17925, 46.8385]},
-    {"name": "Trois-Rivieres", "aliases": [[-72.55, 46.35]], "waterway": "st-lawrence", "waterwayStart": 181, "gateway": [-71.17925, 46.8385], "branch": [[-72.532315, 46.3508505], [-72.53446345, 46.35797995], [-72.5264436, 46.3558252]]},
+    {"name": "Sorel", "aliases": [[-73.116667, 46.05]], "waterway": "st-lawrence", "waterwayStart": 171, "gateway": [-71.17925, 46.8385]},
+    {"name": "Trois-Rivieres", "aliases": [[-72.55, 46.35]], "waterway": "st-lawrence", "waterwayStart": 178, "gateway": [-71.17925, 46.8385], "branch": [[-72.532315, 46.3508505], [-72.53446345, 46.35797995], [-72.5264436, 46.3558252]]},
     {"name": "Hamilton", "aliases": [[-79.85, 43.25]], "waterway": "st-lawrence", "waterwayStart": 0, "gateway": [-79.81390895, 43.29229005]},
     {
       "name": "Montreal",
@@ -116,7 +116,7 @@
         ]
       ],
       "waterway": "st-lawrence",
-      "waterwayStart": 165,
+      "waterwayStart": 162,
       "gateway": [
         -73.54529358,
         45.51713381
@@ -137,7 +137,7 @@
         ]
       ],
       "waterway": "st-lawrence",
-      "waterwayStart": 196,
+      "waterwayStart": 193,
       "gateway": [
         -71.17925,
         46.8385
@@ -202,7 +202,6 @@
         [-75.00120525, 44.96527235],
         [-74.9913832, 44.97808705],
         [-74.97096085, 44.9849988],
-        [-74.97, 44.98],
         [-74.96036055, 44.98626135],
         [-74.9, 44.993],
         [-74.89442645, 44.98616665],
@@ -218,7 +217,6 @@
         [-74.76419165, 44.9883223],
         [-74.7617108, 45.000116],
         [-74.76556555, 45.00587045],
-        [-74.78, 45.005],
         [-74.7445178, 45.0091014],
         [-74.73359545, 45.0091132],
         [-74.6935043, 45.01703375],
@@ -233,7 +231,6 @@
         [-74.35546875, 45.1449391],
         [-74.3553904, 45.1406726],
         [-74.34993255, 45.1743505],
-        [-74.16, 45.25],
         [-74.16694165, 45.24630425],
         [-74.17282105, 45.256516],
         [-74.16878415, 45.27296525],

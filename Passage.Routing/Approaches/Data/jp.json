@@ -8,6 +8,7 @@
       [137.2, 34.723]
   ]}],
   "ports": [
+    {"name": "Kinuura", "aliases": [[136.95, 34.85]], "notes": "Leave Kinuura through Mikawa Bay east of the Chita Peninsula and turn south through Irago Strait to the Pacific network.", "guide": [[136.95, 34.85], [136.941, 34.825], [136.938, 34.787], [136.998, 34.735], [137.028, 34.705], [137.03, 34.663], [136.994, 34.612], [137.009, 34.564], [137.035, 34.49], [137.00325, 34.4285]]},
     {
       "name": "Sendai-Shiogama",
       "aliases": [

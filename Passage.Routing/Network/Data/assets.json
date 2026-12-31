@@ -28,8 +28,8 @@
     "bytes": 20125
   },
   "Approaches/Data/ca.json": {
-    "sha256": "eb60c2ecb77709a9806da1b1beb31e5cad4cd823d6ab518a3f3abe7530255c55",
-    "bytes": 52047
+    "sha256": "70f68a3739f9c086bcfebe0e7dbd4469775b1772e26a946bae6a35883408b0c6",
+    "bytes": 52000
   },
   "Approaches/Data/cd.json": {
     "bytes": 3185,
@@ -184,8 +184,8 @@
     "bytes": 900
   },
   "Approaches/Data/jp.json": {
-    "sha256": "2d5c3d6ed01b78db30ce90162e8c820d3b3efff7a09b1b769d81dbdbace2a34a",
-    "bytes": 6740
+    "sha256": "3a35a30bca3d4ce80646a79935f6653532dbe6e7bbe8fd16e747a1ba5744a48f",
+    "bytes": 7128
   },
   "Approaches/Data/ke.json": {
     "sha256": "df51d2bd676dc39fc83c253f7c239826e3fef4e985118ef9e84bb90e1c8de7e6",
@@ -340,8 +340,8 @@
     "bytes": 65676
   },
   "Approaches/Data/us.json": {
-    "sha256": "e6bfd212710de6f6147abddf8692ecc40c7ebaa25fd0f8b54aa2ec38b6659a0c",
-    "bytes": 128484
+    "sha256": "4ea8f5ad62616d5f389f271fe7d8dd8a0738ec7eea3be79fa43cc2c58723c357",
+    "bytes": 128542
   },
   "Approaches/Data/uy.json": {
     "sha256": "7cf581fe61c1bb598de29fa3be52277fcde58b232cc58981c9dbc758e6806217",
@@ -891,6 +891,10 @@
     "sha256": "4f4898cf833d718e082b6cacd0661d81724f2bc354d7a53ce859b69db2fbe146",
     "bytes": 60016
   },
+  "Network/Data/Geography/Water/water-great-lakes-osm.wkb.gz": {
+    "sha256": "34149750109e5c648fc849dd637c8a67f62011de66e3e7750ba2af20155eed41",
+    "bytes": 4965434
+  },
   "Network/Data/Geography/Water/water-guangdong-osm.wkb.gz": {
     "sha256": "58a62e969ce292a42a358176050e7f79b89ad30437bcd4dcc44aeda0d65004ad",
     "bytes": 13905
@@ -950,6 +954,10 @@
   "Network/Data/Geography/Water/water-kiel-osm.wkb.gz": {
     "sha256": "b52d69bfc3f40c1c96a0ca3f17c13eb8f5c66476b920ea2fad1a1f3d8cf07a73",
     "bytes": 18682
+  },
+  "Network/Data/Geography/Water/water-lac-saint-pierre.wkb.gz": {
+    "sha256": "627464bdfd12a1eb31a4ff38245d8936d9287e96a91b40493d92f22fd58d981c",
+    "bytes": 212905
   },
   "Network/Data/Geography/Water/water-lowercongo-estuary-osm.wkb.gz": {
     "sha256": "77cb176bd02984ca86b630dc08ba2c60b7a8f303e4b0afe20b0671c8ef58fd64",
@@ -1228,8 +1236,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "dd1f4b6503f3d7de0968f7cdf73a7ebd43de4ea8f980fdad34504eaf060f9883",
-    "bytes": 29379
+    "sha256": "df9625f6d97beea1ac9e2d3a4612dd249c89c1db8dc2dde9e1cc3cdc2fac4a31",
+    "bytes": 29535
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1264,8 +1272,8 @@
     "bytes": 5203
   },
   "Network/Data/Graph/network-corrections.json": {
-    "sha256": "9b55525873a7cd2ff431968cd5817430308a4c0710b9db8c4372745683a4890c",
-    "bytes": 54950
+    "sha256": "0eb0876a6f8614bf24e88a5bed9a153540db422641088df25da14152630d6254",
+    "bytes": 58525
   },
   "Network/Data/Graph/port-coordinates.json": {
     "sha256": "0c5e5b619c21958065d9cc5c455e753adb3303d9d1b06bc2b0f81b3e053f8838",

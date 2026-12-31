@@ -1038,3 +1038,39 @@ Regenerate the embedded geometry from the repository root with Shapely 2.
 PYTHONPATH=Tools/maritime-routing-data python3 -c 'from pathlib import Path; from polygon_export import export_polygons; export_polygons(Path("Tools/maritime-routing-data/regions/mapped-estuaries.geojson"), Path("Passage.Routing/Network/Data/Geography/Water/water-mapped-estuaries.wkb.gz"))'
 python3 -O Passage.Routing/Network/Data/verify-assets.py
 ```
+
+### Great Lakes and St Lawrence connections
+
+The Great Lakes, connecting rivers and lock passages use the mapped water
+sources listed in [the data notices](THIRD-PARTY-NOTICES.md#great-lakes-lac-saint-pierre-and-kinuura).
+The production assets represent water surfaces. Keep the island holes, independent
+shoreline checks, terminal structures and lock approaches when rebuilding them.
+
+* Assemble the outer and inner rings of the five OSM lake relations. Intersect
+  with these WGS84 windows (west, south, east, north): Ontario
+  `-79.65,43.14,-76.06,44.43`, Erie `-83.43,41.52,-78.97,42.92`, Huron
+  `-84.84,42.97,-81.7,46.38`, Michigan `-87.80,41.61,-84.50,46.08` and
+  Superior `-89.45,46.36,-84.30,48.36`. Simplify each at 0.00007 degrees
+  with topology preservation, inset by 0.000105 degrees (two segments per
+  quadrant) and intersect again with the original water to bound the result.
+* Join the Detroit–St Clair, St Marys and Welland water multipolygons in
+  their source windows, respectively `-83.31,41.94,-82.27,43.211`,
+  `-84.64,45.924,-83.741,46.58` and `-79.33,42.83,-79.125,43.289`.
+  Retain mapped water ways at the lock mouths. Union on a 0.0000001° grid.
+* For Lac Saint-Pierre, use [GRHQ surface layer 23](https://servicescarto.mrnf.gouv.qc.ca/pes/rest/services/Territoire/GRHQ_WMS/MapServer/23),
+  feature 6225764 (27 July 2026 revision). Clip to `-73.046,46.092,-72.538,46.328`
+  in EPSG:4326, preserving the channel and island polygons. The directory
+  coordinates and graph segments do not define any of the water boundaries.
+* For each resource, split at whole degrees to limit spatial queries, retain
+  polygon parts above 1e-11 square degrees, then gzip the WKB geometry collection.
+  Check the full legs against the source water before updating the manifest.
+
+The network uses the mapped Welland Canal and Detroit–St Clair approaches
+in place of the coarse interlake edge. The Welland anchor connects at its
+own canal vertex so an Ontario arrival stops there. The Keweenaw junction
+connects directly to open Lake Superior. The Montréal transit joins the
+existing Seaway centreline at the northern tip of Île Sainte-Hélène.
+The Kinuura port guide passes east of the Chita Peninsula into Mikawa Bay
+and exits through Irago Strait. The guide supplies waypoints only.
+Water coverage does not establish vessel draft, lock availability or authorisation
+to enter a controlled channel.

@@ -1481,6 +1481,54 @@ public sealed class PortRegressionTests(
         }
     }
 
+    [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [InlineData("CAPHW", "CASNI")]
+    [InlineData("CASNI", "CAPHW")]
+    [InlineData("USMRH", "CAWEL")]
+    [InlineData("CAWEL", "USMRH")]
+    [InlineData("CASSM", "NZNPL")]
+    [InlineData("NZNPL", "CASSM")]
+    [InlineData("USLAJ", "IDSZH")]
+    [InlineData("IDSZH", "USLAJ")]
+    [InlineData("GBCDF", "USCAY")]
+    [InlineData("USCAY", "GBCDF")]
+    [InlineData("ISLSA", "JPKNU")]
+    [InlineData("JPKNU", "ISLSA")]
+    public void Interregional_connections_clear_the_global_shoreline(string from, string to)
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        var leg = fixture.Service.CalculateRoute([RouteStop.Port(from), RouteStop.Port(to)], deadline.Token).Legs.Single();
+        Assert.False(leg.ValidationUncertain);
+        Assert.Equal(RouteValidationStatus.IndexedClear, leg.ValidationStatus);
+        Assert.True(leg.WaterPoints.Count >= 2);
+        Assert.Equal(leg.WaterPoints.Count, leg.WaterPoints.Distinct().Count());
+        var reference = Assert.IsType<GlobalLandReference>(GlobalLandReference.Shared).ForSearch();
+        foreach (var (a, b) in leg.WaterPoints.Zip(leg.WaterPoints.Skip(1)))
+        {
+            Assert.True(reference.IsClear(a, b, 0, deadline.Token), $"{from} to {to}: {a} to {b}");
+        }
+    }
+
+    // The old Great Lakes graph and direct Ise Bay attachment cut across mapped
+    // shores, islands or breakwaters. Adding actual water must not clear those links.
+    [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [InlineData(43.24865, -79.212, 43.24225, -79.212)]
+    [InlineData(41.97825, -83.1295, 42.22825, -83.1295)]
+    [InlineData(42.273, -83.098, 42.311, -83.07463684)]
+    [InlineData(45.25725, -86.41675, 41.888, -87.59875)]
+    [InlineData(47.19, -87.38202565, 47.48, -87.78251603)]
+    [InlineData(34.85, 136.95, 34.941, 136.78075)]
+    public void Obstructed_inland_and_harbour_shortcuts_still_intersect_land(
+        double startLatitude, double startLongitude, double endLatitude, double endLongitude)
+    {
+        var reference = Assert.IsType<GlobalLandReference>(GlobalLandReference.Shared);
+        var status = reference.Check(new GeoPoint(startLatitude, startLongitude),
+            new GeoPoint(endLatitude, endLongitude), 0);
+        Assert.Equal(GlobalLandReference.SegmentStatus.LandIntersection, status);
+    }
+
     private static GeoPoint Pin(string code, string latitude, string longitude)
     {
         var reviewed = Point(latitude, longitude);
