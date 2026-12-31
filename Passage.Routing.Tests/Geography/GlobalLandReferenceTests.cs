@@ -14,6 +14,23 @@ namespace Passage.Routing.Tests;
 [Xunit.Trait("Category", "Geography")]
 public sealed class GlobalLandReferenceTests
 {
+    [Fact]
+    public void Small_offshore_rocks_keep_their_winding_far_from_the_origin()
+    {
+        // A tiny Baltic skerry used to invalidate every index query that included its tile.
+        var shape = new byte[48 + 4 * 16];
+        BinaryPrimitives.WriteInt32LittleEndian(shape, 5);
+        BinaryPrimitives.WriteInt32LittleEndian(shape.AsSpan(36), 1);
+        BinaryPrimitives.WriteInt32LittleEndian(shape.AsSpan(40), 4);
+        (double X, double Y)[] ring = [(19.00098514720559, 59.839088255845674), (19.0009849, 59.8390884), (19.00098514720559, 59.83908893061806), (19.00098514720559, 59.839088255845674)];
+        for (var i = 0; i < ring.Length; i++)
+        {
+            BinaryPrimitives.WriteDoubleLittleEndian(shape.AsSpan(48 + i * 16), ring[i].X);
+            BinaryPrimitives.WriteDoubleLittleEndian(shape.AsSpan(56 + i * 16), ring[i].Y);
+        }
+        Assert.True(GlobalLandReference.ReadPolygon(shape).Area > 0);
+    }
+
     [Xunit.Trait("Suite", "Exceptions")]
     [Fact]
     public void Malformed_shoreline_headers_and_counts_have_a_data_failure()

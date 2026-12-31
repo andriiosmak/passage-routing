@@ -8,6 +8,7 @@
       [137.2, 34.723]
   ]}],
   "ports": [
+    {"name": "Imari", "aliases": [[129.883333, 33.283333]], "notes": "Leave Imari Bay northward, then turn west through the Hirado approach. Derived from the indexed OpenStreetMap land polygons. Retain the land-based directory marker as a reference.", "guide": [[129.858333, 33.283333], [129.848805, 33.293333], [129.829749, 33.303333], [129.791637, 33.371333], [129.672537, 33.401333], [129.570111, 33.379333], [129.567729, 33.375333], [129.567729, 33.367333], [129.572493, 33.359333], [129.503415, 33.259333], [129.2, 32.9]]},
     {"name": "Kinuura", "aliases": [[136.95, 34.85]], "notes": "Leave Kinuura through Mikawa Bay east of the Chita Peninsula and turn south through Irago Strait to the Pacific network.", "guide": [[136.95, 34.85], [136.941, 34.825], [136.938, 34.787], [136.998, 34.735], [137.028, 34.705], [137.03, 34.663], [136.994, 34.612], [137.009, 34.564], [137.035, 34.49], [137.00325, 34.4285]]},
     {
       "name": "Sendai-Shiogama",

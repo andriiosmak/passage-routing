@@ -112,7 +112,7 @@ internal sealed class RouteFinalizer(MaritimeNetwork network, bool requireGlobal
                     const double coastalLegNauticalMiles = 250;
                     var standaloneLimit = Math.Clamp(distance, 3000, 6500);
                     var searchTime = requireCheckedResult
-                        ? TimeSpan.FromSeconds(60) - elapsed
+                        ? TimeSpan.FromSeconds(13) - elapsed
                         : TimeSpan.FromMilliseconds(Math.Min(standaloneLimit, 8000 - elapsed.TotalMilliseconds));
                     // Reserve two seconds of the coastal target for final validation.
                     // Caller cancellation still governs the entire calculation.
@@ -442,8 +442,18 @@ internal sealed class RouteFinalizer(MaritimeNetwork network, bool requireGlobal
         IReadOnlySet<(GeoPoint, GeoPoint)> verifiedFairwayLinks,
         bool includeProtectedTransitions = false
     ) {
-        var result = CountGlobalLandViolations(points, protectedLinks, reference, token, terminalStops, verifiedFairwayLinks, includeProtectedTransitions);
-        return RouteAssessment.From(result).IsClear;
+        // Only diagnostics need the length of each overlap. Reject the first
+        // blocked or unavailable edge without doing polygon overlays on later legs.
+        for (var i = 1; i < points.Count; i++)
+        {
+            token.ThrowIfCancellationRequested();
+            var a = points[i - 1];
+            var b = points[i];
+            if (a.IsPortReference || b.IsPortReference || IsVerifiedFairwayLink(a, b, verifiedFairwayLinks)) continue;
+            if (!includeProtectedTransitions && (IsProtected(a, b, protectedLinks) || IsTerminalTransition(a, b, terminalStops))) continue;
+            if (reference.Check(a, b, 0, token) != GlobalLandReference.SegmentStatus.CoveredClear) return false;
+        }
+        return true;
     }
 
     internal static (int Intersections, int Unavailable, double OverlapKilometers) CountGlobalLandViolations(

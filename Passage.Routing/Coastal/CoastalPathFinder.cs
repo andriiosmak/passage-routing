@@ -14,6 +14,7 @@ internal sealed class CoastalPathFinder
     private readonly Func<GeoPoint, GeoPoint, CancellationToken, double>? weightedDistance;
     private readonly double[] spacings;
     private readonly bool strictLocalSearch;
+    private readonly bool coastalSearch;
     private readonly double? searchMarginKilometers;
 
     // Short mixed legs can lie entirely inside one harbour, far from the offshore graph.
@@ -116,6 +117,7 @@ internal sealed class CoastalPathFinder
         isWater = (point, _) => coastline.IsWater(point);
         canTravel = (start, end, _) => coastline.CanTravel(start, end);
         spacings = [0.01, 0.0025, 0.0005, 0.0001];
+        coastalSearch = true;
         maximumVisited = 100_000;
     }
 
@@ -174,6 +176,19 @@ internal sealed class CoastalPathFinder
         if (!isWater(start, token) || !isWater(end, token))
         {
             throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.EndpointOnLand);
+        }
+        // An offshore graph attachment can be on the opposite side of an island.
+        // Try a regional grid before spending the harbour grid on the entire span.
+        // Both directions use the original water predicate, including during shortening.
+        if (coastalSearch && GeographicDistance.Kilometers(start, end) > 30)
+        {
+            foreach (var step in new[] { 0.1, 0.05, 0.025 })
+            {
+                var forward = Search(start, end, step, token, 6000, 180);
+                if (forward is not null) return Shorten(forward, token);
+                var backward = Search(end, start, step, token, 6000, 180);
+                if (backward is not null) return Shorten(backward.Reverse().ToArray(), token);
+            }
         }
         // Short harbour connections can need finer exact-water grids than offshore repairs.
         double[] searchSpacings = strictLocalSearch && GeographicDistance.Kilometers(start, end) <= 20

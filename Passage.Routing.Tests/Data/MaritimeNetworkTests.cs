@@ -54,7 +54,9 @@ public sealed class MaritimeNetworkTests(ITestOutputHelper output)
         // The removed shortcut had three points including its two shared junctions.
         // Great Lakes and St Lawrence junction and channel revisions add 60 net points.
         // Offshore connections and the Corinth Canal alignment add 23 net points.
-        Assert.Equal(153109, network.Lines.Sum(line => line.Points.Count));
+        // The outer Oslofjord alignment replaces two inland turns with seven channel points.
+        // An offshore turn keeps the Tuamotu trunk north of the atolls.
+        Assert.Equal(153115, network.Lines.Sum(line => line.Points.Count));
         Assert.True(network.Coordinates.Count > 30_000);
         Assert.Contains(network.Coordinates, p => p.Longitude > 180);
         Assert.Contains(network.Lines, line => line.Passage == "northwest");

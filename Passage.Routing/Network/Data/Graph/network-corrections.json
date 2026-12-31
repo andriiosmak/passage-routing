@@ -2003,6 +2003,33 @@
         [12.67, 66.112],
         [12.6645, 66.07925]
       ]
+    },
+    {
+      "description": "Stay north of the Tuamotu atolls before turning west toward the Society Islands.",
+      "operation": "replace",
+      "before": [[-144.14725, -16.0115], [-147.2535, -16.799]],
+      "points": [[-144.14725, -16.0115], [-145.6723368, -16.0115], [-147.2535, -16.799]]
+    },
+    {
+      "description": "Use the open Oslofjord channel south of the islands instead of cutting across the headlands near the western shore.",
+      "operation": "replace",
+      "before": [
+        [10.48175, 59.19725],
+        [10.376, 59.163],
+        [10.30775, 59.05325],
+        [10.27125, 59.018718750000005]
+      ],
+      "points": [
+        [10.48175, 59.19725],
+        [10.5011766, 59.17725],
+        [10.5011766, 59.15725],
+        [10.4914633, 59.14725],
+        [10.5011766, 59.10225],
+        [10.48175, 59.08225],
+        [10.4623234, 59.05225],
+        [10.4623234, 59.04725],
+        [10.27125, 59.018718750000005]
+      ]
     }
   ]
 }

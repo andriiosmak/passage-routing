@@ -259,14 +259,16 @@ internal sealed class GlobalLandReference
         bool stopAtFirstViolation = false
     ) {
         token.ThrowIfCancellationRequested();
-        if (searchPolygons is null || clearanceKilometers != 0 || !measureOverlap || stopAtFirstViolation)
+        if (searchPolygons is null || clearanceKilometers != 0)
         {
             return InspectUncached(start, end, clearanceKilometers, token, measureOverlap, stopAtFirstViolation);
         }
         var edge = (start, end);
         if (landChecks.TryGetValue(edge, out var cached)) return cached;
         var result = InspectUncached(start, end, clearanceKilometers, token, measureOverlap, stopAtFirstViolation);
-        if (result.Status != SegmentStatus.Unavailable && landChecks.Count < 8192) landChecks.Add(edge, result);
+        // A short-circuit hit has no measured overlap and cannot answer a later diagnostic query.
+        if ((result.Status == SegmentStatus.CoveredClear || (measureOverlap && !stopAtFirstViolation &&
+            result.Status == SegmentStatus.LandIntersection)) && landChecks.Count < 8192) landChecks.Add(edge, result);
         return result;
     }
 

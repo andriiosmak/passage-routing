@@ -229,10 +229,11 @@ internal sealed class GlobalLandDetourRefiner(
                         ? StrictGeography.PreferredOffshoreClearanceKilometers
                         : 0;
                 IReadOnlyList<GeoPoint>? candidate = null;
-                if (target == 0 && length > 80)
+                if (target == 0 && length > 0)
                 {
                     foreach (var offset in new[] { -0.5, 0.5, -1, 1, -2, 2, -4, 4, -8, 8, -12, 12, -18.52, 18.52 })
                     {
+                        if (Math.Abs(offset) > length * .5) break;
                         var bend = OffshoreOffset(start, end, .5, offset);
                         if (!reference.IsClear(start, bend, 0, budget.Token) ||
                             !reference.IsClear(bend, end, 0, budget.Token)) continue;
@@ -294,14 +295,13 @@ internal sealed class GlobalLandDetourRefiner(
         // All optional searches share the cutoff. Otherwise a timed-out crossing can
         // hand the time reserved for final straightening to the next coastal search.
         using var clearanceBudget = CancellationTokenSource.CreateLinkedTokenSource(budget.Token);
-        var elapsed = Stopwatch.GetElapsedTime(started);
-        var clearanceTime = workTime - elapsed - TimeSpan.FromMilliseconds(400);
-        // Bound optional widening on ocean passages independently of mandatory land repairs.
+        var clearanceTime = workTime - Stopwatch.GetElapsedTime(started) - TimeSpan.FromMilliseconds(400);
+        // Bound optional widening independently of mandatory land repairs.
         // Leave time for straightening and validation under a twenty-second caller deadline.
         const double longCrossingNauticalMiles = 3000;
         var longCrossing = GeographicDistance.NauticalMiles(result) > longCrossingNauticalMiles;
-        var wideningTime = TimeSpan.FromSeconds(12) - elapsed;
-        if (longCrossing && clearanceTime > wideningTime) clearanceTime = wideningTime;
+        var wideningTime = TimeSpan.FromSeconds(9) - Stopwatch.GetElapsedTime(started);
+        if (clearanceTime > wideningTime) clearanceTime = wideningTime;
         if (clearanceTime <= TimeSpan.Zero) clearanceBudget.Cancel();
         else scheduleBudget(clearanceBudget, clearanceTime);
         if (!clearanceBudget.IsCancellationRequested)

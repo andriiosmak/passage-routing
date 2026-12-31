@@ -412,3 +412,12 @@ evidence and are not embedded in the library.
 way 165079335. The bank polygon joins ways 436023101, 130061177, 436023099,
 436023098, 393924014, 863200209, 863200210 and 436023100, with entrance
 shorelines from 128639932 and 8897100. Keep this attribution with the data.
+
+## Offshore connections and port approaches
+
+The Oslofjord and Tuamotu corrections and the Bar, Hasle, Imari, Kantang and
+Plymouth approaches use geometry derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The source is the
+split land polygon index pinned in this bundle. Retain this notice and the
+ODbL licence with the derived data. The Plymouth inner branch follows the
+existing Roanoke guide and the Plymouth exit turns into Albemarle Sound.

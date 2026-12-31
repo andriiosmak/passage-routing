@@ -61,7 +61,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         }
         if (!CompareAlternativeRoutes || raw is null) return original;
         // An optional comparison must not consume the API deadline after a route is available.
-        var remaining = TimeSpan.FromSeconds(55) - Stopwatch.GetElapsedTime(started);
+        var remaining = TimeSpan.FromSeconds(16) - Stopwatch.GetElapsedTime(started);
         if (remaining <= TimeSpan.Zero) return original;
         using var comparison = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         if (schedule is null) comparison.CancelAfter(remaining);

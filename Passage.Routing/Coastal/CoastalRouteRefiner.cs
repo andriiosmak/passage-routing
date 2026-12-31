@@ -39,7 +39,15 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
         {
             try
             {
-                return ConnectGuides(network, start, end, token);
+                // On an ocean voyage the two local guides can be on opposite sides
+                // of a continent. A regional retry must leave time to finish the trunk.
+                using var regional = CancellationTokenSource.CreateLinkedTokenSource(token);
+                regional.CancelAfter(TimeSpan.FromSeconds(2));
+                return ConnectGuides(network, start, end, regional.Token);
+            }
+            catch (OperationCanceledException) when (!token.IsCancellationRequested)
+            {
+                return RefineCore(network, start, end, token, false, false);
             }
             catch (MaritimeRouteUnavailableException)
             {

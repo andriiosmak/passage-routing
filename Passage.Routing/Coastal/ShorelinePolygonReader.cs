@@ -54,10 +54,18 @@ internal static class ShorelinePolygonReader
         return polygons.Length == 1 ? polygons[0] : factory.CreateMultiPolygon(polygons);
     }
 
+    // Translate before taking cross products. Subtracting products near 1,000
+    // can otherwise erase the area of a small but valid offshore island.
     private static double SignedArea(Coordinate[] coordinates)
     {
+        var origin = coordinates[0];
         double area = 0;
-        for (var i = 0; i < coordinates.Length - 1; i++) area += coordinates[i].X * coordinates[i + 1].Y - coordinates[i + 1].X * coordinates[i].Y;
+        for (var i = 1; i < coordinates.Length - 2; i++)
+        {
+            var a = coordinates[i];
+            var b = coordinates[i + 1];
+            area += (a.X - origin.X) * (b.Y - origin.Y) - (b.X - origin.X) * (a.Y - origin.Y);
+        }
         return area / 2;
     }
 }

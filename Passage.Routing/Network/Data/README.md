@@ -1045,7 +1045,12 @@ python3 -O Passage.Routing/Network/Data/verify-assets.py
 The graph connects Cumberland Sound to Davis Strait, passes north of the
 Abacos and provides an offshore alternative around Vikna. The Corinth Canal
 water polygon follows both mapped banks and joins the sea at the entrances.
-These connections use the same shoreline checks as other graph edges.
+The Oslofjord alignment skirts the island chain near the western shore. The
+Tuamotu trunk turns north of the mapped atoll rim before continuing west.
+Both corrections retain their original network junctions. The Oslofjord, Imari
+Bay and Kantang exits were checked against the indexed OpenStreetMap land
+polygons and the base shoreline. These connections use the same shoreline
+checks as other graph edges.
 
 ### Great Lakes and St Lawrence connections
 
