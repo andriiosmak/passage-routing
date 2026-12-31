@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Bahia De Pertigalete", "aliases": [[-64.566667, 10.233333]], "notes": "Leave the Pertigalete loading area through the bay towards the Caribbean Sea.", "guide": [[-64.570026725, 10.244018392], [-64.559303, 10.26375], [-64.488130658, 10.41375]]},
     {
       "name": "Caripito",
       "aliases": [

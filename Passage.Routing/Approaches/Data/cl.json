@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Bahia San Vicente", "aliases": [[-73.166667, -36.733333]], "notes": "Clear the western side of San Vicente Bay.", "guide": [[-73.166667, -36.733333], [-73.19, -36.724], [-73.245, -36.72]]},
     {
       "name": "Puerto Montt",
       "aliases": [

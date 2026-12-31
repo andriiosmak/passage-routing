@@ -1087,3 +1087,29 @@ The Kinuura port guide passes east of the Chita Peninsula into Mikawa Bay
 and exits through Irago Strait. The guide supplies waypoints only.
 Water coverage does not establish vessel draft, lock availability or authorisation
 to enter a controlled channel.
+
+## Regional river bank extracts
+
+Water polygons are clipped from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. Source IDs use r for relations and w for ways. The Roslagen land extract uses the December 2026 split shoreline index.
+
+- water-uruguaymain-banks-osm.wkb.gz — r1101792, r3474227
+- water-pearlmain-banks-osm.wkb.gz — r65143, r6900827, r254018, r65090
+- water-neuse-banks-osm.wkb.gz — r1226077, r14991390
+- water-dvina-banks-osm.wkb.gz — r1620851, r1624816, r2837701
+- water-riga-banks-osm.wkb.gz — r1269377, r5657406, w84914188, w181603222
+- water-barrowriver-banks-osm.wkb.gz — r2311841, r3271896
+- water-columbiainner-banks-osm.wkb.gz — r104541, r104856, r23183726
+- water-jamesbend-banks-osm.wkb.gz — r11882587
+- water-jameslower-banks-osm.wkb.gz — r11556657, r11556658, r11882587, r8010561, r8010563, r8010564
+- water-columbiaouter-banks-osm.wkb.gz — r104856, r2794428, r4471031
+- water-willapa-banks-osm.wkb.gz — r11105873, r12202332, r129506, r3775070, r3775071, r4276422, w34155681, w142086878
+
+The German river entrance layer uses the support outlines at the main
+Gandersum opening from OpenStreetMap ways 483122722 and 483122723. The
+submerged rotating gate (way 483123709) is separate from these supports.
+The Leer bridge still requires independent clearance validation. Lower
+Saxony's DOP20 orthophotos were used for visual comparison only.
+The matching Ems land extract and water layer both retain the two supports.
+The Jann-Berghaus bridge pier outlines (ways 488633894 and 496525004)
+are about 47.3 m apart in this extract. The published opening width of
+56.60 m in EmsSchO 1.1.2 does not resolve the mapped obstruction.

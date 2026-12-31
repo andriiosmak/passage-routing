@@ -314,7 +314,12 @@ internal sealed class GlobalLandReference
                 if (minLon + shift > 180 || maxLon + shift < -180) continue;
                 var shiftedLine = shift == 0 ? line : AffineTransformation.TranslationInstance(shift, 0).Transform(line);
                 Geometry? shiftedBuffer = null;
-                foreach (var polygon in NearbyPolygons(connection, minLon + shift, maxLon + shift, minLat, maxLat, token))
+                // Long diagonal chords can enclose entire coastlines in their bounding box.
+                // Query overlapping padded sub-envelopes, then test each shape against the original chord.
+                var candidates = Math.Min(Math.Abs(delta), Math.Abs(end.Latitude - start.Latitude)) > 1
+                    ? ChordPolygons(connection.Value, shiftedLine, radiusLon, radiusLat, token)
+                    : NearbyPolygons(connection, minLon + shift, maxLon + shift, minLat, maxLat, token);
+                foreach (var polygon in candidates)
                 {
                     token.ThrowIfCancellationRequested();
                     if (shiftedBuffer is null && clearanceKilometers > 0)
@@ -454,13 +459,36 @@ internal sealed class GlobalLandReference
         return polygons.Where(polygon => polygon.EnvelopeInternal.Intersects(exactBounds));
     }
 
+    private IEnumerable<Geometry> ChordPolygons(
+        SqliteConnection connection, Geometry line, double paddingX, double paddingY, CancellationToken token
+    ) {
+        var first = line.Coordinate;
+        var last = line.Coordinates[^1];
+        var count = (int)Math.Ceiling(Math.Max(Math.Abs(last.X - first.X), Math.Abs(last.Y - first.Y)));
+        var seen = new HashSet<long>();
+        var x = first.X;
+        var y = first.Y;
+        for (var i = 1; i <= count; i++)
+        {
+            token.ThrowIfCancellationRequested();
+            var nextX = i == count ? last.X : first.X + (last.X - first.X) * i / count;
+            var nextY = i == count ? last.Y : first.Y + (last.Y - first.Y) * i / count;
+            foreach (var polygon in ReadPolygons(connection,
+                Math.Min(x, nextX) - paddingX, Math.Max(x, nextX) + paddingX,
+                Math.Min(y, nextY) - paddingY, Math.Max(y, nextY) + paddingY, token, seen))
+                yield return polygon;
+            x = nextX;
+            y = nextY;
+        }
+    }
+
     private IEnumerable<Geometry> ReadPolygons(
         SqliteConnection connection,
         double west,
         double east,
         double south,
         double north,
-        CancellationToken token
+        CancellationToken token, HashSet<long>? seen = null
     ) {
         using var command = connection.CreateCommand();
         command.CommandText = "SELECT s.id, s.shape_record FROM shape_bounds b JOIN shapes s ON s.id=b.id WHERE b.min_lon <= $maxLon AND b.max_lon >= $minLon AND b.min_lat <= $maxLat AND b.max_lat >= $minLat";
@@ -472,7 +500,7 @@ internal sealed class GlobalLandReference
         while (reader.Read())
         {
             token.ThrowIfCancellationRequested();
-            yield return ReadSearchPolygon(reader);
+            if (seen is null || seen.Add(reader.GetInt64(0))) yield return ReadSearchPolygon(reader);
         }
     }
 

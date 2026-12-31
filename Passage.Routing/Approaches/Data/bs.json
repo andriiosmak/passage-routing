@@ -1,0 +1,5 @@
+{
+  "ports": [
+    {"name": "Nassau", "aliases": [[-77.35, 25.083333]], "notes": "Leave the harbour westward before turning into deep water.", "guide": [[-77.35, 25.083333], [-77.355, 25.087333], [-77.35, 25.106], [-77.44, 25.16]]}
+  ]
+}

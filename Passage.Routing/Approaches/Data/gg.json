@@ -1,0 +1,5 @@
+{
+  "ports": [
+    {"name": "Saint Sampson", "aliases": [[-2.516667, 49.483333]], "notes": "Connect the harbour approaches east of Guernsey to the open channel.", "guide": [[-2.515721326, 49.475441042], [-2.51172133, 49.47144104], [-2.485, 49.483], [-2.473, 49.487], [-2.407, 49.483]]}
+  ]
+}

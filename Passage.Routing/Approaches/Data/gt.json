@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Puerto Quetzal", "aliases": [[-90.8, 13.916667]], "notes": "Follow the exposed roadstead south toward the Pacific.", "guide": [[-90.800017993, 13.914555745], [-90.8, 13.829]]},
     {
       "name": "Puerto Barrios",
       "notes": "Puerto Barrios: reach the cargo pier via the buoyed reach, then pass west of the shoal.",

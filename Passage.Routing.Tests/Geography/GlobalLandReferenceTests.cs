@@ -31,6 +31,20 @@ public sealed class GlobalLandReferenceTests
         Assert.True(GlobalLandReference.ReadPolygon(shape).Area > 0);
     }
 
+    [Xunit.Trait("Suite", "Geography")]
+    [Fact]
+    public void Long_chord_queries_count_boundary_islands_once_and_preserve_clearance()
+    {
+        using var index = TestIndex.Create([Rectangle(4.9, 4.9, 5.1, 5.1)]);
+        var search = new GlobalLandReference(index.Path).ForSearch();
+        var crossing = search.Inspect(new(0, 0), new(10, 10), 0);
+        var local = search.Inspect(new(4.5, 4.5), new(5.5, 5.5), 0);
+        Assert.Equal(GlobalLandReference.SegmentStatus.LandIntersection, crossing.Status);
+        Assert.Equal(local.LandOverlapKilometers, crossing.LandOverlapKilometers, 6);
+        Assert.Equal(GlobalLandReference.SegmentStatus.ClearanceDeficient,
+            search.Check(new(0.21, 0), new(10.21, 10), 2));
+    }
+
     [Xunit.Trait("Suite", "Exceptions")]
     [Fact]
     public void Malformed_shoreline_headers_and_counts_have_a_data_failure()

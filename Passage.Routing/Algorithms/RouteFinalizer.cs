@@ -79,8 +79,13 @@ internal sealed class RouteFinalizer(MaritimeNetwork network, bool requireGlobal
             var candidate = baseline;
             // Ordered edges belong only to this accepted baseline and its current clearance policy.
             var knownEdges = new Lazy<HashSet<(GeoPoint, GeoPoint)>>(() => DirectedEdges(baseline));
-            var global = enabled ? OpenSeaClearanceConfiguration.Reference?.ForSearch() : null;
             var requiresStrictWater = strict || inputs.Any(point => point.IsCoordinateEndpoint);
+            // Refinement and publication check the same shoreline for this request.
+            // Share decoded polygons and complete edge checks, never a partial search result.
+            var detour = enabled && OpenSeaClearanceConfiguration.Reference is { } shorelineIndex
+                ? new GlobalLandDetourRefiner(shorelineIndex, geography, coastline, requiresStrictWater)
+                : null;
+            var global = detour?.SearchIndex;
             var globalRefineMilliseconds = 0d;
             if (enabled && global is null)
             {
@@ -98,7 +103,7 @@ internal sealed class RouteFinalizer(MaritimeNetwork network, bool requireGlobal
             }
             else
             {
-                if (global is not null)
+                if (global is not null && detour is not null)
                 {
                     if (!points.SequenceEqual(baseline) &&
                         !IsGloballyLandClear(baseline, protectedLinks, global, token, terminalStops, verifiedFairwayLinks, includeProtectedTransitions: true))
@@ -123,7 +128,6 @@ internal sealed class RouteFinalizer(MaritimeNetwork network, bool requireGlobal
                         searchTime = TimeSpan.FromSeconds(18) - elapsed;
                     }
                     var globalRefineStarted = Stopwatch.GetTimestamp();
-                    var detour = new GlobalLandDetourRefiner(global, geography, coastline, requiresStrictWater);
                     candidate = detour.Refine(
                             candidate,
                             terminalStops ?? [],

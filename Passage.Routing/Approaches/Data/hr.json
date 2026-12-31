@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Rijeka Luka", "aliases": [[14.433333, 45.333333]], "notes": "Leave the Rijeka waterfront through the open harbour entrance into Kvarner Bay.", "guide": [[14.432708583, 45.323255874], [14.42075, 45.238]]},
     {
       "name": "Ploče",
       "aliases": [

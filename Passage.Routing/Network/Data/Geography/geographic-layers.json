@@ -2,6 +2,251 @@
   "baseLand": "Passage.Routing.Coastline",
   "landReplacements": [
     {
+      "description": "Detailed coastline and islands of the northern Roslagen archipelago and the approach to Hallstavik.",
+      "bounds": [18.514, 60.034, 18.984, 60.244],
+      "resource": "Passage.Routing.RoslagenShore"
+    },
+    {
+      "description": "Columbia and Willamette riverbanks and islands from Portland to the lower Columbia.",
+      "bounds": [-122.96, 45.535, -122.61, 46.104],
+      "resource": "Passage.Routing.ColumbiaInnerShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Ouistreham.",
+      "bounds": [-0.26777, 49.2601, -0.2243, 49.316],
+      "resource": "Passage.Routing.OuistrehamShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Caution.",
+      "bounds": [-127.93196, 50.45556, -127.54086, 50.58092],
+      "resource": "Passage.Routing.CautionShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Dvina.",
+      "bounds": [40.06138, 64.51173, 40.53966, 64.82282],
+      "resource": "Passage.Routing.DvinaShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Mezen.",
+      "bounds": [44.05247, 65.81534, 44.20133, 65.98632],
+      "resource": "Passage.Routing.MezenShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Newburyport.",
+      "bounds": [-70.88816, 42.79545, -70.7961, 42.83715],
+      "resource": "Passage.Routing.NewburyportShore"
+    },
+    {
+      "description": "Detailed coastline and islands at JamesHead.",
+      "bounds": [-77.43887, 37.35848, -77.3384, 37.53029],
+      "resource": "Passage.Routing.JamesHeadShore"
+    },
+    {
+      "description": "Detailed coastline and islands at JamesBend.",
+      "bounds": [-77.28633, 37.23779, -76.95972, 37.3644],
+      "resource": "Passage.Routing.JamesBendShore"
+    },
+    {
+      "description": "Detailed coastline and islands at JamesLower.",
+      "bounds": [-76.79271, 37.17529, -76.63023, 37.23675],
+      "resource": "Passage.Routing.JamesLowerShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Terengganu.",
+      "bounds": [103.11741, 5.32182, 103.17288, 5.36279],
+      "resource": "Passage.Routing.TerengganuShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Riga.",
+      "bounds": [23.9903, 56.94031, 24.11025, 57.08713],
+      "resource": "Passage.Routing.RigaShore"
+    },
+    {
+      "description": "Detailed coastline and islands at SaintLouis.",
+      "bounds": [4.7941, 43.3672, 4.87375, 43.40727],
+      "resource": "Passage.Routing.SaintLouisShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Isabela.",
+      "bounds": [-75.51298, 20.70402, -75.45201, 20.76099],
+      "resource": "Passage.Routing.IsabelaShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Sarpsborg.",
+      "bounds": [10.92723, 59.04782, 11.118, 59.28849],
+      "resource": "Passage.Routing.SarpsborgShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Limerick.",
+      "bounds": [-8.72517, 52.63511, -8.629, 52.68829],
+      "resource": "Passage.Routing.LimerickShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Weser.",
+      "bounds": [8.46386, 53.08762, 8.777, 53.54675],
+      "resource": "Passage.Routing.WeserShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Leith.",
+      "bounds": [-3.20197, 55.96802, -3.15951, 56.00817],
+      "resource": "Passage.Routing.LeithShore"
+    },
+    {
+      "description": "Detailed coastline and islands at UruguayDelta.",
+      "bounds": [-58.45482, -34.23158, -58.16413, -33.78921],
+      "resource": "Passage.Routing.UruguayDeltaShore"
+    },
+    {
+      "description": "Detailed coastline and islands at UruguayRiver.",
+      "bounds": [-58.39867, -33.14706, -58.08183, -32.18555],
+      "resource": "Passage.Routing.UruguayRiverShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Swinoujscie.",
+      "bounds": [14.25084, 53.89406, 14.30059, 53.96067],
+      "resource": "Passage.Routing.SwinoujscieShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Augusta.",
+      "bounds": [-69.78647, 44.16989, -69.73514, 44.24679],
+      "resource": "Passage.Routing.AugustaShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Kennebec.",
+      "bounds": [-69.8498, 43.834, -69.76393, 44.10923],
+      "resource": "Passage.Routing.KennebecShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Sabine.",
+      "bounds": [-93.88402, 29.70143, -93.84516, 29.73991],
+      "resource": "Passage.Routing.SabineShore"
+    },
+    {
+      "description": "Detailed coastline and islands at BarrowRiver.",
+      "bounds": [-7.03561, 52.21997, -6.93101, 52.41199],
+      "resource": "Passage.Routing.BarrowRiverShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Salsbruket.",
+      "bounds": [11.70614, 64.77214, 11.87828, 64.81578],
+      "resource": "Passage.Routing.SalsbruketShore"
+    },
+    {
+      "description": "Detailed coastline and islands at PearlMain.",
+      "bounds": [113.21638, 23.0125, 113.534, 23.12912],
+      "resource": "Passage.Routing.PearlMainShore"
+    },
+    {
+      "description": "Detailed coastline and islands at PearlLower.",
+      "bounds": [113.55051, 22.77652, 113.64048, 22.87248],
+      "resource": "Passage.Routing.PearlLowerShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Legue.",
+      "bounds": [-2.75993, 48.5068, -2.69576, 48.5545],
+      "resource": "Passage.Routing.LegueShore"
+    },
+    {
+      "description": "Detailed coastline and islands at RichardsBay.",
+      "bounds": [32.02573, -28.83277, 32.11783, -28.77681],
+      "resource": "Passage.Routing.RichardsBayShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Foyle.",
+      "bounds": [-7.33621, 54.98177, -7.25984, 55.05158],
+      "resource": "Passage.Routing.FoyleShore"
+    },
+    {
+      "description": "Detailed coastline and islands at ColumbiaOuter.",
+      "bounds": [-124.25, 46.06, -122.62, 46.32],
+      "resource": "Passage.Routing.ColumbiaOuterShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Willapa.",
+      "bounds": [-124.21, 46.42, -123.67, 46.83],
+      "resource": "Passage.Routing.WillapaShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Neuse.",
+      "bounds": [-77.15, 34.8, -76.33, 35.63],
+      "resource": "Passage.Routing.NeuseShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Pamlico.",
+      "bounds": [-76.34, 34.6, -75.44, 35.75],
+      "resource": "Passage.Routing.PamlicoShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Tamar.",
+      "bounds": [146.6, -41.28, 147.09, -40.95],
+      "resource": "Passage.Routing.TamarShore"
+    },
+    {
+      "description": "Detailed coastline and islands at SantaLucia.",
+      "bounds": [-84.21, 22.58, -83.84, 22.94],
+      "resource": "Passage.Routing.SantaLuciaShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Kodiak.",
+      "bounds": [-152.52, 57.63, -152.23, 57.87],
+      "resource": "Passage.Routing.KodiakShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Castine.",
+      "bounds": [-68.96, 44.19, -68.65, 44.46],
+      "resource": "Passage.Routing.CastineShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Hernosand.",
+      "bounds": [17.75, 62.43, 18.3, 62.77],
+      "resource": "Passage.Routing.HernosandShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Kvalsund.",
+      "bounds": [23.4, 70.28, 24.4, 70.85],
+      "resource": "Passage.Routing.KvalsundShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Scapa.",
+      "bounds": [-3.34, 58.69, -2.77, 59.08],
+      "resource": "Passage.Routing.ScapaShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Talcahuano.",
+      "bounds": [-73.26, -36.83, -73.08, -36.57],
+      "resource": "Passage.Routing.TalcahuanoShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Nassau.",
+      "bounds": [-77.57, 24.99, -77.21, 25.22],
+      "resource": "Passage.Routing.NassauShore"
+    },
+    {
+      "description": "Detailed coastline and islands at StSampson.",
+      "bounds": [-2.63, 49.39, -2.35, 49.58],
+      "resource": "Passage.Routing.StSampsonShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Skudeneshavn.",
+      "bounds": [5.05, 59.01, 5.4, 59.22],
+      "resource": "Passage.Routing.SkudeneshavnShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Frederiksted.",
+      "bounds": [-64.99, 17.56, -64.58, 17.87],
+      "resource": "Passage.Routing.FrederikstedShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Quetzal.",
+      "bounds": [-90.98, 13.66, -90.65, 14.01],
+      "resource": "Passage.Routing.QuetzalShore"
+    },
+    {
+      "description": "Detailed coastline and islands at Harstad.",
+      "bounds": [16.2, 68.52, 16.86, 69.06],
+      "resource": "Passage.Routing.HarstadShore"
+    },
+    {
       "description": "Detailed coastline and islands at MalaccaStrait.",
       "bounds": [102.17, 1.16, 102.24, 1.37],
       "resource": "Passage.Routing.MalaccaStraitShore"
@@ -706,8 +951,31 @@
   "portLand": [
     "Passage.Routing.AuditedPortLand"
   ],
-  "riverPolygons": ["Passage.Routing.ThailandWater", "Passage.Routing.UnitedStatesHarbourChannelsEstuaryWater", "Passage.Routing.RussianHarbourChannelsEstuaryWater", "Passage.Routing.NigerianHarbourChannelsEstuaryWater", "Passage.Routing.CanadianHarbourChannelsEstuaryWater", "Passage.Routing.BritishHarbourChannelsEstuaryWater", "Passage.Routing.FinnishHarbourChannelsEstuaryWater", "Passage.Routing.SwedishHarbourChannelsEstuaryWater", "Passage.Routing.DanishHarbourChannelsEstuaryWater", "Passage.Routing.IndonesianHarbourChannelsEstuaryWater", "Passage.Routing.NorwegianHarbourChannelsEstuaryWater", "Passage.Routing.FrenchRiverEntrancesEstuaryWater", "Passage.Routing.GermanRiverEntrancesEstuaryWater", "Passage.Routing.MalaysianRiverMouthsEstuaryWater", "Passage.Routing.DutchHarbourChannelsEstuaryWater", "Passage.Routing.ChineseRiverEntrancesEstuaryWater", "Passage.Routing.BrazilianRiverChannelsEstuaryWater", "Passage.Routing.JapaneseHarbourBasinsEstuaryWater", "Passage.Routing.RomanianWaterwaysEstuaryWater", "Passage.Routing.IndianEstuariesEstuaryWater", "Passage.Routing.MexicanHarboursEstuaryWater", "Passage.Routing.SpanishHarboursEstuaryWater", "Passage.Routing.OrinocoSanJuanEstuaryWater", "Passage.Routing.IrishEstuariesEstuaryWater", "Passage.Routing.ChileanHarboursEstuaryWater", "Passage.Routing.BelgianCanalsEstuaryWater", "Passage.Routing.CubanBaysEstuaryWater", "Passage.Routing.SofalaAndZambeziaEstuaryWater", "Passage.Routing.PortugueseEntrancesEstuaryWater", "Passage.Routing.PatheinAndYangonEstuaryWater", "Passage.Routing.TaedongLockEstuaryWater", "Passage.Routing.ElOroAndEsteroSaladoEstuaryWater", "Passage.Routing.ShattAndKhorZubairEstuaryWater", "Passage.Routing.RashidAndUmmAnNarEstuaryWater", "Passage.Routing.TrangAndPrachuapEstuaryWater", "Passage.Routing.AgusanAndIloiloEstuaryWater", "Passage.Routing.MessolonghiAndTsingeliEstuaryWater", "Passage.Routing.BluefieldsEstuaryWater", "Passage.Routing.MuniAndMalaboEstuaryWater", "Passage.Routing.IcelandHarboursEstuaryWater", "Passage.Routing.PapuaNewGuineaBasinsEstuaryWater", "Passage.Routing.TaiwanHarboursEstuaryWater", "Passage.Routing.AdriaticBasinsEstuaryWater", "Passage.Routing.LowerCongoEstuaryWater", "Passage.Routing.ParanaTerminalsEstuaryWater", "Passage.Routing.UruguayRiverEstuaryWater", "Passage.Routing.CotticaEstuaryWater", "Passage.Routing.UpperAmazonEstuaryWater", "Passage.Routing.ParaguayParanaEstuaryWater", "Passage.Routing.MaRiverEstuaryWater", "Passage.Routing.PedregalEstuaryWater", "Passage.Routing.OderEstuaryWater", "Passage.Routing.SaloumEstuaryWater", "Passage.Routing.DemeraraEstuaryWater", "Passage.Routing.CacheuEstuaryWater", "Passage.Routing.WouriEstuaryWater", "Passage.Routing.BruneiHarbourWater", "Passage.Routing.QasimHarbourWater", "Passage.Routing.MahuryHarbourWater", "Passage.Routing.PaamiutHarbourWater", "Passage.Routing.SorvagurHarbourWater", "Passage.Routing.OwendoEstuaryWater", "Passage.Routing.BanjulEstuaryWater", "Passage.Routing.SouthAmericanEstuaryWater", "Passage.Routing.NorthAmericanInlandWater", "Passage.Routing.GreatLakesWater", "Passage.Routing.CorinthCanalWater", "Passage.Routing.LacSaintPierreWater", "Passage.Routing.CargoHarbourWater", "Passage.Routing.VolgaTransitWater", "Passage.Routing.ParanaTransitWater", "Passage.Routing.DbsTransitWater", "Passage.Routing.GhentTransitWater", "Passage.Routing.WellandTransitWater", "Passage.Routing.AmazonTransitWater", "Passage.Routing.RhineTransitWater", "Passage.Routing.YangtzeTransitWater", "Passage.Routing.DanubeTransitWater", "Passage.Routing.HoustonApproachWater", "Passage.Routing.ThamesWater", "Passage.Routing.AuditedRiverWater", "Passage.Routing.SeineWater", "Passage.Routing.AmazonEstuaryWater", "Passage.Routing.SydneyHydroWater", "Passage.Routing.BritishApproachWater", "Passage.Routing.KielCanalWater", "Passage.Routing.SuezCanalWater", "Passage.Routing.PanamaCanalWater", "Passage.Routing.KarnaphuliWater", "Passage.Routing.RiverMouthWater", "Passage.Routing.RiverDeltaWater", "Passage.Routing.MinjiangWater", "Passage.Routing.JinjiangWater", "Passage.Routing.HuonWater", "Passage.Routing.DniesterWater", "Passage.Routing.NewZealandApproachWater", "Passage.Routing.PasurWater", "Passage.Routing.JacksonvilleApproachWater", "Passage.Routing.UkraineCoastalWater", "Passage.Routing.UkraineRiverWater", "Passage.Routing.MappedEstuaryWater"],
+  "riverPolygons": [
+    "Passage.Routing.WillapaBanksWater",
+    "Passage.Routing.ColumbiaOuterBanksWater",
+    "Passage.Routing.JamesLowerBanksWater",
+    "Passage.Routing.JamesBendBanksWater",
+    "Passage.Routing.ColumbiaInnerBanksWater",
+    "Passage.Routing.BarrowRiverBanksWater",
+    "Passage.Routing.RigaBanksWater",
+    "Passage.Routing.DvinaBanksWater",
+    "Passage.Routing.NeuseBanksWater",
+    "Passage.Routing.PearlMainBanksWater",
+    "Passage.Routing.UruguayMainBanksWater",
+    "Passage.Routing.ThailandWater", "Passage.Routing.UnitedStatesHarbourChannelsEstuaryWater", "Passage.Routing.RussianHarbourChannelsEstuaryWater", "Passage.Routing.NigerianHarbourChannelsEstuaryWater", "Passage.Routing.CanadianHarbourChannelsEstuaryWater", "Passage.Routing.BritishHarbourChannelsEstuaryWater", "Passage.Routing.FinnishHarbourChannelsEstuaryWater", "Passage.Routing.SwedishHarbourChannelsEstuaryWater", "Passage.Routing.DanishHarbourChannelsEstuaryWater", "Passage.Routing.IndonesianHarbourChannelsEstuaryWater", "Passage.Routing.NorwegianHarbourChannelsEstuaryWater", "Passage.Routing.FrenchRiverEntrancesEstuaryWater", "Passage.Routing.GermanRiverEntrancesEstuaryWater", "Passage.Routing.MalaysianRiverMouthsEstuaryWater", "Passage.Routing.DutchHarbourChannelsEstuaryWater", "Passage.Routing.ChineseRiverEntrancesEstuaryWater", "Passage.Routing.BrazilianRiverChannelsEstuaryWater", "Passage.Routing.JapaneseHarbourBasinsEstuaryWater", "Passage.Routing.RomanianWaterwaysEstuaryWater", "Passage.Routing.IndianEstuariesEstuaryWater", "Passage.Routing.MexicanHarboursEstuaryWater", "Passage.Routing.SpanishHarboursEstuaryWater", "Passage.Routing.OrinocoSanJuanEstuaryWater", "Passage.Routing.IrishEstuariesEstuaryWater", "Passage.Routing.ChileanHarboursEstuaryWater", "Passage.Routing.BelgianCanalsEstuaryWater", "Passage.Routing.CubanBaysEstuaryWater", "Passage.Routing.SofalaAndZambeziaEstuaryWater", "Passage.Routing.PortugueseEntrancesEstuaryWater", "Passage.Routing.PatheinAndYangonEstuaryWater", "Passage.Routing.TaedongLockEstuaryWater", "Passage.Routing.ElOroAndEsteroSaladoEstuaryWater", "Passage.Routing.ShattAndKhorZubairEstuaryWater", "Passage.Routing.RashidAndUmmAnNarEstuaryWater", "Passage.Routing.TrangAndPrachuapEstuaryWater", "Passage.Routing.AgusanAndIloiloEstuaryWater", "Passage.Routing.MessolonghiAndTsingeliEstuaryWater", "Passage.Routing.BluefieldsEstuaryWater", "Passage.Routing.MuniAndMalaboEstuaryWater", "Passage.Routing.IcelandHarboursEstuaryWater", "Passage.Routing.PapuaNewGuineaBasinsEstuaryWater", "Passage.Routing.TaiwanHarboursEstuaryWater", "Passage.Routing.AdriaticBasinsEstuaryWater", "Passage.Routing.LowerCongoEstuaryWater", "Passage.Routing.ParanaTerminalsEstuaryWater", "Passage.Routing.UruguayRiverEstuaryWater", "Passage.Routing.CotticaEstuaryWater", "Passage.Routing.UpperAmazonEstuaryWater", "Passage.Routing.ParaguayParanaEstuaryWater", "Passage.Routing.MaRiverEstuaryWater", "Passage.Routing.PedregalEstuaryWater", "Passage.Routing.OderEstuaryWater", "Passage.Routing.SaloumEstuaryWater", "Passage.Routing.DemeraraEstuaryWater", "Passage.Routing.CacheuEstuaryWater", "Passage.Routing.WouriEstuaryWater", "Passage.Routing.BruneiHarbourWater", "Passage.Routing.QasimHarbourWater", "Passage.Routing.MahuryHarbourWater", "Passage.Routing.PaamiutHarbourWater", "Passage.Routing.SorvagurHarbourWater", "Passage.Routing.OwendoEstuaryWater", "Passage.Routing.BanjulEstuaryWater", "Passage.Routing.SouthAmericanEstuaryWater", "Passage.Routing.NorthAmericanInlandWater", "Passage.Routing.GreatLakesWater", "Passage.Routing.CorinthCanalWater", "Passage.Routing.LacSaintPierreWater", "Passage.Routing.CargoHarbourWater", "Passage.Routing.VolgaTransitWater", "Passage.Routing.ParanaTransitWater", "Passage.Routing.DbsTransitWater", "Passage.Routing.GhentTransitWater", "Passage.Routing.WellandTransitWater", "Passage.Routing.AmazonTransitWater", "Passage.Routing.RhineTransitWater", "Passage.Routing.YangtzeTransitWater", "Passage.Routing.DanubeTransitWater", "Passage.Routing.HoustonApproachWater", "Passage.Routing.ThamesWater", "Passage.Routing.AuditedRiverWater", "Passage.Routing.SeineWater", "Passage.Routing.AmazonEstuaryWater", "Passage.Routing.SydneyHydroWater", "Passage.Routing.BritishApproachWater", "Passage.Routing.KielCanalWater", "Passage.Routing.SuezCanalWater", "Passage.Routing.PanamaCanalWater", "Passage.Routing.KarnaphuliWater", "Passage.Routing.RiverMouthWater", "Passage.Routing.RiverDeltaWater", "Passage.Routing.MinjiangWater", "Passage.Routing.JinjiangWater", "Passage.Routing.HuonWater", "Passage.Routing.DniesterWater", "Passage.Routing.NewZealandApproachWater", "Passage.Routing.PasurWater", "Passage.Routing.JacksonvilleApproachWater", "Passage.Routing.UkraineCoastalWater", "Passage.Routing.UkraineRiverWater", "Passage.Routing.MappedEstuaryWater"],
   "mappedWater": [
+    "Passage.Routing.WillapaBanksWater",
+    "Passage.Routing.ColumbiaOuterBanksWater",
+    "Passage.Routing.JamesLowerBanksWater",
+    "Passage.Routing.JamesBendBanksWater",
+    "Passage.Routing.ColumbiaInnerBanksWater",
+    "Passage.Routing.BarrowRiverBanksWater",
+    "Passage.Routing.RigaBanksWater",
+    "Passage.Routing.DvinaBanksWater",
+    "Passage.Routing.NeuseBanksWater",
+    "Passage.Routing.PearlMainBanksWater",
+    "Passage.Routing.UruguayMainBanksWater",
     "Passage.Routing.UnitedStatesHarbourChannelsEstuaryWater",
     "Passage.Routing.RussianHarbourChannelsEstuaryWater",
     "Passage.Routing.NigerianHarbourChannelsEstuaryWater",

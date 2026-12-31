@@ -228,6 +228,9 @@
     ]
   }],
   "ports": [
+    {"name": "Plockton", "aliases": [[-5.65, 57.333333]], "notes": "Follow the Plockton harbour entrance and Loch Carron fairway past the islands.", "guide": [[-5.642832895, 57.338160937], [-5.64175, 57.3395], [-5.64175, 57.3495], [-5.664862409, 57.352], [-5.72033219, 57.3245], [-5.743444599, 57.2895]]},
+    {"name": "Fowey Harbour", "aliases": [[-4.633333, 50.333333]], "notes": "Follow the Fowey entrance between the headlands to the English Channel.", "guide": [[-4.638754821, 50.324464345], [-4.645886587, 50.325787584], [-4.6465625, 50.3076875]]},
+    {"name": "Scapa Bay", "aliases": [[-2.983333, 58.95]], "notes": "Leave Scapa Flow by the southern entrance.", "guide": [[-2.983333, 58.95], [-2.989, 58.91], [-3.081, 58.81], [-3.125, 58.81], [-3.132670576, 58.812865036], [-3.11, 58.71]]},
     {"name": "Barrow In Furness", "aliases": [[-3.233333, 54.116667], [-3.21442, 54.09761]], "notes": "From the Barrow waterfront follow Walney Channel south past the harbour entrance into Morecambe Bay.", "guide": [[-3.21442, 54.09761], [-3.1015873, 54.0119486], [-3.311, 54.036]]},
     {"name": "Blyth", "aliases": [[-1.5, 55.116667], [-1.492, 55.119]], "notes": "Follow the Blyth quays to the entrance between the outer piers and continue east to the North Sea.", "guide": [[-1.492, 55.119], [-1.4882332, 55.1165375], [-1.4878604, 55.106661], [-1.439, 55.121]]},
     {"name": "Boston", "aliases": [[-0.0166669999999, 52.966667], [-0.0106477, 52.9670975]], "notes": "From Boston docks follow the tidal Haven southeast past the training banks into the Wash.", "guide": [[-0.0106477, 52.9670975], [-0.0093133, 52.9667022], [0.0041351, 52.9556366], [0.0147384, 52.9476926], [0.024463, 52.9393514], [0.0329173, 52.9369463], [0.0415557, 52.9332316], [0.0499972, 52.9311972], [0.0622778, 52.9304208], [0.0759167, 52.9321899], [0.135, 52.925]]},
@@ -244,8 +247,8 @@
     {"name": "Howdendyke", "aliases": [[-0.883333, 53.733333], [-0.8676, 53.72654]], "notes": "Leave Howdendyke from the tidal quay, pass Goole and follow the Ouse to the Humber.", "waterway": "ouse-humber", "waterwayStart": 0},
     {"name": "Kingston Upon Hull", "aliases": [[-0.283333, 53.75], [-0.2876, 53.7418]], "notes": "Leave the Hull waterfront into the Humber and continue downstream around the north bank.", "waterway": "ouse-humber", "waterwayStart": 25, "branch": [[-0.2876, 53.7418], [-0.2223449, 53.6826843]]},
     {"name": "Lochboisdale", "aliases": [[-7.3, 57.15], [-7.304, 57.151]], "notes": "Leave Lochboisdale by the exit between the islands into the Minch.", "waterway": "minch", "waterwayStart": 11, "branch": [[-7.304, 57.151], [-7.2961131, 57.1522842], [-7.276347, 57.146285], [-7.1831251, 57.1343273], [-7.112, 57.15]]},
-    {"name": "Londonderry", "aliases": [[-7.316667, 55], [-7.3154537, 54.9997622]], "notes": "Pass north from the Derry city quays along the River Foyle past Lisahally and out into Lough Foyle.", "guide": [[-7.3154537, 54.9997622], [-7.3182131, 55.0026416], [-7.3033638, 55.0097428], [-7.2778311, 55.0335899], [-7.2593666, 55.0456452], [-7.2514546, 55.0456697], [-7.154, 55.122]]},
-    {"name": "Leith", "aliases": [[-3.183333, 55.983333], [-3.179, 55.986]], "notes": "From Leith use the entrance past the breakwaters into the Firth of Forth.", "waterway": "forth", "waterwayStart": 0},
+    {"name": "Londonderry", "aliases": [[-7.316667, 55], [-7.3154537, 54.9997622]], "notes": "Commercial berth at Lisahally on the River Foyle. Follow the marked channel through Lough Foyle. The old city quays lie upstream of the terminal.", "guide": [[-7.2593666, 55.0456452], [-7.2514546, 55.0456697], [-7.154, 55.122]]},
+    {"name": "Leith", "aliases": [[-3.183333, 55.983333], [-3.179, 55.986]], "notes": "From Leith use the entrance past the breakwaters into the Firth of Forth.", "waterway": "forth", "waterwayStart": 4, "branch": [[-3.184572889, 55.989909157], [-3.1839754, 55.9901705]]},
     {"name": "Lossiemouth", "aliases": [[-3.283333, 57.716667], [-3.2821, 57.718]], "notes": "Leave Lossiemouth through the harbour entrance and continue north into the Moray Firth.", "guide": [[-3.2821, 57.718], [-3.2820699, 57.7187357], [-3.2817358, 57.7188978], [-3.2810443, 57.7193846], [-3.2794913, 57.7198072], [-3.2528286, 57.7463633], [-3.25, 57.768]]},
     {"name": "Montrose", "aliases": [[-2.466667, 56.7], [-2.4642, 56.7021]], "notes": "From Montrose harbour pass the river entrance and follow the sound to the North Sea.", "guide": [[-2.4642, 56.7021], [-2.3928353, 56.7049024], [-2.373, 56.7]]},
     {"name": "Perth", "aliases": [[-3.45, 56.4], [-3.4249, 56.38629]], "notes": "From the southern Perth docks follow the Tay past Newburgh and through the estuary toward Dundee.", "waterway": "tay", "waterwayStart": 0},
@@ -276,14 +279,42 @@
       "notes": "Tidal Colne approach via Wivenhoe and Brightlingsea. OSM way 145920552. Retain the former directory pin as a legacy reference.",
       "aliases": [[0.916667, 51.883333], [0.9341916, 51.8772013]],
       "guide": [
-        [0.9749159, 51.8483376],
-        [0.9801307, 51.8457466],
-        [0.984026, 51.8206728],
-        [1.00966, 51.8007335],
-        [1.01025, 51.7955],
-        [1.043, 51.731],
-        [1.042, 51.657],
-        [0.96174321, 51.6055]
+        [
+          0.9749159,
+          51.8483376
+        ],
+        [
+          0.978551567,
+          51.846182792
+        ],
+        [
+          0.979403188,
+          51.845446292
+        ],
+        [
+          0.984026,
+          51.8206728
+        ],
+        [
+          1.00966,
+          51.8007335
+        ],
+        [
+          1.01025,
+          51.7955
+        ],
+        [
+          1.043,
+          51.731
+        ],
+        [
+          1.042,
+          51.657
+        ],
+        [
+          0.96174321,
+          51.6055
+        ]
       ]
     },
     {
