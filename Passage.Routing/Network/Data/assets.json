@@ -839,6 +839,10 @@
     "sha256": "e66cea40b7394765515ab00ceccc7548e6e6f4c80cd70d55b3939bc52017ab2c",
     "bytes": 19497
   },
+  "Network/Data/Geography/Water/water-corinth-canal-osm.wkb.gz": {
+    "sha256": "983e2ba631fa167e35c952aa2baaff3ac65972009f2cc17007010030ed0fec58",
+    "bytes": 7106
+  },
   "Network/Data/Geography/Water/water-cottica-estuary-osm.wkb.gz": {
     "sha256": "11a4d45c1f321cfcfff40b80b3c5fe3eb75f80592cad9ff249b8f2598ddef26b",
     "bytes": 178022
@@ -1236,8 +1240,8 @@
     "bytes": 14990
   },
   "Network/Data/Geography/geographic-layers.json": {
-    "sha256": "df9625f6d97beea1ac9e2d3a4612dd249c89c1db8dc2dde9e1cc3cdc2fac4a31",
-    "bytes": 29535
+    "sha256": "363601112df63950027395cd1da6677baca739515f4023c26b289608185b8a82",
+    "bytes": 29591
   },
   "Network/Data/Graph/axis-danube-black-sea.geojson": {
     "sha256": "61c3c5d836292907fd27a502cc0d05d1cb43b76a7ca5e3b7c620ee25bce9d0c9",
@@ -1272,8 +1276,8 @@
     "bytes": 5203
   },
   "Network/Data/Graph/network-corrections.json": {
-    "sha256": "0eb0876a6f8614bf24e88a5bed9a153540db422641088df25da14152630d6254",
-    "bytes": 58525
+    "sha256": "bf25d07152f18f8bc4e996fe1f0fc5761aa09fa6c5ddc7ce5526acfdb7072cc8",
+    "bytes": 60659
   },
   "Network/Data/Graph/port-coordinates.json": {
     "sha256": "0c5e5b619c21958065d9cc5c455e753adb3303d9d1b06bc2b0f81b3e053f8838",

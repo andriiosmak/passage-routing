@@ -43,7 +43,8 @@ public sealed class MaritimeNetworkTests(ITestOutputHelper output)
         // Relocating the two Pohnpei junctions preserves the line and point counts.
         // Remove the Menai Strait shortcut through Anglesey.
         // The Lake Superior offshore connection joins the Keweenaw approach to the trunk.
-        Assert.Equal(72538, network.Lines.Count);
+        // Two obsolete island crossings give way to three open-water connections.
+        Assert.Equal(72539, network.Lines.Count);
         // The Cape Cod Canal, St Lawrence and New York connections add 67 points.
         // The Jiuduansha tidal-flat correction adds five points to the Yangtze edge.
         // The mapped Panama Canal alignment adds 30 vertices while retaining both junctions.
@@ -52,7 +53,8 @@ public sealed class MaritimeNetworkTests(ITestOutputHelper output)
         // The Mauritius link adds three vertices and the Taiwan link adds eight.
         // The removed shortcut had three points including its two shared junctions.
         // Great Lakes and St Lawrence junction and channel revisions add 60 net points.
-        Assert.Equal(153086, network.Lines.Sum(line => line.Points.Count));
+        // Offshore connections and the Corinth Canal alignment add 23 net points.
+        Assert.Equal(153109, network.Lines.Sum(line => line.Points.Count));
         Assert.True(network.Coordinates.Count > 30_000);
         Assert.Contains(network.Coordinates, p => p.Longitude > 180);
         Assert.Contains(network.Lines, line => line.Passage == "northwest");

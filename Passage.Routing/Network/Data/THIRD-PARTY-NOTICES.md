@@ -403,3 +403,12 @@ The Kinuura guide was checked against the split OSM coastline and the
 [Geospatial Information Authority of Japan vector map](https://maps.gsi.go.jp/development/ichiran.html)
 (`experimental_bvmap`, zoom 13, waterarea). The GSI tiles are verification
 evidence and are not embedded in the library.
+
+## Corinth Canal
+
+`water-corinth-canal-osm.wkb.gz` and the canal alignment derive from
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The alignment uses
+way 165079335. The bank polygon joins ways 436023101, 130061177, 436023099,
+436023098, 393924014, 863200209, 863200210 and 436023100, with entrance
+shorelines from 128639932 and 8897100. Keep this attribution with the data.

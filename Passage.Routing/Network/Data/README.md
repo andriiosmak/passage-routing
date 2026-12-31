@@ -430,8 +430,9 @@ distance, and **not verified navigable approaches**. Mapped water is used to fin
 nearby water anchor; selected coordinates already on water remain exact.
 
 The fallback mask retains corridors only for network passages explicitly named
-Suez, Panama, Kiel and Corinth, because historical global polygons omit those
-channels. These
+Suez, Panama and Kiel, because historical global polygons omit those
+channels. Corinth uses mapped banks and the canal axis in place of the coarse
+network chord. These
 exceptions are not a chart-level validation of canal banks. No draught, bridge,
 lock, tide, traffic, obstruction or current closure model is implemented. Incomplete
 shore data or the bounded search can return unavailable rather than an unchecked
@@ -1038,6 +1039,13 @@ Regenerate the embedded geometry from the repository root with Shapely 2.
 PYTHONPATH=Tools/maritime-routing-data python3 -c 'from pathlib import Path; from polygon_export import export_polygons; export_polygons(Path("Tools/maritime-routing-data/regions/mapped-estuaries.geojson"), Path("Passage.Routing/Network/Data/Geography/Water/water-mapped-estuaries.wkb.gz"))'
 python3 -O Passage.Routing/Network/Data/verify-assets.py
 ```
+
+### Ocean connections
+
+The graph connects Cumberland Sound to Davis Strait, passes north of the
+Abacos and provides an offshore alternative around Vikna. The Corinth Canal
+water polygon follows both mapped banks and joins the sea at the entrances.
+These connections use the same shoreline checks as other graph edges.
 
 ### Great Lakes and St Lawrence connections
 

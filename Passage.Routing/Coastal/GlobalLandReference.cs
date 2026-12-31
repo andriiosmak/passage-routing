@@ -2,6 +2,7 @@ using Microsoft.Data.Sqlite;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Prepared;
 using NetTopologySuite.Geometries.Utilities;
+using NetTopologySuite.Index.Strtree;
 using NetTopologySuite.Operation.Union;
 using Passage.Routing.Contracts;
 using Passage.Routing.Geography;
@@ -199,16 +200,23 @@ internal sealed class GlobalLandReference
         return clear;
     }
 
-    private static readonly Lazy<IPreparedGeometry[]> RiverWater = new(
-        () => CoastalData.ReadRiverPolygons().Select(PreparedGeometryFactory.Prepare).ToArray()
-    );
+    private static readonly Lazy<STRtree<IPreparedGeometry>> RiverWater = new(() =>
+    {
+        var index = new STRtree<IPreparedGeometry>();
+        foreach (var polygon in CoastalData.ReadRiverPolygons())
+        {
+            index.Insert(polygon.EnvelopeInternal, PreparedGeometryFactory.Prepare(polygon));
+        }
+        index.Build();
+        return index;
+    });
 
     private static bool CoveredByRiverWater(Geometry land, Geometry line)
     {
         Geometry? remaining = null;
-        foreach (var water in RiverWater.Value)
+        foreach (var water in RiverWater.Value.Query(line.EnvelopeInternal))
         {
-            if (!water.Geometry.EnvelopeInternal.Intersects(line.EnvelopeInternal)) continue;
+            if (!water.Intersects(line)) continue;
             // A river mouth can touch the coastline at a single mapped boundary point.
             // Check that point against the original polygon before clipping the line.
             if (water.Covers(remaining ?? line)) return true;

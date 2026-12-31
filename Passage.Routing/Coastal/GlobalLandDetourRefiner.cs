@@ -294,7 +294,14 @@ internal sealed class GlobalLandDetourRefiner(
         // All optional searches share the cutoff. Otherwise a timed-out crossing can
         // hand the time reserved for final straightening to the next coastal search.
         using var clearanceBudget = CancellationTokenSource.CreateLinkedTokenSource(budget.Token);
-        var clearanceTime = workTime - Stopwatch.GetElapsedTime(started) - TimeSpan.FromMilliseconds(400);
+        var elapsed = Stopwatch.GetElapsedTime(started);
+        var clearanceTime = workTime - elapsed - TimeSpan.FromMilliseconds(400);
+        // Bound optional widening on ocean passages independently of mandatory land repairs.
+        // Leave time for straightening and validation under a twenty-second caller deadline.
+        const double longCrossingNauticalMiles = 3000;
+        var longCrossing = GeographicDistance.NauticalMiles(result) > longCrossingNauticalMiles;
+        var wideningTime = TimeSpan.FromSeconds(12) - elapsed;
+        if (longCrossing && clearanceTime > wideningTime) clearanceTime = wideningTime;
         if (clearanceTime <= TimeSpan.Zero) clearanceBudget.Cancel();
         else scheduleBudget(clearanceBudget, clearanceTime);
         if (!clearanceBudget.IsCancellationRequested)
@@ -303,8 +310,7 @@ internal sealed class GlobalLandDetourRefiner(
             {
                 // On ocean crossings, repair corridors spanning multiple grid windows before
                 // optional searches spend the remaining budget on individual windows.
-                const double longCrossingNauticalMiles = 3000;
-                if (GeographicDistance.NauticalMiles(result) > longCrossingNauticalMiles)
+                if (longCrossing)
                 {
                     ExtendOffshoreCorridors(result, terminalStops, protectedLinks, protectedPoints, clearanceBudget.Token);
                 }

@@ -98,6 +98,7 @@
     <EmbeddedResource Include="Network/Data/Geography/Water/water-south-american-estuaries-osm.wkb.gz" LogicalName="Passage.Routing.SouthAmericanEstuaryWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-north-america-inland-osm.wkb.gz" LogicalName="Passage.Routing.NorthAmericanInlandWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-great-lakes-osm.wkb.gz" LogicalName="Passage.Routing.GreatLakesWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-corinth-canal-osm.wkb.gz" LogicalName="Passage.Routing.CorinthCanalWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-lac-saint-pierre.wkb.gz" LogicalName="Passage.Routing.LacSaintPierreWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz" LogicalName="Passage.Routing.CargoHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-osm-approaches.wkb.gz" LogicalName="Passage.Routing.ApproachWater" />

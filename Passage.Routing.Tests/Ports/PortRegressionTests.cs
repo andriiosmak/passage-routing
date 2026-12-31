@@ -1510,6 +1510,29 @@ public sealed class PortRegressionTests(
         }
     }
 
+    [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [InlineData("BGVAR", "NONSN")]
+    [InlineData("NONSN", "BGVAR")]
+    [InlineData("CAPNT", "USCPT")]
+    [InlineData("USCPT", "CAPNT")]
+    [InlineData("USMIA", "ESCEU")]
+    [InlineData("ESCEU", "USMIA")]
+    public void Ocean_connections_clear_the_global_shoreline_within_twenty_seconds(string from, string to)
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        var leg = fixture.Service.CalculateRoute([RouteStop.Port(from), RouteStop.Port(to)], deadline.Token).Legs.Single();
+        Assert.False(leg.ValidationUncertain);
+        Assert.Equal(RouteValidationStatus.IndexedClear, leg.ValidationStatus);
+        Assert.True(leg.WaterPoints.Count >= 2);
+        Assert.Equal(leg.WaterPoints.Count, leg.WaterPoints.Distinct().Count());
+        var reference = Assert.IsType<GlobalLandReference>(GlobalLandReference.Shared).ForSearch();
+        foreach (var (a, b) in leg.WaterPoints.Zip(leg.WaterPoints.Skip(1)))
+        {
+            Assert.True(reference.IsClear(a, b, 0, deadline.Token), $"{from} to {to}: {a} to {b}");
+        }
+    }
+
     // The old Great Lakes graph and direct Ise Bay attachment cut across mapped
     // shores, islands or breakwaters. Adding actual water must not clear those links.
     [Xunit.Trait("Suite", "Ports")]
@@ -1520,6 +1543,9 @@ public sealed class PortRegressionTests(
     [InlineData(45.25725, -86.41675, 41.888, -87.59875)]
     [InlineData(47.19, -87.38202565, 47.48, -87.78251603)]
     [InlineData(34.85, 136.95, 34.941, 136.78075)]
+    [InlineData(26.854, -77.55225, 27.05775, -77.09375)]
+    [InlineData(64.809, 11.13125, 64.86975, 11.28)]
+    [InlineData(37.914, 23.0115, 37.957875, 22.945125)]
     public void Obstructed_inland_and_harbour_shortcuts_still_intersect_land(
         double startLatitude, double startLongitude, double endLatitude, double endLongitude)
     {

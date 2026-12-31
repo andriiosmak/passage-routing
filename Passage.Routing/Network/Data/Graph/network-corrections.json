@@ -1932,6 +1932,77 @@
       "operation": "addLine",
       "points": [[-87.75, 46.965], [-86, 47.7]],
       "passage": "inland-4"
+    },
+    {
+      "description": "Remove the shortcut through Great Abaco and its outlying cays.",
+      "operation": "removeLine",
+      "before": [
+        [-77.55225, 26.854],
+        [-77.09375, 27.05775]
+      ]
+    },
+    {
+      "description": "Connect the Florida Straits to the open Atlantic north of Grand Bahama and the Abacos.",
+      "operation": "addLine",
+      "points": [
+        [-79.2145, 26.3415],
+        [-79.2, 27.08],
+        [-78.4, 27.38],
+        [-76.03025, 27.52975]
+      ]
+    },
+    {
+      "description": "Connect Cumberland Sound to Davis Strait through its southern entrance. Follow the fjord from the Pangnirtung water anchor.",
+      "operation": "addLine",
+      "points": [
+        [-63.186, 61.39075],
+        [-63.28955511409069, 64.66091638385211],
+        [-64.7287459906135, 64.86091638385211],
+        [-66.41605026783536, 65.55180429216148],
+        [-66.43641588771315, 65.90752243019581],
+        [-65.99717370015182, 66.08557877793747],
+        [-65.74729977565224, 66.13769465131831]
+      ]
+    },
+    {
+      "description": "Follow the mapped Corinth Canal axis between the two gulf approaches.",
+      "operation": "replacePassage",
+      "passage": "corinth",
+      "points": [
+        [22.945125, 37.957875],
+        [22.9575, 37.9535],
+        [22.9599895, 37.9517804],
+        [22.9852646, 37.9337093],
+        [22.9983761, 37.9243436],
+        [23.0074078, 37.9178774],
+        [23.0094, 37.91656],
+        [23.0105, 37.9156],
+        [23.042625, 37.903875]
+      ]
+    },
+    {
+      "description": "Remove the chord across the Vikna islands.",
+      "operation": "removeLine",
+      "before": [
+        [11.28, 64.86975],
+        [11.13125, 64.809]
+      ]
+    },
+    {
+      "description": "Join the Norwegian Sea trunk to the Helgeland approach offshore of Vikna.",
+      "operation": "addLine",
+      "points": [
+        [9.803, 64.0385],
+        [9.55, 64.68],
+        [10.15, 65.35],
+        [11.15, 66.16],
+        [12.29, 66.192],
+        [12.55, 66.232],
+        [12.61, 66.232],
+        [12.67, 66.12],
+        [12.67, 66.112],
+        [12.6645, 66.07925]
+      ]
     }
   ]
 }
