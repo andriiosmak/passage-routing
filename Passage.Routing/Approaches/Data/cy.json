@@ -1,0 +1,5 @@
+{
+  "ports": [
+    {"name": "Limassol", "aliases": [[33.019722, 34.648889]], "notes": "Follow the eastern harbour entrance toward the offshore approach.", "guide": [[33.019722, 34.648889], [33.025012843, 34.649755435], [33.042948238, 34.6585], [33.05509375, 34.5785]]}
+  ]
+}

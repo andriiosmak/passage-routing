@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Banten", "aliases": [[105.966667, -6.016667]], "notes": "Use the western side of the strait outside the Banten waterfront.", "guide": [[105.964885418, -6.007926247], [105.964800313, -6.008400759], [105.574, -6.12], [105.489, -6.245], [105.386, -6.46], [104.889, -7.08]]},
     {"name": "Kijang", "aliases": [[104.6, 0.85]], "notes": "Follow the eastern harbour entrance south of the islands, then turn west into the open strait.", "guide": [[104.612523793, 0.849356629], [104.612412946, 0.839524393], [104.611827589, 0.83890741], [104.612467606, 0.837766238], [104.614873897, 0.829131908], [104.597371975, 0.806631908]]},
     {"name": "Pangkalpinang", "aliases": [[106.133333, -2.116667], [106.1346, -2.09744]], "notes": "Leave the Pangkal Balam quays on the Baturusa River and pass between its banks to the east coast of Bangka.", "guide": [[106.1346, -2.09744], [106.1369467, -2.0964091], [106.1477796, -2.0835439], [106.1510694, -2.0825882], [106.160481, -2.0897487], [106.237, -2.066]]},
     {"name": "Amamapare", "aliases": [[136.966667, -4.816667], [136.79498, -4.86628]], "notes": "Leave the Amamapare waterfront through the estuary south of the port and continue into the Arafura Sea.", "guide": [[136.79498, -4.86628], [136.7753942, -4.9166671], [136.783, -4.945]]},

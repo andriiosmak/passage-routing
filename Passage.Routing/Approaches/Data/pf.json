@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Baie Taiohae", "aliases": [[-140.083333, -8.933333]], "notes": "Use the Taiohae roadstead on the south coast of Nuku Hiva.", "guide": [[-140.084289359, -8.935176975], [-140.18, -9.07]]},
     {
       "name": "Papeete",
       "notes": "Papeete harbour is approached through Passe de Papeete at the southwest end of the reef breakwater.",

@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Litlisandur", "aliases": [[-21.45, 64.383333333]], "notes": "Clear the approach past the western shore of Hvalfjordur.", "guide": [[-21.45, 64.383333333], [-21.564802819, 64.38775], [-21.7265, 64.34775], [-21.92, 64.286125]]},
     {
       "name": "Kópavogur",
       "notes": "Westbound from Kópavogur Harbour past the airport peninsula, then around Reykjanes. Checked against Esri World Imagery and the indexed shore.",

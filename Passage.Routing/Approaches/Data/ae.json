@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Ash Shariqah", "aliases": [[55.383333333, 25.366666667]], "notes": "Follow the harbour approach to the southwest past the breakwaters.", "guide": [[55.383333333, 25.375649779], [55.311375372, 25.373149779], [55.302654648, 25.365650255], [55.289256572, 25.353149779], [55.274947939, 25.303044398]]},
     {
       "name": "Fujairah – cargo approach",
       "aliases": [

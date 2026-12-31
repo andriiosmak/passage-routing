@@ -1,5 +1,7 @@
 {
   "ports": [
+    {"name": "Christianso Harbor", "aliases": [[15.183333, 55.316667]], "notes": "Clear the Christiansø harbour to the west of the islands.", "guide": [[15.183333, 55.316667], [15.07, 55.256], [14.982, 55.28575], [14.826, 55.30525], [14.790863224, 55.30525], [14.6215, 55.284625]]},
+    {"name": "Kolding", "aliases": [[9.5, 55.483333]], "notes": "Follow the fjord east toward the Little Belt.", "guide": [[9.502902692, 55.490202956], [9.503366001, 55.490220797], [9.504096028, 55.490505426], [9.504, 55.49075], [9.54375, 55.49425], [9.584975036, 55.49612179]]},
     {"name": "Vordingborg", "aliases": [[11.9, 55]], "notes": "Leave the sheltered basin west along the outer approach.", "guide": [[11.884365121, 54.96975], [11.878397646, 54.976288787], [11.862202936, 54.996373226], [11.8565, 55.00575], [11.690125, 55.0345], [11.6251875, 55.051375], [11.5855625, 55.049875], [11.540875, 55.06375]]},
     {"name": "Hasle", "aliases": [[14.7, 55.183333]], "notes": "Leave the basin west of the north mole. Checked against the split OpenStreetMap coastline.", "guide": [[14.7, 55.183333], [14.699, 55.186], [14.679, 55.15975]]},
     {"name": "Alborg", "aliases": [[9.933333, 57.05]], "notes": "Follow Limfjorden east from Aalborg through the narrows at Hals to Kattegat.", "waterway": "limfjorden-east", "waterwayStart": 0},

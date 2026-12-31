@@ -1,7 +1,9 @@
 {
   "ports": [
+    {"name": "Giglio Porto", "aliases": [[10.921, 42.362]], "notes": "Clear the eastern breakwater of Giglio Porto.", "guide": [[10.922035183, 42.363219673], [10.952, 42.392]]},
+    {"name": "Genova", "aliases": [[8.8785707, 44.4046383]], "notes": "Follow the port entrance south past the outer breakwater.", "guide": [[8.8785707, 44.4046383], [8.8758707, 44.4046383], [8.875877781, 44.404332607], [8.8752707, 44.4040383], [8.8752707, 44.4034383], [8.875111435, 44.402473865], [8.878097776, 44.401790795], [8.8782707, 44.4010383], [8.879023025, 44.401632757], [8.879790757, 44.401128932], [8.88003291, 44.400551493], [8.880350643, 44.400147668], [8.8809707, 44.4004383], [8.882414955, 44.39853794], [8.94, 44.33]]},
     {"name": "Bisceglie", "aliases": [[16.509, 41.246]], "notes": "Use the sheltered water immediately beyond the quay and follow the harbour entrance north.", "guide": [[16.51, 41.2468], [16.510063991, 41.2468]]},
-    {"name": "Porto Nogaro – Porto Buso entrance", "aliases": [[13.167, 45.759]], "notes": "Directory reference to mapped water in Porto Buso. OpenStreetMap contributors, ODbL. Source bounds and checksums are in mapped-estuaries.geojson.", "guide": [[13.1667823, 45.759473], [13.166056, 45.758964], [13.164156, 45.749616], [13.17776, 45.722864], [13.17776, 45.716404], [13.179964, 45.713212], [13.212644, 45.696644], [13.231, 45.68825]]},
+    {"name": "Porto Nogaro – Porto Buso entrance", "aliases": [[13.167, 45.759]], "notes": "Directory reference to mapped water in Porto Buso. OpenStreetMap contributors, ODbL. Source bounds and checksums are in mapped-estuaries.geojson.", "guide": [[13.165, 45.753], [13.158, 45.743], [13.158, 45.74], [13.153166738, 45.707136728], [13.153, 45.703], [13.224, 45.67]]},
     {
       "name": "Genoa",
       "notes": "Pass between the overlapping breakwaters at the western entrance.",

@@ -417,6 +417,8 @@
     }
   ],
   "ports": [
+    {"name": "Macae", "aliases": [[-41.766667, -22.366667]], "notes": "Clear the Macae waterfront east of the harbour piers.", "guide": [[-41.766667, -22.366667], [-41.714, -22.39], [-41.687, -22.385], [-41.66, -22.402]]},
+    {"name": "Niteroi", "aliases": [[-43.116667, -22.883333]], "notes": "Leave Guanabara Bay through the inlet west of the Niteroi waterfront.", "guide": [[-43.133703338, -22.879330175], [-43.151, -22.919], [-43.149114466, -22.93564019], [-43.146, -22.95], [-43.139, -22.994], [-43.115, -23.062]]},
     {"name": "Belém", "aliases": [[-48.5, -1.45]], "notes": "Follow the river channel to the estuary. OpenStreetMap water via OpenFreeMap, December 2026.", "waterway": "para-estuary", "waterwayStart": 1, "branch": [[-48.502, -1.449], [-48.46478747, -0.764731]]},
     {"name": "Vila Do Conde – cargo approach", "aliases": [[-48.74869, -1.539931]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "waterway": "para-estuary", "waterwayStart": 0, "branch": [[-48.74869, -1.539931], [-48.7356305, -1.5042718]]},
     {"name": "Santos – cargo approach", "aliases": [[-46.3282409, -23.9269356]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "guide": [[-46.3282409, -23.9269356], [-46.31117425, -23.9359356], [-46.30395374, -23.9563356], [-46.28885632, -23.9809356], [-46.29476401, -23.9899356], [-46.32561526, -23.9989356], [-46.32627167, -24.0133356], [-46.32298962, -24.0163356], [-46.3225651, -24.016891]]},

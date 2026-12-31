@@ -1113,3 +1113,76 @@ The matching Ems land extract and water layer both retain the two supports.
 The Jann-Berghaus bridge pier outlines (ways 488633894 and 496525004)
 are about 47.3 m apart in this extract. The published opening width of
 56.60 m in EmsSchO 1.1.2 does not resolve the mapped obstruction.
+
+## Regional shoreline windows for port approaches
+
+The coastal windows below use the split OSM land index listed in the
+asset inventory (© OpenStreetMap contributors, ODbL 1.0). The geographic
+layer registry gives the clipping bounds for each resource. The names
+below identify mapped river and estuary polygons used to reconcile the
+banks at mouths where the coastline alone closes the river. The bank
+polygons and islands are carried into the strict check. No route line is
+buffered to create mapped water.
+
+| Window ID | Water layers intersecting the window |
+| --- | --- |
+| 02cf055933 | Coastline only |
+| 0fdd23f7ae | Coastline only |
+| 1682c54465 | SwedishHarbourChannelsEstuaryWater |
+| 18e5bcf56b | Coastline only |
+| 1e14a18407 | Coastline only |
+| 2592af86d3 | Coastline only |
+| 2c8bf886cf | CargoHarbourWater |
+| 2ca66151cc | FrenchRiverEntrancesEstuaryWater |
+| 2d529b8da5 | GermanRiverEntrancesEstuaryWater |
+| 2d545b99a8 | Coastline only |
+| 2d56e02e56 | Coastline only |
+| 2fffc08154 | IndonesianHarbourChannelsEstuaryWater |
+| 31e8262ebc | Coastline only |
+| 36c07f5e31 | MappedEstuaryWater, RashidAndUmmAnNarEstuaryWater |
+| 43ec796ed0 | UnitedStatesHarbourChannelsEstuaryWater |
+| 45de2cf6c9 | SwedishHarbourChannelsEstuaryWater |
+| 558b486f11 | SwedishHarbourChannelsEstuaryWater |
+| 56100563c5 | IrishEstuariesEstuaryWater |
+| 5c05b0ce24 | DanishHarbourChannelsEstuaryWater |
+| 69045bf8e6 | Coastline only |
+| 690a4bf0a4 | UnitedStatesHarbourChannelsEstuaryWater |
+| 6b609f5382 | MalaysianRiverMouthsEstuaryWater |
+| 6b8865d6e8 | CargoHarbourWater, DutchHarbourChannelsEstuaryWater |
+| 6e8fe83625 | Coastline only |
+| 72368157eb | DanishHarbourChannelsEstuaryWater |
+| 786e85610b | CargoHarbourWater, MappedEstuaryWater |
+| 8276ef8ccf | Coastline only |
+| 8354695b69 | NorthAmericanInlandWater |
+| 84f9409f0c | Coastline only |
+| 8a511816b4 | IndonesianHarbourChannelsEstuaryWater |
+| 8e80e554a7 | FrenchRiverEntrancesEstuaryWater |
+| 95127dbd28 | DanishHarbourChannelsEstuaryWater |
+| 962d6f13be | MappedEstuaryWater |
+| 9e99ac1aa1 | GermanRiverEntrancesEstuaryWater |
+| a894b10383 | UnitedStatesHarbourChannelsEstuaryWater |
+| ac1cf7fca8 | BritishHarbourChannelsEstuaryWater |
+| b1021abe5e | PatheinAndYangonEstuaryWater |
+| ba1f116fed | UnitedStatesHarbourChannelsEstuaryWater |
+| c4ef104323 | PatheinAndYangonEstuaryWater |
+| ca3c7da8de | NorthAmericanInlandWater |
+| d482f0be49 | UnitedStatesHarbourChannelsEstuaryWater |
+| dac4f18f3e | NorthAmericanInlandWater |
+| dc45e703ec | Coastline only |
+| df3809f024 | GermanRiverEntrancesEstuaryWater |
+| e1b936b10d | Coastline only |
+| e79401f250 | Coastline only |
+| f55e093d30 | Coastline only |
+| f83ff712dd | Coastline only |
+| f87022ecdc | CargoHarbourWater, DutchHarbourChannelsEstuaryWater |
+| fb98688c0c | PedregalEstuaryWater |
+| fccf5d3742 | CargoHarbourWater |
+| fd3a1fcf5e | IrishEstuariesEstuaryWater |
+| ff1e7d16d7 | Coastline only |
+
+To check a crossing, project the bank polygons and the complete line
+segment into the same metric coordinate system. Measure the nearest bank
+over the full length and check the approach to every turn. The adaptive
+cross-channel rule can require additional clearance above the 25 m floor.
+For named ports, exclude the directory reference point from the geometry
+audit and include every leg between the returned water points.

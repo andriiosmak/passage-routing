@@ -2,6 +2,271 @@
   "baseLand": "Passage.Routing.Coastline",
   "landReplacements": [
     {
+      "description": "Detailed coastal banks near Kotlik.",
+      "bounds": [-163.69088, 63.00609, -163.53094, 63.15066],
+      "resource": "Passage.Routing.Oceand482f0be49Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Cold Bay.",
+      "bounds": [-162.72229, 55.17488, -162.61738, 55.25075],
+      "resource": "Passage.Routing.Ocean84f9409f0cShore"
+    },
+    {
+      "description": "Detailed coastal banks near Whittier.",
+      "bounds": [-148.7226, 60.75151, -148.66599, 60.80825],
+      "resource": "Passage.Routing.Ocean2d545b99a8Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Klemtu.",
+      "bounds": [-128.54012, 52.55192, -128.44301, 52.63287],
+      "resource": "Passage.Routing.Ocean31e8262ebcShore"
+    },
+    {
+      "description": "Detailed coastal banks near Ganges.",
+      "bounds": [-123.51133, 48.802, -123.42494, 48.878],
+      "resource": "Passage.Routing.Ocean69045bf8e6Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Lake Charles.",
+      "bounds": [-93.37637, 29.59751, -93.29276, 29.948],
+      "resource": "Passage.Routing.Ocean8354695b69Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Lake Charles.",
+      "bounds": [-93.37099, 30.03882, -93.222, 30.24731],
+      "resource": "Passage.Routing.Oceanca3c7da8deShore"
+    },
+    {
+      "description": "Detailed coastal banks near Port St Joe.",
+      "bounds": [-85.34957, 29.78868, -85.28868, 29.85099],
+      "resource": "Passage.Routing.Ocean18e5bcf56bShore"
+    },
+    {
+      "description": "Detailed coastal banks near Pedregal.",
+      "bounds": [-82.47694, 8.27343, -82.40297, 8.40109],
+      "resource": "Passage.Routing.Oceanfb98688c0cShore"
+    },
+    {
+      "description": "Detailed coastal banks near Salem Nj.",
+      "bounds": [-75.61588, 39.59742, -75.48331, 39.70283],
+      "resource": "Passage.Routing.Oceandac4f18f3eShore"
+    },
+    {
+      "description": "Detailed coastal banks near Kingston.",
+      "bounds": [-74.04399, 40.65526, -73.97901, 40.72399],
+      "resource": "Passage.Routing.Ocean690a4bf0a4Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Kingston.",
+      "bounds": [-74.00895, 41.22983, -73.91809, 41.42932],
+      "resource": "Passage.Routing.Oceanba1f116fedShore"
+    },
+    {
+      "description": "Detailed coastal banks near Kingston.",
+      "bounds": [-73.99492, 41.86997, -73.9274, 41.95013],
+      "resource": "Passage.Routing.Ocean43ec796ed0Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Kingston.",
+      "bounds": [-73.94402, 40.91463, -73.86443, 41.03623],
+      "resource": "Passage.Routing.Oceana894b10383Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Puerto San Antonio.",
+      "bounds": [-71.6836, -33.62172, -71.59158, -33.53572],
+      "resource": "Passage.Routing.Ocean2c8bf886cfShore"
+    },
+    {
+      "description": "Detailed coastal banks near Sligo.",
+      "bounds": [-8.62573, 54.25332, -8.46101, 54.33584],
+      "resource": "Passage.Routing.Oceanfd3a1fcf5eShore"
+    },
+    {
+      "description": "Detailed coastal banks near Killybegs.",
+      "bounds": [-8.48, 54.582, -8.40681, 54.66047],
+      "resource": "Passage.Routing.Ocean56100563c5Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Puerto De Pasajes.",
+      "bounds": [-1.96442, 43.3008, -1.8948, 43.36851],
+      "resource": "Passage.Routing.Ocean8e80e554a7Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Rochefort.",
+      "bounds": [-1.10099, 45.88666, -0.92003, 46.00089],
+      "resource": "Passage.Routing.Ocean2ca66151ccShore"
+    },
+    {
+      "description": "Detailed coastal banks near Boston.",
+      "bounds": [-0.03865, 52.90243, 0.1039, 52.9951],
+      "resource": "Passage.Routing.Oceanac1cf7fca8Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Dieppe.",
+      "bounds": [1.05341, 49.90568, 1.11114, 49.96431],
+      "resource": "Passage.Routing.Oceanf55e093d30Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Dordrecht, Vlaardingen.",
+      "bounds": [4.03391, 51.77752, 4.63098, 52.01499],
+      "resource": "Passage.Routing.Ocean6b8865d6e8Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Amsterdam.",
+      "bounds": [4.55102, 52.37635, 4.84727, 52.49585],
+      "resource": "Passage.Routing.Oceanf87022ecdcShore"
+    },
+    {
+      "description": "Detailed coastal banks near Haugesund.",
+      "bounds": [5.22562, 59.34909, 5.32282, 59.44022],
+      "resource": "Passage.Routing.Oceane1b936b10dShore"
+    },
+    {
+      "description": "Detailed coastal banks near Ringkobing.",
+      "bounds": [8.05615, 55.9629, 8.2694, 56.11368],
+      "resource": "Passage.Routing.Ocean72368157ebShore"
+    },
+    {
+      "description": "Detailed coastal banks near Holstebro-Stuer, Thisted.",
+      "bounds": [8.20002, 56.46901, 8.6456, 56.8066],
+      "resource": "Passage.Routing.Ocean5c05b0ce24Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Thisted.",
+      "bounds": [8.602, 56.8585, 8.72797, 56.97797],
+      "resource": "Passage.Routing.Ocean95127dbd28Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Genova.",
+      "bounds": [8.85057, 44.3565, 8.9865, 44.43264],
+      "resource": "Passage.Routing.Ocean786e85610bShore"
+    },
+    {
+      "description": "Detailed coastal banks near Neuhaus.",
+      "bounds": [8.98844, 53.77779, 9.07246, 53.88],
+      "resource": "Passage.Routing.Oceandf3809f024Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Itzehoe.",
+      "bounds": [9.10275, 53.8475, 9.29445, 53.9035],
+      "resource": "Passage.Routing.Oceane79401f250Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Itzehoe.",
+      "bounds": [9.35393, 53.78788, 9.54197, 53.9594],
+      "resource": "Passage.Routing.Ocean9e99ac1aa1Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Kolding.",
+      "bounds": [9.47452, 55.46211, 9.60706, 55.52225],
+      "resource": "Passage.Routing.Ocean6e8fe83625Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Lubeck-Travemunde.",
+      "bounds": [10.85629, 53.93525, 10.9155, 53.99446],
+      "resource": "Passage.Routing.Ocean2d529b8da5Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Giglio Porto.",
+      "bounds": [10.89395, 42.33506, 10.95212, 42.39525],
+      "resource": "Passage.Routing.Oceanff1e7d16d7Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Lubeck-Travemunde.",
+      "bounds": [11.07848, 54.36125, 11.16712, 54.43087],
+      "resource": "Passage.Routing.Ocean1e14a18407Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Soderhamn.",
+      "bounds": [17.0814, 61.24462, 17.28533, 61.33464],
+      "resource": "Passage.Routing.Ocean558b486f11Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Gustavsberg.",
+      "bounds": [18.14542, 59.26929, 18.47202, 59.4594],
+      "resource": "Passage.Routing.Ocean45de2cf6c9Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Domsjo, Ornskoldsvik, Soderhamn.",
+      "bounds": [18.35325, 58.96625, 18.42866, 59.03225],
+      "resource": "Passage.Routing.Ocean2592af86d3Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Domsjo, Ornskoldsvik, Soderhamn.",
+      "bounds": [18.49875, 59.14625, 18.57426, 59.20225],
+      "resource": "Passage.Routing.Ocean8276ef8ccfShore"
+    },
+    {
+      "description": "Detailed coastal banks near Domsjo, Gustavsberg, Ornskoldsvik, Soderhamn.",
+      "bounds": [18.58629, 59.26886, 18.98831, 59.47475],
+      "resource": "Passage.Routing.Ocean0fdd23f7aeShore"
+    },
+    {
+      "description": "Detailed coastal banks near Domsjo, Ornskoldsvik.",
+      "bounds": [18.69234, 63.20313, 18.93499, 63.31213],
+      "resource": "Passage.Routing.Ocean1682c54465Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Domsjo, Ornskoldsvik, Soderhamn.",
+      "bounds": [19.05802, 59.80702, 19.1339, 59.90987],
+      "resource": "Passage.Routing.Oceanf83ff712ddShore"
+    },
+    {
+      "description": "Detailed coastal banks near Durban.",
+      "bounds": [31.00208, -29.91362, 31.09219, -29.83645],
+      "resource": "Passage.Routing.Oceanfccf5d3742Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Limassol.",
+      "bounds": [32.99172, 34.62089, 33.07095, 34.6865],
+      "resource": "Passage.Routing.Ocean02cf055933Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Ash Shariqah.",
+      "bounds": [55.23914, 25.24018, 55.31726, 25.38115],
+      "resource": "Passage.Routing.Ocean36c07f5e31Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Mergui.",
+      "bounds": [98.43012, 12.28517, 98.52949, 12.38362],
+      "resource": "Passage.Routing.Oceanb1021abe5eShore"
+    },
+    {
+      "description": "Detailed coastal banks near Mergui.",
+      "bounds": [98.55805, 12.40068, 98.6208, 12.4636],
+      "resource": "Passage.Routing.Oceanc4ef104323Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Pangkalpinang.",
+      "bounds": [106.10661, -2.12543, 106.18846, -2.05459],
+      "resource": "Passage.Routing.Ocean8a511816b4Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Sarikei.",
+      "bounds": [111.20839, 2.08456, 111.5498, 2.19109],
+      "resource": "Passage.Routing.Ocean6b609f5382Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Kuala Kapus.",
+      "bounds": [114.22944, -3.38347, 114.4251, -2.9886],
+      "resource": "Passage.Routing.Ocean2fffc08154Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Port Adelaide.",
+      "bounds": [138.46916, -34.8781, 138.5434, -34.74028],
+      "resource": "Passage.Routing.Ocean962d6f13beShore"
+    },
+    {
+      "description": "Detailed coastal banks near Sakata Ko.",
+      "bounds": [139.78247, 38.90703, 139.8413, 38.978],
+      "resource": "Passage.Routing.Ocean2d56e02e56Shore"
+    },
+    {
+      "description": "Detailed coastal banks near Luganville.",
+      "bounds": [167.13848, -15.55799, 167.23559, -15.49516],
+      "resource": "Passage.Routing.Oceandc45e703ecShore"
+    },
+    {
       "description": "Detailed coastline and islands of the northern Roslagen archipelago and the approach to Hallstavik.",
       "bounds": [18.514, 60.034, 18.984, 60.244],
       "resource": "Passage.Routing.RoslagenShore"

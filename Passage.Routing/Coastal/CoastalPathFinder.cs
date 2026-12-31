@@ -292,6 +292,9 @@ internal sealed class CoastalPathFinder
         var costs = new Dictionary<(int X, int Y), double> { [(0, 0)] = 0 };
         var previous = new Dictionary<(int X, int Y), (int X, int Y)>();
         var closed = new HashSet<(int X, int Y)>();
+        // A bank node can be reached from eight neighbours. Classify it once on
+        // the coastal grid and retain the full segment test for every water edge.
+        var waterNodes = coastalSearch ? new Dictionary<(int X, int Y), bool>() : null;
         (int X, int Y)? bestGoal = null;
         var bestGoalCost = double.PositiveInfinity;
         frontier.Enqueue((0, 0), separation);
@@ -352,7 +355,17 @@ internal sealed class CoastalPathFinder
                         continue;
                     }
                     var cost = costs[current] + GeographicDistance.Kilometers(location, point);
-                    if ((!costs.TryGetValue(next, out var old) || cost < old) && canTravel(location, point, token))
+                    if (costs.TryGetValue(next, out var old) && cost >= old) continue;
+                    if (waterNodes is not null)
+                    {
+                        if (!waterNodes.TryGetValue(next, out var water))
+                        {
+                            water = isWater(point, token);
+                            waterNodes.Add(next, water);
+                        }
+                        if (!water) continue;
+                    }
+                    if (canTravel(location, point, token))
                     {
                         if (weightedDistance is not null)
                         {

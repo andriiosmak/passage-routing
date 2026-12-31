@@ -113,6 +113,59 @@
     <EmbeddedResource Include="Network/Data/Geography/Water/water-lac-saint-pierre.wkb.gz" LogicalName="Passage.Routing.LacSaintPierreWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz" LogicalName="Passage.Routing.CargoHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-osm-approaches.wkb.gz" LogicalName="Passage.Routing.ApproachWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceand482f0be49-osm.wkb.gz" LogicalName="Passage.Routing.Oceand482f0be49Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean84f9409f0c-osm.wkb.gz" LogicalName="Passage.Routing.Ocean84f9409f0cShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean2d545b99a8-osm.wkb.gz" LogicalName="Passage.Routing.Ocean2d545b99a8Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean31e8262ebc-osm.wkb.gz" LogicalName="Passage.Routing.Ocean31e8262ebcShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean69045bf8e6-osm.wkb.gz" LogicalName="Passage.Routing.Ocean69045bf8e6Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean8354695b69-osm.wkb.gz" LogicalName="Passage.Routing.Ocean8354695b69Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanca3c7da8de-osm.wkb.gz" LogicalName="Passage.Routing.Oceanca3c7da8deShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean18e5bcf56b-osm.wkb.gz" LogicalName="Passage.Routing.Ocean18e5bcf56bShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanfb98688c0c-osm.wkb.gz" LogicalName="Passage.Routing.Oceanfb98688c0cShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceandac4f18f3e-osm.wkb.gz" LogicalName="Passage.Routing.Oceandac4f18f3eShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean690a4bf0a4-osm.wkb.gz" LogicalName="Passage.Routing.Ocean690a4bf0a4Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanba1f116fed-osm.wkb.gz" LogicalName="Passage.Routing.Oceanba1f116fedShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean43ec796ed0-osm.wkb.gz" LogicalName="Passage.Routing.Ocean43ec796ed0Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceana894b10383-osm.wkb.gz" LogicalName="Passage.Routing.Oceana894b10383Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean2c8bf886cf-osm.wkb.gz" LogicalName="Passage.Routing.Ocean2c8bf886cfShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanfd3a1fcf5e-osm.wkb.gz" LogicalName="Passage.Routing.Oceanfd3a1fcf5eShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean56100563c5-osm.wkb.gz" LogicalName="Passage.Routing.Ocean56100563c5Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean8e80e554a7-osm.wkb.gz" LogicalName="Passage.Routing.Ocean8e80e554a7Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean2ca66151cc-osm.wkb.gz" LogicalName="Passage.Routing.Ocean2ca66151ccShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanac1cf7fca8-osm.wkb.gz" LogicalName="Passage.Routing.Oceanac1cf7fca8Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanf55e093d30-osm.wkb.gz" LogicalName="Passage.Routing.Oceanf55e093d30Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean6b8865d6e8-osm.wkb.gz" LogicalName="Passage.Routing.Ocean6b8865d6e8Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanf87022ecdc-osm.wkb.gz" LogicalName="Passage.Routing.Oceanf87022ecdcShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceane1b936b10d-osm.wkb.gz" LogicalName="Passage.Routing.Oceane1b936b10dShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean72368157eb-osm.wkb.gz" LogicalName="Passage.Routing.Ocean72368157ebShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean5c05b0ce24-osm.wkb.gz" LogicalName="Passage.Routing.Ocean5c05b0ce24Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean95127dbd28-osm.wkb.gz" LogicalName="Passage.Routing.Ocean95127dbd28Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean786e85610b-osm.wkb.gz" LogicalName="Passage.Routing.Ocean786e85610bShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceandf3809f024-osm.wkb.gz" LogicalName="Passage.Routing.Oceandf3809f024Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceane79401f250-osm.wkb.gz" LogicalName="Passage.Routing.Oceane79401f250Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean9e99ac1aa1-osm.wkb.gz" LogicalName="Passage.Routing.Ocean9e99ac1aa1Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean6e8fe83625-osm.wkb.gz" LogicalName="Passage.Routing.Ocean6e8fe83625Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean2d529b8da5-osm.wkb.gz" LogicalName="Passage.Routing.Ocean2d529b8da5Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanff1e7d16d7-osm.wkb.gz" LogicalName="Passage.Routing.Oceanff1e7d16d7Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean1e14a18407-osm.wkb.gz" LogicalName="Passage.Routing.Ocean1e14a18407Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean558b486f11-osm.wkb.gz" LogicalName="Passage.Routing.Ocean558b486f11Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean45de2cf6c9-osm.wkb.gz" LogicalName="Passage.Routing.Ocean45de2cf6c9Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean2592af86d3-osm.wkb.gz" LogicalName="Passage.Routing.Ocean2592af86d3Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean8276ef8ccf-osm.wkb.gz" LogicalName="Passage.Routing.Ocean8276ef8ccfShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean0fdd23f7ae-osm.wkb.gz" LogicalName="Passage.Routing.Ocean0fdd23f7aeShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean1682c54465-osm.wkb.gz" LogicalName="Passage.Routing.Ocean1682c54465Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanf83ff712dd-osm.wkb.gz" LogicalName="Passage.Routing.Oceanf83ff712ddShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanfccf5d3742-osm.wkb.gz" LogicalName="Passage.Routing.Oceanfccf5d3742Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean02cf055933-osm.wkb.gz" LogicalName="Passage.Routing.Ocean02cf055933Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean36c07f5e31-osm.wkb.gz" LogicalName="Passage.Routing.Ocean36c07f5e31Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanb1021abe5e-osm.wkb.gz" LogicalName="Passage.Routing.Oceanb1021abe5eShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceanc4ef104323-osm.wkb.gz" LogicalName="Passage.Routing.Oceanc4ef104323Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean8a511816b4-osm.wkb.gz" LogicalName="Passage.Routing.Ocean8a511816b4Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean6b609f5382-osm.wkb.gz" LogicalName="Passage.Routing.Ocean6b609f5382Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean2fffc08154-osm.wkb.gz" LogicalName="Passage.Routing.Ocean2fffc08154Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean962d6f13be-osm.wkb.gz" LogicalName="Passage.Routing.Ocean962d6f13beShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean2d56e02e56-osm.wkb.gz" LogicalName="Passage.Routing.Ocean2d56e02e56Shore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-oceandc45e703ec-osm.wkb.gz" LogicalName="Passage.Routing.Oceandc45e703ecShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-roslagen-osm.wkb.gz" LogicalName="Passage.Routing.RoslagenShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-columbiainner-osm.wkb.gz" LogicalName="Passage.Routing.ColumbiaInnerShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-ouistreham-osm.wkb.gz" LogicalName="Passage.Routing.OuistrehamShore" />

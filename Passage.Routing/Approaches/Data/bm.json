@@ -1,0 +1,5 @@
+{
+  "ports": [
+    {"name": "Hamilton", "aliases": [[-64.783333, 32.3]], "notes": "Follow the Great Sound through the northern approach to Bermuda.", "guide": [[-64.784398558, 32.30751752], [-64.716344276, 32.36670403], [-64.71239856, 32.36951752], [-64.67939856, 32.39151752], [-64.47, 32.44]]}
+  ]
+}

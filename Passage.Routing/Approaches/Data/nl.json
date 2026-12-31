@@ -1,49 +1,13 @@
 {
   "waterways": [
-    {"id": "maas-estuary", "guide": [[4.3958, 51.8969], [4.3551454, 51.8988472], [4.344, 51.8959], [4.324, 51.8942], [4.276814, 51.901661], [4.239, 51.916], [4.2153122, 51.932669], [4.159302, 51.9572929], [4.127, 51.9724], [4.0619, 51.987], [4.043, 51.9926]]},
+    {"id": "maas-estuary", "guide": [[4.3958, 51.8969], [4.3551454, 51.8988472], [4.344, 51.8959], [4.34070687, 51.895436549], [4.324, 51.8942], [4.320666138, 51.894820992], [4.276814, 51.901661], [4.239, 51.916], [4.2153122, 51.932669], [4.159302, 51.9572929], [4.127, 51.9724], [4.0619, 51.987], [4.043, 51.9926]]},
     {
       "id": "north-sea-canal",
-      "guide": [
-        [4.91036138, 52.37955335],
-        [4.90430564, 52.37999617],
-        [4.9018573, 52.38093886],
-        [4.89987587, 52.3821069],
-        [4.89819539, 52.38353216],
-        [4.89653851, 52.38539314],
-        [4.89550292, 52.38819096],
-        [4.8938199, 52.39160314],
-        [4.89229449, 52.39387622],
-        [4.89088935, 52.39539942],
-        [4.88077455, 52.40338269],
-        [4.87783842, 52.40511426],
-        [4.87094725, 52.41023245],
-        [4.86935966, 52.41120976],
-        [4.8631327, 52.41434669],
-        [4.85655207, 52.41598548],
-        [4.8125, 52.42115],
-        [4.72157352, 52.4336028],
-        [4.71295077, 52.43590884],
-        [4.70795133, 52.43779468],
-        [4.69274563, 52.44540383],
-        [4.66863925, 52.4587649],
-        [4.66227385, 52.46112587],
-        [4.65760243, 52.46244537],
-        [4.6515196, 52.46367505],
-        [4.64626134, 52.46397485],
-        [4.63619732, 52.46391153],
-        [4.63364806, 52.46412005],
-        [4.62254902, 52.46604427],
-        [4.5790142, 52.46785444],
-        [4.56110634, 52.4650478],
-        [4.55403522, 52.46457737],
-        [4.53574806, 52.46508635],
-        [4.53315535, 52.46651148],
-        [4.47244804, 52.47341836]
-      ]
+      "guide": [[4.91036138, 52.37955335], [4.90430564, 52.37999617], [4.9018573, 52.38093886], [4.89987587, 52.3821069], [4.89819539, 52.38353216], [4.89653851, 52.38539314], [4.89550292, 52.38819096], [4.8938199, 52.39160314], [4.89229449, 52.39387622], [4.89088935, 52.39539942], [4.88077455, 52.40338269], [4.87783842, 52.40511426], [4.87094725, 52.41023245], [4.86935966, 52.41120976], [4.8631327, 52.41434669], [4.85655207, 52.41598548], [4.8125, 52.42115], [4.80583004, 52.422249828], [4.802397058, 52.422533644], [4.72157352, 52.4336028], [4.71295077, 52.43590884], [4.70795133, 52.43779468], [4.69274563, 52.44540383], [4.66863925, 52.4587649], [4.66227385, 52.46112587], [4.65760243, 52.46244537], [4.6515196, 52.46367505], [4.64626134, 52.46397485], [4.63619732, 52.46391153], [4.63364806, 52.46412005], [4.62254902, 52.46604427], [4.5790142, 52.46785444], [4.56110634, 52.4650478], [4.55403522, 52.46457737], [4.53574806, 52.46508635], [4.53315535, 52.46651148], [4.47244804, 52.47341836]]
     }
   ],
   "ports": [
-    {"name": "Amsterdam – cargo approach", "aliases": [[4.8192759, 52.4043451]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "waterway": "north-sea-canal", "waterwayStart": 16, "branch": [[4.8192759, 52.4043451], [4.8125, 52.42115]]},
+    {"name": "Amsterdam – cargo approach", "aliases": [[4.8192759, 52.4043451]], "notes": "PortWatch cargo location; water-side connection checked against OSM mapped water and the offline shoreline.", "waterway": "north-sea-canal", "waterwayStart": 16, "branch": [[4.8192759, 52.4043451], [4.818139502, 52.406402289], [4.8125, 52.42115]]},
     {
       "name": "Amsterdam",
       "verifiedFairwaySource": "https://data.overheid.nl/dataset/451c1e14-2ce3-4432-87fd-4bcfaa683a90",
@@ -93,14 +57,14 @@
       ],
       "riverCorridorOrder": 2
     },
-    {"name": "Dordrecht", "aliases": [[4.65, 51.816667], [4.603, 51.8055]], "notes": "From the Dordrecht industrial waterfront take the Oude Maas west to its confluence with the Nieuwe Maas at Het Scheur.", "waterway": "maas-estuary", "waterwayStart": 3, "branch": [[4.603, 51.8055], [4.5950781, 51.8066119], [4.5817176, 51.8072408], [4.5675721, 51.8123883], [4.5612794, 51.8179417], [4.5552131, 51.8286865], [4.5496844, 51.8314372], [4.5413942, 51.8321512], [4.5272243, 51.8297892], [4.4940634, 51.8357034], [4.4561027, 51.8318577], [4.4324725, 51.836585], [4.4226204, 51.8403974], [4.4124626, 51.8429078], [4.3745121, 51.8424011], [4.353839, 51.8491867], [4.3399306, 51.8587663], [4.3394569, 51.8592704], [4.330729, 51.8706918], [4.321583, 51.8907101], [4.324, 51.8942]]},
+    {"name": "Dordrecht", "aliases": [[4.65, 51.816667], [4.603, 51.8055]], "notes": "From the Dordrecht industrial waterfront take the Oude Maas west to its confluence with the Nieuwe Maas at Het Scheur.", "waterway": "maas-estuary", "waterwayStart": 4, "branch": [[4.603, 51.8055], [4.5950781, 51.8066119], [4.5817176, 51.8072408], [4.5675721, 51.8123883], [4.5612794, 51.8179417], [4.5552131, 51.8286865], [4.5496844, 51.8314372], [4.5413942, 51.8321512], [4.5272243, 51.8297892], [4.4940634, 51.8357034], [4.4561027, 51.8318577], [4.4324725, 51.836585], [4.4226204, 51.8403974], [4.4124626, 51.8429078], [4.3745121, 51.8424011], [4.353839, 51.8491867], [4.3399306, 51.8587663], [4.3394569, 51.8592704], [4.330729, 51.8706918], [4.321583, 51.8907101], [4.324, 51.8942]]},
     {"name": "Harlingen", "aliases": [[5.416667, 53.183333], [5.4102, 53.17555]], "notes": "Leave Harlingen through the harbour heads and turn west into the Wadden Sea.", "guide": [[5.4102, 53.17555], [5.4055626, 53.1742417], [5.4039529, 53.1765891], [5.366, 53.181]]},
-    {"name": "Hoek Van Holland", "aliases": [[4.133333, 51.95], [4.133, 51.9685]], "notes": "Leave the river ferry waterfront at Hoek van Holland and follow the Nieuwe Waterweg west between the entrance moles.", "waterway": "maas-estuary", "waterwayStart": 8, "branch": [[4.133, 51.9685], [4.127, 51.9724]]},
-    {"name": "Maassluis", "aliases": [[4.25, 51.916667], [4.244, 51.9148]], "notes": "From the Maassluis riverside enter the Nieuwe Waterweg downstream of the ferry crossing.", "waterway": "maas-estuary", "waterwayStart": 5, "branch": [[4.244, 51.9148], [4.239, 51.916]]},
+    {"name": "Hoek Van Holland", "aliases": [[4.133333, 51.95], [4.133, 51.9685]], "notes": "Leave the river ferry waterfront at Hoek van Holland and follow the Nieuwe Waterweg west between the entrance moles.", "waterway": "maas-estuary", "waterwayStart": 10, "branch": [[4.133, 51.9685], [4.127, 51.9724]]},
+    {"name": "Maassluis", "aliases": [[4.25, 51.916667], [4.244, 51.9148]], "notes": "From the Maassluis riverside enter the Nieuwe Waterweg downstream of the ferry crossing.", "waterway": "maas-estuary", "waterwayStart": 7, "branch": [[4.244, 51.9148], [4.239, 51.916]]},
     {"name": "Schiedam", "aliases": [[4.4, 51.9], [4.395, 51.901]], "notes": "From the Schiedam shipyard frontage take the Nieuwe Maas west to Het Scheur.", "waterway": "maas-estuary", "waterwayStart": 0, "branch": [[4.395, 51.901], [4.3958, 51.8969]]},
     {"name": "Terneuzen", "aliases": [[3.816667, 51.35], [3.8145, 51.344]], "notes": "Leave the Terneuzen western outer harbour north through the breakwaters into the Western Scheldt.", "guide": [[3.8145, 51.344], [3.813, 51.3508]], "gateway": [3.808, 51.389]},
-    {"name": "Vlaardingen", "aliases": [[4.35, 51.9], [4.344, 51.8979]], "notes": "From the Vlaardingen quay join the Nieuwe Maas before the junction with the Oude Maas.", "waterway": "maas-estuary", "waterwayStart": 2, "branch": [[4.344, 51.8979], [4.344, 51.8959]]},
+    {"name": "Vlaardingen", "aliases": [[4.35, 51.9], [4.344, 51.8979]], "notes": "From the Vlaardingen quay join the Nieuwe Maas before the junction with the Oude Maas.", "waterway": "maas-estuary", "waterwayStart": 2, "branch": [[4.344, 51.8979], [4.343852677, 51.897233333], [4.344, 51.8959]]},
     {"name": "Zaandam", "aliases": [[4.833333, 52.433333], [4.834, 52.41865]], "notes": "Leave the Zaandam industrial quay on the north bank and join the North Sea Canal westbound.", "waterway": "north-sea-canal", "waterwayStart": 16, "branch": [[4.834, 52.41865], [4.8125, 52.42115]]},
-    {"name": "Europoort", "aliases": [[4.116667, 51.95], [4.144, 51.9527]], "notes": "From the Europoort cargo frontage follow the Calandkanaal through the southern entrance to the Maasmond.", "waterway": "maas-estuary", "waterwayStart": 9, "branch": [[4.144, 51.9527], [4.1306904, 51.9620719], [4.0619, 51.987]]}
+    {"name": "Europoort", "aliases": [[4.116667, 51.95], [4.144, 51.9527]], "notes": "From the Europoort cargo frontage follow the Calandkanaal through the southern entrance to the Maasmond.", "waterway": "maas-estuary", "waterwayStart": 11, "branch": [[4.144, 51.9527], [4.1306904, 51.9620719], [4.0619, 51.987]]}
   ]
 }

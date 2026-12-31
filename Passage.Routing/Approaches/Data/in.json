@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Karwar", "aliases": [[74.116667, 14.816667]], "notes": "Leave the Karwar roadstead to the west of the offshore islands.", "guide": [[74.116667, 14.816667], [74.116, 14.811], [74.073, 14.81], [74.02, 14.79], [73.87, 14.77], [73.916, 14.812], [73.79, 14.78]]},
     {
       "name": "Visakhapatnam – cargo approach",
       "aliases": [

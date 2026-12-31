@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Dieppe", "aliases": [[1.083333, 49.933333]], "notes": "Use the harbour entrance off the Dieppe waterfront.", "guide": [[1.082761957, 49.933756969], [1.082177769, 49.934579527], [1.081410506, 49.936312524], [1.0775625, 49.9445]]},
     {"name": "Le Legue", "aliases": [[-2.75, 48.533333], [-2.74194, 48.52479]], "notes": "Commercial outer harbour of Le Légué, seaward of the tidal lock. Stop at the outer quays. The enclosed basins require a separate lock transit.", "guide": [[-2.732462832, 48.528557364], [-2.732033964, 48.528376161], [-2.726879717, 48.528535515], [-2.7260707, 48.5291233], [-2.715974669, 48.53542216], [-2.7137343, 48.5365202], [-2.682, 48.553]]},
     {
       "name": "Nice",
