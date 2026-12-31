@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Chignik", "aliases": [[-158.4, 56.3]], "notes": "Follow Chignik Bay northeast from the waterfront, then round the headland toward the North Pacific.", "guide": [[-158.4, 56.3], [-158.397879568, 56.301739496], [-158.362, 56.326], [-158.322, 56.326], [-158.204, 56.294], [-158.19717576, 56.290737588], [-157.7, 56.01]]},
     {"name": "Whittier", "aliases": [[-148.694444444, 60.778333333]], "notes": "Clear the Whittier waterfront via Passage Canal.", "guide": [[-148.694444444, 60.778333333], [-148.604060174, 60.80925]]},
     {"name": "Gulfport", "aliases": [[-89.083333, 30.35]], "notes": "Follow the Gulfport approach through Mississippi Sound.", "guide": [[-89.083333, 30.35], [-89.06216071, 30.248423806], [-89.061333, 30.242], [-89.117, 30.06], [-89.154, 30.009], [-89.189, 29.875]]},
     {"name": "Coupeville", "aliases": [[-122.683333, 48.233333]], "notes": "Leave Penn Cove eastward via Saratoga Passage and the southern approach to Puget Sound.", "guide": [[-122.683333, 48.233333], [-122.647333, 48.229333], [-122.625333, 48.223333], [-122.607333, 48.211333], [-122.505333, 48.125333], [-122.371333, 48.033333], [-122.347333, 47.973333], [-122.347333, 47.953333], [-122.375333, 47.905333], [-122.377333, 47.903333], [-122.48, 47.88]]},
