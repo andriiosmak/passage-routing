@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Krabi", "aliases": [[98.916667, 8.066667]], "notes": "Leave the estuary to the southwest into the Andaman Sea, west of the Malay Peninsula.", "guide": [[98.922509971, 8.062395916], [98.92150997, 8.05939592], [98.92050997, 8.04439592], [98.86, 7.9], [98.781907982, 7.818372217], [98.755, 7.792], [98.68, 7.6], [98.45, 7.45], [97, 7]]},
     {"name": "Songkhla Harbor", "aliases": [[100.583333, 7.216667], [100.5749, 7.2268]], "notes": "Leave the Songkhla deep-sea port quay through the breakwaters north of Laem Son On and turn northeast into the Gulf of Thailand.", "guide": [[100.5749, 7.2268], [100.5778162, 7.2320068], [100.5814275, 7.235132], [100.607, 7.268]]},
     {
       "name": "Bangkok",
@@ -11,8 +12,8 @@
       ],
       "guide": [
         [
-          100.59300892412172,
-          13.608264576542677
+          100.593008924,
+          13.607464577
         ],
         [
           100.593,

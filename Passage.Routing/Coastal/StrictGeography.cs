@@ -14,7 +14,7 @@ namespace Passage.Routing.Coastal;
 // Checks GSHHG and pinned regional land corrections with a conservative review band, without port anchoring.
 internal sealed class StrictGeography
 {
-    internal const string Version = "gshhg-2.3.7-hf-8ce65e53-adaptive-clearance-river-canal-transit-v26";
+    internal const string Version = "gshhg-2.3.7-hf-8ce65e53-adaptive-clearance-river-canal-transit-v29";
     private static readonly Lazy<StrictGeography> Default = new(
         () => new(
             ReadReconciledShoreline()
@@ -251,10 +251,7 @@ internal sealed class StrictGeography
 
     private bool Clear(Coordinate start, Coordinate end, CancellationToken token)
     {
-        // Use the smallest longitude scale along the segment for a conservative whole-segment floor.
-        var scale = LongitudeScale(Math.Max(Math.Abs(start.Y), Math.Abs(end.Y)));
-        var floorDegrees = MinimumClearanceKilometers / (KilometersPerDegree * scale);
-        if (!ClearOfLand(Factory.CreateLineString([start, end]), floorDegrees, token))
+        if (!HasMetricMargin(start, end, MinimumClearanceKilometers, token))
         {
             return false;
         }
@@ -267,22 +264,89 @@ internal sealed class StrictGeography
             return true;
         }
 
-        var intervals = Math.Max(1, (int)Math.Ceiling(span * KilometersPerDegree / 10));
-        for (var index = 0; index <= intervals; index++)
+        // Channel width can jump at a bank vertex. Anchor probes to the shore
+        // so that a redundant waypoint cannot move the probes past a short opening.
+        var scale = LongitudeScale((start.Y + end.Y) / 2);
+        var length = span * KilometersPerDegree;
+        var stations = new SortedSet<double> { 0, length };
+        var radius = BankSearchKilometers / KilometersPerDegree;
+        var searchRadius = radius / LongitudeScale(Math.Max(Math.Abs(start.Y), Math.Abs(end.Y)) + radius);
+        foreach (var (area, shift) in NearbyLand(new Envelope(start, end), searchRadius))
         {
             token.ThrowIfCancellationRequested();
-            var ratio = (double)index / intervals;
-            var point = new Coordinate(start.X + (end.X - start.X) * ratio, start.Y + north * ratio);
-            if (!ClearAcrossChannel(point, -north / span, east / span, token))
+            var search = new Envelope(start.X + shift, end.X + shift, start.Y, end.Y);
+            search.ExpandBy(searchRadius, radius);
+            foreach (var edge in banks.GetValue(area, IndexBanks).Query(search))
             {
-                return false;
+                AddStation(edge.P0);
+                AddStation(edge.P1);
             }
+
+            void AddStation(Coordinate vertex)
+            {
+                var x = (vertex.X - (start.X + shift)) * scale;
+                var y = vertex.Y - start.Y;
+                if (Math.Abs(x * north - y * east) > radius * span) return;
+                var distance = (x * east + y * north) / span * KilometersPerDegree;
+                if (distance > 0 && distance < length) stations.Add(distance);
+            }
+        }
+
+        bool Check(double distance)
+        {
+            token.ThrowIfCancellationRequested();
+            var ratio = distance / length;
+            var point = new Coordinate(start.X + (end.X - start.X) * ratio, start.Y + north * ratio);
+            return ClearAcrossChannel(point, -north / span, east / span, token);
+        }
+
+        if (!Check(0)) return false;
+        double previous = 0;
+        foreach (var station in stations)
+        {
+            if (station == 0) continue;
+            // Probe between bank events as well as at their edges. Keep the
+            // existing ten-kilometre maximum spacing on long offshore reaches.
+            var intervals = Math.Max(2, (int)Math.Ceiling((station - previous) / 10));
+            for (var i = 1; i < intervals; i++)
+            {
+                if (!Check(previous + (station - previous) * i / intervals)) return false;
+            }
+            if (!Check(station)) return false;
+            previous = station;
         }
         return true;
     }
 
     private bool ClearPointWithMargin(Point point) =>
-        ClearOfLand(point, MaximumClearanceKilometers / (KilometersPerDegree * LongitudeScale(point.Y)));
+        HasMetricMargin(point.Coordinate, point.Coordinate, MaximumClearanceKilometers, default);
+
+    private bool HasMetricMargin(Coordinate start, Coordinate end, double kilometers, CancellationToken token)
+    {
+        // Use an enclosing square for the index lookup, then measure each nearby
+        // bank in a local plane. Use the smallest longitude scale over the search area.
+        var radius = kilometers / KilometersPerDegree;
+        var scale = LongitudeScale(Math.Max(Math.Abs(start.Y), Math.Abs(end.Y)) + radius);
+        var envelope = new Envelope(start, end);
+        Coordinate Project(Coordinate p) => new((p.X - start.X) * scale, p.Y - start.Y);
+        var leg = new LineSegment(Project(start), Project(end));
+        foreach (var (area, shift) in NearbyLand(envelope, radius / scale))
+        {
+            token.ThrowIfCancellationRequested();
+            var origin = new Coordinate(start.X + shift, start.Y);
+            if (area.Intersects(Factory.CreatePoint(origin))) return false;
+
+            var search = new Envelope(origin, new Coordinate(end.X + shift, end.Y));
+            search.ExpandBy(radius / scale, radius);
+            Coordinate Local(Coordinate p) => new((p.X - origin.X) * scale, p.Y - origin.Y);
+            foreach (var bank in banks.GetValue(area, IndexBanks).Query(search))
+            {
+                if (leg.Distance(new LineSegment(Local(bank.P0), Local(bank.P1))) <= radius)
+                    return false;
+            }
+        }
+        return true;
+    }
 
     private bool ClearOfLand(Geometry geometry, double radius, CancellationToken token = default)
     {
@@ -373,7 +437,7 @@ internal sealed class StrictGeography
         // The full segment already passed the floor. Only a measured channel can require more.
         var clearance = (left + right) / 4;
         return !double.IsFinite(clearance) || clearance <= MinimumClearanceKilometers ||
-            ClearOfLand(Factory.CreatePoint(point), clearance / longitudeKilometers, token);
+            HasMetricMargin(point, point, clearance, token);
     }
 
     private IEnumerable<(IPreparedGeometry Polygon, double Shift)> NearbyLand(Envelope original, double radius)

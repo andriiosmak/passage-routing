@@ -112,7 +112,7 @@ internal sealed class RouteFinalizer(MaritimeNetwork network, bool requireGlobal
                     const double coastalLegNauticalMiles = 250;
                     var standaloneLimit = Math.Clamp(distance, 3000, 6500);
                     var searchTime = requireCheckedResult
-                        ? TimeSpan.FromSeconds(13) - elapsed
+                        ? TimeSpan.FromSeconds(11) - elapsed
                         : TimeSpan.FromMilliseconds(Math.Min(standaloneLimit, 8000 - elapsed.TotalMilliseconds));
                     // Reserve two seconds of the coastal target for final validation.
                     // Caller cancellation still governs the entire calculation.

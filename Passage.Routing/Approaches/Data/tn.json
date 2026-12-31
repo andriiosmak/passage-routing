@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Mahdia", "aliases": [[11.066667, 35.5]], "notes": "Pass the east side of the breakwater and rejoin open water beyond the harbour entrance.", "guide": [[11.066667, 35.506306306], [11.080774442, 35.5198]]},
     {
       "name": "Tunis – La Goulette",
       "aliases": [

@@ -1,3 +1,4 @@
+using Passage.Routing.Approaches;
 using Passage.Routing.Coastal;
 using Passage.Routing.Contracts;
 using Passage.Routing.Geography;
@@ -19,8 +20,12 @@ internal static class ShorelineAdjustment
 
         var points = route.WaterPoints.Select(p => p with { Longitude = Antimeridian.Normalize(p.Longitude) }).ToArray();
         if (points.Length < 2) return route;
-        var result = new List<GeoPoint>();
+        var result = new List<GeoPoint>(points.Length);
         if (route.Points[0].IsPortReference) result.Add(route.Points[0]);
+        // Resolve consecutive shallow vertices as a run. A candidate must itself
+        // meet the clearance floor; check its incoming and outgoing legs separately
+        // below, allowing more than one turn around a projecting bank.
+        var moved = new bool[points.Length];
         for (int i = 0; i < points.Length; i++)
         {
             var point = points[i];
@@ -28,33 +33,91 @@ internal static class ShorelineAdjustment
             if (point.IsCoordinateEndpoint) return route;
             var before = i > 0 ? points[i - 1] : null;
             var after = i + 1 < points.Length ? points[i + 1] : null;
-            var replacement = Nearby(point).FirstOrDefault(p =>
-                Clear(p, p, token) && (before is null || Clear(before, p, token)) &&
-                (after is null || Clear(p, after, token)));
+            var checkAfter = after is not null && geo.CanTravel(after, after, token);
+            GeoPoint? replacement = null;
+            var best = -1;
+            foreach (var nearby in Nearby(point))
+            {
+                if (!Clear(nearby, nearby, token)) continue;
+                var joins = (before is null || Clear(before, nearby, token) ? 1 : 0) +
+                    (!checkAfter || Clear(nearby, after!, token) ? 1 : 0);
+                if (joins <= best) continue;
+                replacement = nearby;
+                best = joins;
+                if (best == 2) break;
+            }
             if (replacement is null) return route;
             if (i == 0 && !route.Points[0].IsPortReference) result.Add(point with { IsPortReference = true });
             points[i] = replacement;
+            moved[i] = true;
         }
 
+        // Process a run between clear anchors together. Short bends near a bank
+        // often leave no legal path to the very next graph vertex. Rejoin on the
+        // far side only when the whole alternative is checked and no longer.
+        var finder = new CoastalPathFinder(Clear);
         result.Add(points[0]);
-        for (int i = 1; i < points.Length; i++)
+        for (var i = 1; i < points.Length; i++)
         {
-            var a = points[i - 1];
+            var a = result[^1];
             var b = points[i];
-            if (!geo.CanTravel(a, b, token))
+            if (geo.CanTravel(a, b, token) && (!(moved[i - 1] || moved[i]) || Clear(a, b, token)))
             {
-                var length = GeographicDistance.Kilometers(a, b);
-                var bend = Bends(a, b, length).FirstOrDefault(m => Clear(a, m, token) && Clear(m, b, token));
-                if (bend is not null) result.Add(bend);
-                else
+                result.Add(b);
+                continue;
+            }
+
+            // A new bend must respect both banks and the restrictions on the
+            // original reach, even when the failed chord itself cleared the index.
+            var length = GeographicDistance.Kilometers(a, b);
+            var bend = Bends(a, b, length).FirstOrDefault(m => Clear(a, m, token) && Clear(m, b, token));
+            if (bend is not null)
+            {
+                result.Add(bend);
+                result.Add(b);
+                continue;
+            }
+            if (i + 1 < points.Length && CanReshape(b))
+            {
+                var next = points[i + 1];
+                if (Clear(a, next, token))
                 {
-                    var path = new CoastalPathFinder(Clear).TryFindFineShortcut(a, b, length * 1.6, token);
-                    if (path is null) return route;
-                    result.AddRange(path.Skip(1).SkipLast(1));
+                    result.Add(next);
+                    i++;
+                    continue;
+                }
+                var turn = Nearby(b).FirstOrDefault(m => geo.CanTravel(a, m, token) &&
+                    geo.CanTravel(m, next, token) && Clear(a, m, token) && Clear(m, next, token));
+                if (turn is not null)
+                {
+                    result.Add(turn);
+                    result.Add(next);
+                    i++;
+                    continue;
                 }
             }
-            result.Add(b);
+            if (result.Count >= 2 && !result[^2].IsPortReference && CanReshape(a))
+            {
+                var previous = result[^2];
+                if (Clear(previous, b, token))
+                {
+                    result[^1] = b;
+                    continue;
+                }
+                var turn = Nearby(a).FirstOrDefault(m => geo.CanTravel(previous, m, token) &&
+                    geo.CanTravel(m, b, token) && Clear(previous, m, token) && Clear(m, b, token));
+                if (turn is not null)
+                {
+                    result[^1] = turn;
+                    result.Add(b);
+                    continue;
+                }
+            }
+            var detour = finder.TryFindFineShortcut(a, b, length * 1.6, token);
+            if (detour is null) return route;
+            result.AddRange(detour.Skip(1));
         }
+        if (result.SequenceEqual(route.Points)) return route;
         if (route.Points[^1].IsPortReference) result.Add(route.Points[^1]);
         else if (points[^1] != route.Points[^1] with { Longitude = Antimeridian.Normalize(route.Points[^1].Longitude) })
             result.Add(route.Points[^1] with { IsPortReference = true });
@@ -62,6 +125,9 @@ internal static class ShorelineAdjustment
         return route with { Points = Array.AsReadOnly(Antimeridian.Unwrap(result)),
             DistanceNauticalMiles = GeographicDistance.NauticalMiles(WaterRouteGeometry.Points(result)) };
     }
+
+    private static bool CanReshape(GeoPoint point) =>
+        !point.IsCoordinateEndpoint && !PortApproachCatalog.IsApproachWaypoint(point);
 
     private static IEnumerable<GeoPoint> Nearby(GeoPoint p)
     {

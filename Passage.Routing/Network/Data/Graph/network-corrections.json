@@ -2030,6 +2030,246 @@
         [10.4623234, 59.04725],
         [10.27125, 59.018718750000005]
       ]
+    },
+  {
+      "description": "Retire the coarse Dalaro link that forces the coastal grid against both island banks. Keep the inner harbour junctions.",
+      "operation": "removeLine",
+      "before": [
+        [
+          18.50725,
+          59.154250000000005
+        ],
+        [
+          18.19525,
+          58.975
+        ]
+      ]
+    },
+    {
+      "description": "Use the open coastal reach east of Dalaro before rejoining the shipping network off the archipelago.",
+      "operation": "addLine",
+      "points": [
+        [
+          18.60225,
+          59.2115
+        ],
+        [
+          18.60225,
+          59.1415
+        ],
+        [
+          18.621786193,
+          59.1215
+        ],
+        [
+          18.406888068,
+          59.0015
+        ],
+        [
+          18.406888068,
+          58.9915
+        ],
+        [
+          18.387351875,
+          59.0015
+        ],
+        [
+          18.211526136,
+          58.9815
+        ],
+        [
+          18.14075,
+          58.949
+        ]
+      ]
+    },
+    {
+      "description": "Follow clear water through the northern fjord bend on the Norwegian west coast.",
+      "operation": "replace",
+      "before": [
+        [
+          5.41875,
+          62.174
+        ],
+        [
+          5.4945,
+          62.203
+        ]
+      ],
+      "points": [
+        [
+          5.41875,
+          62.174
+        ],
+        [
+          5.480724878,
+          62.201823606
+        ],
+        [
+          5.4945,
+          62.203
+        ]
+      ]
+    },
+    {
+      "description": "Follow clear water through the outer island channel on the Norwegian west coast.",
+      "operation": "replace",
+      "before": [
+        [
+          4.7855,
+          61.78725
+        ],
+        [
+          4.84975,
+          61.65225
+        ]
+      ],
+      "points": [
+        [
+          4.7855,
+          61.78725
+        ],
+        [
+          4.761725385,
+          61.713778132
+        ],
+        [
+          4.84975,
+          61.65225
+        ]
+      ]
+    },
+    {
+      "description": "Follow clear water through the inner coastal channel on the Norwegian west coast.",
+      "operation": "replace",
+      "before": [
+        [
+          4.887,
+          61.63675
+        ],
+        [
+          4.90575,
+          61.56075
+        ]
+      ],
+      "points": [
+        [
+          4.887,
+          61.63675
+        ],
+        [
+          4.950149932,
+          61.60675
+        ],
+        [
+          4.950149932,
+          61.56675
+        ],
+        [
+          4.90575,
+          61.56075
+        ]
+      ]
+    },
+    {
+      "description": "Follow clear water through the southern island approach on the Norwegian west coast.",
+      "operation": "replace",
+      "before": [
+        [
+          4.72475,
+          61.075
+        ],
+        [
+          4.754,
+          60.9915
+        ]
+      ],
+      "points": [
+        [
+          4.72475,
+          61.075
+        ],
+        [
+          4.737,
+          61.04
+        ],
+        [
+          4.748331111,
+          61.034695196
+        ],
+        [
+          4.754,
+          60.9915
+        ]
+      ]
+    },
+    {
+      "description": "Remove the island-crossing shortcut toward Fedje.",
+      "operation": "removeLine",
+      "before": [
+        [
+          4.983,
+          60.9705
+        ],
+        [
+          4.943,
+          60.8565
+        ],
+        [
+          4.793,
+          60.81525
+        ]
+      ]
+    },
+    {
+      "description": "Join the outer channel north of Fedje through open water.",
+      "operation": "addLine",
+      "points": [
+        [
+          5.0305,
+          60.994
+        ],
+        [
+          4.994630682,
+          61.040630157
+        ],
+        [
+          4.86,
+          61
+        ],
+        [
+          4.774850359,
+          60.99219436
+        ],
+        [
+          4.6929,
+          60.90025
+        ],
+        [
+          4.713462103,
+          60.88025
+        ],
+        [
+          4.795710517,
+          60.83025
+        ],
+        [
+          4.795710517,
+          60.82025
+        ],
+        [
+          4.793,
+          60.81525
+        ]
+      ]
+    },
+    {
+      "description": "Keep the coastal network on the outer channel around the islands north of Fedje.",
+      "operation": "removeLine",
+      "before": [
+        [4.89625, 61.022875],
+        [4.85925, 60.9685]
+      ]
     }
   ]
 }

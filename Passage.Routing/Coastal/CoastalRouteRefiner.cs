@@ -281,7 +281,12 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
     private GeoPoint ResolveTerminal(GeoPoint marker, bool shorelineOnly, bool regional, CancellationToken token, bool strict, out bool neededMerge)
     {
         neededMerge = false;
-        bool Usable(GeoPoint point) => !strict || StrictGeography.Shared.CanTravel(point, point, token);
+        // A coarse water cell can contain a quay or a tidal sliver in the detailed index.
+        // Check the named stop before a blocked attachment consumes the offshore search.
+        var reference = OpenSeaClearanceConfiguration.Reference?.ForSearch();
+        bool Usable(GeoPoint point) =>
+            (reference is null || reference.IsClear(point, point, 0, token)) &&
+            (!strict || StrictGeography.Shared.CanTravel(point, point, token));
         if (coastline.IsWater(marker) && Usable(marker)) return marker;
         if (!regional && !coastline.IsWater(marker))
         {
@@ -311,7 +316,8 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
                     candidate.Latitude + Math.Sin(angle) * 0.01,
                     Antimeridian.Normalize(candidate.Longitude - Math.Cos(angle) * 0.01 / Math.Cos(candidate.Latitude * Math.PI / 180))
                 );
-                if (!regional || coastline.CanTravel(candidate, lateral))
+                if ((!regional || coastline.CanTravel(candidate, lateral)) &&
+                    (reference is null || reference.IsClear(candidate, Offset(radius + 2), 0, token)))
                 {
                     return candidate;
                 }

@@ -102,6 +102,46 @@
     <EmbeddedResource Include="Network/Data/Geography/Water/water-lac-saint-pierre.wkb.gz" LogicalName="Passage.Routing.LacSaintPierreWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz" LogicalName="Passage.Routing.CargoHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-osm-approaches.wkb.gz" LogicalName="Passage.Routing.ApproachWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-malaccastrait-osm.wkb.gz" LogicalName="Passage.Routing.MalaccaStraitShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-abudhabi-osm.wkb.gz" LogicalName="Passage.Routing.AbuDhabiShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-vordingborg-osm.wkb.gz" LogicalName="Passage.Routing.VordingborgShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-patagonia-osm.wkb.gz" LogicalName="Passage.Routing.PatagoniaShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-reloncavi-osm.wkb.gz" LogicalName="Passage.Routing.ReloncaviShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-angermanland-osm.wkb.gz" LogicalName="Passage.Routing.AngermanlandShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-farsund-osm.wkb.gz" LogicalName="Passage.Routing.FarsundShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-aysen-osm.wkb.gz" LogicalName="Passage.Routing.AysenShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-mahon-osm.wkb.gz" LogicalName="Passage.Routing.MahonShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-quanzhou-osm.wkb.gz" LogicalName="Passage.Routing.QuanzhouShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-mariager-osm.wkb.gz" LogicalName="Passage.Routing.MariagerShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-ostrobothnia-osm.wkb.gz" LogicalName="Passage.Routing.OstrobothniaShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-vastervik-osm.wkb.gz" LogicalName="Passage.Routing.VastervikShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-halden-osm.wkb.gz" LogicalName="Passage.Routing.HaldenShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-delawareestuary-osm.wkb.gz" LogicalName="Passage.Routing.DelawareEstuaryShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-choshi-osm.wkb.gz" LogicalName="Passage.Routing.ChoshiShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-musiriver-osm.wkb.gz" LogicalName="Passage.Routing.MusiRiverShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-loweryangtze-osm.wkb.gz" LogicalName="Passage.Routing.LowerYangtzeShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-chaophraya-osm.wkb.gz" LogicalName="Passage.Routing.ChaoPhrayaShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-emsestuary-osm.wkb.gz" LogicalName="Passage.Routing.EmsEstuaryShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-fraserriver-osm.wkb.gz" LogicalName="Passage.Routing.FraserRiverShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-azhikkal-osm.wkb.gz" LogicalName="Passage.Routing.AzhikkalShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-nieuwewaterweg-osm.wkb.gz" LogicalName="Passage.Routing.NieuweWaterwegShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-pearlestuary-osm.wkb.gz" LogicalName="Passage.Routing.PearlEstuaryShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-muar-osm.wkb.gz" LogicalName="Passage.Routing.MuarShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-harbourjpmin-osm.wkb.gz" LogicalName="Passage.Routing.HarbourJPMINShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-harbourcarod-osm.wkb.gz" LogicalName="Passage.Routing.HarbourCARODShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-harbourseume-osm.wkb.gz" LogicalName="Passage.Routing.HarbourSEUMEShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-harbourthkrv-osm.wkb.gz" LogicalName="Passage.Routing.HarbourTHKRVShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-harbourgbbrx-osm.wkb.gz" LogicalName="Passage.Routing.HarbourGBBRXShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-harboursehad-osm.wkb.gz" LogicalName="Passage.Routing.HarbourSEHADShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-harbourcnhui-osm.wkb.gz" LogicalName="Passage.Routing.HarbourCNHUIShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-harbourtnmad-osm.wkb.gz" LogicalName="Passage.Routing.HarbourTNMADShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-harbourcugyb-osm.wkb.gz" LogicalName="Passage.Routing.HarbourCUGYBShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-houstonchannel-osm.wkb.gz" LogicalName="Passage.Routing.HoustonChannelShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-bangorsound-osm.wkb.gz" LogicalName="Passage.Routing.BangorSoundShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-yatsushiro-osm.wkb.gz" LogicalName="Passage.Routing.YatsushiroShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-dayabay-osm.wkb.gz" LogicalName="Passage.Routing.DayaBayShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-saanichinlet-osm.wkb.gz" LogicalName="Passage.Routing.SaanichInletShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-krabi-osm.wkb.gz" LogicalName="Passage.Routing.KrabiShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-southwestfinland-osm.wkb.gz" LogicalName="Passage.Routing.SouthwestFinlandShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-vyborgbay-osm.wkb.gz" LogicalName="Passage.Routing.VyborgBayShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-bentinckarm-osm.wkb.gz" LogicalName="Passage.Routing.BentinckArmShore" />

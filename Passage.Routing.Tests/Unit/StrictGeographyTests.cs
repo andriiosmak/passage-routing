@@ -9,6 +9,31 @@ namespace Passage.Routing.Tests;
 [Xunit.Trait("Category", "Unit")]
 public sealed class StrictGeographyTests
 {
+    [Fact]
+    public void A_short_widening_is_checked_with_and_without_a_collinear_waypoint()
+    {
+        var reader = new WKTReader();
+        var model = new StrictGeography([
+            reader.Read("POLYGON ((-0.001 -0.01, -0.0005 -0.01, -0.0005 0.01, -0.001 0.01, -0.001 -0.01))"),
+            reader.Read("POLYGON ((0.001 -0.01, 0.001 0.000041, 0.002 0.000041, 0.002 0.000049, 0.001 0.000049, 0.001 0.01, 0.003 0.01, 0.003 -0.01, 0.001 -0.01))")
+        ]);
+        GeoPoint a = new(0, 0), bend = new(0.000045, 0), b = new(0.00018, 0);
+        Assert.False(model.CanTravel(a, bend));
+        Assert.False(model.CanTravel(a, b));
+        Assert.False(model.CanTravel(b, a));
+    }
+
+    [Theory]
+    [InlineData(60, 0.00030, true)]
+    [InlineData(-60, 0.00030, true)]
+    [InlineData(60, 0.00020, false)]
+    public void East_west_leg_measures_bank_distance_in_metres(double latitude, double gap, bool clear)
+    {
+        var bank = new NetTopologySuite.Geometries.Envelope(-0.01, 0.01, latitude + gap, latitude + 1);
+        var model = new StrictGeography([new NetTopologySuite.Geometries.GeometryFactory().ToGeometry(bank)]);
+        Assert.Equal(clear, model.CanTravel(new(latitude, -0.005), new(latitude, 0.005)));
+    }
+
     [Xunit.Trait("Suite", "Unit")]
     [Theory]
     [InlineData(false)]

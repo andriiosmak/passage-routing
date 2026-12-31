@@ -8,6 +8,7 @@
       [137.2, 34.723]
   ]}],
   "ports": [
+    {"name": "Minamata Ko", "aliases": [[130.383333, 32.2]], "notes": "Approach the Yatsushiro Sea from the west of the offshore islands.", "guide": [[130.38157852, 32.207733321], [130.38057852, 32.20873332], [130.222, 32.183], [130.224, 32.214], [130.224, 32.226], [130.197, 32.259], [130.19459145, 32.265211449], [130.191, 32.271], [130.18, 32.27], [130.174, 32.267], [130.102, 32.213], [130.054, 32.156], [130.052744747, 32.154324575], [130.051, 32.153], [129.85, 32.05], [128.9, 31.4]]},
     {"name": "Imari", "aliases": [[129.883333, 33.283333]], "notes": "Leave Imari Bay northward, then turn west through the Hirado approach. Derived from the indexed OpenStreetMap land polygons. Retain the land-based directory marker as a reference.", "guide": [[129.858333, 33.283333], [129.848805, 33.293333], [129.829749, 33.303333], [129.791637, 33.371333], [129.672537, 33.401333], [129.570111, 33.379333], [129.567729, 33.375333], [129.567729, 33.367333], [129.572493, 33.359333], [129.503415, 33.259333], [129.2, 32.9]]},
     {"name": "Kinuura", "aliases": [[136.95, 34.85]], "notes": "Leave Kinuura through Mikawa Bay east of the Chita Peninsula and turn south through Irago Strait to the Pacific network.", "guide": [[136.95, 34.85], [136.941, 34.825], [136.938, 34.787], [136.998, 34.735], [137.028, 34.705], [137.03, 34.663], [136.994, 34.612], [137.009, 34.564], [137.035, 34.49], [137.00325, 34.4285]]},
     {

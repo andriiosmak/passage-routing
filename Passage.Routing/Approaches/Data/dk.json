@@ -1,5 +1,6 @@
 {
   "ports": [
+    {"name": "Vordingborg", "aliases": [[11.9, 55]], "notes": "Leave the sheltered basin west along the outer approach.", "guide": [[11.884365121, 54.96975], [11.878397646, 54.976288787], [11.862202936, 54.996373226], [11.8565, 55.00575], [11.690125, 55.0345], [11.6251875, 55.051375], [11.5855625, 55.049875], [11.540875, 55.06375]]},
     {"name": "Hasle", "aliases": [[14.7, 55.183333]], "notes": "Leave the basin west of the north mole. Checked against the split OpenStreetMap coastline.", "guide": [[14.7, 55.183333], [14.699, 55.186], [14.679, 55.15975]]},
     {"name": "Alborg", "aliases": [[9.933333, 57.05]], "notes": "Follow Limfjorden east from Aalborg through the narrows at Hals to Kattegat.", "waterway": "limfjorden-east", "waterwayStart": 0},
     {"name": "Kobenhavn", "aliases": [[12.616667, 55.7]], "notes": "From the Copenhagen waterfront follow the northern harbour entrance into Øresund.", "guide": [[12.616667, 55.7], [12.617383, 55.7049421], [12.6135763, 55.7091356], [12.679, 55.737]]},
