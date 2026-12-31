@@ -1186,3 +1186,29 @@ over the full length and check the approach to every turn. The adaptive
 cross-channel rule can require additional clearance above the 25 m floor.
 For named ports, exclude the directory reference point from the geometry
 audit and include every leg between the returned water points.
+
+## Loire and Perquimans tidal reaches
+
+The paired land and water extracts use the river surface boundaries from
+© OpenStreetMap contributors, ODbL 1.0. The source snapshots are
+[Loire estuary, relation 3509391, revision 17](https://www.openstreetmap.org/relation/3509391/history/17)
+and [Perquimans River, relation 274727, revision 10](https://www.openstreetmap.org/relation/274727/history/10).
+Each extract uses the closed water polygon with its inner rings removed.
+The paired land layer clips the split coastal index at the registered bounds
+and subtracts the mapped river surface. The mapped structures and the
+minimum clearance rule still apply to all water legs.
+
+The Loire guide follows the estuary downstream of the Montoir junction.
+The Hertford guide starts in the Perquimans channel beside the waterfront.
+The port directory coordinates remain available as aliases. The gauge of
+the map and the calculated path do not establish a vessel's safe draft.
+
+## Eastern Lake Pontchartrain
+
+The estuary window follows the following mapped surfaces from © OpenStreetMap contributors, ODbL 1.0.
+
+- [Lake Pontchartrain, relation 304641, version 44](https://www.openstreetmap.org/relation/304641/history/44)
+- [The Rigolets, relation 1397772, version 10](https://www.openstreetmap.org/relation/1397772/history/10)
+- [Lake St. Catherine, relation 308169, version 17](https://www.openstreetmap.org/relation/308169/history/17)
+
+Clip the three mapped water polygons to the registered window and retain inner islands. Apply that union to the coastal bank extract and regenerate the paired polygons and hashes together.

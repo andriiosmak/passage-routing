@@ -168,9 +168,11 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
             sharedApproach = JoinChannel(waterEnd, start, startApproach, endIsCoordinate, token)?.Reverse().ToArray();
         }
         var approach = sharedApproach ?? (startApproach ?? []).Concat(waypoints).Concat((endApproach ?? []).Reverse());
-        foreach (var point in approach.Append(waterEnd))
+        var chain = approach.Append(waterEnd).ToArray();
+        for (var index = 0; index < chain.Length; index++)
         {
             token.ThrowIfCancellationRequested();
+            var point = chain[index];
             // Approximate network vertices may lie on land; bridge to the next water vertex via a checked detour.
             if (point == points[^1])
             {
@@ -194,6 +196,58 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
                 var local = coastline.PreservesMappedStructures(from, point)
                     ? null
                     : pathfinder.TryFindFineShortcut(from, point, GeographicDistance.Kilometers(from, point) * 2, token);
+                // An approximate offshore vertex can fall in an isolated pocket of
+                // water. Rejoin ahead of it only over a checked connection. Keep
+                // terminal points, mapped approaches and coordinate stops mandatory.
+                if (local is null && !startIsCoordinate && !endIsCoordinate && !regional &&
+                    index + 1 < chain.Length && !PortApproachCatalog.IsApproachWaypoint(point) &&
+                    !coastline.CanTravel(from, point))
+                {
+                    for (var lookahead = index + 1; lookahead < Math.Min(chain.Length, index + 7); lookahead++)
+                    {
+                        token.ThrowIfCancellationRequested();
+                        var target = chain[lookahead];
+                        if (coastline.CanTravel(from, target))
+                        {
+                            local = new[] { from, target };
+                            index = lookahead;
+                            break;
+                        }
+                        if (PortApproachCatalog.IsApproachWaypoint(target)) break;
+                    }
+                }
+                if (local is null && !startIsCoordinate && !endIsCoordinate && !regional &&
+                    (index + 1 == chain.Length || PortApproachCatalog.IsApproachWaypoint(point)) &&
+                    !coastline.CanTravel(from, point) && GeographicDistance.Kilometers(from, point) > 15)
+                {
+                    var left = Math.Max(points[0].IsPortReference ? 1 : 0, points.Count - 6);
+                    for (var k = points.Count - 1; k >= left; k--)
+                    {
+                        if (PortApproachCatalog.IsApproachWaypoint(points[k]))
+                        {
+                            left = k;
+                            break;
+                        }
+                    }
+                    using var rejoin = CancellationTokenSource.CreateLinkedTokenSource(token);
+                    rejoin.CancelAfter(TimeSpan.FromMilliseconds(3200));
+                    try
+                    {
+                        for (var k = left; k < points.Count - 1; k++)
+                        {
+                            if (GeographicDistance.Kilometers(points[k], point) > 500) continue;
+                            var alternative = pathfinder.TryFindOffshoreShortcut(points[k], point, rejoin.Token);
+                            if (alternative is null) continue;
+                            points.RemoveRange(k + 1, points.Count - k - 1);
+                            local = alternative;
+                            break;
+                        }
+                    }
+                    catch (OperationCanceledException) when (!token.IsCancellationRequested)
+                    {
+                        // Retain the original attachment if no validated crossing was found.
+                    }
+                }
                 var leg = local ?? (regional && !coastline.CanTravel(points[^1], point)
                     ? pathfinder.TryRegionalPassage(points[^1], point, token) ?? pathfinder.Find(points[^1], point, token)
                     : pathfinder.Find(points[^1], point, token));

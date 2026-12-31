@@ -84,6 +84,31 @@ public sealed class CoastalAnchorRetryTests
         Assert.Equal(MaritimeRouteFailure.NoPath, exception.Reason);
     }
 
+    [Xunit.Trait("Suite", "Routing")]
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Unreachable_network_vertex_can_only_be_skipped_via_a_clear_segment(bool reverse)
+    {
+        var coast = CoastWithIsolatedWater();
+        var vertex = new GeoPoint(0, 0.00925);
+        var start = new GeoPoint(0, 0.011);
+        var end = new GeoPoint(0.002, 0.015);
+        Assert.True(coast.IsWater(vertex));
+        Assert.False(coast.CanTravel(start, vertex));
+        Assert.True(coast.CanTravel(start, end));
+
+        var source = reverse ? end : start;
+        var target = reverse ? start : end;
+        var result = new CoastalRouteRefiner(coast).Refine([vertex], source, target, default);
+
+        Assert.Equal(source, result[0]);
+        Assert.Equal(target, result[^1]);
+        Assert.DoesNotContain(vertex, result);
+        for (var i = 1; i < result.Count; i++)
+            Assert.True(coast.CanTravel(result[i - 1], result[i]));
+    }
+
     private static Coastline CoastWithIsolatedWater()
     {
         var factory = new GeometryFactory();

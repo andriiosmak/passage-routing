@@ -33,6 +33,9 @@
     <EmbeddedResource Include="Network/Data/Graph/network-corrections.json" LogicalName="Passage.Routing.NetworkCorrections" />
     <EmbeddedResource Include="Network/Data/Geography/geographic-layers.json" LogicalName="Passage.Routing.GeographicLayers" />
     <EmbeddedResource Include="Network/Data/Graph/marnet-5km.geojson.gz" LogicalName="Passage.Routing.MaritimeNetwork" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-pontchartrainoutlet-osm.wkb.gz" LogicalName="Passage.Routing.PontchartrainOutletBanksWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-perquimans-banks-osm.wkb.gz" LogicalName="Passage.Routing.PerquimansBanksWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-loiremouth-banks-osm.wkb.gz" LogicalName="Passage.Routing.LoireMouthBanksWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-willapa-banks-osm.wkb.gz" LogicalName="Passage.Routing.WillapaBanksWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-columbiaouter-banks-osm.wkb.gz" LogicalName="Passage.Routing.ColumbiaOuterBanksWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-jameslower-banks-osm.wkb.gz" LogicalName="Passage.Routing.JamesLowerBanksWater" />
@@ -113,6 +116,9 @@
     <EmbeddedResource Include="Network/Data/Geography/Water/water-lac-saint-pierre.wkb.gz" LogicalName="Passage.Routing.LacSaintPierreWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz" LogicalName="Passage.Routing.CargoHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-osm-approaches.wkb.gz" LogicalName="Passage.Routing.ApproachWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-pontchartrainoutlet-osm.wkb.gz" LogicalName="Passage.Routing.PontchartrainOutletShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-perquimans-osm.wkb.gz" LogicalName="Passage.Routing.PerquimansShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-loiremouth-osm.wkb.gz" LogicalName="Passage.Routing.LoireMouthShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-oceand482f0be49-osm.wkb.gz" LogicalName="Passage.Routing.Oceand482f0be49Shore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean84f9409f0c-osm.wkb.gz" LogicalName="Passage.Routing.Ocean84f9409f0cShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-ocean2d545b99a8-osm.wkb.gz" LogicalName="Passage.Routing.Ocean2d545b99a8Shore" />
