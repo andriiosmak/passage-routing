@@ -33,7 +33,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
         }
         try
         {
-            return RefineCore(network, start, end, attachment?.Token ?? token, startIsCoordinate, endIsCoordinate);
+            return RefineCore(network, start, end, token, startIsCoordinate, endIsCoordinate, attachment: attachment);
         }
         catch (OperationCanceledException) when (attachment?.IsCancellationRequested == true && !token.IsCancellationRequested)
         {
@@ -97,8 +97,10 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
         return approach.Concat(riverGuide.TakeWhile(point => point != junction).Append(junction).Reverse()).ToArray();
     }
 
-    private IReadOnlyList<GeoPoint> RefineCore(IReadOnlyList<GeoPoint> network, GeoPoint start, GeoPoint end, CancellationToken token, bool startIsCoordinate, bool endIsCoordinate, bool shorelineOnly = false, bool regional = false)
+    private IReadOnlyList<GeoPoint> RefineCore(IReadOnlyList<GeoPoint> network, GeoPoint start, GeoPoint end, CancellationToken token, bool startIsCoordinate, bool endIsCoordinate, bool shorelineOnly = false, bool regional = false, CancellationTokenSource? attachment = null)
     {
+        var callerToken = token;
+        token = attachment?.Token ?? token;
         var pathfinder = new CoastalPathFinder(coastline);
         if ((startIsCoordinate && !coastline.IsWater(start)) || (endIsCoordinate && !coastline.IsWater(end)))
         {
@@ -107,8 +109,24 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
         // Only directory references can enter anchoring; coordinate selections remain exact even if masks disagree.
         var startApproach = startIsCoordinate ? PortApproachCatalog.ExactApproach(start) : PortApproachCatalog.GuideForNetwork(start, end, network);
         var endApproach = endIsCoordinate ? PortApproachCatalog.ExactApproach(end) : PortApproachCatalog.GuideForNetwork(end, start, network);
-        var waterStart = startIsCoordinate ? start : startApproach?[0] ?? ResolveTerminal(start, shorelineOnly, regional, token, endIsCoordinate);
-        var waterEnd = endIsCoordinate ? end : endApproach?[0] ?? ResolveTerminal(end, shorelineOnly, regional, token, startIsCoordinate);
+        var startMerged = false;
+        var endMerged = false;
+        var waterStart = startIsCoordinate ? start : startApproach?[0] ?? ResolveTerminal(start, shorelineOnly, regional, token, endIsCoordinate, out startMerged);
+        var waterEnd = endIsCoordinate ? end : endApproach?[0] ?? ResolveTerminal(end, shorelineOnly, regional, token, startIsCoordinate, out endMerged);
+        // A tile seam used to exhaust the attachment window during the merge.
+        // Prefer the same checked regional exit independently of processor speed.
+        if (attachment is not null && (startMerged || endMerged))
+        {
+            try
+            {
+                return ConnectGuides(network, start, end, callerToken);
+            }
+            catch (MaritimeRouteUnavailableException)
+            {
+                // The graph attachment may be the only valid connection.
+                token = callerToken;
+            }
+        }
         if (startIsCoordinate || endIsCoordinate)
         {
             ValidateStrictTerminal(start, waterStart, startApproach);
@@ -252,13 +270,14 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
         return guide.TakeWhile(point => point != junction).Append(junction).Reverse().ToArray();
     }
 
-    private GeoPoint ResolveTerminal(GeoPoint marker, bool shorelineOnly, bool regional, CancellationToken token, bool strict)
+    private GeoPoint ResolveTerminal(GeoPoint marker, bool shorelineOnly, bool regional, CancellationToken token, bool strict, out bool neededMerge)
     {
+        neededMerge = false;
         bool Usable(GeoPoint point) => !strict || StrictGeography.Shared.CanTravel(point, point, token);
         if (coastline.IsWater(marker) && Usable(marker)) return marker;
         if (!regional && !coastline.IsWater(marker))
         {
-            var anchor = coastline.ResolvePort(marker, shorelineOnly);
+            var anchor = coastline.ResolvePort(marker, shorelineOnly, out neededMerge);
             if (GeographicDistance.Kilometers(marker, anchor) <= MaximumImplicitPortAnchorKilometers && Usable(anchor)) return anchor;
         }
         // A directory pin on a quay can lie beside an isolated basin or a tiled shoreline seam.
@@ -292,7 +311,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
         }
         if (!strict)
         {
-            var fallback = coastline.ResolvePort(marker, shorelineOnly);
+            var fallback = coastline.ResolvePort(marker, shorelineOnly, out neededMerge);
             if (GeographicDistance.Kilometers(marker, fallback) <= MaximumImplicitPortAnchorKilometers)
                 return fallback;
         }

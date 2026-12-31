@@ -292,12 +292,12 @@ public sealed class GlobalLandReferenceTests
     [Fact]
     public void A_full_search_cache_reuses_the_next_coast_and_rechecks_evicted_land()
     {
-        var islands = Enumerable.Range(0, 4096).Select(i =>
-            Rectangle(1 + i % 64 * .002, 1 + i / 64 * .002, 1.001 + i % 64 * .002, 1.001 + i / 64 * .002));
+        var islands = Enumerable.Range(0, 16384).Select(i =>
+            Rectangle(1 + i % 128 * .001, 1 + i / 128 * .001, 1.0005 + i % 128 * .001, 1.0005 + i / 128 * .001));
         using var index = TestIndex.Create(islands.Append(Rectangle(10, 10, 10.1, 10.1)));
         var search = new GlobalLandReference(index.Path).ForSearch();
         Assert.True(search.IsClear(new(1.19, 1.01), new(1.19, 1.04), 0, default));
-        Assert.Equal(4096, search.CachedPolygonCount);
+        Assert.Equal(16384, search.CachedPolygonCount);
         Assert.False(search.IsClear(new(10.05, 9.99), new(10.05, 10.12), 0, default));
         Assert.Equal(1, search.CachedPolygonCount);
         Assert.False(search.IsClear(new(1.0005, 1.0001), new(1.0005, 1.0009), 0, default));
@@ -335,12 +335,14 @@ public sealed class GlobalLandReferenceTests
             using var command = connection.CreateCommand();
             command.CommandText = "CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL); INSERT INTO metadata VALUES ('schema_version','1'); CREATE TABLE shapes(id INTEGER PRIMARY KEY, shape_record BLOB NOT NULL); CREATE VIRTUAL TABLE shape_bounds USING rtree(id,min_lon,max_lon,min_lat,max_lat);";
             command.ExecuteNonQuery();
+            using var transaction = connection.BeginTransaction();
             var id = 0;
             foreach (var coordinates in polygons)
             {
                 id++;
                 var bytes = ShapeRecord(coordinates);
                 using var insert = connection.CreateCommand();
+                insert.Transaction = transaction;
                 insert.CommandText = "INSERT INTO shapes VALUES ($id,$shape); INSERT INTO shape_bounds VALUES ($id,$minX,$maxX,$minY,$maxY);";
                 insert.Parameters.AddWithValue("$id", id);
                 insert.Parameters.AddWithValue("$shape", bytes);
@@ -350,6 +352,7 @@ public sealed class GlobalLandReferenceTests
                 insert.Parameters.AddWithValue("$maxY", coordinates.Max(point => point[1]));
                 insert.ExecuteNonQuery();
             }
+            transaction.Commit();
             return new(path);
         }
 

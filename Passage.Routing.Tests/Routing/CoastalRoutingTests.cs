@@ -266,6 +266,26 @@ public sealed class CoastalRoutingTests
         Assert.Contains(stops[1], route.Points);
     }
 
+    [Xunit.Trait("Suite", "Routing")]
+    [Theory]
+    [InlineData(0.03)]
+    [InlineData(0.15)]
+    public void Shoreline_search_crosses_tile_seams_and_retries_beyond_the_local_window(double north)
+    {
+        var factory = new GeometryFactory();
+        var west = factory.CreatePolygon([
+            new(-1, -1), new(0, -1), new(0, north), new(-1, north), new(-1, -1)]);
+        var east = factory.CreatePolygon([
+            new(0, -1), new(1, -1), new(1, north), new(0, north), new(0, -1)]);
+        var coast = new Coastline([west, east]);
+
+        var anchor = coast.ResolvePort(new GeoPoint(0, 0), shorelineOnly: true);
+
+        Assert.True(coast.IsWater(anchor));
+        Assert.Equal(north + 0.0001, anchor.Latitude, 8);
+        Assert.Equal(0, anchor.Longitude, 8);
+    }
+
     [Xunit.Trait("Suite", "Exceptions")]
     [Fact]
     public void Blocked_shoreline_extensions_report_land()

@@ -27,7 +27,7 @@ internal sealed class GlobalLandReference
     private const double BufferKilometersPerDegree = 110;
     // Limits apply to one search. Shape bytes count encoded records, excluding prepared indexes.
     private const int MaxShapeBytes = 16_000_000;
-    private const int MaxSearchPolygons = 4096;
+    private const int MaxSearchPolygons = 16384;
     private const int MaxSearchWindows = 512;
     private const int MaxCheckedChords = 8192;
     private static readonly Lazy<bool> NativeProvider = new(

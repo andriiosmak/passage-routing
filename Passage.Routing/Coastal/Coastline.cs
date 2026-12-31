@@ -96,15 +96,19 @@ internal sealed class Coastline
             (CoveredByMappedWater(location) || !_land.Query(location.EnvelopeInternal).Any(polygon => polygon.Covers(location)));
     }
 
-    internal GeoPoint ResolvePort(GeoPoint point, bool shorelineOnly = false)
+    internal GeoPoint ResolvePort(GeoPoint point, bool shorelineOnly = false) =>
+        ResolvePort(point, shorelineOnly, out _);
+
+    internal GeoPoint ResolvePort(GeoPoint point, bool shorelineOnly, out bool neededMerge)
     {
+        neededMerge = false;
         if (IsWater(point))
         {
             return point;
         }
         if (shorelineOnly)
         {
-            return ResolveLandPort(point);
+            return ResolveLandPort(point, out neededMerge);
         }
         var location = Factory.CreatePoint(Coordinate(point));
         Coordinate? mapped = null;
@@ -125,7 +129,7 @@ internal sealed class Coastline
         var waterPoint = mapped is null ? null : new GeoPoint(mapped.Y, mapped.X);
         try
         {
-            var shoreline = ResolveLandPort(point);
+            var shoreline = ResolveLandPort(point, out neededMerge);
             return waterPoint is not null && Coordinate(waterPoint).Distance(location.Coordinate) < Coordinate(shoreline).Distance(location.Coordinate)
                 ? waterPoint : shoreline;
         }
@@ -153,8 +157,9 @@ internal sealed class Coastline
         return IsWater(new(nearest.Y, nearest.X)) ? nearest : null;
     }
 
-    private GeoPoint ResolveLandPort(GeoPoint point)
+    private GeoPoint ResolveLandPort(GeoPoint point, out bool neededMerge)
     {
+        neededMerge = false;
         if (IsWater(point))
         {
             return point;
@@ -183,16 +188,14 @@ internal sealed class Coastline
                 }
             }
         }
-        // Continental source tiles have artificial seams. Union neighbouring pieces before a second shoreline search.
-        var area = new Envelope(location.EnvelopeInternal);
-        area.ExpandBy(5);
-        var combined = UnaryUnionOp.Union(_land.Query(area).Select(polygon => polygon.Geometry).ToArray());
-        if (!combined.IsEmpty)
+        // Merge across tile seams. If the nearest shore and every extension fit
+        // inside the window, omitted polygons cannot intersect those probes.
+        neededMerge = true;
+        var mergedShore = FindMergedShore(location, 0.1) ?? FindMergedShore(location, 5);
+        if (mergedShore is { } merged)
         {
-            var boundary = Factory.CreateMultiLineString(RoutingData.PolygonParts(combined).Cast<Polygon>().Select(polygon => polygon.ExteriorRing).ToArray());
-            var shore = DistanceOp.NearestPoints(boundary, location)[0];
-            var dx = shore.X - location.X;
-            var dy = shore.Y - location.Y;
+            var dx = merged.X - location.X;
+            var dy = merged.Y - location.Y;
             var length = Math.Sqrt(dx * dx + dy * dy);
             for (var direction = 0; direction < 16; direction++)
             {
@@ -201,7 +204,7 @@ internal sealed class Coastline
                 var y = length == 0 ? Math.Sin(angle) : dy / length;
                 foreach (var extension in new[] { 0.0001, 0.0005, 0.001, 0.005 })
                 {
-                    var candidate = new GeoPoint(shore.Y + y * extension, shore.X + x * extension);
+                    var candidate = new GeoPoint(merged.Y + y * extension, merged.X + x * extension);
                     if (IsWater(candidate))
                     {
                         return candidate;
@@ -214,6 +217,18 @@ internal sealed class Coastline
             }
         }
         throw new MaritimeRouteUnavailableException(MaritimeRouteFailure.EndpointOnLand);
+    }
+
+    private Coordinate? FindMergedShore(Point location, double radius)
+    {
+        var area = new Envelope(location.EnvelopeInternal);
+        area.ExpandBy(radius);
+        var combined = UnaryUnionOp.Union(_land.Query(area).Select(polygon => polygon.Geometry).ToArray());
+        if (combined.IsEmpty) return null;
+        var boundary = Factory.CreateMultiLineString(RoutingData.PolygonParts(combined).Cast<Polygon>()
+            .Select(polygon => polygon.ExteriorRing).ToArray());
+        var shore = DistanceOp.NearestPoints(boundary, location)[0];
+        return radius == 5 || shore.Distance(location.Coordinate) + 0.005 < radius ? shore : null;
     }
 
     internal bool CanTravel(GeoPoint start, GeoPoint end)
