@@ -20,7 +20,8 @@ internal static class OptionalChannel
         MaritimeNetwork network,
         IReadOnlyList<GeoPoint> path,
         CancellationToken token,
-        IReadOnlyList<GeoPoint>? refined = null
+        IReadOnlyList<GeoPoint>? refined = null,
+        bool avoidUnclearCanals = false
     ) {
         if (path.Count < 2 || OpenSeaClearanceConfiguration.RoutingIndex is not { } index) return null;
         var shore = index.ForSearch();
@@ -32,6 +33,14 @@ internal static class OptionalChannel
             token.ThrowIfCancellationRequested();
             var a = path[i - 1];
             var b = path[i];
+            if (avoidUnclearCanals)
+            {
+                if (!network.CanalLinks.Contains((a, b)) && !network.CanalLinks.Contains((b, a))) continue;
+                if (StrictGeography.Shared.CanTravel(a, b, token)) continue;
+                excluded.Add((network.GetNode(a), network.GetNode(b)));
+                excluded.Add((network.GetNode(b), network.GetNode(a)));
+                continue;
+            }
             if (!network.CanalLinks.Contains((a, b)) && !network.CanalLinks.Contains((b, a)))
             {
                 // Keep the harbour approaches and named sea passages. Unlabelled channels

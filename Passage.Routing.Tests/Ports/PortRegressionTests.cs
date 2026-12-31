@@ -1565,6 +1565,32 @@ public sealed class PortRegressionTests(
         }
     }
 
+    [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [InlineData("USJNP", "FIPAR")]
+    [InlineData("FIPAR", "USJNP")]
+    [InlineData("USWDC", "ISTHH")]
+    [InlineData("ISTHH", "USWDC")]
+    [InlineData("RUVYG", "CABLC")]
+    [InlineData("CABLC", "RUVYG")]
+    [InlineData("RUPRN", "USSUL")]
+    [InlineData("USSUL", "RUPRN")]
+    public void Ocean_port_routes_also_clear_the_independent_coordinate_shoreline(string from, string to)
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        var leg = fixture.Service.CalculateRoute([RouteStop.Port(from), RouteStop.Port(to)], deadline.Token).Legs.Single();
+        deadline.Token.ThrowIfCancellationRequested();
+        Assert.Equal(RouteValidationStatus.IndexedClear, leg.ValidationStatus);
+        Assert.False(leg.ValidationUncertain);
+        Assert.True(leg.WaterPoints.Count >= 2);
+        var reference = Assert.IsType<GlobalLandReference>(GlobalLandReference.Shared).ForSearch();
+        foreach (var (a, b) in leg.WaterPoints.Zip(leg.WaterPoints.Skip(1)))
+        {
+            Assert.True(StrictGeography.Shared.CanTravel(a, b), $"{from} to {to}: {a} to {b}");
+            Assert.True(reference.IsClear(a, b, 0, default), $"{from} to {to}: {a} to {b}");
+        }
+    }
+
     // The old Great Lakes graph and direct Ise Bay attachment cut across mapped
     // shores, islands or breakwaters. Adding actual water must not clear those links.
     [Xunit.Trait("Suite", "Ports")]

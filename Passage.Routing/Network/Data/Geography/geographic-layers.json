@@ -2,6 +2,26 @@
   "baseLand": "Passage.Routing.Coastline",
   "landReplacements": [
     {
+      "description": "Detailed coastline and islands at SouthwestFinland.",
+      "bounds": [20.08, 59.93, 22.375, 60.78],
+      "resource": "Passage.Routing.SouthwestFinlandShore"
+    },
+    {
+      "description": "Detailed coastline and islands at VyborgBay.",
+      "bounds": [28.36, 60.26, 28.85, 60.79],
+      "resource": "Passage.Routing.VyborgBayShore"
+    },
+    {
+      "description": "Detailed coastline and islands at BentinckArm.",
+      "bounds": [-127.2, 52.27, -126.735, 52.44],
+      "resource": "Passage.Routing.BentinckArmShore"
+    },
+    {
+      "description": "Detailed coastline and islands at LowerMississippi with surveyed river banks.",
+      "bounds": [-89.79, 28.74, -89.16, 29.55],
+      "resource": "Passage.Routing.LowerMississippiShore"
+    },
+    {
       "description": "Detailed terminal shoreline at CAMTR.",
       "bounds": [  -73.563043584,
         45.502834769,

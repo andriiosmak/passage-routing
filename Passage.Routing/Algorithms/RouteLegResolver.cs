@@ -33,6 +33,13 @@ internal sealed class RouteLegResolver(MaritimeNetwork network, bool reportNetwo
                 leg = projected ? ProjectedRouteFinder.Find(network, first!, last!, token) :
                     MaritimePathFinder.Find(network, from, to, token);
             }
+            // A mapped lock may have less room than the coordinate clearance floor.
+            // Look for another network path before doing costly coastal work on the shortcut.
+            if (bypass is null && reportNetworkPath && !projected && !start.IsCoordinate && !end.IsCoordinate &&
+                network.CanalLinks.Count > 0 && leg.Any(network.PassageWaypoints.Contains))
+            {
+                leg = OptionalChannel.FindBypass(network, leg, token, avoidUnclearCanals: true) ?? leg;
+            }
             if (reportNetworkPath && !projected) found?.Invoke(leg);
             if (coastline is null) return leg;
 

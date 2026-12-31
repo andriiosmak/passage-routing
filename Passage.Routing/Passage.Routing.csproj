@@ -102,6 +102,10 @@
     <EmbeddedResource Include="Network/Data/Geography/Water/water-lac-saint-pierre.wkb.gz" LogicalName="Passage.Routing.LacSaintPierreWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz" LogicalName="Passage.Routing.CargoHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-osm-approaches.wkb.gz" LogicalName="Passage.Routing.ApproachWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-southwestfinland-osm.wkb.gz" LogicalName="Passage.Routing.SouthwestFinlandShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-vyborgbay-osm.wkb.gz" LogicalName="Passage.Routing.VyborgBayShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-bentinckarm-osm.wkb.gz" LogicalName="Passage.Routing.BentinckArmShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-lowermississippi-osm.wkb.gz" LogicalName="Passage.Routing.LowerMississippiShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-brunei-harbour-osm.wkb.gz" LogicalName="Passage.Routing.BruneiHarbourLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-qasim-harbour-osm.wkb.gz" LogicalName="Passage.Routing.QasimHarbourLand" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-mahury-harbour-osm.wkb.gz" LogicalName="Passage.Routing.MahuryHarbourLand" />

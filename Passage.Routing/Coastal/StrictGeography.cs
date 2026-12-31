@@ -14,7 +14,7 @@ namespace Passage.Routing.Coastal;
 // Checks GSHHG and pinned regional land corrections with a conservative review band, without port anchoring.
 internal sealed class StrictGeography
 {
-    internal const string Version = "gshhg-2.3.7-hf-8ce65e53-adaptive-clearance-river-canal-transit-v25";
+    internal const string Version = "gshhg-2.3.7-hf-8ce65e53-adaptive-clearance-river-canal-transit-v26";
     private static readonly Lazy<StrictGeography> Default = new(
         () => new(
             ReadReconciledShoreline()
