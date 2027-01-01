@@ -157,7 +157,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         // A GPS stop can be on the approach itself or just beyond its last turn.
         // Keep exact positions and require the same checks as the local coordinate search.
         if (strict && stops.Count == 2 && stops[0].IsCoordinate != stops[1].IsCoordinate &&
-            requireGlobalIndex && network.Coastline is { } coast && OpenSeaClearanceConfiguration.Reference is { } index)
+            network.Coastline is { } coast && OpenSeaClearanceConfiguration.RoutingIndex is { } index)
         {
             var reverse = stops[0].IsCoordinate;
             var terminal = reverse ? inputs[1] : inputs[0];

@@ -253,6 +253,28 @@ internal sealed class GlobalLandDetourRefiner(
                         if (candidate is not null) break;
                     }
                 }
+                // A land-clipped grid vertex in a skerry field need not force
+                // an entire grid search. Rejoin on the next checked leg only if
+                // no terminal, gate or charted turn is lost. The replacement
+                // retains the established offshore clearance wherever applicable.
+                if (candidate is null && length <= 30 && endIndex + 1 < points.Count &&
+                    protectedPoints?.Contains(end) != true && !end.IsCoordinateEndpoint &&
+                    !IsProtected(end, points[endIndex + 1], protectedLinks) &&
+                    !IsTerminalTransition(end, points[endIndex + 1], terminalStops))
+                {
+                    var next = points[endIndex + 1];
+                    var onward = GeographicDistance.Kilometers(end, next);
+                    if (onward <= 30 && !next.IsPortReference &&
+                        reference.IsClear(start, next, target, budget.Token) &&
+                        geography.CanTravel(start, next, budget.Token) &&
+                        (coastline is null || coastline.CanTravel(start, next) && coastline.PreservesMappedRestrictions(start, next)))
+                    {
+                        candidate = new[] { start, next };
+                        length += onward;
+                        end = next;
+                        endIndex++;
+                    }
+                }
                 candidate ??= FindDetour(start, end, target, budget.Token);
                 var replaceStart = false;
                 if (target == 0 && length <= 80 &&

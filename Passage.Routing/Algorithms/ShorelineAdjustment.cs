@@ -126,6 +126,21 @@ internal static class ShorelineAdjustment
                     continue;
                 }
             }
+            // When the inside turn of a channel is fixed, insert a checked
+            // bend near either endpoint instead of moving the fixed point. This
+            // also avoids a clock-dependent fine-grid search beside the quay.
+            if (length is > 0.1 and <= 20)
+            {
+                var join = Nearby(b).Concat(Nearby(a)).FirstOrDefault(point =>
+                    GeographicDistance.Kilometers(a, point) + GeographicDistance.Kilometers(point, b) <= length * 1.6 &&
+                    Clear(a, point, token) && Clear(point, b, token));
+                if (join is not null)
+                {
+                    result.Add(join);
+                    result.Add(b);
+                    continue;
+                }
+            }
             var detour = length <= 2
                 ? CheckedHarbourJoin.Find(a, b, Clear, token)
                 : finder.TryFindFineShortcut(a, b, length * 1.6, token);
