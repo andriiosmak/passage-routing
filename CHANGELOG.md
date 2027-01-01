@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.11.2
+## 0.11.3
+
+- Check terminal guide connections to nearby coordinate stops and try fully validated bends close to either end of a blocked coastal leg. Includes the harbour and channel changes below.
+
+## 0.11.2 (unpublished)
 
 - Restore the Rotterdam city approach, add Maasvlakte as a separate port and refine the Europoort approach. Update the mapped banks along their shared route to the North Sea.
 

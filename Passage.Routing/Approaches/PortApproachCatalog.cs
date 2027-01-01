@@ -94,6 +94,19 @@ internal static class PortApproachCatalog
     internal static IReadOnlyList<GeoPoint>? ExactApproach(GeoPoint point) =>
         HarbourApproach(point) is { Count: > 0 } guide && guide[0] == point ? guide : null;
 
+    // Include the outer turns only for a fix nearer the end of the approach.
+    // The coastal finder still validates every leg and the final GPS connection.
+    internal static IReadOnlyList<GeoPoint>? ApproachToCoordinate(GeoPoint terminal, GeoPoint gps)
+    {
+        var entry = HarbourApproaches.GetValueOrDefault(terminal);
+        if (entry is { Guide: { Count: > 0 } path, OuterGuide: { Count: > 0 } outer } &&
+            GeographicDistance.Kilometers(outer[^1], gps) < GeographicDistance.Kilometers(path[^1], gps))
+        {
+            return path.Concat(outer).ToArray();
+        }
+        return entry?.Guide;
+    }
+
     internal static GeoPoint NetworkApproach(GeoPoint port)
     {
         var approach = HarbourApproaches.GetValueOrDefault(port);

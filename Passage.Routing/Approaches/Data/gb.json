@@ -231,6 +231,7 @@
     ]
   }],
   "ports": [
+    {"name": "Brixham", "aliases": [[-3.516667, 50.4]], "notes": "Leave the fishing quay north into Tor Bay before turning east, clear of Berry Head. Reviewed against the coastal and global shoreline indexes.", "guide": [[-3.515873628622063, 50.40114790428303], [-3.528, 50.42], [-3.489, 50.421], [-3.4505624999999998, 50.406]]},
     {"name": "Largs", "aliases": [[-4.866667, 55.8]], "notes": "Clear the Largs waterfront through the Firth of Clyde.", "guide": [[-4.876361922, 55.795956143], [-4.90012829, 55.75209354], [-4.93912829, 55.71309354], [-5.078, 55.66]]},
     {"name": "Plockton", "aliases": [[-5.65, 57.333333]], "notes": "Follow the Plockton harbour entrance and Loch Carron fairway past the islands.", "guide": [[-5.642832895, 57.338160937], [-5.64175, 57.3395], [-5.64175, 57.3495], [-5.664862409, 57.352], [-5.72033219, 57.3245], [-5.743444599, 57.2895]]},
     {"name": "Fowey Harbour", "aliases": [[-4.633333, 50.333333]], "notes": "Follow the Fowey entrance between the headlands to the English Channel.", "guide": [[-4.638754821, 50.324464345], [-4.645886587, 50.325787584], [-4.6465625, 50.3076875]]},

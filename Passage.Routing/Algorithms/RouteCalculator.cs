@@ -162,12 +162,17 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
             var reverse = stops[0].IsCoordinate;
             var terminal = reverse ? inputs[1] : inputs[0];
             var gps = reverse ? inputs[0] : inputs[1];
-            if (PortApproachCatalog.HarbourApproach(terminal) is { Count: > 1 } guide && guide[0] == terminal &&
+            if (PortApproachCatalog.ApproachToCoordinate(terminal, gps) is { Count: > 1 } guide &&
+                (guide[0] == terminal ||
+                    (GeographicDistance.Kilometers(terminal, guide[0]) <= CoastalRouteRefiner.MaximumImplicitPortAnchorKilometers &&
+                     index.Check(terminal, terminal, 0, cancellationToken) == GlobalLandReference.SegmentStatus.LandIntersection &&
+                     coast.IsWater(guide[0]) && geography.CanTravel(guide[0], guide[0], cancellationToken))) &&
                 GeographicDistance.Kilometers(guide[^1], gps) <= 60)
             {
                 var finder = new CoastalPathFinder(index.ForSearch(coast, strict: true));
                 if (finder.TryFollowApproach(guide, gps, cancellationToken) is { } path)
                 {
+                    if (terminal != guide[0]) path.Insert(0, terminal with { IsPortReference = true });
                     if (reverse) path.Reverse();
                     return Finalizer.Complete(path, GeographicDistance.NauticalMiles(path), inputs, started,
                         cancellationToken, strict: true, terminalStops);

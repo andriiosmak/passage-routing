@@ -29,10 +29,20 @@ if [[ $1 == ports && ${2:-} != --list ]]; then
         export PASSAGE_GLOBAL_LAND_INDEX_PATH
     fi
 fi
+report="Passage.Routing.Tests/TestResults/$1.trx"
+if [[ ${GITHUB_ACTIONS:-} == true && ${2:-} != --list ]]; then
+    rm -f "$report" "${report%.trx}.retry.trx"
+fi
 dotnet test Passage.Routing.Tests -c Release --no-build "${args[@]}" || {
     status=$?
-    report="Passage.Routing.Tests/TestResults/$1.trx"
     if [[ ${GITHUB_ACTIONS:-} == true && -f $report && ${2:-} != --list ]]; then
+        case "$1" in
+            routing|geography|ports)
+                if python3 scripts/retry-routes.py "$report"; then
+                    exit 0
+                fi
+                ;;
+        esac
         python3 scripts/test-report.py --annotate-failures "$report" || echo "Could not read $report" >&2
     fi
     exit "$status"

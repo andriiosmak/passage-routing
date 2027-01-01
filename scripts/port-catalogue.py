@@ -64,7 +64,9 @@ print(f"{len(primary)} primary, {len(partners-primary)} partner only, {len(prima
       f"{len(cases)//2} pairs, {len(cases)} directions, {len(controls)*2-len(cases)} repeated calculations removed, "
       f"{len(plan['overrides'])} codes with alternate pins")
 if len(sys.argv) > 1 and sys.argv[1].endswith(".trx"):
-    results = ET.parse(sys.argv[1]).findall(".//{*}UnitTestResult")
+    import runpy
+    route_results = runpy.run_path(str(Path(__file__).with_name("test-report.py")))["route_results"]
+    results = route_results(sys.argv[1]) or ET.parse(sys.argv[1]).findall(".//{*}UnitTestResult")
     summary = {}
     for profile in ("legacy", "indexed"):
         expected = {name.replace(".PortBuildsBothWays(", ".IndexedPortBuildsBothWays(") if profile == "indexed" else name: checks

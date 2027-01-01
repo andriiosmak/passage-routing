@@ -231,14 +231,26 @@ internal sealed class GlobalLandDetourRefiner(
                 IReadOnlyList<GeoPoint>? candidate = null;
                 if (target == 0 && length > 0)
                 {
-                    foreach (var offset in new[] { -0.5, 0.5, -1, 1, -2, 2, -4, 4, -8, 8, -12, 12, -18.52, 18.52 })
+                    // A shoal near one end of an archipelago reach can leave the
+                    // midpoint in water while blocking the original edge. Check
+                    // short lateral joins before starting the bounded coastal grid.
+                    foreach (var fraction in new[] { .5, .125, .875, .25, .75 })
                     {
-                        if (Math.Abs(offset) > length * .5) break;
-                        var bend = OffshoreOffset(start, end, .5, offset);
-                        if (!reference.IsClear(start, bend, 0, budget.Token) ||
-                            !reference.IsClear(bend, end, 0, budget.Token)) continue;
-                        candidate = new[] { start, bend, end };
-                        break;
+                        foreach (var offset in new[] { -0.5, 0.5, -1, 1, -2, 2, -4, 4, -8, 8, -12, 12, -18.52, 18.52 })
+                        {
+                            if (Math.Abs(offset) > length * .5) break;
+                            var bend = OffshoreOffset(start, end, fraction, offset);
+                            if (!reference.IsClear(start, bend, 0, budget.Token) ||
+                                !reference.IsClear(bend, end, 0, budget.Token) ||
+                                !geography.CanTravel(start, bend, budget.Token) ||
+                                !geography.CanTravel(bend, end, budget.Token) ||
+                                coastline is not null && (!coastline.CanTravel(start, bend) || !coastline.CanTravel(bend, end) ||
+                                    !coastline.PreservesMappedRestrictions(start, bend) || !coastline.PreservesMappedRestrictions(bend, end)))
+                                continue;
+                            candidate = new[] { start, bend, end };
+                            break;
+                        }
+                        if (candidate is not null) break;
                     }
                 }
                 candidate ??= FindDetour(start, end, target, budget.Token);

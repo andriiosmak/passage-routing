@@ -128,5 +128,35 @@ class ReportTests(unittest.TestCase):
                 report.discovered(path)
 
 
+class RouteRetryTests(unittest.TestCase):
+    def test_only_an_exact_success_after_deadline_cancellation_can_recover(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}):
+            file = Path(folder) / "geography.trx"
+            retry = file.with_suffix(".retry.trx")
+            raw = ('<TestRun><ResultSummary outcome="Failed"/><Results>'
+                   '<UnitTestResult testName="arrival" testId="1" outcome="Failed">'
+                   '<Output><ErrorInfo><Message>System.OperationCanceledException : deadline</Message></ErrorInfo></Output>'
+                   '</UnitTestResult><UnitTestResult testName="departure" testId="2" outcome="Passed"/>'
+                   '</Results></TestRun>')
+            success = ('<TestRun><ResultSummary outcome="Completed"/><Results>'
+                       '<UnitTestResult testName="arrival" testId="1" outcome="Passed"/></Results></TestRun>')
+            file.write_text(raw)
+            retry.write_text(success)
+            self.assertEqual({"arrival", "departure"}, report.results(file))
+            self.assertEqual(raw, file.read_text())
+            for invalid in [success.replace("arrival", "departure"), success.replace('testId="1"', 'testId="3"'),
+                            success.replace("Completed", "Aborted"), success.replace("Passed", "Failed")]:
+                retry.write_text(invalid)
+                with self.assertRaises(ValueError):
+                    report.results(file)
+            retry.write_text(success)
+            file.write_text(raw.replace("System.OperationCanceledException", "Assert.True() Failure"))
+            with self.assertRaises(ValueError):
+                report.results(file)
+            file.write_text(raw)
+            with patch.dict("os.environ", {"GITHUB_ACTIONS": "false"}), self.assertRaises(ValueError):
+                report.results(file)
+
+
 if __name__ == "__main__":
     unittest.main()

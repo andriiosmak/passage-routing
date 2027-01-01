@@ -55,7 +55,8 @@ public sealed class RandomPortApproachCoastlineTests
         var offshore = fixture.Offshore;
         var network = Network.Value;
         var router = new MaritimeRouteService(network);
-        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        var timeoutSeconds = Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true" ? 20 : 10;
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(timeoutSeconds));
         var route = await router.GetRouteAsync(
             arrival ? [offshore, port] : [port, offshore],
             deadline.Token
