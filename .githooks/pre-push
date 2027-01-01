@@ -7,12 +7,25 @@ reports=$(mktemp -d "$reports/run.XXXXXXXX")
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 trap 'exit 130' INT TERM HUP
+printf '%s\n' "${1:-}" "${2:-}" | git hash-object --stdin > "$scratch/push"
 while read -r source oid destination old; do
     [[ $oid =~ ^0+$ ]] && continue
     sha=$(git rev-parse --verify "$oid^{commit}")
+    echo "$oid $sha $destination $old" >> "$scratch/push"
     echo "$sha" >> "$scratch/refs"
 done
 [[ -s "$scratch/refs" ]] || exit 0
+# A long suite can outlive GitHub's receive-pack connection. Allow one
+# immediate retry of the identical transaction, including the remote tips.
+receipt="$(dirname "$reports")/passed-$(git hash-object "$scratch/push")"
+if mv "$receipt" "$reports/consumed" 2>/dev/null; then
+    read -r passed logdir < "$reports/consumed"
+    age=$(( $(date +%s) - passed ))
+    if (( age >= 0 && age < 900 )) && [[ -d "$logdir" ]]; then
+        echo "Reusing completed release preflight for identical push: $logdir"
+        exit 0
+    fi
+fi
 sort -u "$scratch/refs" > "$scratch/order"
 while read -r sha; do
     gate=release
@@ -28,3 +41,5 @@ while read -r sha; do
         exit 1
     fi
 done < "$scratch/order"
+echo "$(date +%s) $reports" > "$reports/success"
+mv "$reports/success" "$receipt"

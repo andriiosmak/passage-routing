@@ -23,6 +23,12 @@ git -c user.name=Fixture -c user.email=test@example.invalid commit -qm green
 green=$(git rev-parse HEAD)
 touch stale
 echo "HEAD $green refs/heads/main 0" | bash "$hook"
+retry=$(echo "HEAD $green refs/heads/main 0" | bash "$hook")
+[[ $retry == *"Reusing completed release preflight"* ]]
+fresh=$(echo "HEAD $green refs/heads/main 0" | bash "$hook")
+[[ $fresh == *"Passed release"* ]]
+changed=$(echo "HEAD $green refs/heads/main $green" | bash "$hook")
+[[ $changed == *"Passed release"* ]]
 touch broken
 git add broken
 git -c user.name=Fixture -c user.email=test@example.invalid commit -qm red

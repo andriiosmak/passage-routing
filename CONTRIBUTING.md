@@ -137,6 +137,9 @@ with `git config --local core.hooksPath .githooks`. Undo that setting with
 `git config --local --unset core.hooksPath`. The hook tests the destination commit
 from an archive. Branches and tags both run the full release preflight once per distinct commit. Run
 `bash scripts/test-pre-push.sh` to simulate mixed refs locally.
+If the connection closes during testing, repeat the identical push within 15 minutes
+of completion. The hook can reuse the successful check once for the same remote,
+destinations, outgoing objects and previous remote tips.
 
 To inspect branch evidence after a release build, run
 `dotnet test Passage.Routing.Tests -c Release --no-build --filter Suite=Exceptions --collect "XPlat Code Coverage"`.
