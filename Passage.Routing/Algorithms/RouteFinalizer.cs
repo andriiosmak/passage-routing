@@ -119,13 +119,16 @@ internal sealed class RouteFinalizer(MaritimeNetwork network, bool requireGlobal
                     var searchTime = requireCheckedResult
                         ? TimeSpan.FromSeconds(11) - elapsed
                         : TimeSpan.FromMilliseconds(Math.Min(standaloneLimit, 8000 - elapsed.TotalMilliseconds));
-                    // Reserve two seconds of the coastal target for final validation.
-                    // Caller cancellation still governs the entire calculation.
-                    if (!requireCheckedResult && distance <= coastalLegNauticalMiles && elapsed < TimeSpan.FromSeconds(18) &&
+                    // Give known land intersections the checked-route repair budget.
+                    // Optional widening still has its original cutoff.
+                    var optionalTime = searchTime;
+                    var repairLimit = TimeSpan.FromSeconds(distance <= coastalLegNauticalMiles ? 18 : 11);
+                    if (!requireCheckedResult && elapsed < repairLimit &&
                         !IsGloballyLandClear(candidate, protectedLinks, global, token, terminalStops, verifiedFairwayLinks,
                             includeProtectedTransitions: true))
                     {
-                        searchTime = TimeSpan.FromSeconds(18) - elapsed;
+                        searchTime = repairLimit - elapsed;
+                        if (distance <= coastalLegNauticalMiles) optionalTime = searchTime;
                     }
                     var globalRefineStarted = Stopwatch.GetTimestamp();
                     candidate = detour.Refine(
@@ -134,7 +137,8 @@ internal sealed class RouteFinalizer(MaritimeNetwork network, bool requireGlobal
                             protectedLinks,
                             token,
                             protectedPoints,
-                            searchTime
+                            searchTime,
+                            optionalTime
                         );
                     var search = detour.SearchIndex;
                     if (!IsGloballyLandClear(candidate, protectedLinks, global, token, terminalStops, verifiedFairwayLinks, includeProtectedTransitions: true))

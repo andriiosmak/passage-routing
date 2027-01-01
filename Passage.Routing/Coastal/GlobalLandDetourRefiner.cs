@@ -64,7 +64,8 @@ internal sealed class GlobalLandDetourRefiner(
         IReadOnlySet<(GeoPoint, GeoPoint)> protectedLinks,
         CancellationToken token,
         IReadOnlySet<GeoPoint>? protectedPoints = null,
-        TimeSpan? availableTime = null
+        TimeSpan? availableTime = null,
+        TimeSpan? optionalTime = null
     ) {
         if (points.Count < 2)
         {
@@ -72,7 +73,7 @@ internal sealed class GlobalLandDetourRefiner(
         }
         if (IsReverse(points[0], points[^1]))
         {
-            return Refine(points.Reverse().ToArray(), terminalStops, protectedLinks, token, protectedPoints, availableTime).Reverse().ToArray();
+            return Refine(points.Reverse().ToArray(), terminalStops, protectedLinks, token, protectedPoints, availableTime, optionalTime).Reverse().ToArray();
         }
 
         using var budget = CancellationTokenSource.CreateLinkedTokenSource(token);
@@ -329,7 +330,7 @@ internal sealed class GlobalLandDetourRefiner(
         // All optional searches share the cutoff. Otherwise a timed-out crossing can
         // hand the time reserved for final straightening to the next coastal search.
         using var clearanceBudget = CancellationTokenSource.CreateLinkedTokenSource(budget.Token);
-        var clearanceTime = workTime - Stopwatch.GetElapsedTime(started) - TimeSpan.FromMilliseconds(400);
+        var clearanceTime = (optionalTime ?? workTime) - Stopwatch.GetElapsedTime(started) - TimeSpan.FromMilliseconds(400);
         // Bound optional widening independently of mandatory land repairs.
         // Leave time for straightening and validation under a twenty-second caller deadline.
         const double longCrossingNauticalMiles = 3000;
