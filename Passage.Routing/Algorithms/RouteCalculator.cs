@@ -162,7 +162,10 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
             var reverse = stops[0].IsCoordinate;
             var terminal = reverse ? inputs[1] : inputs[0];
             var gps = reverse ? inputs[0] : inputs[1];
-            if (PortApproachCatalog.ApproachToCoordinate(terminal, gps) is { Count: > 1 } guide &&
+            // A local GPS shortcut can skip required bends in a verified fairway.
+            // Leave those approaches to the graph and its protected links.
+            if (PortApproachCatalog.VerifiedFairway(terminal) is null &&
+                PortApproachCatalog.ApproachToCoordinate(terminal, gps) is { Count: > 1 } guide &&
                 (guide[0] == terminal ||
                     (GeographicDistance.Kilometers(terminal, guide[0]) <= CoastalRouteRefiner.MaximumImplicitPortAnchorKilometers &&
                      index.Check(terminal, terminal, 0, cancellationToken) == GlobalLandReference.SegmentStatus.LandIntersection &&
@@ -183,7 +186,8 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         // Retain the ordinary graph search for remote, inland or disconnected terminals.
         if (strict && inputs.Length == 2 &&
             requireGlobalIndex && network.Coastline is { } localCoast && OpenSeaClearanceConfiguration.Reference is { } reference &&
-            GeographicDistance.Kilometers(inputs[0], inputs[1]) is > 0 and <= 12)
+            GeographicDistance.Kilometers(inputs[0], inputs[1]) is > 0 and <= 12 &&
+            PortApproachCatalog.VerifiedFairway(stops[0].IsCoordinate ? inputs[1] : inputs[0]) is null)
         {
             var port = stops[0].IsCoordinate ? inputs[1] : inputs[0];
             var coordinate = stops[0].IsCoordinate ? inputs[0] : inputs[1];
