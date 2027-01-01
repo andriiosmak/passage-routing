@@ -135,7 +135,7 @@ class RouteRetryTests(unittest.TestCase):
             retry = file.with_suffix(".retry.trx")
             raw = ('<TestRun><ResultSummary outcome="Failed"/><Results>'
                    '<UnitTestResult testName="arrival" testId="1" outcome="Failed">'
-                   '<Output><ErrorInfo><Message>System.OperationCanceledException : deadline</Message></ErrorInfo></Output>'
+                   '<Output><ErrorInfo><Message>System.TimeoutException : Route test deadline expired after 20s for ROSUL.</Message></ErrorInfo></Output>'
                    '</UnitTestResult><UnitTestResult testName="departure" testId="2" outcome="Passed"/>'
                    '</Results></TestRun>')
             success = ('<TestRun><ResultSummary outcome="Completed"/><Results>'
@@ -150,9 +150,19 @@ class RouteRetryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     report.results(file)
             retry.write_text(success)
-            file.write_text(raw.replace("System.OperationCanceledException", "Assert.True() Failure"))
-            with self.assertRaises(ValueError):
-                report.results(file)
+            for message in ["Assert.True() Failure", "System.OperationCanceledException", "System.Threading.Tasks.TaskCanceledException"]:
+                file.write_text(raw.replace("System.TimeoutException", message))
+                with self.assertRaises(ValueError):
+                    report.results(file)
+            for mixed in [
+                raw.replace('outcome="Passed"', 'outcome="NotExecuted"'),
+                raw.replace('testId="2"', 'testId="1"'),
+                raw.replace('outcome="Failed"/>', 'outcome="Aborted"/>'),
+                raw.replace('outcome="Failed"/>', 'outcome="Failed"><Counters failed="1" executed="3" passed="1"/></ResultSummary>'),
+            ]:
+                file.write_text(mixed)
+                with self.assertRaises(ValueError):
+                    report.results(file)
             file.write_text(raw)
             with patch.dict("os.environ", {"GITHUB_ACTIONS": "false"}), self.assertRaises(ValueError):
                 report.results(file)

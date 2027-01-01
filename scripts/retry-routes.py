@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 def cases(root):
     rows = root.findall(".//{*}UnitTestResult")
     indexed = {row.attrib["testName"]: row for row in rows}
-    if not rows or len(indexed) != len(rows):
+    if not rows or len(indexed) != len(rows) or len({r.get("testId") for r in rows}) != len(rows):
         raise ValueError("Empty or repeated cases in route evidence")
     return indexed
 
@@ -25,8 +25,10 @@ def retry(report):
     # directly so MSBuild cannot split a filter containing comma-separated data.
     assembly, = report.parent.parent.glob("bin/Release/*/Passage.Routing.Tests.dll")
     again = report.with_suffix(".retry.trx")
+
     def escape(name):
         return re.sub(r"([\\()&|!=~])", r"\\\1", name)
+
     selector = "|".join("DisplayName=" + escape(name) for name in failures)
     print(f"Retrying {len(failures)} failed route cases once", flush=True)
     command = ["dotnet", "vstest", str(assembly), "--TestCaseFilter:" + selector,
@@ -43,6 +45,14 @@ def recovered(first, again):
         return None
     if first.find("{*}ResultSummary").get("outcome") != "Failed" or not failures:
         return None
+    summary = first.find("{*}ResultSummary")
+    counters = summary.find("{*}Counters")
+    if counters is not None and (int(counters.get("failed", "-1")) != len(failures) or
+                                 int(counters.get("executed", "-1")) != len(original) or
+                                 int(counters.get("passed", "-1")) + len(failures) != len(original)):
+        return None
+    if summary.findall(".//{*}RunInfo[@outcome='Error']"):
+        return None
     second = ET.parse(again)
     rerun = cases(second)
     if second.find("{*}ResultSummary").get("outcome") != "Completed" or failures.keys() != rerun.keys():
@@ -51,7 +61,7 @@ def recovered(first, again):
         # Retry safety failures for diagnosis, but only allow test deadlines
         # to recover. Keep the unmodified failing and retry reports as evidence.
         reason = row.findtext(".//{*}Message") or ""
-        if not re.match(r"^System\.(?:OperationCanceled|Threading\.Tasks\.TaskCanceled)Exception\s*:", reason):
+        if not re.match(r"^System\.TimeoutException\s*:\s*Route test deadline expired after 20s for [A-Z0-9_]+\.", reason):
             return None
         if rerun[name].get("outcome") != "Passed" or not row.get("testId") or row.get("testId") != rerun[name].get("testId"):
             return None

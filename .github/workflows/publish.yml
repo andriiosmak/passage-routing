@@ -110,9 +110,10 @@ jobs:
         run: bash scripts/test-group.sh ports
       - name: Reconcile discovery and results
         if: always()
-        run: |
-          python3 scripts/test-report.py --check
-          python3 scripts/port-catalogue.py Passage.Routing.Tests/TestResults/ports.trx
+        run: python3 scripts/test-report.py --check
+      - name: Audit directional port coverage even on failure
+        if: always()
+        run: python3 scripts/port-catalogue.py Passage.Routing.Tests/TestResults/ports.trx
       - name: Review exception coverage
         if: always()
         run: |

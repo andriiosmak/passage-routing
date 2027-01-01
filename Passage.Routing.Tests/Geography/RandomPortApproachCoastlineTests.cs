@@ -57,11 +57,21 @@ public sealed class RandomPortApproachCoastlineTests
         var router = new MaritimeRouteService(network);
         var timeoutSeconds = Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true" ? 20 : 10;
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(timeoutSeconds));
-        var route = await router.GetRouteAsync(
-            arrival ? [offshore, port] : [port, offshore],
-            deadline.Token
-        );
-        deadline.Token.ThrowIfCancellationRequested();
+        Passage.Routing.Contracts.MaritimeRouteResult route;
+        try
+        {
+            route = await router.GetRouteAsync(
+                arrival ? [offshore, port] : [port, offshore],
+                deadline.Token
+            );
+            deadline.Token.ThrowIfCancellationRequested();
+        }
+        catch (OperationCanceledException error) when (
+            deadline.IsCancellationRequested && error.CancellationToken == deadline.Token)
+        {
+            // A validation exception or unrelated cancellation is never a CI timeout.
+            throw new TimeoutException($"Route test deadline expired after {timeoutSeconds}s for {code}.", error);
+        }
         var water = WaterRouteGeometry.Points(route.Points);
         Assert.True(water.Count >= 2);
         var marker = arrival ? route.Points[^1] : route.Points[0];

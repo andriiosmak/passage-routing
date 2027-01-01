@@ -61,16 +61,19 @@ def results(path):
     retried = route_results(path) if status == "Failed" else None
     rows = retried if retried is not None else run.findall(".//{*}UnitTestResult")
     names = []
+    failed = []
     for row in rows:
         if row.get("outcome") == "Failed":
             reason = row.findtext(".//{*}Message") or "No assertion details in TRX"
-            raise ValueError(f"Test failure: {row.get('testName')} {reason[:600]}")
-        if row.get("outcome") != "Passed":
+            failed.append(f"Test failure: {row.get('testName')} {reason[:600]}")
+        elif row.get("outcome") != "Passed":
             raise ValueError(f"{row.get('testName')} {row.get('outcome')}")
         if row.get("testId") in ids:
             raise ValueError(f"Duplicate execution: {row.get('testName')}")
         ids.add(row.get("testId"))
         names.append(stable(row.attrib["testName"]))
+    if failed:
+        raise ValueError("\n".join(failed))
     if status != "Completed" and retried is None:
         raise ValueError(f"{path}: infrastructure failure or abort ({status})")
     if not names or len(names) != len(set(names)):
@@ -96,7 +99,15 @@ def reconcile(directory, suites):
             path = directory / f"{suite}.trx"
             if path.stat().st_mtime_ns < (directory / "discovery.txt").stat().st_mtime_ns:
                 raise ValueError(f"{path}: stale results")
-            actual = results(path)
+            try:
+                actual = results(path)
+            except ValueError:
+                # A failed assertion still counts as an execution for inventory.
+                observed = ET.parse(path).findall(".//{*}UnitTestResult")
+                seen.update(stable(row.attrib["testName"]) for row in observed)
+                passed = sum(row.get("outcome") == "Passed" for row in observed)
+                summary.append(f"| {suite} | {len(plan)} | {passed} |")
+                raise
             summary.append(f"| {suite} | {len(plan)} | {len(actual)} |")
             if plan != actual:
                 errors.append(f"{suite}: missing {sorted(plan-actual)[:8]}, unexpected {sorted(actual-plan)[:8]}")
