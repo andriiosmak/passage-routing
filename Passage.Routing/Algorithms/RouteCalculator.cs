@@ -32,7 +32,10 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
             () => SelectPath((token, bypass, found) => CalculatePath(stops, started, token, bypass, found), started, cancellationToken),
             cancellationToken);
         if (selected.PublicStatus == RouteValidationStatus.IndexedClear && stops.Count == 2 && stops.All(stop => !stop.IsCoordinate) && network.Coastline is { } coast)
+        {
             selected = ShorelineAdjustment.Improve(selected, coast, Geography.Value, cancellationToken);
+            selected = RemoveImmediateReturns(selected);
+        }
         if (OpenSeaClearanceConfiguration.Mode == OpenSeaClearanceConfiguration.ModeValue.Shadow)
         {
             RoutePublication.Observe(token =>
@@ -41,6 +44,35 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
                 cancellationToken, TimeSpan.FromSeconds(1));
         }
         return RoutePublication.Publish(selected, cancellationToken);
+    }
+
+    // A repaired join may return to its exact starting vertex after longitude
+    // unwrapping. Removing A-B-A leaves both adjacent validated edges intact.
+    private RouteCalculation RemoveImmediateReturns(RouteCalculation route)
+    {
+        var points = route.Points;
+        List<GeoPoint>? shortened = null;
+        for (var i = 2; i < points.Count; i++)
+        {
+            var point = points[i];
+            var path = shortened ?? points;
+            var count = shortened?.Count ?? i;
+            if (count >= 2 && path[count - 2] == point && !point.IsPortReference &&
+                path[count - 1] is { IsPortReference: false, IsCoordinateEndpoint: false } turn &&
+                !network.PassageWaypoints.Contains(turn) && !PortApproachCatalog.IsApproachWaypoint(turn))
+            {
+                shortened ??= points.Take(i).ToList();
+                shortened.RemoveAt(count - 1);
+                continue;
+            }
+            shortened?.Add(point);
+        }
+        if (shortened is null || WaterRouteGeometry.Points(shortened).Count < 2) return route;
+        return route with
+        {
+            Points = shortened.AsReadOnly(),
+            DistanceNauticalMiles = GeographicDistance.NauticalMiles(WaterRouteGeometry.Points(shortened))
+        };
     }
 
     internal RouteCalculation SelectPath(
