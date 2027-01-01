@@ -11,7 +11,8 @@ index="$directory/land-index.sqlite"
 cat > scripts/shoreline.py <<'FIXTURE'
 import sys
 from pathlib import Path
-manifest = Path("Passage.Routing/Network/Data/External/model/2026-01-01/manifest.json")
+root = Path.cwd()
+manifest = root / Path("Passage.Routing/Network/Data/External/model/2026-01-01/manifest.json")
 if __name__ == "__main__":
     if sys.argv[1] != "verify" or Path(sys.argv[2]).read_bytes() != b"verified":
         raise SystemExit(1)

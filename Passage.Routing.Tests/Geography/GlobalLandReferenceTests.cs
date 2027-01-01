@@ -14,6 +14,7 @@ namespace Passage.Routing.Tests;
 [Xunit.Trait("Category", "Geography")]
 public sealed class GlobalLandReferenceTests
 {
+    [Xunit.Trait("Suite", "Geography")]
     [Fact]
     public void Small_offshore_rocks_keep_their_winding_far_from_the_origin()
     {

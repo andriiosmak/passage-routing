@@ -9,6 +9,7 @@ namespace Passage.Routing.Tests;
 [Xunit.Trait("Category", "Unit")]
 public sealed class StrictGeographyTests
 {
+    [Xunit.Trait("Suite", "Unit")]
     [Fact]
     public void A_short_widening_is_checked_with_and_without_a_collinear_waypoint()
     {
@@ -23,6 +24,7 @@ public sealed class StrictGeographyTests
         Assert.False(model.CanTravel(b, a));
     }
 
+    [Xunit.Trait("Suite", "Unit")]
     [Theory]
     [InlineData(60, 0.00030, true)]
     [InlineData(-60, 0.00030, true)]

@@ -255,6 +255,7 @@ internal sealed class StrictGeography
         {
             return false;
         }
+        token.ThrowIfCancellationRequested();
 
         var east = (end.X - start.X) * LongitudeScale((start.Y + end.Y) / 2);
         var north = end.Y - start.Y;

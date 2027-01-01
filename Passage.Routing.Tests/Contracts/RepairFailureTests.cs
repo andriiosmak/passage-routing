@@ -1038,8 +1038,8 @@ public sealed class RepairFailureTests
     [Fact]
     public void A_discarded_candidate_with_an_impassable_named_vertex_cannot_poison_other_pairs()
     {
-        var guide = PortApproachCatalog.HarbourApproach(new(59.333333, 18.05))!;
-        var blocked = guide[0];
+        // Keep the synthetic island and both endpoints in open Baltic water, away from real port snapping.
+        var blocked = new GeoPoint(59.3168, 19.9);
         var from = blocked with { Longitude = blocked.Longitude - 0.2 };
         var to = blocked with { Longitude = blocked.Longitude + 0.2 };
         var island = new GeometryFactory().ToGeometry(new Envelope(blocked.Longitude - 0.001, blocked.Longitude + 0.001,
