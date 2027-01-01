@@ -557,7 +557,9 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
         // offshore targets, route-length bounds, and shoreline validation.
         var transition = StrictGeography.PreferredOffshoreClearanceKilometers;
         return SearchCorridor(samples, transition, token)
-            ?? SearchCorridor(samples, transition * 1.5, token);
+            ?? (samples.Skip(1).SkipLast(1).Any(sample => sample.Original)
+                ? SearchCorridor(samples, transition * 1.5, token)
+                : null);
     }
 
     private IReadOnlyList<GeoPoint>? SearchCorridor(IReadOnlyList<Sample> samples, double transition, CancellationToken token)
