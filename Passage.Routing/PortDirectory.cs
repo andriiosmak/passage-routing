@@ -10,6 +10,10 @@ internal static partial class PortDirectory
 {
     private static readonly Lazy<FrozenDictionary<string, GeoPoint>> Positions = new(Load);
 
+    private static readonly Lazy<FrozenSet<GeoPoint>> WaterAnchors = new(() => Positions.Value.Values.ToFrozenSet());
+
+    internal static bool IsWaterAnchor(GeoPoint point) => WaterAnchors.Value.Contains(point);
+
     internal static void WarmUp() => _ = Positions.Value;
 
     [GeneratedRegex(@"\A[A-Z]{2}[A-Z2-9]{3}\z")]

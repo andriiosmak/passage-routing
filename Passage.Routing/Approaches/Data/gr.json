@@ -4,14 +4,10 @@
     {
       "name": "Rhodes",
       "notes": "Rhodes commercial basin, between the cruise piers.",
-      "aliases": [
+      "aliases": [[28.2358138, 36.445772],
         [28.233333, 36.45]
       ],
-      "guide": [
-        [28.2356, 36.4456],
-        [28.235, 36.4484],
-        [28.236, 36.453]
-      ]
+      "guide": [[28.2358138, 36.445772], [28.236435366254522, 36.445772], [28.23705693250905, 36.446771999999996], [28.235, 36.4484], [28.236, 36.453]]
     },
     {"name": "Messolonghi", "aliases": [[21.416667, 38.366667], [21.4189, 38.3601]], "notes": "Depart the Messolonghi quay south through the dredged lagoon channel between the causeways into the Gulf of Patras.", "guide": [[21.4189, 38.3601], [21.42, 38.358], [21.4213, 38.353], [21.4213, 38.346], [21.418, 38.335], [21.4168, 38.331], [21.4164, 38.329], [21.416, 38.326], [21.415, 38.323], [21.413, 38.294]]},
     {"name": "Tsingeli", "aliases": [[22.85, 39.166667], [22.8515, 39.1621]], "notes": "From the Almyros industrial pier turn north into the Pagasetic Gulf.", "guide": [[22.8515, 39.1621], [22.857, 39.163], [22.86, 39.173], [22.868, 39.193]]}

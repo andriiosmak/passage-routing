@@ -6,8 +6,8 @@
       "unlocode": "NZAKA",
       "name": "Akaroa",
       "country": "New Zealand",
-      "latitude": -43.8000055,
-      "longitude": 172.9665609,
+      "latitude": -43.8001775,
+      "longitude": 172.9663226,
       "offshore": {
         "latitude": -43.7,
         "longitude": 173.8
@@ -39,8 +39,8 @@
       "unlocode": "NZGIS",
       "name": "Gisborne",
       "country": "New Zealand",
-      "latitude": -38.674667,
-      "longitude": 178.023833,
+      "latitude": -38.6747886,
+      "longitude": 178.0235632,
       "offshore": {
         "latitude": -40,
         "longitude": 178
@@ -50,8 +50,8 @@
       "unlocode": "NZGMN",
       "name": "Greymouth",
       "country": "New Zealand",
-      "latitude": -42.447,
-      "longitude": 171.19995,
+      "latitude": -42.4442311,
+      "longitude": 171.200444,
       "offshore": {
         "latitude": -42,
         "longitude": 171
@@ -94,8 +94,8 @@
       "unlocode": "NZNPL",
       "name": "New Plymouth",
       "country": "New Zealand",
-      "latitude": -39.0562,
-      "longitude": 174.0358,
+      "latitude": -39.056153,
+      "longitude": 174.0362601,
       "offshore": {
         "latitude": -40.3,
         "longitude": 173.9
@@ -105,8 +105,8 @@
       "unlocode": "NZOPX",
       "name": "Opua",
       "country": "New Zealand",
-      "latitude": -35.3114,
-      "longitude": 174.1222,
+      "latitude": -35.3118936,
+      "longitude": 174.1214117,
       "offshore": {
         "latitude": -35.3,
         "longitude": 175.2
@@ -193,8 +193,8 @@
       "unlocode": "NZWLG",
       "name": "Wellington",
       "country": "New Zealand",
-      "latitude": -41.28375,
-      "longitude": 174.7835,
+      "latitude": -41.2837817,
+      "longitude": 174.7838209,
       "offshore": {
         "latitude": -42,
         "longitude": 175

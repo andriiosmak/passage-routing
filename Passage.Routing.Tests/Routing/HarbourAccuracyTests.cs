@@ -125,8 +125,8 @@ public sealed class HarbourAccuracyTests
     [Theory]
     [InlineData(45.3156235, 28.8608212, 46.250183, 30.6316237, false)]
     [InlineData(45.3156235, 28.8608212, 46.250183, 30.6316237, true)]
-    [InlineData(45.46883449, 29.69948187, 45.7213867, 29.9714702, false)]
-    [InlineData(45.46883449, 29.69948187, 45.7213867, 29.9714702, true)]
+    [InlineData(45.4690451, 29.6996553, 45.7213867, 29.9714702, false)]
+    [InlineData(45.4690451, 29.6996553, 45.7213867, 29.9714702, true)]
     public async Task Established_Danube_to_Odesa_offshore_clearance_is_preserved(
         double latitude,
         double longitude,
@@ -320,11 +320,11 @@ public sealed class HarbourAccuracyTests
     [Theory]
     [InlineData(46.494, 30.749, false)]
     [InlineData(46.494, 30.749, true)]
-    [InlineData(46.106, 32.9116, false)]
-    [InlineData(46.106, 32.9116, true)]
+    [InlineData(46.1045709, 32.9113286, false)]
+    [InlineData(46.1045709, 32.9113286, true)]
     public async Task Kerch_voyages_also_clear_the_intermediate_southern_headland(double latitude, double longitude, bool inbound)
     {
-        GeoPoint[] stops = [new(latitude, longitude), new(45.3555, 36.4805)];
+        GeoPoint[] stops = [new(latitude, longitude), new(45.35503365937819, 36.48297672178973)];
         if (inbound)
         {
             Array.Reverse(stops);
@@ -344,7 +344,7 @@ public sealed class HarbourAccuracyTests
     [InlineData(true)]
     public async Task Sevastopol_Yalta_can_reach_open_water_between_nearby_harbours(bool inbound)
     {
-        GeoPoint[] stops = [new(44.621, 33.527), new(44.4938, 34.1683)];
+        GeoPoint[] stops = [new(44.621, 33.527), new(44.491227, 34.1710678)];
         if (inbound)
         {
             Array.Reverse(stops);
@@ -364,7 +364,7 @@ public sealed class HarbourAccuracyTests
     [InlineData(true)]
     public async Task Sevastopol_Kerch_leaves_the_coast_before_rounding_Cape_Sarych(bool inbound)
     {
-        GeoPoint[] stops = [new(44.621, 33.527), new(45.3555, 36.4805)];
+        GeoPoint[] stops = [new(44.621, 33.527), new(45.35503365937819, 36.48297672178973)];
         if (inbound)
         {
             Array.Reverse(stops);
@@ -429,7 +429,7 @@ public sealed class HarbourAccuracyTests
     public async Task Skadovsk_offshore_route_clears_the_independent_Tendra_spit(bool reverse)
     {
         var land = new WKBReader().Read(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", "tendra-spit-independent-land.wkb")));
-        GeoPoint[] stops = [new(46.106, 32.9116), new(46.528, 30.94925)];
+        GeoPoint[] stops = [new(46.1045709, 32.9113286), new(46.528, 30.94925)];
         if (reverse)
         {
             Array.Reverse(stops);
@@ -442,8 +442,8 @@ public sealed class HarbourAccuracyTests
 
     [Xunit.Trait("Suite", "Routing")]
     [Theory]
-    [InlineData(45.46883449, 29.69948187, false)]
-    [InlineData(45.46883449, 29.69948187, true)]
+    [InlineData(45.4690451, 29.6996553, false)]
+    [InlineData(45.4690451, 29.6996553, true)]
     [InlineData(45.3156235, 28.8608212, false)]
     [InlineData(45.3156235, 28.8608212, true)]
     [InlineData(45.42097575307707, 28.28560422584119, false)]
@@ -466,12 +466,12 @@ public sealed class HarbourAccuracyTests
     // The outer clearance preference can lengthen these voyages while removing the original large detours.
     [Xunit.Trait("Suite", "Routing")]
     [Theory]
-    [InlineData(46.106, 32.9116, 44.621, 33.527, 162, false)]
-    [InlineData(46.106, 32.9116, 44.621, 33.527, 162, true)]
+    [InlineData(46.1045709, 32.9113286, 44.621, 33.527, 162, false)]
+    [InlineData(46.1045709, 32.9113286, 44.621, 33.527, 162, true)]
     [InlineData(45.028, 35.394, 44.621, 33.527, 185, false)]
     [InlineData(45.028, 35.394, 44.621, 33.527, 185, true)]
-    [InlineData(45.1885, 33.378, 46.494, 30.749, 175, false)]
-    [InlineData(45.1885, 33.378, 46.494, 30.749, 175, true)]
+    [InlineData(45.18740313256034, 33.380028253273544, 46.494, 30.749, 175, false)]
+    [InlineData(45.18740313256034, 33.380028253273544, 46.494, 30.749, 175, true)]
     public async Task Black_Sea_routes_avoid_large_offshore_reversals(
         double latitude,
         double longitude,
@@ -496,7 +496,7 @@ public sealed class HarbourAccuracyTests
 
     [Xunit.Trait("Suite", "Routing")]
     [Theory]
-    [InlineData(44.4938, 34.1683, 46.494, 30.749)]
+    [InlineData(44.491227, 34.1710678, 46.494, 30.749)]
     [InlineData(46.619, 31.021, 44.621, 33.527)]
     public async Task Offshore_clearance_does_not_reintroduce_large_course_reversals(double latA, double lonA, double latB, double lonB)
     {

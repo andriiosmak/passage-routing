@@ -487,8 +487,8 @@
       "pinOnLand": false,
       "landBoxes": [],
       "expectedAnchor": {
-        "latitude": 36.4456,
-        "longitude": 28.2356
+        "latitude": 36.445772,
+        "longitude": 28.2358138
       },
       "approachGates": []
     },
@@ -817,8 +817,8 @@
       "pinOnLand": false,
       "landBoxes": [],
       "expectedAnchor": {
-        "latitude": 46.106,
-        "longitude": 32.9116
+        "latitude": 46.1045709,
+        "longitude": 32.9113286
       },
       "approachGates": [
         {
@@ -844,8 +844,8 @@
       "pinOnLand": false,
       "landBoxes": [],
       "expectedAnchor": {
-        "latitude": 45.3555,
-        "longitude": 36.4805
+        "latitude": 45.35503365937819,
+        "longitude": 36.48297672178973
       },
       "approachGates": [
         {
@@ -871,8 +871,8 @@
       "pinOnLand": true,
       "landBoxes": [],
       "expectedAnchor": {
-        "latitude": 45.1885,
-        "longitude": 33.378
+        "latitude": 45.18740313256034,
+        "longitude": 33.380028253273544
       },
       "approachGates": [
         {
@@ -1249,8 +1249,8 @@
       "pinOnLand": false,
       "landBoxes": [],
       "expectedAnchor": {
-        "latitude": 44.4938,
-        "longitude": 34.1683
+        "latitude": 44.491227,
+        "longitude": 34.1710678
       },
       "approachGates": [
         {
@@ -1289,8 +1289,8 @@
         ]
       ],
       "expectedAnchor": {
-        "latitude": 45.46883449,
-        "longitude": 29.69948187
+        "latitude": 45.4690451,
+        "longitude": 29.6996553
       },
       "approachGates": [
         {

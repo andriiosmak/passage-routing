@@ -18,6 +18,19 @@ internal static class ShorelineAdjustment
             geo.CanTravel(a, b, ct) && coast.CanTravel(a, b) &&
             coast.PreservesMappedRestrictions(a, b) && index.IsClear(a, b, 0, ct);
 
+        // Search from the same end in both directions so equally safe grid
+        // alternatives near a breakwater resolve to the same checked geometry.
+        var firstPoint = route.Points[0];
+        var lastPoint = route.Points[^1];
+        if (firstPoint.Latitude > lastPoint.Latitude ||
+            (firstPoint.Latitude == lastPoint.Latitude && firstPoint.Longitude > lastPoint.Longitude))
+        {
+            var reversed = route with { Points = route.Points.Reverse().ToArray() };
+            var improved = Improve(reversed, coast, geo, token);
+            return ReferenceEquals(improved, reversed) ? route :
+                improved with { Points = Array.AsReadOnly(Antimeridian.Unwrap(improved.Points.Reverse().ToArray())) };
+        }
+
         var points = route.WaterPoints.Select(p => p with { Longitude = Antimeridian.Normalize(p.Longitude) }).ToArray();
         if (points.Length < 2) return route;
         var result = new List<GeoPoint>(points.Length);

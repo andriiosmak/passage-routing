@@ -131,7 +131,10 @@ internal sealed class CoastalRouteRefiner(
         // fully checked connector reaches the guide without relocating a GPS fix.
         IReadOnlyList<GeoPoint>? WithBerth(GeoPoint pin, IReadOnlyList<GeoPoint>? guide)
         {
+            // Legacy directory aliases identify the port, even when the old marker
+            // lies in open water. Keep the reviewed guide entrance in that case.
             if (guide is not { Count: > 0 } || pin == guide[0] ||
+                !PortDirectory.IsWaterAnchor(pin) ||
                 PortApproachCatalog.VerifiedFairway(pin) is not null ||
                 OpenSeaClearanceConfiguration.Reference?.ForSearch(coastline, strict: true) is not { } chart ||
                 !StrictGeography.Shared.CanTravel(pin, pin, token) || !coastline.IsWater(pin)) return guide;
@@ -337,7 +340,9 @@ internal sealed class CoastalRouteRefiner(
         {
             // A stop alongside a long guide edge can otherwise double back via its
             // offshore end. Retain the entire inbound guide up to the checked join.
-            const double maximumOffsetKilometers = 0.25;
+            // On long straight fairways allow a lateral join up to 2% of the
+            // segment (at most 1 km). Check the approach as well as the final spur.
+            const double maximumOffsetKilometers = 1;
             var best = maximumOffsetKilometers;
             IReadOnlyList<GeoPoint>? prefix = null;
             for (var i = 1; i < guide.Count; i++)
@@ -345,7 +350,13 @@ internal sealed class CoastalRouteRefiner(
                 token.ThrowIfCancellationRequested();
                 var projection = GeographicDistance.ClosestPointOnSegment(coordinate, guide[i - 1], guide[i]);
                 var offset = GeographicDistance.Kilometers(coordinate, projection);
-                if (offset >= best || projection == guide[i] || projection == guide[i - 1] ||
+                var legLength = GeographicDistance.Kilometers(guide[i - 1], guide[i]);
+                if (offset >= best || offset > Math.Max(0.25, legLength * 0.02) ||
+                    projection == guide[i] || projection == guide[i - 1] ||
+                    !coastline.CanTravel(guide[i - 1], projection) ||
+                    !coastline.PreservesMappedRestrictions(guide[i - 1], projection) ||
+                    !StrictGeography.Shared.CanTravel(guide[i - 1], projection, token) ||
+                    OpenSeaClearanceConfiguration.RoutingIndex?.IsClear(guide[i - 1], projection, 0, token) != true ||
                     !coastline.CanTravel(coordinate, projection) ||
                     !coastline.PreservesMappedRestrictions(coordinate, projection) ||
                     !StrictGeography.Shared.CanTravel(coordinate, projection, token) ||

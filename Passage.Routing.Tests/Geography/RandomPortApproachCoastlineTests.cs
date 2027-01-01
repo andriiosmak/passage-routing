@@ -205,7 +205,7 @@ public sealed class RandomPortApproachCoastlineTests
     public async Task Sulina_river_endpoints_follow_the_mapped_channel(string code, bool reverse)
     {
         var fixture = Controls.Cases.Single(port => port.Code == code);
-        var river = code == "UAIZM" ? new GeoPoint(45.16025, 29.6755) : new GeoPoint(45.1625, 29.727);
+        var river = code == "UAIZM" ? new GeoPoint(45.16025, 29.6755) : new GeoPoint(45.16277027, 29.727);
         var router = new MaritimeRouteService(Network.Value);
         _ = StrictGeography.Shared;
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
