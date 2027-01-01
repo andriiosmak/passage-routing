@@ -7,7 +7,7 @@ For planning and reference only. Unsuitable for navigation.
 ## Install
 
 ```sh
-dotnet add package Passage.Routing --version 0.11.3
+dotnet add package Passage.Routing --version 0.11.4
 ```
 
 The first build downloads the [1.47 GB shoreline index](https://github.com/andriiosmak/passage-routing/releases/tag/data-2026.12.22)

@@ -251,7 +251,16 @@ internal sealed class CoastalPathFinder
         {
             return null;
         }
-        double[] steps = distance <= 4 ? [0.0005, 0.0001] : distance <= 20 ? [0.01, 0.005, 0.0025, 0.0005] : [0.01, 0.0025];
+        // With fewer than ten coarse cells across the leg, a narrow turn can
+        // fall between grid nodes. Try the half-step before exhausting both
+        // directions of the coarse grid, retaining every fallback resolution.
+        double[] steps = distance switch
+        {
+            <= 4 => [0.0005, 0.0001],
+            <= 11.1 => [0.005, 0.01, 0.0025, 0.0005],
+            <= 20 => [0.01, 0.005, 0.0025, 0.0005],
+            _ => [0.01, 0.0025]
+        };
         using var budget = CancellationTokenSource.CreateLinkedTokenSource(token);
         budget.CancelAfter(TimeSpan.FromMilliseconds(2200));
         try

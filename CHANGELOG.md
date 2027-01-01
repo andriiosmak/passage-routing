@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.11.3
+## 0.11.4
+
+- Resolve narrow coastal turns sooner by trying a finer grid first on short legs. Includes the changes below.
+
+## 0.11.3 (unpublished)
 
 - Check terminal guide connections to nearby coordinate stops and try fully validated bends close to either end of a blocked coastal leg. Includes the harbour and channel changes below.
 
