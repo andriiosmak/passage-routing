@@ -113,11 +113,40 @@ internal static class ShorelineAdjustment
                     continue;
                 }
             }
-            var detour = finder.TryFindFineShortcut(a, b, length * 1.6, token);
-            if (detour is null) return route;
+            var detour = length <= 2
+                ? CheckedHarbourJoin.Find(a, b, Clear, token)
+                : finder.TryFindFineShortcut(a, b, length * 1.6, token);
+            if (detour is null)
+            {
+                // A channel bend may require several new points. Walk forward only
+                // through replaceable nodes, testing all legs to the rejoin point.
+                var budget = length;
+                for (int j = i + 1; j < points.Length && j <= i + 6 && CanReshape(points[j - 1]); j++)
+                {
+                    budget += GeographicDistance.Kilometers(points[j - 1], points[j]);
+                    if (budget > 20) break;
+                    if (Clear(a, points[j], token))
+                    {
+                        detour = [a, points[j]];
+                    }
+                    else if (j == points.Length - 1 || Clear(points[j], points[j + 1], token))
+                    {
+                        detour = finder.TryFindFineShortcut(a, points[j], budget * 1.6, token);
+                    }
+                    if (detour is null) continue;
+                    i = j;
+                    break;
+                }
+                if (detour is null) return route;
+            }
             result.AddRange(detour.Skip(1));
         }
         if (result.SequenceEqual(route.Points)) return route;
+        for (var edge = 1; edge < result.Count; edge++)
+        {
+            if (result[edge - 1].IsPortReference) continue;
+            if (!Clear(result[edge - 1], result[edge], token)) return route;
+        }
         if (route.Points[^1].IsPortReference) result.Add(route.Points[^1]);
         else if (points[^1] != route.Points[^1] with { Longitude = Antimeridian.Normalize(route.Points[^1].Longitude) })
             result.Add(route.Points[^1] with { IsPortReference = true });

@@ -43,7 +43,7 @@ internal sealed class RouteLegResolver(MaritimeNetwork network, bool reportNetwo
             if (reportNetworkPath && !projected) found?.Invoke(leg);
             if (coastline is null) return leg;
 
-            leg = new CoastalRouteRefiner(coastline).Refine(leg, start.Position, end.Position, token,
+            leg = new CoastalRouteRefiner(coastline, passageWaypoints: network.PassageWaypoints).Refine(leg, start.Position, end.Position, token,
                 start.IsCoordinate, end.IsCoordinate);
             if (bypass is null && Stopwatch.GetElapsedTime(started) < TimeSpan.FromSeconds(2))
                 return new CoastalNetworkRecovery(network, coastline).TryFind(start, end, leg, token) ?? leg;

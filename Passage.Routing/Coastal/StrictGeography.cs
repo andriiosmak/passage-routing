@@ -249,9 +249,56 @@ internal sealed class StrictGeography
     private const double BankSearchKilometers = 0.35;
     private static readonly double[] LongitudeShifts = [0, -360, 360];
 
+    // New locks at Brunsbüttel and Holtenau. The transit axes are taken
+    // from the mapped canal centreline and clipped at the gate structures.
+    // Only the central strip of each chamber is narrower than the normal rule.
+    private readonly record struct LockChamber(double West, double WestLatitude, double East, double EastLatitude)
+    {
+        internal bool Contains(Coordinate point)
+        {
+            var longitude = Antimeridian.Normalize(point.X);
+            // Allow for the floating-point round trip through the bank projection at a gate.
+            const double longitudeTolerance = 1e-8;
+            if (longitude < West - longitudeTolerance || longitude > East + longitudeTolerance) return false;
+            var latitude = WestLatitude + (EastLatitude - WestLatitude) * ((longitude - West) / (East - West));
+            return Math.Abs(point.Y - latitude) * KilometersPerDegree <= .012;
+        }
+    }
+
+    private static readonly LockChamber[] Chambers =
+    [
+        new(9.1424, 53.89204, 9.1490, 53.89548),
+        new(10.1371, 54.36682, 10.1456, 54.36566)
+    ];
+
+    private const double LockClearanceKilometers = .010;
+
+    private bool HasLockClearance(Coordinate start, Coordinate end, CancellationToken token)
+    {
+        if (end.X < start.X) return HasLockClearance(end, start, token);
+        if (start.Y is < 53.8 or > 54.4 || end.Y is < 53.8 or > 54.4) return false;
+
+        var shift = start.X - Antimeridian.Normalize(start.X);
+        foreach (var chamber in Chambers)
+        {
+            var west = chamber.West + shift;
+            var east = chamber.East + shift;
+            if (end.X < west || start.X > east) continue;
+            Coordinate At(double longitude) => new(longitude,
+                start.Y + (end.Y - start.Y) * ((longitude - start.X) / (end.X - start.X)));
+            var entry = start.X < west ? At(west) : start;
+            var exit = end.X > east ? At(east) : end;
+            if (chamber.Contains(entry) && chamber.Contains(exit) &&
+                (start.X >= west || HasMetricMargin(start, entry, MinimumClearanceKilometers, token)) &&
+                (end.X <= east || HasMetricMargin(exit, end, MinimumClearanceKilometers, token)) &&
+                HasMetricMargin(entry, exit, LockClearanceKilometers, token)) return true;
+        }
+        return false;
+    }
+
     private bool Clear(Coordinate start, Coordinate end, CancellationToken token)
     {
-        if (!HasMetricMargin(start, end, MinimumClearanceKilometers, token))
+        if (!HasMetricMargin(start, end, MinimumClearanceKilometers, token) && !HasLockClearance(start, end, token))
         {
             return false;
         }
@@ -388,10 +435,6 @@ internal sealed class StrictGeography
 
     private IEnumerable<Coordinate> BankHits(IPreparedGeometry area, LineString transect)
     {
-        if (area.Geometry.NumPoints < 512)
-        {
-            return area.Geometry.Intersection(transect).Coordinates;
-        }
         var candidates = banks.GetValue(area, IndexBanks).Query(transect.EnvelopeInternal);
         var hits = new List<Coordinate>();
         var cross = new NetTopologySuite.Algorithm.RobustLineIntersector();
@@ -436,6 +479,9 @@ internal sealed class StrictGeography
         }
 
         // The full segment already passed the floor. Only a measured channel can require more.
+        if (point.Y is >= 53.8 and <= 54.4 && Chambers.Any(chamber => chamber.Contains(point)))
+            return HasMetricMargin(point, point, LockClearanceKilometers, token);
+
         var clearance = (left + right) / 4;
         return !double.IsFinite(clearance) || clearance <= MinimumClearanceKilometers ||
             HasMetricMargin(point, point, clearance, token);

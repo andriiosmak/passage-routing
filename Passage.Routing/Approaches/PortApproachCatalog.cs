@@ -29,6 +29,7 @@ internal static class PortApproachCatalog
 
     private static readonly FrozenSet<GeoPoint> ApproachWaypoints = Definitions
         .SelectMany(definition => definition.Guide ?? [])
+        .Concat(Definitions.SelectMany(definition => definition.OuterGuide ?? []))
         .Concat(Definitions.Select(definition => definition.AdditionalWaypoint).OfType<GeoPoint>())
         .ToFrozenSet();
 
@@ -129,6 +130,15 @@ internal static class PortApproachCatalog
         }
         var departureGuide = departure.Guide!;
         var arrivalGuide = arrival.Guide!;
+        // A through fairway can pass another terminal before the common junction.
+        // Stop there instead of backtracking from the river junction.
+        var arrivalIndex = Array.IndexOf(departureGuide.ToArray(), arrivalGuide[0]);
+        if (arrivalIndex > 0 && arrivalIndex < departureGuide.Count - departureTail)
+            return departureGuide.Take(arrivalIndex + 1).ToArray();
+        var departureIndex = Array.IndexOf(arrivalGuide.ToArray(), departureGuide[0]);
+        if (departureIndex > 0 && departureIndex < arrivalGuide.Count - arrivalTail)
+            return arrivalGuide.Take(departureIndex + 1).Reverse().ToArray();
+
         return departureGuide.Take(departureGuide.Count - departureTail)
             .Concat(arrivalGuide.Take(arrivalGuide.Count - arrivalTail - 1).Reverse())
             .ToArray();

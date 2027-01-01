@@ -1,3 +1,4 @@
+using Passage.Routing.Algorithms;
 using Passage.Routing.Approaches;
 using Passage.Routing.Contracts;
 using Passage.Routing.Exceptions;
@@ -6,8 +7,16 @@ using Passage.Routing.Geography;
 namespace Passage.Routing.Coastal;
 
 // Connects actual ports and replaces unsafe network chords with checked coastal detours.
-internal sealed class CoastalRouteRefiner(Coastline coastline, Action<CancellationTokenSource, TimeSpan>? scheduleAttachment = null)
+internal sealed class CoastalRouteRefiner(
+    Coastline coastline,
+    Action<CancellationTokenSource, TimeSpan>? scheduleAttachment = null,
+    IReadOnlySet<GeoPoint>? passageWaypoints = null
+)
 {
+    private bool Mandatory(GeoPoint point) =>
+        PortApproachCatalog.IsApproachWaypoint(point) ||
+        (passageWaypoints?.Contains(point) == true && coastline.IsWater(point));
+
     internal const double MaximumImplicitPortAnchorKilometers = 5;
 
     internal IReadOnlyList<GeoPoint> Refine(IReadOnlyList<GeoPoint> network, GeoPoint start, GeoPoint end, CancellationToken token, bool startIsCoordinate = false, bool endIsCoordinate = false)
@@ -18,7 +27,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
             return Refine(network.Reverse().ToArray(), end, start, token, endIsCoordinate, startIsCoordinate).Reverse().ToArray();
         }
         var canRetry = !startIsCoordinate && !endIsCoordinate &&
-            network.Any(point => !PortApproachCatalog.IsApproachWaypoint(point));
+            network.Any(point => !Mandatory(point));
         // A graph attachment can lead into a disconnected inlet. When a mapped guide
         // exists, try the checked regional connection before exhausting the local grid.
         using var attachment = canRetry && (PortApproachCatalog.HarbourApproach(start) is not null ||
@@ -72,7 +81,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
 
     private IReadOnlyList<GeoPoint> ConnectGuides(IReadOnlyList<GeoPoint> network, GeoPoint start, GeoPoint end, CancellationToken token)
     {
-        var guides = network.Where(PortApproachCatalog.IsApproachWaypoint).ToArray();
+        var guides = network.Where(Mandatory).ToArray();
         return RefineCore(guides, start, end, token, false, false, regional: true);
     }
 
@@ -117,6 +126,38 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
         // Only directory references can enter anchoring; coordinate selections remain exact even if masks disagree.
         var startApproach = startIsCoordinate ? PortApproachCatalog.ExactApproach(start) : PortApproachCatalog.GuideForNetwork(start, end, network);
         var endApproach = endIsCoordinate ? PortApproachCatalog.ExactApproach(end) : PortApproachCatalog.GuideForNetwork(end, start, network);
+        // Mapped river junctions are waterway attachments, not necessarily the
+        // water positions selected by the caller. Retain the original berth when a
+        // fully checked connector reaches the guide without relocating a GPS fix.
+        IReadOnlyList<GeoPoint>? WithBerth(GeoPoint pin, IReadOnlyList<GeoPoint>? guide)
+        {
+            if (guide is not { Count: > 0 } || pin == guide[0] ||
+                PortApproachCatalog.VerifiedFairway(pin) is not null ||
+                OpenSeaClearanceConfiguration.Reference?.ForSearch(coastline, strict: true) is not { } chart ||
+                !StrictGeography.Shared.CanTravel(pin, pin, token) || !coastline.IsWater(pin)) return guide;
+
+            bool Navigable(GeoPoint a, GeoPoint b, CancellationToken ct) =>
+                chart.IsClear(a, b, 0, ct) && coastline.PreservesMappedRestrictions(a, b);
+
+            var nearest = guide.Select((point, index) => (point, index, distance: GeographicDistance.Kilometers(pin, point)))
+                .Where(item => item.distance <= MaximumImplicitPortAnchorKilometers)
+                .OrderBy(item => item.distance).ToArray();
+            foreach (var join in nearest)
+            {
+                if (!Navigable(pin, join.point, token)) continue;
+                return guide.Skip(join.index).Prepend(pin).ToArray();
+            }
+            if (nearest.Length == 0) return guide;
+            var first = nearest[0];
+            var connection = CheckedHarbourJoin.Find(pin, first.point, Navigable, token);
+            return connection is null ? guide : connection.Concat(guide.Skip(first.index + 1)).ToArray();
+        }
+
+        if (!startIsCoordinate && !endIsCoordinate)
+        {
+            startApproach = WithBerth(start, startApproach);
+            endApproach = WithBerth(end, endApproach);
+        }
         var startMerged = false;
         var endMerged = false;
         var waterStart = startIsCoordinate ? start : startApproach?[0] ?? ResolveTerminal(start, shorelineOnly, regional, token, endIsCoordinate, out startMerged);
@@ -169,6 +210,19 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
         }
         var approach = sharedApproach ?? (startApproach ?? []).Concat(waypoints).Concat((endApproach ?? []).Reverse());
         var chain = approach.Append(waterEnd).ToArray();
+        // The last offshore turn can round a headland before the attachment.
+        // A clear return chord must not remove the turn or its screened detour.
+        var protectedPoints = passageWaypoints;
+        if (startApproach is null && endApproach is null && network.Count >= 3)
+        {
+            var turn = network[^2];
+            var prior = network[^3];
+            var next = network[^1];
+            if (coastline.IsWater(turn) &&
+                GeographicDistance.Kilometers(turn, prior) > GeographicDistance.Kilometers(prior, next) &&
+                !coastline.CanTravel(prior, turn))
+                protectedPoints = new HashSet<GeoPoint>(passageWaypoints ?? new HashSet<GeoPoint>()) { turn };
+        }
         for (var index = 0; index < chain.Length; index++)
         {
             token.ThrowIfCancellationRequested();
@@ -180,7 +234,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
             }
             if (!coastline.IsWater(point))
             {
-                if (PortApproachCatalog.IsApproachWaypoint(point))
+                if (Mandatory(point))
                 {
                     var failure = new MaritimeRouteUnavailableException(MaritimeRouteFailure.NoPath);
                     failure.Data["ApproachFrom"] = points[^1];
@@ -200,7 +254,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
                 // water. Rejoin ahead of it only over a checked connection. Keep
                 // terminal points, mapped approaches and coordinate stops mandatory.
                 if (local is null && !startIsCoordinate && !endIsCoordinate && !regional &&
-                    index + 1 < chain.Length && !PortApproachCatalog.IsApproachWaypoint(point) &&
+                    index + 1 < chain.Length && !Mandatory(point) && protectedPoints?.Contains(point) != true &&
                     !coastline.CanTravel(from, point))
                 {
                     for (var lookahead = index + 1; lookahead < Math.Min(chain.Length, index + 7); lookahead++)
@@ -213,17 +267,17 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
                             index = lookahead;
                             break;
                         }
-                        if (PortApproachCatalog.IsApproachWaypoint(target)) break;
+                        if (Mandatory(target)) break;
                     }
                 }
                 if (local is null && !startIsCoordinate && !endIsCoordinate && !regional &&
-                    (index + 1 == chain.Length || PortApproachCatalog.IsApproachWaypoint(point)) &&
+                    (index + 1 == chain.Length || Mandatory(point)) &&
                     !coastline.CanTravel(from, point) && GeographicDistance.Kilometers(from, point) > 15)
                 {
                     var left = Math.Max(points[0].IsPortReference ? 1 : 0, points.Count - 6);
                     for (var k = points.Count - 1; k >= left; k--)
                     {
-                        if (PortApproachCatalog.IsApproachWaypoint(points[k]))
+                        if (Mandatory(points[k]))
                         {
                             left = k;
                             break;
@@ -265,7 +319,7 @@ internal sealed class CoastalRouteRefiner(Coastline coastline, Action<Cancellati
         {
             points.Add(end with { IsPortReference = true });
         }
-        return startIsCoordinate || endIsCoordinate ? points : CoastalApproachShortener.Shorten(points, coastline, token);
+        return startIsCoordinate || endIsCoordinate ? points : CoastalApproachShortener.Shorten(points, coastline, token, protectedPoints);
     }
 
     internal static void RequireWaterArrival(IReadOnlyList<GeoPoint> points, GeoPoint waterEnd)

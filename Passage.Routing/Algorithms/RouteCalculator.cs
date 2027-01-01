@@ -31,7 +31,7 @@ internal sealed class RouteCalculator(MaritimeNetwork network, bool requireGloba
         var selected = RoutePublication.Select(
             () => SelectPath((token, bypass, found) => CalculatePath(stops, started, token, bypass, found), started, cancellationToken),
             cancellationToken);
-        if (requireGlobalIndex && stops.Count == 2 && stops.All(stop => !stop.IsCoordinate) && network.Coastline is { } coast)
+        if (selected.PublicStatus == RouteValidationStatus.IndexedClear && stops.Count == 2 && stops.All(stop => !stop.IsCoordinate) && network.Coastline is { } coast)
             selected = ShorelineAdjustment.Improve(selected, coast, Geography.Value, cancellationToken);
         if (OpenSeaClearanceConfiguration.Mode == OpenSeaClearanceConfiguration.ModeValue.Shadow)
         {

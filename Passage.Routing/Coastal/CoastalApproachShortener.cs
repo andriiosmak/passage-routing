@@ -19,9 +19,10 @@ internal static class CoastalApproachShortener
     internal static IReadOnlyList<GeoPoint> Shorten(
         IReadOnlyList<GeoPoint> points,
         Coastline coastline,
-        CancellationToken token
+        CancellationToken token,
+        IReadOnlySet<GeoPoint>? passageWaypoints = null
     ) {
-        return ShortenCore(points, coastline, token, null, null);
+        return ShortenCore(points, coastline, token, null, passageWaypoints);
     }
 
     internal static IReadOnlyList<GeoPoint> ShortenStrict(

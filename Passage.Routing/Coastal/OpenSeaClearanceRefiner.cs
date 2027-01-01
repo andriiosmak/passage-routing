@@ -552,8 +552,17 @@ internal sealed class OpenSeaClearanceRefiner(Coastline coastline, StrictGeograp
     {
         token.ThrowIfCancellationRequested();
         if (samples.Count < 3) return null;
-        var length = samples[^1].Distance;
+        // Move the attachment along the same checked approach if the first
+        // grid alignment forces a long detour. Both searches use identical
+        // offshore targets, route-length bounds, and shoreline validation.
         var transition = StrictGeography.PreferredOffshoreClearanceKilometers;
+        return SearchCorridor(samples, transition, token)
+            ?? SearchCorridor(samples, transition * 1.5, token);
+    }
+
+    private IReadOnlyList<GeoPoint>? SearchCorridor(IReadOnlyList<Sample> samples, double transition, CancellationToken token)
+    {
+        var length = samples[^1].Distance;
         if (length <= 2 * transition) return null;
         var left = 1;
         while (left < samples.Count && samples[left].Distance < transition) left++;

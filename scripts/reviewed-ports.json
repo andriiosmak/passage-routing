@@ -3488,8 +3488,8 @@
       ],
       "end": [
         "GBLGP",
-        51.5045,
-        0.505833333
+        51.504326459607206,
+        0.5059080374282731
       ],
       "id": "GBCOL-GBLGP-legacy",
       "start": [
@@ -3511,8 +3511,8 @@
       "id": "GBLGP-GBCOL-legacy",
       "start": [
         "GBLGP",
-        51.5045,
-        0.505833333
+        51.504326459607206,
+        0.5059080374282731
       ],
       "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBLGP\", direction: \"Outbound\")"
     },
@@ -3624,8 +3624,8 @@
       ],
       "end": [
         "GBTIL",
-        51.4497,
-        0.3642
+        51.447755099254884,
+        0.36600180737837806
       ],
       "id": "NLRTM-GBTIL-legacy",
       "start": [
@@ -3647,8 +3647,8 @@
       "id": "GBTIL-NLRTM-legacy",
       "start": [
         "GBTIL",
-        51.4497,
-        0.3642
+        51.447755099254884,
+        0.36600180737837806
       ],
       "test": "Passage.Routing.Tests.PortRegressionTests.PortBuildsBothWays(code: \"GBTIL\", direction: \"Outbound\")"
     },
@@ -7963,6 +7963,12 @@
       [
         38.9348218,
         121.6758885
+      ]
+    ],
+    "CNGGZ": [
+      [
+        23.116667,
+        113.233333
       ]
     ],
     "CNJNZ": [

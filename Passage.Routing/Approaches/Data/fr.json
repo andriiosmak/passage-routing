@@ -16,8 +16,48 @@
           43.6976222
         ],
         [
+          7.284874126773267,
+          43.6972222
+        ],
+        [
+          7.284874126773267,
+          43.6962222
+        ],
+        [
           7.284814365286312,
           43.696130417156944
+        ],
+        [
+          7.284938500000002,
+          43.6961822
+        ],
+        [
+          7.284872500000002,
+          43.695762200000004
+        ],
+        [
+          7.284831500000001,
+          43.6956822
+        ],
+        [
+          7.284774500000002,
+          43.6956222
+        ],
+        [
+          7.284778500000002,
+          43.6956022
+        ],
+        [
+          7.284752500000002,
+          43.695582200000004
+        ],
+        [
+          7.284753500000001,
+          43.6955622
+        ],
+        [
+          7.284721500000001,
+          43.6955422
         ],
         [
           7.2846600203761405,
@@ -32,8 +72,32 @@
           43.693433104039535
         ],
         [
+          7.28686509725374,
+          43.69268310403954
+        ],
+        [
           7.2873649879079245,
           43.69230781558943
+        ],
+        [
+          7.2877798912968,
+          43.69175781558943
+        ],
+        [
+          7.288125644120863,
+          43.69160781558943
+        ],
+        [
+          7.288540547509738,
+          43.69100781558943
+        ],
+        [
+          7.288747999204176,
+          43.69085781558943
+        ],
+        [
+          7.288747999204176,
+          43.69060781558943
         ],
         [
           7.288858654770183,
@@ -233,7 +297,7 @@
     {"name": "Nantes", "aliases": [[-1.566667, 47.2], [-1.562, 47.20921]], "notes": "Follow the Loire west from the Nantes waterfront to the Saint-Nazaire estuary.", "waterway": "loire-estuary", "waterwayStart": 0},
     {"name": "Pontrieux", "aliases": [[-3.146202479, 48.709507583], [-3.15537, 48.70729]], "notes": "Follow the Trieux downstream from Pontrieux past Lézardrieux to the estuary.", "waterway": "trieux", "waterwayStart": 0},
     {"name": "Port Saint Louis Du Rhone", "aliases": [[4.816667, 43.383333], [4.8121, 43.3852]], "guide": [[4.8121, 43.3852], [4.82035591, 43.3859], [4.82861182, 43.3868], [4.835766941, 43.3873], [4.843747654, 43.388], [4.851865965, 43.3889], [4.855581125, 43.3893], [4.8557538, 43.3892673], [4.8557, 43.3899]], "notes": "Leave Quai du XVe Corps via the Canal Saint-Louis toward the Gulf of Fos."},
-    {"name": "Rochefort", "aliases": [[-0.95, 45.933333], [-0.95514, 45.93578]], "notes": "Follow the Charente downstream from the Rochefort waterfront toward the Pertuis d’Antioche.", "waterway": "charente", "waterwayStart": 15, "branch": [[-0.95514, 45.93578], [-0.9543209, 45.9357038]]},
+    {"name": "Rochefort", "aliases": [[-0.9547513814804098, 45.93578], [-0.95, 45.933333], [-0.95514, 45.93578]], "notes": "Follow the Charente downstream from the Rochefort waterfront toward the Pertuis d’Antioche.", "waterway": "charente", "waterwayStart": 15, "branch": [[-0.9547513814804098, 45.93578], [-0.9543209, 45.9357038]]},
     {"name": "Tonnay Charente", "aliases": [[-0.9, 45.933333], [-0.894, 45.94223]], "notes": "Follow the Charente downstream from the Tonnay quay past Rochefort.", "waterway": "charente", "waterwayStart": 0},
     {"name": "Ouistreham", "aliases": [[-0.25, 49.283333], [-0.24756, 49.283]], "waterway": "caen-canal", "waterwayStart": 13, "branch": [[-0.247904494, 49.283150154], [-0.24821308744164433, 49.28318573411057]], "notes": "Leave the Ouistreham ferry berth and join the canal below the locks, inside the entrance moles."},
     {"name": "Montoir", "aliases": [[-2.133333, 47.3], [-2.135, 47.30131]], "notes": "Leave the Montoir cargo terminal along the lower Loire estuary toward Saint-Nazaire.", "waterway": "loire-estuary", "waterwayStart": 19, "branch": [[-2.135, 47.30131], [-2.137, 47.295]]},

@@ -208,13 +208,16 @@
   ]}, {
     "id": "thames",
     "guide": [
-      [0.2542664923003742, 51.46585093609587],
+      [0.25559868597375646, 51.46550716729209],
       [0.2817561009919855, 51.458],
       [0.28977932946893925, 51.463],
+      [0.30169929651478233, 51.46571462717478],
       [0.31384901489980055, 51.467999999999996],
+      [0.3417055464619246, 51.44936013693024],
       [0.3459419288076156, 51.448],
-      [0.3642, 51.4497],
+      [0.3649, 51.447805099254886],
       [0.414, 51.4495],
+      [0.4374495114044277, 51.46028312367502],
       [0.457, 51.47375],
       [0.47125, 51.48575],
       [0.48975, 51.48925],
@@ -234,22 +237,22 @@
     {"name": "Scapa Bay", "aliases": [[-2.983333, 58.95]], "notes": "Leave Scapa Flow by the southern entrance.", "guide": [[-2.983333, 58.95], [-2.989, 58.91], [-3.081, 58.81], [-3.125, 58.81], [-3.132670576, 58.812865036], [-3.11, 58.71]]},
     {"name": "Barrow In Furness", "aliases": [[-3.233333, 54.116667], [-3.21442, 54.09761]], "notes": "From the Barrow waterfront follow Walney Channel south past the harbour entrance into Morecambe Bay.", "guide": [[-3.21442, 54.09761], [-3.1015873, 54.0119486], [-3.311, 54.036]]},
     {"name": "Blyth", "aliases": [[-1.5, 55.116667], [-1.492, 55.119]], "notes": "Follow the Blyth quays to the entrance between the outer piers and continue east to the North Sea.", "guide": [[-1.492, 55.119], [-1.4882332, 55.1165375], [-1.4878604, 55.106661], [-1.439, 55.121]]},
-    {"name": "Boston", "aliases": [[-0.0166669999999, 52.966667], [-0.0106477, 52.9670975]], "notes": "From Boston docks follow the tidal Haven southeast past the training banks into the Wash.", "guide": [[-0.010245745, 52.967018841], [-0.009860796, 52.966992483], [-0.0093133, 52.9667022], [-0.007270311, 52.9651751], [0.0041351, 52.9556366], [0.008611594, 52.952572941], [0.0147384, 52.9476926], [0.024463, 52.9393514], [0.030227977, 52.937912421], [0.0329173, 52.9369463], [0.035621559, 52.935560058], [0.0415557, 52.9332316], [0.0499972, 52.9311972], [0.053051618, 52.930912687], [0.0622778, 52.9304208], [0.065782708, 52.930596451], [0.0759167, 52.9321899], [0.13675, 52.9545]]},
+    {"name": "Boston", "aliases": [[-0.0166669999999, 52.966667], [-0.0106477, 52.9670975], [-0.0106477, 52.9671873311175]], "notes": "From Boston docks follow the tidal Haven southeast past the training banks into the Wash.", "guide": [[-0.0106477, 52.9671873311175], [-0.010245745, 52.967018841], [-0.009860796, 52.966992483], [-0.0093133, 52.9667022], [-0.007270311, 52.9651751], [0.0041351, 52.9556366], [0.008611594, 52.952572941], [0.0147384, 52.9476926], [0.024463, 52.9393514], [0.030227977, 52.937912421], [0.0329173, 52.9369463], [0.035621559, 52.935560058], [0.0415557, 52.9332316], [0.0499972, 52.9311972], [0.053051618, 52.930912687], [0.0622778, 52.9304208], [0.065782708, 52.930596451], [0.0759167, 52.9321899], [0.13675, 52.9545]]},
     {"name": "Bristol", "aliases": [[-2.633333, 51.466667], [-2.62891, 51.45639]], "notes": "Leave Bristol at the Cumberland Basin entrance and follow the tidal Avon through the gorge past Avonmouth into the Severn. Access to the floating harbour requires the lock.", "waterway": "avon", "waterwayStart": 0},
     {"name": "Bridgwater", "aliases": [[-3, 51.133333], [-3.0016854, 51.1319609]], "notes": "From the Bridgwater waterfront follow the tidal River Parrett north past Dunball and Combwich to Bridgwater Bay.", "guide": [[-3.0016854, 51.1319609], [-3.0032215, 51.1331766], [-3.0033861, 51.1336197], [-3.0029457, 51.1343604], [-3.0021231, 51.135324], [-3.0024804, 51.1370872], [-3.0020915, 51.1375626], [-2.9970455, 51.1403669], [-2.9959417, 51.1407938], [-2.9936313, 51.1412339], [-2.9929302, 51.1416302], [-2.9924503, 51.1428114], [-2.9925021, 51.144395], [-2.9930952, 51.1448589], [-2.9946708, 51.1450977], [-2.9983584, 51.1447688], [-2.9989391, 51.1451647], [-2.9984709, 51.1463307], [-2.9968181, 51.1484262], [-2.9971206, 51.1493693], [-2.9988743, 51.1508295], [-2.9991064, 51.1515784], [-2.9985215, 51.1523143], [-2.9970166, 51.1530148], [-2.9922958, 51.1533286], [-2.9912262, 51.1539853], [-2.9911037, 51.1578991], [-2.9894689, 51.1614853], [-2.9916159, 51.1624409], [-2.9960091, 51.161241], [-3.0020263, 51.161439], [-3.0024611, 51.1659478], [-3.0061033, 51.1710511], [-3.0104509, 51.1742092], [-3.0209373, 51.1766368], [-3.0293463, 51.1750804], [-3.0295962, 51.1679241], [-3.0315329, 51.1649236], [-3.0359858, 51.1631987], [-3.041741, 51.1642002], [-3.0558563, 51.1753448], [-3.0577275, 51.1798586], [-3.050817, 51.1887295], [-3.0295589, 51.193851], [-3.0081456, 51.2340588], [-3.078, 51.252]]},
     {"name": "Castle Bay", "aliases": [[-7.483333, 56.95], [-7.4871, 56.951]], "notes": "From Castlebay pass the castle and continue down the bay past the headlands to open water.", "waterway": "minch", "waterwayStart": 0},
     {"name": "Cardiff", "aliases": [[-3.166667, 51.45], [-3.1586, 51.4494]], "notes": "Leave Cardiff through the docks entrance toward the Bristol Channel.", "guide": [[-3.1586, 51.4494], [-3.118, 51.396]]},
     {"name": "Mostyn", "aliases": [[-3.266667, 53.316667], [-3.2596, 53.3218]], "notes": "From Mostyn follow the Dee estuary north between the banks to Liverpool Bay.", "guide": [[-3.2596, 53.3218], [-3.2491032, 53.3715447], [-3.27, 53.416]]},
     {"name": "Coleraine", "aliases": [[-6.666667, 55.133333], [-6.67255, 55.1376]], "notes": "From the Coleraine quays follow the Lower Bann downstream to the Barmouth and leave through the entrance to the north.", "guide": [[-6.67255, 55.1376], [-6.6721068, 55.1399267], [-6.6735493, 55.1419496], [-6.6816708, 55.1466448], [-6.6844082, 55.1485889], [-6.6963, 55.1533944], [-6.7395532, 55.1638329], [-6.7582166, 55.1622433], [-6.7649147, 55.1635053], [-6.7709491, 55.1679894], [-6.7733438, 55.1722019], [-6.79, 55.209]]},
-    {"name": "Caernarvon", "aliases": [[-4.266667, 53.15], [-4.269, 53.149]], "notes": "From Caernarfon follow the Menai Strait southwest past the outer bar to Caernarfon Bay.", "guide": [[-4.269, 53.149], [-4.3316736, 53.124962], [-4.3766484, 53.1081197], [-4.382, 53.103], [-4.586, 53.1], [-4.784, 53.234]]},
+    {"name": "Caernarvon", "aliases": [[-4.275065690046039, 53.147919703571645], [-4.266667, 53.15], [-4.269, 53.149]], "notes": "From Caernarfon follow the Menai Strait southwest past the outer bar to Caernarfon Bay.", "guide": [[-4.275065690046039, 53.147919703571645], [-4.3316736, 53.124962], [-4.3766484, 53.1081197], [-4.382, 53.103], [-4.586, 53.1], [-4.784, 53.234]]},
     {"name": "Dartmouth Harbour", "aliases": [[-3.616667, 50.35], [-3.575, 50.3492]], "notes": "Follow the Dart from the town quays past Dartmouth and Kingswear castles into Start Bay.", "guide": [[-3.575, 50.3492], [-3.5753513, 50.3473046], [-3.5652931, 50.343727], [-3.54602, 50.3152366], [-3.544, 50.306]]},
     {"name": "Glasgow", "aliases": [[-4.35, 55.866666667], [-4.3443, 55.8713]], "notes": "Follow the tidal Clyde from the Glasgow docks past Renfrew and Dumbarton to the firth.", "waterway": "clyde", "waterwayStart": 0},
     {"name": "Goole", "aliases": [[-0.833333, 53.7], [-0.8581, 53.7047]], "notes": "From Goole pass the dock entrance into the Ouse, then continue east past the Trent junction into the Humber.", "waterway": "ouse-humber", "waterwayStart": 6, "branch": [[-0.8581, 53.7047], [-0.86169, 53.7035176]]},
     {"name": "Howdendyke", "aliases": [[-0.883333, 53.733333], [-0.8676, 53.72654]], "notes": "Leave Howdendyke from the tidal quay, pass Goole and follow the Ouse to the Humber.", "waterway": "ouse-humber", "waterwayStart": 0},
-    {"name": "Kingston Upon Hull", "aliases": [[-0.283333, 53.75], [-0.2876, 53.7418]], "notes": "Leave the Hull waterfront into the Humber and continue downstream around the north bank.", "waterway": "ouse-humber", "waterwayStart": 25, "branch": [[-0.2876, 53.7418], [-0.2223449, 53.6826843]]},
+    {"name": "Kingston Upon Hull", "aliases": [[-0.2869462138647854, 53.73985610124605], [-0.283333, 53.75], [-0.2876, 53.7418]], "notes": "Leave the Hull waterfront into the Humber and continue downstream around the north bank.", "waterway": "ouse-humber", "waterwayStart": 25, "branch": [[-0.2869462138647854, 53.73985610124605], [-0.2223449, 53.6826843]]},
     {"name": "Lochboisdale", "aliases": [[-7.3, 57.15], [-7.304, 57.151]], "notes": "Leave Lochboisdale by the exit between the islands into the Minch.", "waterway": "minch", "waterwayStart": 11, "branch": [[-7.304, 57.151], [-7.2961131, 57.1522842], [-7.276347, 57.146285], [-7.1831251, 57.1343273], [-7.112, 57.15]]},
-    {"name": "Londonderry", "aliases": [[-7.316667, 55], [-7.3154537, 54.9997622]], "notes": "Commercial berth at Lisahally on the River Foyle. Follow the marked channel through Lough Foyle. The old city quays lie upstream of the terminal.", "guide": [[-7.2593666, 55.0456452], [-7.2514546, 55.0456697], [-7.154, 55.122]]},
-    {"name": "Leith", "aliases": [[-3.183333, 55.983333], [-3.179, 55.986]], "notes": "From Leith use the entrance past the breakwaters into the Firth of Forth.", "waterway": "forth", "waterwayStart": 4, "branch": [[-3.184572889, 55.989909157], [-3.1839754, 55.9901705]]},
+    {"name": "Londonderry", "aliases": [[-7.316667, 55], [-7.3154537, 54.9997622], [-7.2593666, 55.0456452]], "notes": "Commercial berth at Lisahally on the River Foyle. Follow the marked channel through Lough Foyle. The old city quays lie upstream of the terminal.", "guide": [[-7.2593666, 55.0456452], [-7.2514546, 55.0456697], [-7.154, 55.122]]},
+    {"name": "Leith", "aliases": [[-3.184572889, 55.989909157], [-3.183333, 55.983333], [-3.179, 55.986]], "notes": "From Leith use the entrance past the breakwaters into the Firth of Forth.", "waterway": "forth", "waterwayStart": 4, "branch": [[-3.184572889, 55.989909157], [-3.1839754, 55.9901705]]},
     {"name": "Lossiemouth", "aliases": [[-3.283333, 57.716667], [-3.2821, 57.718]], "notes": "Leave Lossiemouth through the harbour entrance and continue north into the Moray Firth.", "guide": [[-3.2821, 57.718], [-3.2820699, 57.7187357], [-3.2817358, 57.7188978], [-3.2810443, 57.7193846], [-3.2794913, 57.7198072], [-3.2528286, 57.7463633], [-3.25, 57.768]]},
     {"name": "Montrose", "aliases": [[-2.466667, 56.7], [-2.4642, 56.7021]], "notes": "From Montrose harbour pass the river entrance and follow the sound to the North Sea.", "guide": [[-2.4642, 56.7021], [-2.3928353, 56.7049024], [-2.373, 56.7]]},
     {"name": "Perth", "aliases": [[-3.45, 56.4], [-3.4249, 56.38629]], "notes": "From the southern Perth docks follow the Tay past Newburgh and through the estuary toward Dundee.", "waterway": "tay", "waterwayStart": 0},
@@ -274,7 +277,7 @@
     {"name": "Manchester", "aliases": [[-2.266667, 53.483333]], "waterway": "mersey", "notes": "Manchester Ship Canal via Eastham Locks to the Mersey. OpenStreetMap contributors, ODbL, Geofabrik 2026-12-24."},
     {"name": "Liverpool", "aliases": [[-3, 53.416667]], "waterway": "mersey", "waterwayStart": 203},
     {"name": "Southampton", "aliases": [[-1.4, 50.9]], "guide": [[-1.4079222536683311, 50.888839832392044], [-1.401, 50.882], [-1.39, 50.877], [-1.3762, 50.8688], [-1.31775, 50.835]], "notes": "Southampton Water, OSM river polygons and split shoreline, December 2026."},
-    {"name": "London", "aliases": [[0.2542664923003742, 51.46585093609587], [-0.0833329999999, 51.5]], "waterway": "thames", "waterwayEnd": 11, "notes": "OSM river polygon coverage checked on each saved segment. OpenStreetMap contributors, ODbL.", "verifiedFairwaySource": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html"},
+    {"name": "London", "aliases": [[0.2542664923003742, 51.46585093609587], [0.25559868597375646, 51.46550716729209], [-0.0833329999999, 51.5]], "waterway": "thames", "waterwayEnd": 14, "notes": "OSM river polygon coverage checked on each saved segment. OpenStreetMap contributors, ODbL.", "verifiedFairwaySource": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html"},
     {
       "name": "Colne estuary",
       "notes": "Tidal Colne approach via Wivenhoe and Brightlingsea. OSM way 145920552. Retain the former directory pin as a legacy reference.",
@@ -321,22 +324,22 @@
     {
       "name": "London Gateway",
       "notes": "Thames approach to the mouth of the estuary, checked against the OSM coastline.",
-      "aliases": [[0.505833333, 51.5045]],
+      "aliases": [[0.5059080374282731, 51.504326459607206], [0.505833333, 51.5045]],
       "waterway": "thames",
-      "waterwayStart": 10,
+      "waterwayStart": 13,
       "branch": [
-        [0.505833333, 51.5045],
+        [0.5059080374282731, 51.504326459607206],
         [0.505833333, 51.493190416585]
       ]
     },
     {
       "name": "Tilbury",
-      "aliases": [
+      "aliases": [[0.3649, 51.447805099254886],
         [0.333333, 51.466667]
       ],
       "waterway": "thames",
-      "waterwayStart": 5,
-      "waterwayEnd": 11
+      "waterwayStart": 7,
+      "waterwayEnd": 14
     },
     {
       "name": "Felixstowe",

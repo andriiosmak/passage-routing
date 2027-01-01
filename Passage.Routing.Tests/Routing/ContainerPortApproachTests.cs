@@ -58,7 +58,7 @@ public sealed class ContainerPortApproachTests
     [InlineData("PTLEI", 41.183333, -8.7, 41.252, -9.04774999999995, 41.1775, -8.70645, 41.17515, -8.70898)]
     [InlineData("THSBP", 13.133333, 100.883333, 13.52075, 100.602, 13.1365, 100.8754, 13.17383, 100.82895)]
     [InlineData("JPSMZ", 35.016667, 138.5, 35, 139.3, 35.016667, 138.5, 34.6581137, 138.9899566)]
-    [InlineData("GBLGP", 51.5045, 0.505833333, 51.50375, 0.82625, 51.5045, 0.505833333)]
+    [InlineData("GBLGP", 51.504326459607206, 0.5059080374282731, 51.50375, 0.82625, 51.504326459607206, 0.5059080374282731)]
     [InlineData("IDGRE", -7.15, 112.65, -6.85, 112.65, -7.154, 112.6651, -7.14466, 112.65316)]
     public async Task Reaches_the_sampled_container_approach_and_clears_obstructions_in_both_directions(
         string unlocode,

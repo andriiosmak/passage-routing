@@ -133,7 +133,7 @@
     },
     {
       "name": "Guantánamo – Caimanera",
-      "aliases": [
+      "aliases": [[-75.14824970315219, 19.992148485854745],
         [
           -75.133333,
           19.983333
@@ -146,8 +146,8 @@
       "notes": "From Caimanera take the deep part of the bay south, west of the island, to the Caribbean entrance.",
       "guide": [
         [
-          -75.1488,
-          19.9909
+          -75.14824970315219,
+          19.992148485854745
         ],
         [
           -75.139963,

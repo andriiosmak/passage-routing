@@ -35,7 +35,7 @@ public sealed class RiverAndCanalConnectionTests
     [InlineData(true)]
     public void London_directory_pin_matches_the_Dartford_water_endpoint_without_an_estuary_loop(bool reverse)
     {
-        var london = RouteStop.Port(51.46585093609587, 0.2542664923003742);
+        var london = RouteStop.Port(51.46550716729209, 0.25559868597375646);
         var grain = RouteStop.Port(51.4294143, 0.7124169);
         var router = MaritimeRouteService.CreateIndexedDefault();
         var leg = Assert.Single(router.CalculateRoute(reverse ? [grain, london] : [london, grain]).Legs);
@@ -54,8 +54,8 @@ public sealed class RiverAndCanalConnectionTests
     [InlineData(true)]
     public void London_and_Gateway_use_the_shared_Thames_approach_without_leaving_the_river(bool reverse)
     {
-        var london = RouteStop.Port(51.46585093609587, 0.2542664923003742);
-        var gateway = RouteStop.Port(51.5045, 0.505833333);
+        var london = RouteStop.Port(51.46550716729209, 0.25559868597375646);
+        var gateway = RouteStop.Port(51.504326459607206, 0.5059080374282731);
         var router = MaritimeRouteService.CreateIndexedDefault();
         var leg = Assert.Single(router.CalculateRoute(reverse ? [gateway, london] : [london, gateway]).Legs);
 
@@ -117,8 +117,8 @@ public sealed class RiverAndCanalConnectionTests
         var leg = Assert.Single(router.CalculateRoute(reverse ? [tilbury, london] : [london, tilbury]).Legs);
 
         var points = leg.WaterPoints;
-        Assert.Equal(new GeoPoint(51.46585093609587, 0.2542664923003742), reverse ? points[^1] : points[0]);
-        Assert.Equal(new GeoPoint(51.4497, 0.3642), reverse ? points[0] : points[^1]);
+        Assert.Equal(new GeoPoint(51.46550716729209, 0.25559868597375646), reverse ? points[^1] : points[0]);
+        Assert.Equal(new GeoPoint(51.447805099254886, 0.3649), reverse ? points[0] : points[^1]);
         Assert.All(points, point => Assert.InRange(point.Longitude, 0.25, 0.365));
         Assert.InRange(leg.DistanceNauticalMiles, 4, 6);
         Assert.False(leg.ValidationUncertain);

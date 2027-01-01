@@ -433,6 +433,10 @@
       "name": "Topolobampo",
       "aliases": [
         [
+          -109.05687003965544,
+          25.59145284
+        ],
+        [
           -109.066667,
           25.6
         ],
@@ -444,8 +448,8 @@
       "notes": "From the ferry pier pass around the cargo terminal and follow the bay entrance into the Gulf of California.",
       "guide": [
         [
-          -109.0584,
-          25.59064
+          -109.05687003965544,
+          25.59145284
         ],
         [
           -109.0541009,

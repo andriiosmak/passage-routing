@@ -94,12 +94,13 @@ internal sealed class CoastalPathFinder
             }
         }
         using var budget = CancellationTokenSource.CreateLinkedTokenSource(token);
-        budget.CancelAfter(TimeSpan.FromSeconds(5));
+        budget.CancelAfter(TimeSpan.FromSeconds(7));
         try
         {
-            foreach (var spacing in spacings)
+            // Start near the scale of the clearance floor before trying the fine marina grid.
+            foreach (var (spacing, limit) in new[] { (.0005, 2000), (.00025, 2000), (.00005, 700), (.001, 2000) })
             {
-                if (Search(port, coordinate, spacing, budget.Token, 1800, 3) is { } leg)
+                if (Search(port, coordinate, spacing, budget.Token, limit, 3) is { } leg)
                 {
                     return Shorten(leg, budget.Token);
                 }
@@ -288,6 +289,11 @@ internal sealed class CoastalPathFinder
         var separation = GeographicDistance.Kilometers(start, end);
         var bounds = GridSearchBounds.Create(targetX, targetY, spacing, separation,
             weightedDistance is not null, regionalMargin ?? searchMarginKilometers);
+        // Short harbour legs may have only one safe departure heading between two piers.
+        // Add the intermediate 2:1 bearings without accepting any unchecked chord.
+        var boundedSearch = regionalMargin.HasValue;
+        var reach = boundedSearch ? 2 : 1;
+        var weight = boundedSearch ? 2.5 : bounds.HeuristicWeight;
         var frontier = new PriorityQueue<(int X, int Y), double>();
         var costs = new Dictionary<(int X, int Y), double> { [(0, 0)] = 0 };
         var previous = new Dictionary<(int X, int Y), (int X, int Y)>();
@@ -326,7 +332,8 @@ internal sealed class CoastalPathFinder
                 return bestGoal is null ? null : Route(bestGoal.Value);
             }
             var location = Point(current);
-            if (Math.Abs(current.X - targetX) <= 2 && Math.Abs(current.Y - targetY) <= 2 && canTravel(location, end, token))
+            if (((Math.Abs(current.X - targetX) <= 2 && Math.Abs(current.Y - targetY) <= 2) ||
+                (boundedSearch && closed.Count % 32 == 1)) && canTravel(location, end, token))
             {
                 if (weightedDistance is null)
                 {
@@ -339,12 +346,12 @@ internal sealed class CoastalPathFinder
                     bestGoalCost = goalCost;
                 }
             }
-            for (var x = -1; x <= 1; x++)
+            for (var x = -reach; x <= reach; x++)
             {
-                for (var y = -1; y <= 1; y++)
+                for (var y = -reach; y <= reach; y++)
                 {
                     var next = (X: current.X + x, Y: current.Y + y);
-                    if ((x == 0 && y == 0) || closed.Contains(next) ||
+                    if ((x % 2 == 0 && y % 2 == 0) || closed.Contains(next) ||
                         !bounds.Contains(next))
                     {
                         continue;
@@ -377,7 +384,7 @@ internal sealed class CoastalPathFinder
                         }
                         costs[next] = cost;
                         previous[next] = current;
-                        frontier.Enqueue(next, cost + bounds.HeuristicWeight * GeographicDistance.Kilometers(point, end));
+                        frontier.Enqueue(next, cost + weight * GeographicDistance.Kilometers(point, end));
                     }
                 }
             }
