@@ -44,7 +44,8 @@ public sealed class MaritimeNetworkTests(ITestOutputHelper output)
         // Remove the Menai Strait shortcut through Anglesey.
         // The Lake Superior offshore connection joins the Keweenaw approach to the trunk.
         // Two obsolete island crossings give way to three open-water connections.
-        Assert.Equal(72539, network.Lines.Count);
+        // The reviewed channel and offshore revisions remove one net line and add 40 vertices.
+        Assert.Equal(72538, network.Lines.Count);
         // The Cape Cod Canal, St Lawrence and New York connections add 67 points.
         // The Jiuduansha tidal-flat correction adds five points to the Yangtze edge.
         // The mapped Panama Canal alignment adds 30 vertices while retaining both junctions.
@@ -56,7 +57,7 @@ public sealed class MaritimeNetworkTests(ITestOutputHelper output)
         // Offshore connections and the Corinth Canal alignment add 23 net points.
         // The outer Oslofjord alignment replaces two inland turns with seven channel points.
         // An offshore turn keeps the Tuamotu trunk north of the atolls.
-        Assert.Equal(153115, network.Lines.Sum(line => line.Points.Count));
+        Assert.Equal(153155, network.Lines.Sum(line => line.Points.Count));
         Assert.True(network.Coordinates.Count > 30_000);
         Assert.Contains(network.Coordinates, p => p.Longitude > 180);
         Assert.Contains(network.Lines, line => line.Passage == "northwest");
