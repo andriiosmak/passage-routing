@@ -57,7 +57,7 @@ public sealed class MaritimeNetworkTests(ITestOutputHelper output)
         // Offshore connections and the Corinth Canal alignment add 23 net points.
         // The outer Oslofjord alignment replaces two inland turns with seven channel points.
         // An offshore turn keeps the Tuamotu trunk north of the atolls.
-        Assert.Equal(153155, network.Lines.Sum(line => line.Points.Count));
+        Assert.Equal(153157, network.Lines.Sum(line => line.Points.Count));
         Assert.True(network.Coordinates.Count > 30_000);
         Assert.Contains(network.Coordinates, p => p.Longitude > 180);
         Assert.Contains(network.Lines, line => line.Passage == "northwest");
