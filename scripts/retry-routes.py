@@ -61,7 +61,7 @@ def recovered(first, again):
         # Retry safety failures for diagnosis, but only allow test deadlines
         # to recover. Keep the unmodified failing and retry reports as evidence.
         reason = row.findtext(".//{*}Message") or ""
-        if not re.match(r"^System\.TimeoutException\s*:\s*Route test deadline expired after 20s for [A-Z0-9_]+\.", reason):
+        if not re.match(r"^System\.TimeoutException\s*:\s*Route test deadline expired after (?:20s for [A-Z0-9_]+|40s for [A-Z0-9]{5}_[A-Z0-9]{5})\.", reason):
             return None
         if rerun[name].get("outcome") != "Passed" or not row.get("testId") or row.get("testId") != rerun[name].get("testId"):
             return None

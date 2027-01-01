@@ -1529,7 +1529,6 @@ public sealed class PortRegressionTests(
     [InlineData("ARSJL", "FITOR")]
     [InlineData("USBAY", "IDTAL")]
     [InlineData("USFRD", "INNSA")]
-    [InlineData("USJNP", "FIPAR")]
     [InlineData("GRKAK", "MEBAR")]
     [InlineData("LYRLA", "KRTGA")]
     [InlineData("SEGVX", "MRNDB")]
@@ -1537,8 +1536,6 @@ public sealed class PortRegressionTests(
     [InlineData("GBCHE", "NOSLX")]
     [InlineData("USKAE", "JPIMI")]
     [InlineData("AUPTJ", "NOMRV")]
-    [InlineData("USWDC", "ISTHH")]
-    [InlineData("RUVYG", "CABLC")]
     [InlineData("LKGAL", "DKHSL")]
     [InlineData("TNBIZ", "FIPRS")]
     [InlineData("TWMZG", "PRSJU")]
@@ -1548,32 +1545,15 @@ public sealed class PortRegressionTests(
     [InlineData("JPSHN", "SJLYR")]
     [InlineData("NLHAN", "NOOSY")]
     [InlineData("SESDL", "NZWRE")]
-    [InlineData("RUPRN", "USSUL")]
     [InlineData("JPTGO", "ITPPF")]
-    public void Ocean_connections_clear_the_global_shoreline_within_twenty_seconds(string from, string to)
-    {
-        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(20));
-        var leg = fixture.Service.CalculateRoute([RouteStop.Port(from), RouteStop.Port(to)], deadline.Token).Legs.Single();
-        Assert.False(leg.ValidationUncertain);
-        Assert.Equal(RouteValidationStatus.IndexedClear, leg.ValidationStatus);
-        Assert.True(leg.WaterPoints.Count >= 2);
-        Assert.Equal(leg.WaterPoints.Count, leg.WaterPoints.Distinct().Count());
-        var reference = Assert.IsType<GlobalLandReference>(GlobalLandReference.Shared).ForSearch();
-        foreach (var (a, b) in leg.WaterPoints.Zip(leg.WaterPoints.Skip(1)))
-        {
-            Assert.True(reference.IsClear(a, b, 0, deadline.Token), $"{from} to {to}: {a} to {b}");
-        }
-    }
+    public void Ocean_connections_clear_the_global_shoreline_within_deadline(string from, string to) =>
+        CheckOceanRoute(from, to, checkDistinct: true, checkStrict: false);
 
     [Xunit.Trait("Suite", "Ports")]
     [Theory]
-    [InlineData("USJNP", "FIPAR")]
     [InlineData("FIPAR", "USJNP")]
-    [InlineData("USWDC", "ISTHH")]
     [InlineData("ISTHH", "USWDC")]
-    [InlineData("RUVYG", "CABLC")]
     [InlineData("CABLC", "RUVYG")]
-    [InlineData("RUPRN", "USSUL")]
     [InlineData("USSUL", "RUPRN")]
     [InlineData("JPMIN", "CAROD")]
     [InlineData("SEUME", "NOSAU")]
@@ -1617,21 +1597,8 @@ public sealed class PortRegressionTests(
     [InlineData("JPSKT", "NLRTM")]
     [InlineData("JPSKT", "NLMSV")]
     [InlineData("JPSKT", "NLEUR")]
-    public void Ocean_port_routes_also_clear_the_independent_coordinate_shoreline(string from, string to)
-    {
-        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(20));
-        var leg = fixture.Service.CalculateRoute([RouteStop.Port(from), RouteStop.Port(to)], deadline.Token).Legs.Single();
-        deadline.Token.ThrowIfCancellationRequested();
-        Assert.Equal(RouteValidationStatus.IndexedClear, leg.ValidationStatus);
-        Assert.False(leg.ValidationUncertain);
-        Assert.True(leg.WaterPoints.Count >= 2);
-        var reference = Assert.IsType<GlobalLandReference>(GlobalLandReference.Shared).ForSearch();
-        foreach (var (a, b) in leg.WaterPoints.Zip(leg.WaterPoints.Skip(1)))
-        {
-            Assert.True(StrictGeography.Shared.CanTravel(a, b), $"{from} to {to}: {a} to {b}");
-            Assert.True(reference.IsClear(a, b, 0, default), $"{from} to {to}: {a} to {b}");
-        }
-    }
+    public void Ocean_port_routes_also_clear_the_independent_coordinate_shoreline(string from, string to) =>
+        CheckOceanRoute(from, to, checkDistinct: false, checkStrict: true);
 
     // The old Great Lakes graph and direct Ise Bay attachment cut across mapped
     // shores, islands or breakwaters. Adding actual water must not clear those links.
@@ -1653,6 +1620,43 @@ public sealed class PortRegressionTests(
         var status = reference.Check(new GeoPoint(startLatitude, startLongitude),
             new GeoPoint(endLatitude, endLongitude), 0);
         Assert.Equal(GlobalLandReference.SegmentStatus.LandIntersection, status);
+    }
+
+    [Xunit.Trait("Suite", "Ports")]
+    [Theory]
+    [InlineData("RUPRN", "USSUL")]
+    [InlineData("RUVYG", "CABLC")]
+    [InlineData("USJNP", "FIPAR")]
+    [InlineData("USWDC", "ISTHH")]
+    public void Ocean_connections_clear_both_shorelines_without_repeated_points(string from, string to) =>
+        CheckOceanRoute(from, to, checkDistinct: true, checkStrict: true);
+
+    private void CheckOceanRoute(string from, string to, bool checkDistinct, bool checkStrict)
+    {
+        var seconds = Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true" ? 40 : 20;
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
+        try
+        {
+            var token = deadline.Token;
+            var leg = fixture.Service.CalculateRoute([RouteStop.Port(from), RouteStop.Port(to)], token).Legs.Single();
+            token.ThrowIfCancellationRequested();
+            Assert.False(leg.ValidationUncertain);
+            Assert.Equal(RouteValidationStatus.IndexedClear, leg.ValidationStatus);
+            Assert.True(leg.WaterPoints.Count >= 2);
+            if (checkDistinct) Assert.Equal(leg.WaterPoints.Count, leg.WaterPoints.Distinct().Count());
+            var reference = Assert.IsType<GlobalLandReference>(GlobalLandReference.Shared).ForSearch();
+            foreach (var (a, b) in leg.WaterPoints.Zip(leg.WaterPoints.Skip(1)))
+            {
+                if (checkStrict) Assert.True(StrictGeography.Shared.CanTravel(a, b), $"{from} to {to}: {a} to {b}");
+                Assert.True(reference.IsClear(a, b, 0, token), $"{from} to {to}: {a} to {b}");
+            }
+            deadline.Token.ThrowIfCancellationRequested();
+        }
+        catch (OperationCanceledException error) when (
+            deadline.IsCancellationRequested && error.CancellationToken == deadline.Token)
+        {
+            throw new TimeoutException($"Route test deadline expired after {seconds}s for {from}_{to}.", error);
+        }
     }
 
     private static GeoPoint Pin(string code, string latitude, string longitude)

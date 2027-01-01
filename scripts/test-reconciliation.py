@@ -144,6 +144,9 @@ class RouteRetryTests(unittest.TestCase):
             retry.write_text(success)
             self.assertEqual({"arrival", "departure"}, report.results(file))
             self.assertEqual(raw, file.read_text())
+            file.write_text(raw.replace("20s for ROSUL", "40s for USJNP_FIPAR"))
+            self.assertEqual({"arrival", "departure"}, report.results(file))
+            file.write_text(raw)
             for invalid in [success.replace("arrival", "departure"), success.replace('testId="1"', 'testId="3"'),
                             success.replace("Completed", "Aborted"), success.replace("Passed", "Failed")]:
                 retry.write_text(invalid)

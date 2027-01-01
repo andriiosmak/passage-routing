@@ -185,6 +185,6 @@ directory references. Only the individual WaterPoints sequences describe calcula
 
 ## Reading route failures in GitHub Actions
 
-The geography test for archived port controls has a 20-second watchdog on GitHub Actions and a 10-second watchdog locally. The 20-second ocean regressions and library search budgets are unchanged.
+The geography test for archived port controls has a 20-second watchdog on GitHub Actions and a 10-second watchdog locally. Ocean route tests use 20 seconds locally and 40 seconds on GitHub Actions. Both watchdogs apply only to the test harness.
 
 If routing, geography or port regressions fail, the runner selects just the failed theory rows for one retry. The regression artifact retains both the original `<suite>.trx` and `<suite>.retry.trx`. Only a cancellation from the geography test's own watchdog can recover. A recovered case produces a warning. Geometry, clearance, validation status, route length and explicit performance failures still fail the build even when another attempt passes.
