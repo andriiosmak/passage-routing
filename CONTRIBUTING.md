@@ -135,7 +135,7 @@ or Git LFS, retain it and integrate the gate in the existing hook manager.
 For a repository without custom hooks, opt in from the permanent checkout
 with `git config --local core.hooksPath .githooks`. Undo that setting with
 `git config --local --unset core.hooksPath`. The hook tests the destination commit
-from an archive. Branches run routes and tags require release. Run
+from an archive. Branches and tags both run the full release preflight once per distinct commit. Run
 `bash scripts/test-pre-push.sh` to simulate mixed refs locally.
 
 To inspect branch evidence after a release build, run
@@ -146,8 +146,6 @@ Review the reported source conditions and assertions before approving an invento
 The source scan intentionally stops publication on an unreviewed path.
 A source-line hit cannot prove a particular catch filter, reason, row or token.
 
-Use `git config --local --add passage.releaseRef refs/heads/stable` for another
-destination requiring the tag gate. Add each exact destination separately.
 The hook writes logs below the Git directory in pre-push-reports. Use the
 commit shown in the log for reproduction. Leave the hook disabled until the
 reviewed gate has passed. Existing custom hooks must retain their current
