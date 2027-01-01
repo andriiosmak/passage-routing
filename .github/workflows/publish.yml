@@ -50,8 +50,8 @@ jobs:
             404) echo "available=false" >> "$GITHUB_OUTPUT" ;;
             *) echo "Unexpected NuGet status $status"; exit 1 ;;
           esac
-  pack:
-    name: Test and pack on Linux ARM64
+  discover:
+    name: Verify and discover on Linux ARM64
     needs: version
     if: needs.version.outputs.available == 'false' && !inputs.recovery_run
     runs-on: ubuntu-24.04-arm
@@ -78,11 +78,40 @@ jobs:
           python3 scripts/test-reconciliation.py
           python3 scripts/test-port-results.py
           bash scripts/test-pre-push.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-plan
+          path: Passage.Routing.Tests/TestResults/
+          if-no-files-found: error
+  tests:
+    name: Test ${{ matrix.group }} on Linux ARM64
+    needs: [version, discover]
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [core, routing, geography, ports]
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Verify embedded routing assets
+        run: python3 Passage.Routing/Network/Data/verify-assets.py
+      - name: Download prebuilt shoreline
+        run: bash scripts/test-index.sh download
+      - name: Check shoreline hash and SQLite integrity
+        run: bash scripts/test-index.sh verify
+      - name: Build release
+        id: built
+        run: dotnet build Passage.Routing.Tests -c Release -p:PackageVersion="${{ needs.version.outputs.version }}"
       - name: Unit tests
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.group == 'core' && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh unit
       - name: Exception tests
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.group == 'core' && steps.built.outcome == 'success' }}
         env:
           # VSTest fails to open its Linux ARM64 session directory (errno 22)
           # after coverage completes. Keep new files private in this step.
@@ -91,23 +120,65 @@ jobs:
           umask 077
           bash scripts/test-group.sh exceptions
       - name: Public contract tests
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.group == 'core' && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh contracts
       - name: Data integrity tests
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.group == 'core' && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh data
       - name: Infrastructure tests
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.group == 'core' && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh infrastructure
       - name: Route regressions
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.group == 'routing' && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh routing
       - name: Independent geography tests
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.group == 'geography' && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh geography
       - name: Port regressions
-        if: ${{ !cancelled() && steps.built.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.group == 'ports' && steps.built.outcome == 'success' }}
         run: bash scripts/test-group.sh ports
+      - name: Save group results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.group }}
+          path: |
+            Passage.Routing.Tests/TestResults/*.trx
+            Passage.Routing.Tests/TestResults/**/coverage.cobertura.xml
+          if-no-files-found: error
+  pack:
+    name: Audit and pack on Linux ARM64
+    needs: [version, discover, tests]
+    if: ${{ !cancelled() && needs.discover.result == 'success' }}
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Verify embedded routing assets
+        run: python3 Passage.Routing/Network/Data/verify-assets.py
+      - name: Download prebuilt shoreline
+        run: bash scripts/test-index.sh download
+      - name: Check shoreline hash and SQLite integrity
+        run: bash scripts/test-index.sh verify
+      - name: Build release
+        id: built
+        run: dotnet build Passage.Routing.Tests -c Release -p:PackageVersion="${{ needs.version.outputs.version }}"
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-plan
+          path: Passage.Routing.Tests/TestResults
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: test-results-*
+          merge-multiple: true
+          path: Passage.Routing.Tests/TestResults
+      - name: Require every test job to pass
+        if: ${{ always() && needs.tests.result != 'success' }}
+        run: exit 1
       - name: Reconcile discovery and results
         if: always()
         run: python3 scripts/test-report.py --check
