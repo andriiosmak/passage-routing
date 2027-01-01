@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.2
+
+- Restore the Rotterdam city approach, add Maasvlakte as a separate port and refine the Europoort approach. Update the mapped banks along their shared route to the North Sea.
+
 ## 0.11.1
 
 - Correct port positions and harbour approaches, including US coastal ports, rivers and the Great Lakes.

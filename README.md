@@ -7,7 +7,7 @@ For planning and reference only. Unsuitable for navigation.
 ## Install
 
 ```sh
-dotnet add package Passage.Routing --version 0.11.1
+dotnet add package Passage.Routing --version 0.11.2
 ```
 
 The first build downloads the [1.47 GB shoreline index](https://github.com/andriiosmak/passage-routing/releases/tag/data-2026.12.22)
@@ -101,10 +101,12 @@ Malformed codes throw `ArgumentException`. A well-formed code missing from
 the directory throws `KeyNotFoundException`.
 
 The embedded [directory](Passage.Routing/Network/Data/Graph/port-coordinates.json)
-contains 3,342 mappings sourced from the PassageAPI Ports table after
-`20261226160000_AlignGlobalCargoPorts`, before coordinate removal. Values are
-`[longitude, latitude]`. Verify both sets of codes by piping a one-code-per-line
+contains 3,343 mappings, including the separate Maasvlakte entry added in
+`20270101120000_AddMaasvlaktePort`. Values are
+[longitude, latitude]`. Verify both sets of codes by piping a one-code-per-line
 export of `SELECT "Unlocode" FROM "Ports"` to `python3 scripts/verify-port-codes.py`.
+Rotterdam (NLRTM) uses the city-side Nieuwe Maas approach, Maasvlakte (NLMSV)
+uses the Delta terminal basin, and Europoort (NLEUR) retains its own water point.
 Singapore (SGSIN) and Keppel (SGKEP) have separate water positions.
 `MaritimeRouteService.CreateAsync()` builds the in-memory index once during startup.
 Calling `RouteStop.Port("AUSYD")` first builds the same index on demand.

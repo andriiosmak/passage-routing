@@ -9,6 +9,16 @@ namespace Passage.Routing.Tests;
 public sealed class PortDirectoryTests
 {
     [Xunit.Trait("Suite", "Contracts")]
+    [Theory]
+    [InlineData("NLRTM", 51.9038801, 4.4785846)]
+    [InlineData("NLMSV", 51.9593797, 4.0524363)]
+    [InlineData("NLEUR", 51.9527, 4.144)]
+    public void Rotterdam_harbours_resolve_to_distinct_water_positions(string code, double latitude, double longitude)
+    {
+        Assert.Equal(new GeoPoint(latitude, longitude), RouteStop.Port(code).Position);
+    }
+
+    [Xunit.Trait("Suite", "Contracts")]
     [Fact]
     public void Latvian_ports_use_the_reviewed_water_points()
     {

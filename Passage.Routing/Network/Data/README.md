@@ -1212,3 +1212,22 @@ The estuary window follows the following mapped surfaces from © OpenStreetMap c
 - [Lake St. Catherine, relation 308169, version 17](https://www.openstreetmap.org/relation/308169/history/17)
 
 Clip the three mapped water polygons to the registered window and retain inner islands. Apply that union to the coastal bank extract and regenerate the paired polygons and hashes together.
+
+## Rotterdam, Maasvlakte and Europoort
+
+NLRTM starts on the Nieuwe Maas by the city waterfront. NLMSV starts at the former
+cargo position in Europahaven. NLEUR retains the Calandkanaal branch. All three
+approaches meet at the same North Sea entrance. Test both directions with the
+independent shoreline check, since leg simplification can differ on arrival.
+
+The mapped river and basin outlines are from © OpenStreetMap contributors,
+[ODbL 1.0](https://www.openstreetmap.org/copyright), retrieved on 2027-01-01.
+Assemble the outer and inner rings of [relation 1251633](https://www.openstreetmap.org/relation/1251633)
+and union the closed water ways below, retaining islands. Clip the water union to
+[4.018, 51.887, 4.489, 51.997]. For the two land replacements, subtract that
+water from the prior bank polygons inside the windows in `geographic-layers.json`.
+
+- Nieuwe Maas and Het Scheur: 606427798, 606427799, 130420416.
+- Nieuwe Waterweg and Maasmond: 1100926385, 1100926382, 41954666.
+- Terminal basins and connecting waterways: 6288765, 6289054, 597875323,
+  41950360, 6288841.

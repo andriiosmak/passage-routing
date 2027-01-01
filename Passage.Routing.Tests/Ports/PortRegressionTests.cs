@@ -1611,6 +1611,12 @@ public sealed class PortRegressionTests(
     [InlineData("MYMUA", "ITMLZ")]
     [InlineData("GQSER", "USPAU")]
     [InlineData("CLCQQ", "JPCHO")]
+    [InlineData("NLRTM", "JPSKT")]
+    [InlineData("NLMSV", "JPSKT")]
+    [InlineData("NLEUR", "JPSKT")]
+    [InlineData("JPSKT", "NLRTM")]
+    [InlineData("JPSKT", "NLMSV")]
+    [InlineData("JPSKT", "NLEUR")]
     public void Ocean_port_routes_also_clear_the_independent_coordinate_shoreline(string from, string to)
     {
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(20));

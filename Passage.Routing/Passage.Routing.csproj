@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Passage.Routing</AssemblyName>
     <RootNamespace>Passage.Routing</RootNamespace>
-    <Version>0.11.1</Version>
+    <Version>0.11.2</Version>
     <Authors>Andrii Osmak</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/andriiosmak/passage-routing</RepositoryUrl>
@@ -33,6 +33,7 @@
     <EmbeddedResource Include="Network/Data/Graph/network-corrections.json" LogicalName="Passage.Routing.NetworkCorrections" />
     <EmbeddedResource Include="Network/Data/Geography/geographic-layers.json" LogicalName="Passage.Routing.GeographicLayers" />
     <EmbeddedResource Include="Network/Data/Graph/marnet-5km.geojson.gz" LogicalName="Passage.Routing.MaritimeNetwork" />
+    <EmbeddedResource Include="Network/Data/Geography/Water/water-rotterdam-fairway-osm.wkb.gz" LogicalName="Passage.Routing.RotterdamFairwayWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-pontchartrainoutlet-osm.wkb.gz" LogicalName="Passage.Routing.PontchartrainOutletBanksWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-perquimans-banks-osm.wkb.gz" LogicalName="Passage.Routing.PerquimansBanksWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-loiremouth-banks-osm.wkb.gz" LogicalName="Passage.Routing.LoireMouthBanksWater" />
@@ -116,6 +117,8 @@
     <EmbeddedResource Include="Network/Data/Geography/Water/water-lac-saint-pierre.wkb.gz" LogicalName="Passage.Routing.LacSaintPierreWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-cargo-harbours-osm.wkb.gz" LogicalName="Passage.Routing.CargoHarbourWater" />
     <EmbeddedResource Include="Network/Data/Geography/Water/water-osm-approaches.wkb.gz" LogicalName="Passage.Routing.ApproachWater" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-maasvlakte-osm.wkb.gz" LogicalName="Passage.Routing.MaasvlakteShore" />
+    <EmbeddedResource Include="Network/Data/Geography/Land/land-nieuwemaas-osm.wkb.gz" LogicalName="Passage.Routing.NieuweMaasShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-pontchartrainoutlet-osm.wkb.gz" LogicalName="Passage.Routing.PontchartrainOutletShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-perquimans-osm.wkb.gz" LogicalName="Passage.Routing.PerquimansShore" />
     <EmbeddedResource Include="Network/Data/Geography/Land/land-loiremouth-osm.wkb.gz" LogicalName="Passage.Routing.LoireMouthShore" />
