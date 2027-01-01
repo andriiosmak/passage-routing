@@ -34,12 +34,12 @@ internal sealed class CoastalRouteRefiner(
             PortApproachCatalog.HarbourApproach(end) is not null)
             ? CancellationTokenSource.CreateLinkedTokenSource(token)
             : null;
-        if (attachment is not null)
+        void Schedule(CancellationTokenSource source, TimeSpan window)
         {
-            var window = TimeSpan.FromSeconds(3);
-            if (scheduleAttachment is null) attachment.CancelAfter(window);
-            else scheduleAttachment(attachment, window);
+            if (scheduleAttachment is null) source.CancelAfter(window);
+            else scheduleAttachment(source, window);
         }
+        if (attachment is not null) Schedule(attachment, TimeSpan.FromSeconds(3));
         try
         {
             return RefineCore(network, start, end, token, startIsCoordinate, endIsCoordinate, attachment: attachment);
@@ -51,7 +51,7 @@ internal sealed class CoastalRouteRefiner(
                 // On an ocean voyage the two local guides can be on opposite sides
                 // of a continent. A regional retry must leave time to finish the trunk.
                 using var regional = CancellationTokenSource.CreateLinkedTokenSource(token);
-                regional.CancelAfter(TimeSpan.FromSeconds(2));
+                Schedule(regional, TimeSpan.FromSeconds(2));
                 return ConnectGuides(network, start, end, regional.Token);
             }
             catch (OperationCanceledException) when (!token.IsCancellationRequested)

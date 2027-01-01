@@ -860,18 +860,20 @@ public sealed class RepairFailureTests
         var berth = PortApproachCatalog.HarbourApproach(port)![0];
         var island = new GeometryFactory().ToGeometry(new Envelope(berth.Longitude - 0.001, berth.Longitude + 0.001,
             berth.Latitude - 0.001, berth.Latitude + 0.001));
-        var scheduled = false;
-        var refiner = new CoastalRouteRefiner(new Coastline([island]), (source, window) =>
+        foreach (var expireRegional in new[] { false, true })
         {
-            Assert.Equal(TimeSpan.FromSeconds(3), window);
-            scheduled = true;
-            source.Cancel();
-        });
+            var windows = new List<TimeSpan>();
+            var refiner = new CoastalRouteRefiner(new Coastline([island]), (source, window) =>
+            {
+                windows.Add(window);
+                if (windows.Count == 1 || expireRegional) source.Cancel();
+            });
 
-        var failure = Assert.Throws<MaritimeRouteUnavailableException>(() => refiner.Refine([A, B], A, port, default));
-        Assert.True(scheduled);
-        Assert.Equal(MaritimeRouteFailure.NoPath, failure.Reason);
-        Assert.Equal(berth, failure.Data["ApproachTo"]);
+            var failure = Assert.Throws<MaritimeRouteUnavailableException>(() => refiner.Refine([A, B], A, port, default));
+            Assert.Equal(new[] { TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(2) }, windows);
+            Assert.Equal(MaritimeRouteFailure.NoPath, failure.Reason);
+            Assert.Equal(berth, failure.Data["ApproachTo"]);
+        }
     }
 
     [Fact]
