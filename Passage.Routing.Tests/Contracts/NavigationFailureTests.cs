@@ -162,6 +162,21 @@ public sealed class NavigationFailureTests
         Assert.False(geography.CanTravel(A, B));
         Assert.False(geography.HasClearance(A, B, 1, default));
         Assert.True(geography.HasClearance(new(1, 0), new(1, 0.1), 1, default));
+        // The same 15 m bank offset is permissible only on the chamber axis,
+        // never past either gate. A 5 m offset must fail even inside the chamber.
+        static bool AlongBank(double latitude, double longitude, double bankOffsetMetres)
+        {
+            var bank = new GeometryFactory().ToGeometry(new Envelope(
+                longitude - .001, longitude + .001, latitude - .001, latitude - bankOffsetMetres / 111_200));
+            return new StrictGeography([bank]).CanTravel(new(latitude, longitude), new(latitude, longitude + .00001));
+        }
+        Assert.True(AlongBank(53.893760000, 9.14570000, 15));
+        Assert.False(AlongBank(53.893760000, 9.14570000, 5));
+        Assert.False(AlongBank(53.89204000, 9.14210000, 15));
+        Assert.False(AlongBank(53.89548000, 9.14930000, 15));
+        Assert.False(AlongBank(53.89548000, 9.14930000, 24));
+        Assert.True(AlongBank(53.89548000, 9.14930000, 26));
+
         var unavailable = new Coastline([], shortcutValidationRegions: []);
         Assert.False(unavailable.CanUseExtendedShortcut(A, B));
         Assert.False(unavailable.HasReferenceClearance(new(0, -179), new(0, 179), 0.1));
